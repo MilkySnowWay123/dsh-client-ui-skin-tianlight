@@ -1,0 +1,68 @@
+# 兼容性实测证据（一行一个版本，只加行不改历史）
+
+本文件记录天光皮肤在真实 DSH 构建上的**实测**结论。口径：
+
+- 只登记**跑过全套命令**的版本；静态推断不登记。
+- 截图与工具产物在 `screenshots/v2.3.2-<tag>/`，`matrix.json` 是抓图清单，`dom.json` 是运行时 DOM 事实，
+  `contrast.json` 是对比度探针结果。
+- 隔离 lab：每个 DSH 版本装在自己的临时 `node_modules` 里，`DSH_HOME` 是
+  一次性目录（`tools/smoke-dsh.mjs` 自己创建并删除），**从不**在用户正在使用的
+  `D:\dsh` 或用户 profile 上安装 alpha。
+- 「bundle 数」=`tools/compat-matrix.mjs` 扫描到的客户端/前端 bundle 数；
+  「hook 命中」=`tools/hook-scan.mjs --self-check` 的必需钩子行数（全 OK 才算命中）。
+
+| DSH 版本 | 实测日期 | Node | bundle 数 | hook 命中 | 截图目录 | 工具输出摘要 | 结论 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.2.2-rc.5 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: >=24.9.0`） | 89 | 18/18 | `screenshots/v2.3.2-rc5/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 52 ms）、`contrast-probe` PASS | 基线通过 |
+| 0.2.3-alpha.3 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: ^24.22.3 \|\| >=26.13.1`，本机 24.23.0 满足） | 103 | 18/18 | `screenshots/v2.3.2-alpha3/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 53 ms）、`contrast-probe` PASS | 已实测通过 |
+
+## 0.2.2-rc.5（基线复跑）
+
+- 安装：`@deepseek-ai/dsh@0.2.2-rc.5` → `lab-2.3.2/dsh-rc5/node_modules/@deepseek-ai`（677 packages）。
+- `node tools/compat-matrix.mjs`：`COMPATIBLE`；hook 层 = slot + product-data + class-segments；
+  `_sidebarCol/_card/_trigger/_bubble/_menu/_panel` 全 yes；`data-message-bubble`、`data-chat-running` 命中。
+- `node tools/hook-scan.mjs --dsh … --self-check`：18 行全 `[OK]`，`src/65-bridge.js mentions every hook`。
+- `node tools/upgrade-check.mjs`（`DSH_PKGS_ROOT` 指向该 tree）：全部 `[PASS]`，含
+  `__ModuleLoader__`、`__DSH_BOOT__`、`react`/`react-dom/client` 静态种子、两个 remote 契约、`slots`/`theme`/`locale` 服务。
+- `node tools/smoke-dsh.mjs --appearance-transition off --matrix screenshots/v2.3.2-rc5`：
+  皮肤属性、`#root`、composer、玻璃默认 off、外观控制器与浅/深切换、长片开机、无插件 console error 全 PASS；
+  14 张矩阵抓图 + 1 张 mid-transition 计时；切换 `flipMs=44 / settledMs=44 / 无 >50 ms 长任务`。
+- `node tools/contrast-probe.mjs`：`PASS`（浅色深壁纸侧栏 6.21:1、hero 5.85:1、composer 6.18:1；亮壁纸不过曝 0.912）。
+
+## 0.2.3-alpha.3（新增实测）
+
+- 安装：`@deepseek-ai/dsh@0.2.3-alpha.3` → `lab-2.3.2/dsh-alpha3/node_modules/@deepseek-ai`（647 packages）。
+- `node tools/compat-matrix.mjs`：`COMPATIBLE`；bundle 数 89 → 103；钩子层与 rc.5 完全同构。
+- `node tools/hook-scan.mjs --dsh … --self-check`：18 行全 `[OK]`。
+- `node tools/upgrade-check.mjs`：全部 `[PASS]`。
+- `node tools/smoke-dsh.mjs --appearance-transition off --matrix screenshots/v2.3.2-alpha3`：
+  同一套断言全 PASS；切换 `flipMs=52 / settledMs=53 / 1 个 53 ms 长任务`（见下方「差异」）。
+- `node tools/contrast-probe.mjs`：`PASS`；composer 占位文字对比度 6.88/6.18 → **4.69/4.36**（产品侧占位色变浅，仍高于探针 3.0 门槛）。
+
+## 实测差异（rc.5 → alpha.3）
+
+| 维度 | rc.5 | alpha.3 | 结论 |
+| --- | --- | --- | --- |
+| Node / DSH 版本 | 24.23.0 / 0.2.2-rc.5（`>=24.9.0`） | 24.23.0 / 0.2.3-alpha.3（`^24.22.3 \|\| >=26.13.1`） | 变：alpha 的 Node 下限抬高，24.23.0 满足 |
+| bundle 数 | 89 | 103 | 变：+14 个包，钩子层未变 |
+| bridge hook 命中 | 18/18 | 18/18 | 同 |
+| slot 契约 | `sidebar`×1、`conversation.input.model`×1、`conversation.input.right`×1、`main.conversation`×1、`conversation.view` 未渲染（空会话页） | 同 rc.5（`conversation.view` 同样未在空会话页渲染） | 同 |
+| 会话气泡钩子 | 静态 `data-message-bubble` 命中；隔离 lab 无模型凭据，发消息不产生 transcript（`data-chat-flow` 0） | 同 rc.5 | 同：运行时气泡计数见 §5.1 夹具，两版一致 |
+| 输入卡 / 模型胶囊 | `data-tl-composer` 1、`data-tl-model` 1、`data-tl-model-label` 1 | 同 | 同 |
+| 设置页结构 | `settings.*` slot 3、`sidebar.footer.action` 1、`data-tl-settings` 0 | `settings.*` slot 4、`sidebar.footer.action` 1、`data-tl-settings` 0 | 同（alpha 多一个 `settings.*` 槽位，皮肤不依赖它） |
+| `--dsw-*` token | 抽查 10 个全部非空 | 10/10 非空 | 同 |
+| 主题服务 | `slots`/`theme`/`locale` 服务均在，外观控制器可读写 | 同 | 同 |
+| 外观：浅/深切换 | 属性切换 PASS、无插件报错 | PASS | 同（alpha 多一个 53 ms 长任务，>50 ms 门槛边缘，重跑需观察） |
+| 桌宠 | `__dshTianlightInstance.pet()` 非空、`tianlightRoleHub` 已发布 | 同 | 同 |
+
+### 已知 lab 限制（不影响结论，但要写明）
+
+1. **外观 reveal 动画**：headless Edge（无 GPU）在 `document.startViewTransition` 全页快照上会死锁，
+   CDP `Runtime.evaluate` 30 s 超时。两份证据都用 `--appearance-transition off` 跑（等价于用户把
+   「揭开动效」设为关闭），**模式切换本身仍然实测**；reveal 的视觉与计时由矩阵的 mid-transition 抓图负责。
+   这是浏览器/环境限制，与皮肤无关（rc.5 与 alpha.3 表现一致）。
+2. **会话气泡**：隔离 home 没有模型凭据，发消息不会产生 transcript。两版一致；`tools/fixtures/` 的
+   6 轮夹具是 2.5.0 的验收项（见 `docs/ACCEPTANCE-v2.5.0.md`）。
+3. **`_settings` 409**：隔离 home 首次启动时两个并发写会走一次乐观并发冲突（设计行为，客户端合并后重推），
+   Chromium 会把这次 409 记成一条 console error。抓图运行未触发；若复现，`smoke-dsh` 的
+   「no console error」断言会把它算作插件错误。

@@ -1,0 +1,71 @@
+{
+  "dshVersion": "0.2.2-rc.5",
+  "viewport": "1280x900",
+  "appearanceTransition": "off",
+  "shots": [
+    {
+      "name": "light-bright-session",
+      "path": "screenshots\\v2.3.2-rc5\\light-bright-session.png"
+    },
+    {
+      "name": "light-bright-wallpaper-panel",
+      "path": "screenshots\\v2.3.2-rc5\\light-bright-wallpaper-panel.png"
+    },
+    {
+      "name": "light-mid-session",
+      "path": "screenshots\\v2.3.2-rc5\\light-mid-session.png"
+    },
+    {
+      "name": "light-mid-wallpaper-panel",
+      "path": "screenshots\\v2.3.2-rc5\\light-mid-wallpaper-panel.png"
+    },
+    {
+      "name": "light-dark-session",
+      "path": "screenshots\\v2.3.2-rc5\\light-dark-session.png"
+    },
+    {
+      "name": "light-dark-wallpaper-panel",
+      "path": "screenshots\\v2.3.2-rc5\\light-dark-wallpaper-panel.png"
+    },
+    {
+      "name": "light-lowpower-session",
+      "path": "screenshots\\v2.3.2-rc5\\light-lowpower-session.png"
+    },
+    {
+      "name": "dark-bright-session",
+      "path": "screenshots\\v2.3.2-rc5\\dark-bright-session.png"
+    },
+    {
+      "name": "dark-bright-wallpaper-panel",
+      "path": "screenshots\\v2.3.2-rc5\\dark-bright-wallpaper-panel.png"
+    },
+    {
+      "name": "dark-mid-session",
+      "path": "screenshots\\v2.3.2-rc5\\dark-mid-session.png"
+    },
+    {
+      "name": "dark-mid-wallpaper-panel",
+      "path": "screenshots\\v2.3.2-rc5\\dark-mid-wallpaper-panel.png"
+    },
+    {
+      "name": "dark-dark-session",
+      "path": "screenshots\\v2.3.2-rc5\\dark-dark-session.png"
+    },
+    {
+      "name": "dark-dark-wallpaper-panel",
+      "path": "screenshots\\v2.3.2-rc5\\dark-dark-wallpaper-panel.png"
+    },
+    {
+      "name": "dark-lowpower-session",
+      "path": "screenshots\\v2.3.2-rc5\\dark-lowpower-session.png"
+    }
+  ],
+  "switchTiming": {
+    "transition": "off",
+    "flipMs": 44,
+    "settledMs": 44,
+    "longTasks": [],
+    "maxLongTaskMs": 0,
+    "scheme": "light"
+  }
+}

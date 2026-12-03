@@ -5040,9 +5040,15 @@ test('DSH compatibility range matches 0.2.0/0.2.1/0.2.2 stable and prerelease bu
   for (const version of ['0.2.0-rc.2', '0.2.1-alpha.1', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2', '0.2.2-rc.5']) {
     assert.equal(satisfies(version, DSH_COMPAT_RANGE), true, version + ' must match')
   }
-  // v2.3.0: the author machine's Desktop build is listed as measured.
+  // v2.3.2: every measured build is listed, and the manager-facing single string keeps
+  // the newest measured RELEASE-CANDIDATE line. `dshCompatibility` is validated by the
+  // manager catalog as `X.Y.ZrcN`, so an alpha cannot live there; the alpha evidence is
+  // `dshCompatibilityTested` + docs/COMPAT-EVIDENCE.md, and the catalog gate
+  // (`dshCompatibilityRange`) is unchanged.
   assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.2.2-rc.5'), 'skin.json lists the measured rc.5')
-  assert.equal(SKIN_MANIFEST.dshCompatibility, '0.2.2rc5', 'the manager-facing single string covers rc.5')
+  assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.2.3-alpha.3'), 'skin.json lists the measured 0.2.3-alpha.3')
+  assert.equal(SKIN_MANIFEST.dshCompatibility, '0.2.2rc5', 'the manager-facing single string keeps the newest rc line')
+  assert.equal(SKIN_MANIFEST.dshCompatibilityRange, DSH_COMPAT_RANGE, 'the measured build did not widen the gate')
 })
 
 test('DSH compatibility range blocks 0.3.x and later (0.3 support dropped, materials kept)', () => {

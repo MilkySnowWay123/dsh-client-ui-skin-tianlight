@@ -1,0 +1,122 @@
+{
+  "dshVersion": "0.2.3-alpha.3",
+  "chrome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "stamp": "2026-12-03T15-36-33-306Z",
+  "facts": {
+    "slots": {
+      "sidebar": 1,
+      "model": 1,
+      "inputRight": 1,
+      "conversationView": 0,
+      "mainConversation": 1,
+      "settingsSection": 4,
+      "sidebarFooterAction": 1
+    },
+    "stamped": {
+      "sidebarCol": 2,
+      "conversation": 0,
+      "composer": 1,
+      "model": 1,
+      "bubble": 0,
+      "menu": 0,
+      "newChat": 1,
+      "settings": 0
+    },
+    "tokens": {
+      "--dsw-alias-bg-base": "rgba(10, 18, 32, 0)",
+      "--dsw-alias-bg-layer-1": "rgba(16, 27, 45, 0)",
+      "--dsw-alias-bg-layer-2": "rgba(8, 15, 26, max(0.62, calc(0.68 * 0.98)))",
+      "--dsw-alias-bg-overlay": "rgba(12, 21, 35, max(0.66, calc(0.72 * 0.98)))",
+      "--dsw-specific-sidebar-fill": "rgba(10, 18, 32, 0)",
+      "--dsw-alias-border-l1": "rgba(126, 178, 232, 0.06)",
+      "--dsw-alias-border-l2": "rgba(142, 194, 246, 0.12)",
+      "--dsw-alias-brand-primary": "#7fb6ff",
+      "--dsw-alias-label-primary": "#eaf3ff",
+      "--dsw-alias-label-secondary": "#a9c2dc"
+    },
+    "tokenCount": 10,
+    "composer": {
+      "found": true,
+      "editor": true,
+      "disabled": false,
+      "text": ""
+    },
+    "messages": {
+      "rawBubbles": 0,
+      "flow": 0,
+      "userTurns": 0
+    },
+    "features": {
+      "slotMarkers": true,
+      "modelSlot": true,
+      "composerCard": true,
+      "sidebarCollapsed": false,
+      "triggerMenu": false,
+      "messageBubble": false,
+      "classNaming": "hash_name",
+      "desktopChrome": false
+    },
+    "labels": [
+      "ui-skin-tianlight: stylesheet",
+      "ui-skin-tianlight: glass opacity",
+      "ui-skin-tianlight: glass depth",
+      "ui-skin-tianlight: low power",
+      "ui-skin-tianlight: i18n",
+      "ui-skin-tianlight: selector bridge",
+      "ui-skin-tianlight: body attribute",
+      "ui-skin-tianlight: settings sync",
+      "ui-skin-tianlight: theme bridge",
+      "ui-skin-tianlight: splash",
+      "module: wallpaper",
+      "module: zones",
+      "module: effects",
+      "module: context",
+      "module: audio",
+      "module: companion",
+      "module: rheostat",
+      "module: typography",
+      "module: legibility",
+      "module: panel",
+      "ui-skin-tianlight: we library",
+      "ui-skin-tianlight: duty channel",
+      "ui-skin-tianlight: weather chip",
+      "ui-skin-tianlight: appearance",
+      "ui-skin-tianlight: life rhythm",
+      "ui-skin-tianlight: pet brain",
+      "ui-skin-tianlight: pet agent",
+      "ui-skin-tianlight: role hub",
+      "ui-skin-tianlight: accessibility"
+    ],
+    "pet": {
+      "api": true,
+      "hubApi": true
+    },
+    "themeService": false,
+    "appearance": {
+      "mode": "follow",
+      "transition": "reveal",
+      "themeService": true,
+      "themeAttempts": 1,
+      "themeInjected": 0,
+      "themeError": "prop: cannot get property \"theme\" without inject",
+      "setThemeCalls": 2,
+      "lastWrite": "dark",
+      "luma": 0.133,
+      "dayLift": 0.895,
+      "nightLift": 0
+    },
+    "legibility": {
+      "ratio": 9.11,
+      "boosted": false,
+      "threshold": 4.5,
+      "sampled": false,
+      "afterRatio": 9.11,
+      "source": "video"
+    },
+    "theme": "dark",
+    "viewport": [
+      1246,
+      756
+    ]
+  }
+}

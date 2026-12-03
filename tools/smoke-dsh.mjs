@@ -63,6 +63,22 @@ const skinArg = option('--skin', null)
 // `--scheme-attr` lets the matrix force the scheme by body attribute on a build that has
 // no appearance controller (the pre-2.3.0 baseline).
 const schemeAttrMode = argv.includes('--scheme-attr')
+// v2.5.0 lab option: force the appearance transition for a run. The reveal transition is
+// a full-page view-transition snapshot; a headless browser without a GPU can deadlock on
+// it (CDP Runtime.evaluate then times out at 30 s), which says nothing about the skin.
+// The mode assertions only need the theme write, so a lab that cannot snapshot the page
+// runs them with `--appearance-transition off` and records that setting next to the
+// result. Default: unset, i.e. the product's own stored setting (the shipped `reveal`).
+const appearanceTransition = option('--appearance-transition', null)
+if (appearanceTransition !== null && ['off', 'reveal', 'fade'].includes(appearanceTransition) === false) {
+  fail('--appearance-transition takes off|reveal|fade')
+}
+// v2.3.2 compatibility evidence: record the runtime DOM facts the §2.3 table asks for
+// (slot contract, stamped hooks, model pill, settings, pet/hub, sampled --dsw-* tokens)
+// into one JSON file, and optionally send ONE chat message first so the bubble hook can
+// be counted for real instead of being inferred from source.
+const domFile = option('--dom', null)
+const sendText = option('--send', null)
 
 function fail(message) {
   console.error('smoke: ' + message)
@@ -614,8 +630,10 @@ async function captureMatrix(cdp, dir) {
     await setStored({ 'tianlight.lowpower': 'off' })
   }
   // One mid-transition frame of the circular reveal + acceptance #5 timing. A baseline
-  // build without the appearance feature skips both.
+  // build without the appearance feature skips both. `--appearance-transition` replaces
+  // the reveal for a lab whose headless browser cannot snapshot the page (see the option).
   if (schemeAttrMode !== true) {
+    const matrixTransition = appearanceTransition ?? 'reveal'
     await setStored({
       'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers.mid }),
       'tianlight.lowpower': 'off',
@@ -623,14 +641,14 @@ async function captureMatrix(cdp, dir) {
         v: 1,
         mode: 'light',
         sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
-        transition: 'reveal',
+        transition: matrixTransition,
         wallpapers: { light: null, dark: null },
       }),
     })
     await reloadAndSettle('light')
     await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "dark" })')
     await sleep(220)
-    await shoot('reveal-mid-animation')
+    if (matrixTransition === 'reveal') await shoot('reveal-mid-animation')
     // Acceptance #5: measure one click-to-settled switch (attribute flip + reveal end +
     // long tasks observed during the window).
     const switchTiming = await cdp.eval(
@@ -640,7 +658,7 @@ async function captureMatrix(cdp, dir) {
         'let observer = null;' +
         'try { observer = new PerformanceObserver((list) => { for (const entry of list.getEntries()) longTasks.push(Math.round(entry.duration)); }); observer.observe({ type: "longtask", buffered: false }); } catch (error) { observer = null; }' +
         'const t0 = performance.now();' +
-        'api.apply({ mode: "light", transition: "reveal" });' +
+        'api.apply({ mode: "light", transition: ' + JSON.stringify(matrixTransition) + ' });' +
         'const flipMs = performance.now() - t0;' +
         'const settled = await new Promise((done) => {' +
         'const start = performance.now();' +
@@ -652,16 +670,175 @@ async function captureMatrix(cdp, dir) {
         '});' +
         'await new Promise((done) => setTimeout(done, 120));' +
         'try { if (observer !== null) observer.disconnect(); } catch (error) {}' +
-        'return { flipMs: Math.round(flipMs), settledMs: Math.round(settled), longTasks, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
+        'return { transition: ' + JSON.stringify(matrixTransition) + ', flipMs: Math.round(flipMs), settledMs: Math.round(settled), longTasks, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
         '})()',
       5_000,
     )
     console.log('  [SHOT] reveal timing ' + JSON.stringify(switchTiming))
-    writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', shots, switchTiming }, null, 2) + '\n', 'utf8')
+    writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', appearanceTransition: matrixTransition, shots, switchTiming }, null, 2) + '\n', 'utf8')
     return
   }
   writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', shots }, null, 2) + '\n', 'utf8')
   console.log('smoke: matrix ' + shots.length + ' shot(s) -> ' + dir)
+}
+
+// ---- v2.3.2 runtime DOM facts (optional: --dom <file>) ----------------------
+// The §2.3 compatibility table asks for facts a static scan cannot answer: does the
+// Slot contract still render, are the bridge hooks stamped, is the model pill there,
+// does a real message produce `data-tl-bubble`, is the pet/hub reachable, do the
+// `--dsw-*` tokens still resolve. One eval collects all of it; the caller decides
+// what counts as a regression.
+const DOM_TOKENS = [
+  '--dsw-alias-bg-base',
+  '--dsw-alias-bg-layer-1',
+  '--dsw-alias-bg-layer-2',
+  '--dsw-alias-bg-overlay',
+  '--dsw-specific-sidebar-fill',
+  '--dsw-alias-border-l1',
+  '--dsw-alias-border-l2',
+  '--dsw-alias-brand-primary',
+  '--dsw-alias-label-primary',
+  '--dsw-alias-label-secondary',
+]
+
+/** Type `text` into the composer and press Enter. Returns what actually happened. */
+async function sendOneMessage(cdp, text) {
+  // execCommand("insertText") goes through the browser's editing pipeline, so a React
+  // contenteditable really receives beforeinput/input; assigning .value or using
+  // Input.insertText on a focused node does not (the composer stayed empty in the lab).
+  const typed = await cdp.eval(
+    '(() => {' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return { ok: false, reason: "no-composer" };' +
+      'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
+      'if (editor === null) return { ok: false, reason: "no-editor" };' +
+      'editor.focus();' +
+      'let inserted = false;' +
+      'try { inserted = document.execCommand("insertText", false, ' +
+      JSON.stringify(text) +
+      '); } catch (error) { inserted = false; }' +
+      'if (!inserted) {' +
+      'if ("value" in editor) { const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(editor), "value"); if (setter && setter.set) setter.set.call(editor, ' +
+      JSON.stringify(text) +
+      '); else editor.value = ' +
+      JSON.stringify(text) +
+      '; }' +
+      'else { editor.textContent = ' +
+      JSON.stringify(text) +
+      '; }' +
+      'editor.dispatchEvent(new InputEvent("input", { bubbles: true, data: ' +
+      JSON.stringify(text) +
+      ', inputType: "insertText" }));' +
+      '}' +
+      'const after = String(editor.value ?? editor.textContent ?? "");' +
+      'return { ok: after.length > 0, inserted, length: after.length, disabled: editor.disabled === true || editor.readOnly === true };' +
+      '})()',
+    10_000,
+  )
+  if (typed === null || typed.ok !== true) return { ok: false, reason: 'could not type', typed }
+  await sleep(300)
+  // A real send button first (some builds bind Enter only inside their own handler).
+  const clicked = await cdp.eval(
+    '(() => {' +
+      'const candidates = [...document.querySelectorAll("button, [role=\\"button\\"]")];' +
+      'const send = candidates.find((node) => {' +
+      'const slot = node.getAttribute("data-slot") ?? "";' +
+      'const label = String(node.getAttribute("aria-label") ?? "");' +
+      'const text = String(node.textContent ?? "").trim();' +
+      'return /(^|\\.)send$/.test(slot) || /^(send|发送)$/i.test(label) || /^(send|发送)$/i.test(text);' +
+      '});' +
+      'if (send === undefined) return false;' +
+      'send.click();' +
+      'return true;' +
+      '})()',
+    5_000,
+  )
+  if (clicked !== true) {
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 })
+    await cdp.send('Input.dispatchKeyEvent', { type: 'char', text: '\r', key: 'Enter', windowsVirtualKeyCode: 13 })
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 })
+  }
+  await sleep(3500)
+  return { ok: true, typed, viaButton: clicked === true }
+}
+
+async function captureDomFacts(cdp, file) {
+  // The model slot mounts once the model catalog resolves; a single instant sample
+  // flapped between 0 and 1, which would make the compatibility table meaningless.
+  await cdp.waitFor('document.querySelector(\'[data-slot="conversation.input.model"]\') !== null', 8_000)
+  const facts = await cdp.eval(
+    '(() => {' +
+      'const count = (selector) => document.querySelectorAll(selector).length;' +
+      'const has = (selector) => document.querySelector(selector) !== null;' +
+      'const tokens = {};' +
+      'const style = getComputedStyle(document.body);' +
+      JSON.stringify(DOM_TOKENS) +
+      '.forEach((name) => { const value = style.getPropertyValue(name).trim(); if (value !== "") tokens[name] = value; });' +
+      'let instance = null;' +
+      'try { instance = globalThis.__dshTianlightInstance ?? null; } catch (error) { instance = null; }' +
+      'let diag = null;' +
+      'try { diag = instance === null ? null : instance.diag(); } catch (error) { diag = String(error); }' +
+      'return {' +
+      'slots: {' +
+      'sidebar: count(\'[data-slot="sidebar"]\'),' +
+      'model: count(\'[data-slot="conversation.input.model"]\'),' +
+      'inputRight: count(\'[data-slot="conversation.input.right"]\'),' +
+      'conversationView: count(\'[data-slot="conversation.view"]\'),' +
+      'mainConversation: count(\'[data-slot="main.conversation"]\'),' +
+      'settingsSection: count(\'[data-slot^="settings."]\'),' +
+      'sidebarFooterAction: count(\'[data-slot="sidebar.footer.action"]\'),' +
+      '},' +
+      'stamped: {' +
+      'sidebarCol: count("[data-tl-sidebar-col]"),' +
+      'conversation: count("[data-tl-conversation]"),' +
+      'composer: count("[data-tl-composer]"),' +
+      'model: count("[data-tl-model]"),' +
+      'bubble: count("[data-tl-bubble]"),' +
+      'menu: count("[data-tl-menu]"),' +
+      'newChat: count("[data-tl-new-chat]"),' +
+      'settings: count("[data-tl-settings]"),' +
+      '},' +
+      'tokens,' +
+      'tokenCount: Object.keys(tokens).length,' +
+      'composer: (() => {' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return { found: false };' +
+      'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
+      'return {' +
+      'found: true,' +
+      'editor: editor !== null,' +
+      'disabled: editor !== null && (editor.disabled === true || editor.getAttribute("aria-disabled") === "true" || editor.readOnly === true),' +
+      'text: editor === null ? "" : String(editor.value ?? editor.textContent ?? "").slice(0, 120),' +
+      '};' +
+      '})(),' +
+      'messages: { rawBubbles: count(\'[data-message-bubble], [class*="_bubble"]\'), flow: count("[data-chat-flow]"), userTurns: count(\'[data-chat-flow-kind="user"]\') },' +
+      'features: instance === null ? null : (instance.features ?? null),' +
+      'labels: (() => { try { return instance === null ? null : instance.labels(); } catch (error) { return String(error); } })(),' +
+      'pet: { api: instance !== null && instance.pet() !== null, hubApi: typeof globalThis.tianlightRoleHub === "object" },' +
+      'themeService: (() => { try { return instance !== null && instance.appearance !== undefined; } catch (error) { return false; } })(),' +
+      'appearance: diag !== null && typeof diag === "object" ? diag.appearance ?? null : null,' +
+      'legibility: diag !== null && typeof diag === "object" ? diag.legibility ?? null : null,' +
+      'theme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light",' +
+      'viewport: [innerWidth, innerHeight],' +
+      '};' +
+      '})()',
+    20_000,
+  )
+  const payload = { dshVersion, chrome, stamp, facts }
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, JSON.stringify(payload, null, 2) + '\n', 'utf8')
+  console.log(
+    '  [DOM] slots=' +
+      JSON.stringify(facts.slots) +
+      ' stamped=' +
+      JSON.stringify(facts.stamped) +
+      ' tokens=' +
+      facts.tokenCount +
+      '/' +
+      DOM_TOKENS.length,
+  )
+  writeFileSync(file.replace(/\.json$/, '') + '.log.txt', JSON.stringify(payload, null, 2) + '\n', 'utf8')
+  return facts
 }
 
 // ---- run --------------------------------------------------------------------
@@ -778,6 +955,19 @@ try {
   // 5c. v2.3.0 appearance: the modes drive DSH's own preference, and follow stops writing.
   // Skipped for a baseline build (--skin / --scheme-attr) that has no appearance feature.
   if (schemeAttrMode !== true) {
+  if (appearanceTransition !== null) {
+    // The lab option only changes the transition used by THIS assertion. It goes through
+    // the same public controller a user click would use, so the stored model, the host
+    // mirror and the live state all agree; no reload (a fresh profile re-applies the
+    // author default appearance on load, which would overwrite a seeded storage value).
+    const forced = await cdp.eval(
+      '(() => { try { globalThis.tianlightAppearance.apply({ transition: ' + JSON.stringify(appearanceTransition) + ' }); return globalThis.tianlightAppearance.state().transition; } catch (error) { return "ERROR: " + String(error); } })()',
+    )
+    if (!assert('appearance transition forced to ' + appearanceTransition, forced === appearanceTransition, String(forced))) {
+      throw new Error('could not force the appearance transition for this run')
+    }
+    console.log('  [NOTE] appearance transition forced to ' + appearanceTransition + ' for this run (lab option)')
+  }
   const appearanceApi = await cdp.eval(
     '(() => { const api = globalThis.tianlightAppearance; return api === undefined || api === null ? null : { service: api.service() === true, state: api.state() }; })()',
   )
@@ -808,6 +998,13 @@ try {
     console.log('  [NOTE] appearance diag: ' + JSON.stringify(diag))
   }
   }
+
+  // 5d. v2.3.2 evidence: one real message (optional) then the DOM facts snapshot.
+  if (sendText !== null) {
+    const sent = await sendOneMessage(cdp, sendText)
+    console.log('  [SEND] ' + JSON.stringify(sent))
+  }
+  if (domFile !== null) await captureDomFacts(cdp, resolve(domFile))
 
   // 6. splash long -> film starts, ends within budget, page usable
   await cdp.seed('long')
