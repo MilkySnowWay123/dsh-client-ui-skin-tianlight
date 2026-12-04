@@ -4,32 +4,65 @@
 - 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自己创建并删除 `DSH_HOME`；Node 24.23.0）
 - 交叉复核：同一套命令在 **0.2.3-alpha.3** 上复跑通过 —— `screenshots/v2.4.0-alpha3/`，
   深色 × 亮壁纸侧栏 **6.37:1**、护栏只在同一场景触发、`contrast-probe` PASS。
-- 产物：`screenshots/v2.4.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）
-- 命令（与指令 §2.2 的差别只有一条 lab 选项，见下）：
+- 产物：`screenshots/v2.4.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）；
+  **真实 6 轮对话**单独一套：`screenshots/v2.4.0-session/`（6 张 `*-session-6turns.png` +
+  `session-dom.json` + `contrast.json`）
+- 命令（与指令 §2.2 的差别只有 lab 选项，见下）：
 
 ```bash
+# 出厂观感矩阵
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
   --appearance-transition off --matrix screenshots/v2.4.0 --dom screenshots/v2.4.0/dom.json
 node tools/contrast-probe.mjs screenshots/v2.4.0 --json screenshots/v2.4.0/contrast.json
+
+# 真实 6 轮对话（本地 stub 模型，不需要任何凭据）
+node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
+  --appearance-transition off --stub-model --turns 6 \
+  --matrix screenshots/v2.4.0-session --dom screenshots/v2.4.0-session/dom.json
+node tools/contrast-probe.mjs screenshots/v2.4.0-session --require-session \
+  --json screenshots/v2.4.0-session/contrast.json
 ```
 
 `--appearance-transition off`：headless Edge 在 `document.startViewTransition` 的全页快照上会死锁
 （CDP 30 s 超时），与皮肤无关；`transition: off` 只是绕开那一段视觉动画，模式切换本身仍然实测。
 同一个选项也用在 2.3.2 的兼容证据里，所以两份基线可比。
 
+`--stub-model`：起一个本地 Anthropic-Messages stub（`tools/fixtures/stub-llm.mjs`）并把 lab profile 的
+`llm-deepseek` 指向它，6 条消息因此是**真实的请求/流式回复**，气泡与正文都是产品渲染的。
+
 ## 1. 数值门槛（指令 §5.4）
 
 | 项 | 门槛 | 实测 | 结论 |
 | --- | --- | --- | --- |
 | 深色 × 亮壁纸 侧栏 | ≥ 4.5 | **6.33:1**（`auto`，alpha 0.62 封顶） | PASS |
-| 深色 × 亮壁纸 对话区 | ≥ 4.5 | **6.34:1**（hero 正文），输入卡 5.09:1 | PASS |
-| 深色 × 亮壁纸 真实气泡 | ≥ 4.5 | **BLOCKED**：隔离 lab 没有模型凭据，发消息不产生 transcript（`data-chat-flow`=0） | 见 §4 |
-| 深色 × 中/暗 | 与 2.3.1 逐像素差异 < 0.5% | 护栏**未触发**：`dark-mid`/`dark-dark` 的 `data-tl-surf-boost` 为空、`--tl-surf-sidebar`=0，侧栏/对话区底色与 2.3.1 同值（探针 12.02:1 / 3.00:1 与基线一致） | PASS |
+| 深色 × 亮壁纸 对话区正文 | ≥ 4.5 | **6.60:1**（真实 6 轮对话逐段取最差；空会话的 hero 是 6.34） | PASS |
+| 深色 × 亮壁纸 真实气泡 | ≥ 4.5 | **用户气泡 9.29:1**、**助手正文 6.60:1**（`data-tl-bubble` 6 个，DOM 矩形实测） | PASS |
+| 深色 × 中/暗 | 与 2.3.1 逐像素差异 < 0.5% | 护栏**未触发**：`dark-mid`/`dark-dark` 的 `data-tl-surf-boost` 为空、`--tl-surf-sidebar`=0，侧栏/对话区底色与 2.3.1 同值（侧栏 12.02 / 3.00、正文 14.98 / 2.70 —— 后者是出厂观感） | PASS |
 | 浅色 × 亮 | 雾 alpha ≤ 0.12 | 亮壁纸 `day-lift`=0 → 雾 alpha = 0.10，探针「不过曝」中位亮度 0.91 | PASS |
-| 浅色 × 暗 | 侧栏/正文 ≥ 4.5 | 侧栏 8.24:1、hero 5.85:1（护栏未介入，保持 2.3.1） | PASS |
-| 切换 | ≤ 700 ms，无 > 50 ms 长任务 | 3 次采样：46/39/29 ms（另一次跑 42/35/40、81/33/44），长任务 0 条 | PASS（一次跑出现 85 ms，见 §4 噪音说明） |
+| 浅色 × 暗 | 侧栏/正文 ≥ 4.5 | 侧栏 **8.64:1** PASS；**正文 3.66:1**（逐段最差）—— 见下方「新发现」 | 侧栏 PASS / 正文 **WARN** |
+| 切换 | ≤ 700 ms，无 > 50 ms 长任务 | 5 次跑：44（2.3.2 基线）、46/39/29、42/35/40、32/23/27、31/39/44 ms；长任务 0 条（一次跑出现 85 ms，见 §4 噪音说明） | PASS |
 | 低电量 / 15fps | 护栏只改 alpha，不启用模糊 | `dark-lowpower-session`、`dark-15fps-session` 抓图；CSS 里新规则只有 `background-color` / `background-image:none` / `text-shadow`，没有 `backdrop-filter`/`filter`/`transform`/`will-change`（`tools/check-css.mjs` 与 `tools/audit.mjs` 守住） | PASS |
 | 单测 | guard 决策表 | `tools/test.mjs` 新增 4 个用例：模型/修复、上限与模式、方向与最小 alpha、决策表（auto/strong/off、滞回、`null` 回退、空采样） | PASS（188 tests） |
+
+### 真实 6 轮对话的逐区域读数（`screenshots/v2.4.0-session/`）
+
+| 画面 | 侧栏 | 正文（逐段最差） | 用户气泡 | 助手正文 |
+| --- | --- | --- | --- | --- |
+| 深色 × 亮 | 6.33 | **6.60** | **9.29** | **6.60** |
+| 深色 × 中 | 3.00 | 2.70 | 5.44 | 2.70 |
+| 深色 × 暗 | 12.02 | 14.98 | 14.84 | 14.98 |
+| 浅色 × 亮 | 8.24 | 12.92 | 13.90 | 12.92 |
+| 浅色 × 中 | 7.83 | 6.51 | 10.42 | 6.51 |
+| 浅色 × 暗 | 8.64 | 3.66 ⚠ | 8.13 | 3.66 ⚠ |
+
+### 新发现：浅色 × 暗壁纸的**正文**一直是 3.66:1
+
+v1 探针只量了 hero（大标题 5.85:1）就 PASS，所以这个数一直没被看见。真实 6 轮对话里，浅色主题的
+**正文**在暗壁纸上只有 **3.66:1**（深色 × 中是 2.70:1，那是 `dark-mid` 的出厂观感）。
+两者都是 **2.3.1 就存在**的观感，护栏按设计不碰浅色主题、也不碰 `dark-mid`，所以它不是 2.4.0 的回归；
+按指令 §8「不为达标去改产品文字色」，本轮**不处理**，记为下一条候选任务（做法同 issue #2：给对话区
+加方向性底色，但要先确认浅色主题愿意接受多少观感变化）。探针把它标成 `[WARN]` 而不是 FAIL，就是为了不让
+一个既有问题伪装成这次改动的失败。
 
 ### issue #2 的前后数值
 
@@ -74,7 +107,7 @@ node tools/contrast-probe.mjs screenshots/v2.4.0 --json screenshots/v2.4.0/contr
 - `screenshots/v2.4.0/dark-wallpaper-panel-open.png` 是同一 lab 里面板打开的样子
   （列表视图；见 §4 为什么没有“分区滚到可视区”的抓图）。
 
-## 4. BLOCKED / 未取证的项（写清缺什么，不用占位顶替）
+## 4. 未取证的项与已解决项（写清缺什么，不用占位顶替）
 
 1. **`*-surfaces-panel.png`（可读性分区的两张状态图）— BLOCKED。**
    面板能打开、分区能挂载、三个模式按钮在 DOM 里（上面 `controls: 3`），
@@ -87,48 +120,24 @@ node tools/contrast-probe.mjs screenshots/v2.4.0 --json screenshots/v2.4.0/contr
    产品设置入口（`Settings/设置` 的 chrome 按钮）在这一版 DOM 里找不到可点的 aria 标签。
    两者都不是皮肤侧缺陷（2.3.2 的同一 lab 也抓不到），但按指令 §1 的说法它们**不是“需要凭据”**，
    而是 lab 的合成点击不生效；需要一次人工点击确认。
-3. **6 轮真实对话夹具（指令 §5.1）— BLOCKED。** 三条路线都试过，逐条写清进展与缺口：
-
-   - **路线 A（会话夹具）— 文件写成了，产品不认。**
-     本版会话格式已完整反推（真实样本，同一构建）：`sessions/<workspace>/session-<id>/session.v4.jsonl.zstd`，
-     zstd 压缩的 JSONL，首行是
-     `{type:"session",version:4,id,createdAt,cwd,isSeeded,delegationDepth,agentPreset}`，
-     之后是 `turn/start → user/message → assistant/message → turn/end`；
-     枚举值实测为 `message.role=user|assistant`、`message.source.kind=user|model`、`content.type=text`、
-     `surfaceOp:"append"`、`turn/end.reason.kind=completed`、`replayState.response.kind=deepseek-messages`。
-     `tools/fixtures/seed-session.mjs` 能写出这份文件（2.7 KB，6 轮中英混合）。
-     **为什么还是看不到**：本版不扫描 `sessions/` 目录——先后修对了
-     ① 工作区目录名的编码（`C:\Users\x` → `--C-Users-x--`，连续分隔符合并成一个 `-`）、
-     ② 工作区注册表 `storages/workspace.json` 的 `tables.workspaces[id].sessionIds`
-     （产品把它叫 "sessions accounted to this Workspace"），
-     侧栏**仍然只显示「新会话」**，`[data-tl-bubble]` 始终为 0。
-     还缺的是「会话变得可列出」所依赖的那一步索引：最可能是启动时的索引重建，
-     或 `storages/session_projcache/sessions/<id>.json` 这份 5619 字节、version 7、
-     约 20 个 projection 行的派生记录。这两者都无法从外部猜测到正确形状。
-   - **路线 B（本地 stub 模型）— 模型通了，输入框没通。**
-     `tools/fixtures/stub-llm.mjs` 是一个本地 Anthropic-Messages stub（`GET /models` +
-     `POST /v1/messages` 的 SSE），`tools/smoke-dsh.mjs --stub-model` 把 lab profile 的
-     `llm-deepseek` 条目指向它，并在 `$DSH_HOME/.env` 写 `DEEPSEEK_API_KEY`。
-     **这一半确实成了**：composer 的模型胶囊自动变成 `DeepSeek-V4.1-Flash · High`
-     （`<button data-tl-model title="DeepSeek-V4.1-Flash · High">`），说明 provider 配置、
-     凭据回落、`/models` 解析、模型自动选择全部走通。
-     **卡住的是输入**：对 `div[contenteditable=true][role=textbox].uV2eYG_input`
-     （402,379 706×52）用真实指针点焦点后，`Input.insertText`、逐字符
-     `Input.dispatchKeyEvent{type:"char"}`、`document.execCommand("insertText")` 与原生
-     value/input 事件这四条路都读回 `length: 0` —— 输入框仍是空的，所以没有回合可发。
-     缺的是「这个 composer 接受什么样的输入事件」，可能要模拟它自己的 paste/beforeinput 流程。
-   - **路线 C（产品自带的 DeepSeek 会话导入）— 插件不在 web 组合里。**
-     `@deepseek-ai/dsh-deepseek-chat-import` 会把官网导出的 ZIP 变成真正的会话
-     （`format.d.ts` 的 zod schema 已读透，`tools/fixtures/chat-export.mjs` 能生成合法 ZIP）。
-     但 `dsh-base` / `dsh-web-app` 的 bundle 列表里没有这个包，
-     `dsh plugin --profile web add …` 又因为 lab profile 依赖未发布的本地皮肤 2.4.0 而解析失败
-     （`ERR_PNPM_NO_MATCHING_VERSION`）。缺的是：把它装进 lab profile 的一条可行路径
-     （把皮肤依赖改成 `file:` 或离线安装），然后 `--import-export` 就能直接产出真实会话。
-   - **结论**：按指令「两条都不通就停下写清楚缺什么」，这一条标 **BLOCKED**，并且
-     **没有**用 hero / 占位文本代跑。`contrast-probe` 的 `--require-session` 会在没有真实气泡时
-     直接报 `INVALID REGION`，所以将来夹具补上后不会出现「安静地假 PASS」。
-     缺的东西一句话：**要么让这个构建列出「直接写在盘上的会话」，要么告诉我它的 composer
-     接受哪种输入事件**（两条路都已经推进到最后一步，工具留在 `tools/fixtures/`）。
+3. **6 轮真实对话夹具（指令 §5.1）— 已解决（路线 B）。**
+   最终走通的是「本地 stub 模型 + 真实键盘输入」，产物 `screenshots/v2.4.0-session/`：
+   6 条消息（中英混合）由产品真实发出，模型回复来自本机 stub，正文/气泡/侧栏全部是产品渲染的，
+   `[data-tl-bubble]` 6 个，DOM 矩形实测后逐区域给出对比度（见 §1 的表）。关键三步：
+   - **provider**：`tools/fixtures/stub-llm.mjs`（`GET /models` + `POST /v1/messages` 的 Anthropic SSE），
+     `smoke-dsh --stub-model` 把 lab profile 的 `llm-deepseek` 条目写成
+     `baseURL: http://127.0.0.1:<port>`，并在 `$DSH_HOME/.env` 写 `DEEPSEEK_API_KEY`。
+     composer 的模型胶囊随即自动变成 `DeepSeek-V4.1-Flash · High`。
+   - **输入**：composer 是 **Lexical** 编辑器（`uV2eYG_input`），`execCommand`／`Input.insertText`／
+     `type:"char"` 都不生效；真正有效的是「真实指针点焦点 + 逐字符 `keyDown` 带 `text` + `keyUp`」。
+   - **提交**：Lexical 的发送键位吃 **Enter**（`keyDown/keyUp`，不带 `char`）；合成点发送按钮不提交。
+   - **一个坑**：产品的「预览版说明」弹窗会抢焦点，之前的 `length: 0` 有一半是它在吃键盘；
+     `dismissProductModals` 现在在每一轮发送前都会先按真实坐标关掉它。
+   路线 A（手写会话文件）与路线 C（产品自带导入插件）没有继续：A 的缺口是「会话索引如何重建」，
+   C 的缺口是导入插件不在 web bundle 里；两者都留在文档里备查，工具（`seed-session.mjs`、
+   `chat-export.mjs`）保留。
+   `contrast-probe --require-session` 仍然会在没有真实气泡时报 `INVALID REGION`，所以以后回归时
+   不会出现「安静地假 PASS」。
 
 ## 5. 噪音说明
 

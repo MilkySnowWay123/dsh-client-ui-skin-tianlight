@@ -519,6 +519,52 @@ function ensureMatrixWallpapers(assetsDir) {
   return paths
 }
 
+/**
+ * Close the first-run / preview modals so the interface (and the composer) is usable.
+ *
+ * The product's preview notice ignored a synthetic `.click()`, so this clicks by REAL
+ * pointer coordinates, which is what a user does. Hoisted out of the matrix because the
+ * turn-sending path needs it too: an open dialog owns focus, and every keystroke went to
+ * the dialog instead of the composer (that was the reason the 6-turn lab produced no text).
+ */
+async function dismissProductModals(cdp) {
+  const locate = async () =>
+    cdp.eval(
+      '(() => {' +
+        'const wanted = ["\u7ee7\u7eed", "Continue", "\u5173\u95ed", "Close", "\u2715", "\u00d7"];' +
+        'const wantedLabel = /^(close|\u5173\u95ed)/i;' +
+        'const visible = (node) => {' +
+        'const r = node.getBoundingClientRect();' +
+        'const style = getComputedStyle(node);' +
+        'return r.width > 4 && r.height > 4 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.05;' +
+        '};' +
+        'const dialogs = [...document.querySelectorAll("[role=dialog]")].filter(visible);' +
+        'const candidates = [...document.querySelectorAll("button, [role=button]")].filter(visible);' +
+        'for (const button of candidates) {' +
+        'const text = String(button.textContent ?? "").trim();' +
+        'const label = String(button.getAttribute("aria-label") ?? "").trim();' +
+        'if (wanted.includes(text) || wantedLabel.test(label)) {' +
+        'const r = button.getBoundingClientRect();' +
+        'return { found: true, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), dialogs: dialogs.length };' +
+        '}' +
+        '}' +
+        'return { found: false, dialogs: dialogs.length };' +
+        '})()',
+      5_000,
+    )
+  let clicked = false
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const target = await locate()
+    if (target === null || target.found !== true) break
+    clicked = true
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 })
+    await sleep(320)
+  }
+  return clicked
+}
+
 /** v2.3.0: capture the appearance matrix into `dir`. */
 async function captureMatrix(cdp, dir) {
   mkdirSync(dir, { recursive: true })
@@ -530,6 +576,12 @@ async function captureMatrix(cdp, dir) {
   const wallpapers = ensureMatrixWallpapers(assetsDir)
 
   const shots = []
+  /** Per-shot real region rectangles for the 6-turn conversation (contrast probe input). */
+  const sessionFactsAll = []
+  const writeSessionDom = () => {
+    if (sessionFactsAll.length === 0) return
+    writeFileSync(join(dir, 'session-dom.json'), JSON.stringify({ generatedFrom: dir, shots: sessionFactsAll }, null, 2) + '\n', 'utf8')
+  }
   const setStored = async (entries) => {
     const script =
       '(() => {' +
@@ -544,7 +596,7 @@ async function captureMatrix(cdp, dir) {
     // render and the dismiss pass shows the modal instead of the skin. Clear it again
     // right before every capture (v2.4.0: one run captured the notice on all 15 shots).
     for (let attempt = 0; attempt < 3; attempt += 1) {
-      const clicked = await dismissProductModals()
+      const clicked = await dismissProductModalsInMatrix()
       if (clicked !== true) break
       await sleep(220)
     }
@@ -644,10 +696,10 @@ async function captureMatrix(cdp, dir) {
     }
     // The wallpaper scene needs a decoded frame; the veil/fog transition is 900 ms.
     await sleep(1_400)
-    await dismissProductModals()
+    await dismissProductModalsInMatrix()
     // A late-mounting notice can appear after the first pass; give it one more beat.
     await sleep(600)
-    await dismissProductModals()
+    await dismissProductModalsInMatrix()
     await sleep(300)
   }
 
@@ -660,47 +712,7 @@ async function captureMatrix(cdp, dir) {
     console.log('  [NOTE] no viewport override: ' + (error instanceof Error ? error.message : String(error)))
   }
   /** Close the first-run / preview modals so the session surface is visible. */
-  const dismissProductModals = async () => {
-    // The product's preview notice ignored a synthetic `.click()` in the 2.4.0 lab: the
-    // shots kept the dialog over the interface. Clicking by REAL pointer coordinates is
-    // what a user does, so that is the primary path now, and a synthetic click stays as
-    // the fallback for a build whose notice listens on the element only.
-    const locate = async () =>
-      cdp.eval(
-        '(() => {' +
-          'const wanted = ["\u7ee7\u7eed", "Continue", "\u5173\u95ed", "Close", "\u2715", "\u00d7"];' +
-          'const wantedLabel = /^(close|\u5173\u95ed)/i;' +
-          'const visible = (node) => {' +
-          'const r = node.getBoundingClientRect();' +
-          'const style = getComputedStyle(node);' +
-          'return r.width > 4 && r.height > 4 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.05;' +
-          '};' +
-          'const dialogs = [...document.querySelectorAll("[role=dialog]")].filter(visible);' +
-          'const candidates = [...document.querySelectorAll("button, [role=button]")].filter(visible);' +
-          'for (const button of candidates) {' +
-          'const text = String(button.textContent ?? "").trim();' +
-          'const label = String(button.getAttribute("aria-label") ?? "").trim();' +
-          'if (wanted.includes(text) || wantedLabel.test(label)) {' +
-          'const r = button.getBoundingClientRect();' +
-          'return { found: true, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), dialogs: dialogs.length };' +
-          '}' +
-          '}' +
-          'return { found: false, dialogs: dialogs.length };' +
-          '})()',
-        5_000,
-      )
-    let clicked = false
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      const target = await locate()
-      if (target === null || target.found !== true) break
-      clicked = true
-      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y })
-      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 })
-      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 })
-      await sleep(320)
-    }
-    return clicked
-  }
+  const dismissProductModalsInMatrix = () => dismissProductModals(cdp)
   // ---- v2.4.0: the surface controls themselves -------------------------------
   // Shot FIRST, on a freshly loaded page: the wallpaper panel opens reliably right after
   // a load, and after a dozen matrix reloads it stopped mounting in this lab (the handle
@@ -791,12 +803,95 @@ async function captureMatrix(cdp, dir) {
             '})()',
         )
         if (openedSession === true) {
-          const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 8_000)
-          if (transcript.ok !== true) console.log('  [NOTE] seeded session opened but no [data-tl-bubble] was stamped')
-          await sleep(700)
+          const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 12_000)
+          if (transcript.ok !== true) console.log('  [NOTE] session opened but no [data-tl-bubble] was stamped')
+          await sleep(900)
+          // Record the REAL region rectangles while the transcript is on screen: the
+          // contrast probe must measure bubbles where they are, not where a fixed
+          // percentage guesses. Written next to the shots as session-dom.json.
+          try {
+            const sessionFacts = await cdp.eval(
+              '(() => {' +
+                'const toRect = (node) => {' +
+                'if (node === null) return null;' +
+                'const r = node.getBoundingClientRect();' +
+                'if (r.width < 8 || r.height < 8) return null;' +
+                'return { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight };' +
+                '};' +
+                'const bubbles = [...document.querySelectorAll("[data-tl-bubble]")];' +
+                'const inView = (node) => {' +
+                'const r = node.getBoundingClientRect();' +
+                'if (r.width < 8 || r.height < 8) return false;' +
+                'if (getComputedStyle(node).visibility === "hidden") return false;' +
+                // The transcript scrolls: an older turn sits above the viewport and its rect
+                // would map to zero pixels. Only what is actually on screen counts.
+                'return r.bottom > 0 && r.top < innerHeight;' +
+                '};' +
+                // The assistant reply is plain body text (no bubble fill), so its region is
+                // the union of the visible paragraphs left of the column centre.
+                'const paragraphs = [...document.querySelectorAll("p")].filter((node) => {' +
+                'if (inView(node) === false || String(node.textContent ?? "").trim() === "") return false;' +
+                'const r = node.getBoundingClientRect();' +
+                // Assistant body text STARTS left of the column centre; the user bubble sits
+                // entirely right of it. Comparing the centre would exclude a full-width
+                // paragraph, which is exactly how the first attempt lost the reply region.
+                'return r.left > 240 && r.left < innerWidth / 2;' +
+                '});' +
+                'const union = (nodes) => {' +
+                'if (nodes.length === 0) return null;' +
+                'let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;' +
+                'for (const node of nodes) {' +
+                'const r = node.getBoundingClientRect();' +
+                'left = Math.min(left, Math.max(0, r.left)); top = Math.min(top, Math.max(0, r.top));' +
+                'right = Math.max(right, Math.min(innerWidth, r.right)); bottom = Math.max(bottom, Math.min(innerHeight, r.bottom));' +
+                '}' +
+                'if (right <= left || bottom <= top) return null;' +
+                'return { x: left / innerWidth, y: top / innerHeight, w: (right - left) / innerWidth, h: (bottom - top) / innerHeight };' +
+                '};' +
+                'const byRole = (role) => {' +
+                'const visibleBubbles = bubbles.filter(inView);' +
+                // The most recent bubble is the bottom-most one.
+                'visibleBubbles.sort((left, right) => right.getBoundingClientRect().top - left.getBoundingClientRect().top);' +
+                'const match = visibleBubbles.find((node) => {' +
+                'if (String(node.textContent ?? "").trim() === "") return false;' +
+                'const box = node.getBoundingClientRect();' +
+                'if (box.width < 40 || box.height < 20) return false;' +
+                'return role === "user" ? box.left + box.width / 2 > innerWidth / 2 : box.left + box.width / 2 <= innerWidth / 2;' +
+                '});' +
+                'return match === undefined ? null : toRect(match);' +
+                '};' +
+                'const assistantText = union(paragraphs.slice(-6));' +
+                'return {' +
+                'shot: ' + JSON.stringify(scheme + '-' + entry.luma + '-session-6turns') + ',' +
+                'bubbles: bubbles.length,' +
+                'paragraphs: paragraphs.length,' +
+                'rects: {' +
+                'sidebar: toRect(document.querySelector("[data-tl-sidebar-col]")),' +
+                'conversation: toRect(document.querySelector("[data-tl-conversation]")),' +
+                'transcript: union(paragraphs.slice(-8)) ?? toRect(document.querySelector(\'[data-slot="conversation.chat.flow"], [data-chat-flow]\')),' +
+                'composer: toRect(document.querySelector("[data-tl-composer]")),' +
+                'userBubble: byRole("user"),' +
+                'assistantBubble: assistantText,' +
+                // Per-paragraph rectangles: the union includes the gaps between messages and
+                // dilutes the measurement, so the probe measures each line block and keeps
+                // the worst one.
+                'paragraphs: paragraphs.slice(-8).map(toRect).filter((rect) => rect !== null),' +
+                '},' +
+                '};' +
+                '})()',
+              10_000,
+            )
+            sessionFactsAll.push(sessionFacts)
+            console.log(
+              '  [SESSDOM] ' +
+                JSON.stringify({ shot: sessionFacts.shot, bubbles: sessionFacts.bubbles, paragraphs: sessionFacts.paragraphs, user: sessionFacts.rects.userBubble !== null, assistant: sessionFacts.rects.assistantBubble !== null }),
+            )
+          } catch (error) {
+            console.log('  [NOTE] session rects failed: ' + (error instanceof Error ? error.message : String(error)))
+          }
           await shoot(scheme + '-' + entry.luma + '-session-6turns')
         } else {
-          console.log('  [NOTE] no session row found for the seeded 6-turn shot')
+          console.log('  [NOTE] no session row found for the 6-turn shot')
         }
       }
     }
@@ -934,9 +1029,11 @@ async function captureMatrix(cdp, dir) {
       JSON.stringify({ dshVersion, viewport: '1280x900', appearanceTransition: matrixTransition, shots, switchTiming, switchTimings }, null, 2) + '\n',
       'utf8',
     )
+    writeSessionDom()
     return
   }
   writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', shots }, null, 2) + '\n', 'utf8')
+  writeSessionDom()
   console.log('smoke: matrix ' + shots.length + ' shot(s) -> ' + dir)
 }
 
@@ -984,11 +1081,23 @@ async function sendOneMessage(cdp, text) {
   // execCommand("insertText") goes through the browser's editing pipeline, so a React
   // contenteditable really receives beforeinput/input; assigning .value or using
   // Input.insertText on a focused node does not (the composer stayed empty in the lab).
-  // v2.4.0: the product's composer ignored execCommand and Input.insertText even when
-  // focused, so the text is typed one character at a time through real key events —
-  // exactly what a keyboard does, and what every editor accepts.
+  // v2.4.0: the product's composer is a Lexical editor behind a contenteditable. Lexical
+  // acts on the browser's `beforeinput`, which Chromium synthesizes for REAL key input —
+  // `type: "char"` alone produced nothing here, so each character goes through a keyDown
+  // carrying `text` plus a keyUp, and the focus state is recorded for diagnosis.
+  const focus = await cdp.eval(
+    '(() => {' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return null;' +
+      'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
+      'const active = document.activeElement;' +
+      'return { focused: active === editor, activeTag: active === null ? null : active.tagName, activeClass: active === null ? null : String(active.className ?? "").slice(0, 40) };' +
+      '})()',
+    5_000,
+  )
   for (const char of text) {
-    await cdp.send('Input.dispatchKeyEvent', { type: 'char', text: char, unmodifiedText: char })
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', text: char, unmodifiedText: char, key: char })
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: char })
   }
   await sleep(250)
   const typed = await cdp.eval(
@@ -1022,31 +1131,58 @@ async function sendOneMessage(cdp, text) {
       '})()',
     10_000,
   )
+  if (focus !== null) typed.focus = focus
   if (typed === null || typed.ok !== true) return { ok: false, reason: 'could not type', typed }
   await sleep(300)
-  // A real send button first (some builds bind Enter only inside their own handler).
-  const clicked = await cdp.eval(
+  // v2.4.0: press Enter first — the composer is a Lexical editor whose send keymap owns
+  // Enter (Shift+Enter is a newline). The button click is the fallback, because a
+  // synthetic click on a disabled/aria-busy button silently does nothing.
+  const pressEnter = async () => {
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 })
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 })
+  }
+  await pressEnter()
+  await sleep(900)
+  const stillTyped = await cdp.eval(
     '(() => {' +
-      'const candidates = [...document.querySelectorAll("button, [role=\\"button\\"]")];' +
-      'const send = candidates.find((node) => {' +
-      'const slot = node.getAttribute("data-slot") ?? "";' +
-      'const label = String(node.getAttribute("aria-label") ?? "");' +
-      'const text = String(node.textContent ?? "").trim();' +
-      'return /(^|\\.)send$/.test(slot) || /^(send|发送)$/i.test(label) || /^(send|发送)$/i.test(text);' +
-      '});' +
-      'if (send === undefined) return false;' +
-      'send.click();' +
-      'return true;' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return -1;' +
+      'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
+      'return editor === null ? -1 : String(editor.value ?? editor.textContent ?? "").trim().length;' +
       '})()',
     5_000,
   )
-  if (clicked !== true) {
-    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 })
-    await cdp.send('Input.dispatchKeyEvent', { type: 'char', text: '\r', key: 'Enter', windowsVirtualKeyCode: 13 })
-    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 })
+  let clicked = false
+  if (stillTyped > 0) {
+    // Enter did not submit; try the send control.
+    clicked = await cdp.eval(
+      '(() => {' +
+        'const candidates = [...document.querySelectorAll("button, [role=\\"button\\"]")];' +
+        'const send = candidates.find((node) => {' +
+        'const slot = node.getAttribute("data-slot") ?? "";' +
+        'const label = String(node.getAttribute("aria-label") ?? "");' +
+        'const text = String(node.textContent ?? "").trim();' +
+        'return /(^|\\.)send$/.test(slot) || /^(send|发送)$/i.test(label) || /^(send|发送)$/i.test(text);' +
+        '});' +
+        'if (send === undefined) return false;' +
+        'send.click();' +
+        'return true;' +
+        '})()',
+      5_000,
+    )
+    if (clicked !== true) await pressEnter()
   }
   await sleep(3500)
-  return { ok: true, typed, viaButton: clicked === true }
+  const remaining = await cdp.eval(
+    '(() => {' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return -1;' +
+      'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
+      'return editor === null ? -1 : String(editor.value ?? editor.textContent ?? "").trim().length;' +
+      '})()',
+    5_000,
+  )
+  return { ok: true, typed, viaButton: clicked === true, submitted: stillTyped === 0 || remaining === 0, remaining }
 }
 
 async function captureDomFacts(cdp, file) {
@@ -1338,13 +1474,25 @@ async function selectStubModel(cdp) {
 async function sendTurns(cdp, count) {
   const results = []
   for (let index = 0; index < count; index += 1) {
+    // The product's preview notice can own focus; a keystroke would go to the dialog.
+    await dismissProductModals(cdp)
+    await sleep(400)
     const text = TURN_TEXTS[index % TURN_TEXTS.length]
     const before = await cdp.eval('document.querySelectorAll("[data-tl-bubble]").length', 5_000)
     const sent = await sendOneMessage(cdp, text)
     const grew = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > ' + String(Number(before) || 0), 20_000)
     // Let the reply finish streaming before the next turn.
     await sleep(1200)
-    results.push({ turn: index + 1, text: text.slice(0, 18), sent: sent.ok === true, reason: sent.reason ?? null, typed: sent.typed ?? null, viaButton: sent.viaButton ?? null, bubbles: grew.ok === true })
+    results.push({
+      turn: index + 1,
+      text: text.slice(0, 18),
+      sent: sent.ok === true,
+      submitted: sent.submitted === true,
+      remaining: sent.remaining ?? null,
+      viaButton: sent.viaButton ?? null,
+      bubbles: grew.ok === true,
+      focus: sent.typed?.focus ?? null,
+    })
   }
   return results
 }
