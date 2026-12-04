@@ -44,6 +44,21 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
 - 只有 `dark-bright-session` / `dark-bright-wallpaper-panel` 两张带 `boost="sidebar workspace"`。
 - 结论：**默认外观与 2.3.1 相同，只有深色 × 亮壁纸会变深**（指令 §3.1 的原话）。
 
+### 逐像素复核（`tools/png-diff.mjs`，阈值 8/255）
+
+把**打包好的 2.3.1**（`dist/dsh-client-ui-skin-tianlight-2.3.1`，用 `--skin` 装进隔离 home）与 2.5.0
+的矩阵在同一 lab 里重跑后逐张比：
+
+| 抓图 | 差异像素 | 占比 |
+| --- | --- | --- |
+| light × bright/mid/dark × session + lowpower（4 张） | 0 | 0.0000% |
+| light × *-wallpaper-panel（3 张） | 0 | 0.0000% |
+| dark-mid / dark-dark / dark-lowpower session（3 张） | 0 | 0.0000% |
+| dark-mid / dark-dark wallpaper-panel（2 张） | 0 | 0.0000% |
+| dark × bright session + panel（2 张） | 1136822 / 1136829 | 98.68%（预期内的加深） |
+
+基线抓图在 `screenshots/v2.3.1-clean/`（14 张），可随时复跑 `node tools/png-diff.mjs <a> <b>` 复核。
+
 ## 3. 面板与控件
 
 `dom.json` 记录（`--dom` 抓取，脚本在抓取前用 handle 点开一次壁纸面板）：

@@ -64,6 +64,22 @@
 | 浅色 × 暗壁纸 侧栏 | 8.24:1 | 8.24:1 |
 | 切换（3 次采样） | 44 ms / 无长任务 | 46/39/29 ms、42/35/40 ms，长任务 0 条 |
 
+### 默认态的逐像素差异（`tools/png-diff.mjs`，阈值 8/255）
+
+同一个 lab、同一套合成壁纸，把打包好的 **2.3.1**（`dist/dsh-client-ui-skin-tianlight-2.3.1`，
+`--skin` 装进隔离 home）与 **2.5.0** 的矩阵逐张比：
+
+| 抓图 | 差异像素 | 占比 |
+| --- | --- | --- |
+| `light-bright-session` / `light-mid-session` / `light-dark-session` / `light-lowpower-session` | 0 | **0.0000%** |
+| `light-*-wallpaper-panel`（3 张） | 0 | **0.0000%** |
+| `dark-mid-session` / `dark-dark-session` / `dark-lowpower-session` | 0 | **0.0000%** |
+| `dark-mid-wallpaper-panel` / `dark-dark-wallpaper-panel` | 0 | **0.0000%** |
+| `dark-bright-session` / `dark-bright-wallpaper-panel` | 1136822 / 1136829 | **98.68%**（maxDelta 82，预期内的加深） |
+
+即：**12 张非"深色 × 亮壁纸"的抓图与 2.3.1 完全一致（0 像素差）**，只有 issue #2 的那两张变了。
+基线抓图留在 `screenshots/v2.3.1-clean/`。
+
 完整逐项门槛、BLOCKED 项与原因见 [docs/ACCEPTANCE-v2.5.0.md](docs/ACCEPTANCE-v2.5.0.md)；
 兼容证据见 [docs/COMPAT-EVIDENCE.md](docs/COMPAT-EVIDENCE.md)。
 
