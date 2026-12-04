@@ -40,7 +40,7 @@
 | bundle 数 | 89 | 103 | 变：+14 |
 | bridge hook 命中 | 18/18 | 18/18 | 同 |
 | slot 契约 | `sidebar`、`conversation.input.model`、`conversation.input.right`、`main.conversation` 均渲染 | 同 | 同 |
-| 会话气泡钩子 | 静态 `data-message-bubble` 命中；隔离 lab 无模型凭据 → 无 transcript | 同 | 同（运行时计数见 2.4.0 夹具） |
+| 会话气泡钩子 | 静态 `data-message-bubble` 命中 | 同 | 同：2.4.0 用本地 stub 模型补了真实 6 轮对话，两版都渲染 6 个 `data-tl-bubble`（`screenshots/v2.4.0-session/`、`screenshots/v2.4.0-alpha3-session/`） |
 | 输入卡 / 模型胶囊 | `data-tl-composer` / `data-tl-model` / `-label` / `-effort` | 同 | 同 |
 | 设置页结构 | `settings.*` slot、`sidebar.footer.action`、`data-tl-settings=0` | 同 | 同 |
 | `--dsw-*` token（抽查 10 个） | 10/10 非空 | 10/10 非空 | 同 |
@@ -65,8 +65,10 @@
 1. **外观 reveal 动效**：headless Edge 在 `startViewTransition` 全页快照上会死锁（CDP 30 s 超时），
    与皮肤无关，两版一致。证据用 `--appearance-transition off` 跑，模式切换本身仍实测；
    reveal 的视觉由矩阵 mid-transition 抓图负责。
-2. **没有模型凭据就不发消息**：隔离 home 里发消息不产生 transcript，两版一致。真实 6 轮对话的
-   气泡验收放在 2.4.0 的夹具里（`tools/fixtures/`）。
+2. **本版取证时没有模型凭据**：隔离 home 里发消息不产生 transcript，所以这一版的兼容表只核对了
+   静态气泡钩子。真实 6 轮对话后来在 2.4.0 用本地 stub 模型补上
+   （`--stub-model --turns 6`，`screenshots/v2.4.0-session/` 与 `screenshots/v2.4.0-alpha3-session/`），
+   两版都是 6 个 `data-tl-bubble`，结论升级为「实测一致」。
 3. **409 噪音**：隔离 home 首次启动的并发写会走一次乐观并发冲突（设计行为），Chromium 会把它记成
    一条 console error，可能让 `smoke-dsh` 的「无插件报错」断言变成偶发失败。
 4. **本版没有在 0.2.3 的 rc/正式版上验证**——它们还没发布。对外只说「已在 0.2.3-alpha.3 验证」。

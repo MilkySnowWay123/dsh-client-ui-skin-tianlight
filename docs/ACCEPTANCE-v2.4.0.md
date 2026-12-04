@@ -5,8 +5,9 @@
 - 交叉复核：同一套命令在 **0.2.3-alpha.3** 上复跑通过 —— `screenshots/v2.4.0-alpha3/`，
   深色 × 亮壁纸侧栏 **6.37:1**、护栏只在同一场景触发、`contrast-probe` PASS。
 - 产物：`screenshots/v2.4.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）；
-  **真实 6 轮对话**单独一套：`screenshots/v2.4.0-session/`（6 张 `*-session-6turns.png` +
-  `session-dom.json` + `contrast.json`）
+  **真实 6 轮对话**单独两套：`screenshots/v2.4.0-session/`（rc.5）与
+  `screenshots/v2.4.0-alpha3-session/`（alpha.3），各 6 张 `*-session-6turns.png` +
+  `session-dom.json` + `contrast.json`
 - 命令（与指令 §2.2 的差别只有 lab 选项，见下）：
 
 ```bash
@@ -54,6 +55,10 @@ node tools/contrast-probe.mjs screenshots/v2.4.0-session --require-session \
 | 浅色 × 亮 | 8.24 | 12.92 | 13.90 | 12.92 |
 | 浅色 × 中 | 7.83 | 6.51 | 10.42 | 6.51 |
 | 浅色 × 暗 | 8.64 | 3.66 ⚠ | 8.13 | 3.66 ⚠ |
+
+**alpha.3 复跑**（`screenshots/v2.4.0-alpha3-session/`，同一命令只换 `--dsh`）：深色 × 亮
+侧栏 6.37 / 正文 6.61 / 用户气泡 9.27 / 助手 6.61；浅色 × 暗正文 3.69（同一个既有问题）。
+两版差异 < 0.05，说明这套表面与宿主版本无关。
 
 ### 新发现：浅色 × 暗壁纸的**正文**一直是 3.66:1
 

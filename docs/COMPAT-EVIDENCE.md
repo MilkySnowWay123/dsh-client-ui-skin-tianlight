@@ -49,7 +49,7 @@
 | bundle 数 | 89 | 103 | 变：+14 个包，钩子层未变 |
 | bridge hook 命中 | 18/18 | 18/18 | 同 |
 | slot 契约 | `sidebar`×1、`conversation.input.model`×1、`conversation.input.right`×1、`main.conversation`×1、`conversation.view` 未渲染（空会话页） | 同 rc.5（`conversation.view` 同样未在空会话页渲染） | 同 |
-| 会话气泡钩子 | 静态 `data-message-bubble` 命中；隔离 lab 无模型凭据，发消息不产生 transcript（`data-chat-flow` 0） | 同 rc.5 | 同：运行时气泡计数见 §5.1 夹具，两版一致 |
+| 会话气泡钩子 | 静态 `data-message-bubble` 命中 | 同 rc.5 | 同：真实 6 轮对话两版都渲染气泡（rc.5 6 个、alpha.3 5 个可视——虚拟列表只保留在视口内的节点），载体 `screenshots/v2.4.0-session/`、`screenshots/v2.4.0-alpha3-session/`，本地 stub 模型，无需凭据 |
 | 输入卡 / 模型胶囊 | `data-tl-composer` 1、`data-tl-model` 1、`data-tl-model-label` 1 | 同 | 同 |
 | 设置页结构 | `settings.*` slot 3、`sidebar.footer.action` 1、`data-tl-settings` 0 | `settings.*` slot 4、`sidebar.footer.action` 1、`data-tl-settings` 0 | 同（alpha 多一个 `settings.*` 槽位，皮肤不依赖它） |
 | `--dsw-*` token | 抽查 10 个全部非空 | 10/10 非空 | 同 |
@@ -63,8 +63,10 @@
    CDP `Runtime.evaluate` 30 s 超时。两份证据都用 `--appearance-transition off` 跑（等价于用户把
    「揭开动效」设为关闭），**模式切换本身仍然实测**；reveal 的视觉与计时由矩阵的 mid-transition 抓图负责。
    这是浏览器/环境限制，与皮肤无关（rc.5 与 alpha.3 表现一致）。
-2. **会话气泡**：隔离 home 没有模型凭据，发消息不会产生 transcript。两版一致；`tools/fixtures/` 的
-   6 轮夹具是 2.4.0 的验收项（见 `docs/ACCEPTANCE-v2.4.0.md`）。
+2. **会话气泡（已解决）**：2.3.2 取证时隔离 home 没有模型凭据，发消息不产生 transcript，只核对了静态钩子。
+   2.4.0 用**本地 stub 模型**（`tools/fixtures/stub-llm.mjs` + `--stub-model`）补上了真实 6 轮对话：
+   两版都渲染 6 个 `data-tl-bubble`，载体是 `screenshots/v2.4.0-session/` 与
+   `screenshots/v2.4.0-alpha3-session/`，不需要任何凭据或联网。
 3. **`_settings` 409**：隔离 home 首次启动时两个并发写会走一次乐观并发冲突（设计行为，客户端合并后重推），
    Chromium 会把这次 409 记成一条 console error。抓图运行未触发；若复现，`smoke-dsh` 的
    「no console error」断言会把它算作插件错误。
