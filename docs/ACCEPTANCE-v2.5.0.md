@@ -109,7 +109,15 @@ dark-dark-session   differing: 0   0%
 4. **没有 BLOCKED 的画面**：§4.4 要求的 7 张全部拿到（面板开/关 × 浅/深、菜单展开、确认态、已收起提示）。
 5. 产物清理：`parity-v2.5.0` 与 lab 临时目录都在仓库外/临时目录，不进版本库。
 
-## 7. 发布状态
+## 7. 发布状态（2026-12-05 更新）
 
-见仓库 `PUBLISH.md` 与本轮交接说明：本机已装可用；tag 与 npm 取决于本机凭据（本轮 `git ls-remote`
-SSH 与 `npm whoami` 均不可用，按指令 §5.3 退到「本机可用」路径，没有绕过任何校验）。
+| 位置 | 状态 |
+| --- | --- |
+| `main` | `71208c6`（release 提交）已推送到 origin；CI `check` 与 `release` 均 **success** |
+| tag / GitHub Release | annotated tag **v2.5.0** 已推送；`verify-tag-run` = run FOUND；[Release v2.5.0](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.5.0) 含 4 个附件，CI 产物与本机构建**逐字节一致**（两个 tgz 均为 `17dbef82…`，`build-manifest.json` 记录 commit 71208c6 / clientSha256 `6d7aa60b…`） |
+| 本机 profile `desktop` | 已装 **2.5.0**（58/58 文件与 `SHA256SUMS.txt` 一致），需完全退出 DSH 再打开 + Ctrl+F5 生效 |
+| dsh-market（awesome-dsh-plugin 目录） | 条目更新 **PR #21117** 已提交，只改 1 个文件（`+2/−2`，补齐 v2.5.0 桌宠总开关的描述；`tarball:`/`icon:` 未动，`releases/latest` 现已指向 2.5.0） |
+| npm | **未发布**：`npm whoami` 401，`node tools/npm-publish.mjs` 拒绝上传（需要 `npm login` 或 `NPM_TOKEN`）；npm dry-run 已通过（58 files / 18.4 MB / latest） |
+
+推 tag 的时候 `git@github.com`（SSH）不可用，改用 **HTTPS + 一次性凭据**（token 只在子进程环境里，不写配置/命令行；临时文件用完即删）。
+推 main 时 `check.yml` 的 `main only carries released code` 守卫先红过一次——那是「先推分支再推 tag」的时序，tag 推上去后已 rerun 为绿。

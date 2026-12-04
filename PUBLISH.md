@@ -126,6 +126,54 @@ npm 包名 **dsh-client-ui-skin-tianlight**；包内容与 Release tarball 完�
 
 > npm 上 `@dsh-external/...` 是链接安装约定、不可发布；v2.0.2 起包名统一为 `dsh-client-ui-skin-tianlight`，DSH bundle 名/浏览器模块 id/`skin.json.package` 同步修改。
 
+### 6.1 怎么拿到 npm 凭据（两种方式，选一种）
+
+发布工具本身不存凭据：它先跑 `npm whoami` 确认已登录，再把 `dist/<包名>-<版本>/` 用 `npm publish` 推上去。凭据来自 npm 自己的配置（`%USERPROFILE%\.npmrc`）或一次性的 `npm login`。
+
+**方式 A · 浏览器登录（最省事，2FA 友好）**
+
+```powershell
+# PowerShell 里 npm.ps1 可能被执行策略拦下，用 cmd 版本
+npm.cmd login
+```
+
+按提示输入用户名、密码、邮箱验证码（开了 2FA 就输 authenticator 的 6 位码）。成功后 token 写进 `%USERPROFILE%\.npmrc`。
+
+```powershell
+node tools/npm-publish.mjs --dry-run     # 先看要上传什么
+node tools/npm-publish.mjs               # 真发
+# 如果账户要求发布时二次验证：
+node tools/npm-publish.mjs --otp 123456  # 或先 $env:NPM_OTP='123456'
+```
+
+**方式 B · Automation token（无交互、可单独撤销，推荐给脚本）**
+
+1. 登录后打开 <https://www.npmjs.com/settings/~/tokens> → **Generate New Token**；
+2. 类型选 **Classic Token → Automation**（发布专用、不会再问 OTP）；名字例如 `dsh-tianlight-2.5.0`，有效期建议 7 天；
+3. 生成后**只显示一次**，立刻复制（形如 `npm_...`）；
+4. 写进 `%USERPROFILE%\.npmrc`（**替换**已有的 `_authToken` 行，不要提交进任何仓库）：
+
+```ini
+//registry.npmjs.org/:_authToken=npm_你的token
+```
+
+5. 验证并发布：
+
+```powershell
+npm.cmd whoami                          # 应输出你的 npm 用户名
+node tools/npm-publish.mjs --dry-run
+node tools/npm-publish.mjs
+```
+
+**收尾与排错**
+
+- 发完 `npm view dsh-client-ui-skin-tianlight version` 应为新版本；可在临时目录 `npm pack dsh-client-ui-skin-tianlight@<版本>` 后与 Release 的 `SHA256SUMS.txt` 比对字节。
+- 用完就 **revoke** token（同一页面），特别是给过别人的。
+- `E401`：`_authToken` 失效/过期 → 换新 token 或重新 `npm login`。
+- `E403` + "two-factor authentication"：账户强制 2FA → 用 Automation token，或 `--otp`。
+- `EPUBLISHCONFLICT` / "cannot publish over"：这个版本号已经发过，**不要**复用版本号，发下一个 patch。
+
+
 ## 七、安装方式（给用户）
 
 1. 从 Release 下载 `.tgz` 与 `SHA256SUMS.txt`，按第五节校验。
