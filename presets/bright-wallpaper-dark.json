@@ -1,0 +1,13 @@
+{
+  "format": "tianlight-preset",
+  "version": 3,
+  "id": "bright-wallpaper-dark",
+  "name": "深色 × 亮壁纸 / Dark × bright wallpaper",
+  "description": "深色主题配亮壁纸是唯一默认观感低于 4.5:1 的画面。这份出厂配方把护栏设成 strong，并给侧栏 58%、对话区 54% 的底色厚度 —— 只加深文字底下那一层，不动壁纸本身。 / The dark theme on a bright wallpaper is the one screen where the shipped look sits below 4.5:1. This factory recipe sets the guard to strong and gives the sidebar 58% / the conversation 54% depth: only the fill behind text changes, the wallpaper is untouched.",
+  "surfaces": {
+    "v": 1,
+    "guard": "strong",
+    "sidebar": { "alpha": 0.58 },
+    "workspace": { "alpha": 0.54 }
+  }
+}

@@ -5106,6 +5106,9 @@ test('default appearance keeps only appearance keys and points the wallpaper at 
     'tianlight.effects',
     'tianlight.context',
     'tianlight.legibility',
+    // v2.5.0: the per-zone surface depth + guard mode are part of the author default, so
+    // «restore default appearance» also returns both depth sliders to "follow wallpaper".
+    'tianlight.surfaces',
     'tianlight.playback',
     'tianlight.petMedia.v1',
   ])
@@ -5142,6 +5145,212 @@ test('default appearance is applied only on a fresh install and is reachable fro
   assert.match(CLIENT_SOURCE, /data-tl-hub-appearance-reset/, 'role hub must expose the restore-default-appearance button')
   assert.match(CLIENT_SOURCE, /hub\.appearance\.reset/)
 })
+
+// ---- v2.5.0: legibility surfaces (tianlight.surfaces v1) -------------------
+// The guard's decision table is pure: no DOM, no canvas, no timers. The product is
+// loaded once through the same loader stub the i18n audit uses, and the named
+// functions are pulled out of the factory exports.
+const surfacesProbe = await (async () => {
+  const instrumented = CLIENT_SOURCE.replace(
+    'exports.apply = apply;',
+    [
+      'exports.apply = apply;',
+      '\t\texports.__surfaces = {',
+      '\t\t\ttl5SurfacesDefaults, normalizeSurfacesValue, repairSurfacesSetting,',
+      '\t\t\ttl5SurfacesCap, tl5SurfacesTarget, tl5SurfacesEffectiveGuard,',
+      '\t\t\tsurfacesDecideZone, surfacesSolveAlpha, surfacesZoneRatio, surfacesCompositeColor,',
+      '\t\t\tsurfacesClusterStats, readTl5RecipeObject,',
+      '\t\t};',
+    ].join('\n'),
+  )
+  assert.notEqual(instrumented, CLIENT_SOURCE, 'surfaces instrumentation point present')
+  const dir = mkdtempSync(join(tmpdir(), 'tl-surfaces-'))
+  const file = join(dir, 'client.mjs')
+  writeFileSync(file, instrumented)
+  const previousWindow = globalThis.window
+  let loaded = null
+  globalThis.window = { __ModuleLoader__: { load: (spec) => { loaded = spec } } }
+  try {
+    await import(pathToFileURL(file).href + '?stamp=' + Date.now())
+    const exportsObj = loaded.factory(() => {
+      throw new Error('no imports expected')
+    })
+    return exportsObj.__surfaces ?? null
+  } finally {
+    globalThis.window = previousWindow
+  }
+})()
+
+test('v2.5.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad guard -> auto)', () => {
+  assert.ok(surfacesProbe !== null, 'client must expose the surfaces pure functions')
+  const defaults = surfacesProbe.tl5SurfacesDefaults()
+  assert.deepEqual(defaults, { v: 1, guard: 'auto', sidebar: { alpha: null }, workspace: { alpha: null } })
+  assert.deepEqual(surfacesProbe.normalizeSurfacesValue(null), defaults)
+  assert.deepEqual(surfacesProbe.normalizeSurfacesValue('nope'), defaults)
+  const normalized = surfacesProbe.normalizeSurfacesValue({
+    v: 9,
+    guard: 'strong',
+    sidebar: { alpha: 0.5 },
+    workspace: { alpha: 'nope' },
+    extra: true,
+  })
+  assert.equal(normalized.v, 1)
+  assert.equal(normalized.guard, 'strong')
+  assert.equal(normalized.sidebar.alpha, 0.5)
+  assert.equal(normalized.workspace.alpha, null, 'a non-numeric alpha falls back to "follow wallpaper"')
+  assert.equal('extra' in normalized, false)
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ sidebar: { alpha: 2 } }).sidebar.alpha, 1)
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ sidebar: { alpha: -3 } }).sidebar.alpha, 0)
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'bogus' }).guard, 'auto')
+  // repair: canonical input is left alone, anything else is rewritten
+  assert.equal(surfacesProbe.repairSurfacesSetting(JSON.stringify(defaults)), null)
+  assert.equal(surfacesProbe.repairSurfacesSetting('{oops'), JSON.stringify(defaults))
+  assert.equal(
+    surfacesProbe.repairSurfacesSetting(JSON.stringify({ guard: 'off', sidebar: { alpha: 0.4 } })),
+    JSON.stringify({ v: 1, guard: 'off', sidebar: { alpha: 0.4 }, workspace: { alpha: null } }),
+  )
+})
+
+test('v2.5.0 surfaces: caps, targets and the effective guard follow the documented table', () => {
+  assert.equal(surfacesProbe.tl5SurfacesCap('sidebar', 'auto'), 0.62)
+  assert.equal(surfacesProbe.tl5SurfacesCap('workspace', 'auto'), 0.58)
+  assert.equal(surfacesProbe.tl5SurfacesCap('sidebar', 'strong'), 0.7)
+  assert.equal(surfacesProbe.tl5SurfacesCap('workspace', 'strong'), 0.66)
+  assert.equal(surfacesProbe.tl5SurfacesCap('panel', 'auto'), 0.4, 'the panel keeps LEGIBILITY_FILL_ALPHA')
+  assert.ok(surfacesProbe.tl5SurfacesCap('sidebar', 'strong') <= 0.72, 'never above the absolute ceiling')
+  assert.equal(surfacesProbe.tl5SurfacesTarget('auto', 4.5), 4.5)
+  assert.equal(surfacesProbe.tl5SurfacesTarget('strong', 4.5), 6)
+  assert.equal(surfacesProbe.tl5SurfacesTarget('off', 4.5), 0)
+  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'strong' }, true), 'strong')
+  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'strong' }, false), 'off', 'the panel switch wins')
+  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'bogus' }, true), 'auto')
+  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard(null, true), 'auto')
+})
+
+test('v2.5.0 surfaces: the guard raises alpha toward the fill colour, never past the cap', () => {
+  const lightFill = { r: 250, g: 252, b: 255 }
+  const darkFill = { r: 9, g: 16, b: 28 }
+  const darkInk = (() => {
+    // relative luminance of the dark theme's #eaf3ff text
+    const s = (c) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+    return 0.2126 * s(234) + 0.7152 * s(243) + 0.0722 * s(255)
+  })()
+  // Light theme: a dark wallpaper needs more fill; the ratio grows with alpha.
+  const low = surfacesProbe.surfacesZoneRatio(lightFill, { r: 30, g: 30, b: 30 }, 0.03, 0.1)
+  const high = surfacesProbe.surfacesZoneRatio(lightFill, { r: 30, g: 30, b: 30 }, 0.03, 0.6)
+  assert.ok(high > low, 'light: raising the fill alpha raises the ratio')
+  // Dark theme: a bright wallpaper needs more fill.
+  assert.ok(
+    surfacesProbe.surfacesZoneRatio(darkFill, { r: 240, g: 240, b: 240 }, darkInk, 0.5) >
+      surfacesProbe.surfacesZoneRatio(darkFill, { r: 240, g: 240, b: 240 }, darkInk, 0.1),
+    'dark: raising the fill alpha raises the ratio',
+  )
+  const solved = surfacesProbe.surfacesSolveAlpha(darkFill, { r: 240, g: 240, b: 240 }, darkInk, 4.5, 0, 0.62)
+  assert.ok(solved.met === true && solved.alpha <= 0.62)
+  assert.ok(solved.ratio >= 4.5, 'the solved alpha reaches the target')
+  assert.ok(
+    surfacesProbe.surfacesZoneRatio(darkFill, { r: 240, g: 240, b: 240 }, darkInk, solved.alpha - 0.02) < 4.5,
+    'the solved alpha is the minimum, not an arbitrary overshoot',
+  )
+  const impossible = surfacesProbe.surfacesSolveAlpha(darkFill, { r: 240, g: 240, b: 240 }, darkInk, 21, 0, 0.62)
+  assert.equal(impossible.met, false, 'an impossible target reports met:false instead of faking it')
+  assert.equal(impossible.alpha, 0.62, 'and it stops at the hard cap')
+  assert.equal(surfacesProbe.surfacesClusterStats([]), null, 'an empty sample is invalid, not a fake PASS')
+})
+
+test('v2.5.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {
+  const fill = { r: 250, g: 252, b: 255 }
+  const sample = { r: 96, g: 96, b: 96 }
+  const ink = 0.02
+  const decide = (patch) =>
+    surfacesProbe.surfacesDecideZone({
+      zone: 'sidebar',
+      guard: 'auto',
+      threshold: 4.5,
+      dark: false,
+      userAlpha: null,
+      baseAlpha: 0.8,
+      fill,
+      sample,
+      inkLuminance: ink,
+      boosted: false,
+      cap: 0.62,
+      ...patch,
+    })
+  // null alpha = follow the formula: nothing is written when the formula already passes.
+  const pass = decide({ baseAlpha: 0.98 })
+  assert.equal(pass.overridden, false, 'a passing formula writes no inline alpha')
+  assert.equal(pass.appliedAlpha, 0.98)
+  assert.equal(pass.boosted, false)
+  // a failing formula is deepened.
+  const raised = decide({ baseAlpha: 0.1 })
+  assert.equal(raised.boosted, true)
+  assert.equal(raised.overridden, true)
+  assert.ok(raised.appliedAlpha > 0.1 && raised.appliedAlpha <= 0.62)
+  // hysteresis: inside the band a boosted zone stays boosted, clear above it releases.
+  const insideBand = decide({ baseAlpha: 0.1, boosted: true, threshold: 4.5 })
+  const target = 4.5
+  const bandEntry = decide({ baseAlpha: 0.1, threshold: target })
+  assert.equal(bandEntry.boosted, true)
+  assert.equal(insideBand.boosted, true, 'a boosted zone does not flicker at the threshold')
+  // guard off: never intervene, even with boosted=true.
+  const off = decide({ baseAlpha: 0.05, guard: 'off', boosted: true })
+  assert.equal(off.boosted, false, 'guard off releases the zone')
+  assert.equal(off.overridden, false, 'guard off keeps the formula value')
+  assert.equal(off.target, 0)
+  // strong: the same zone is deepened further than auto.
+  const strong = decide({ baseAlpha: 0.05, guard: 'strong' })
+  const auto = decide({ baseAlpha: 0.05 })
+  assert.ok(strong.appliedAlpha >= auto.appliedAlpha, 'strong never asks for less than auto')
+  assert.equal(strong.target, 6)
+  // an explicit user alpha is honoured even when it already passes.
+  const manual = decide({ userAlpha: 0.3, baseAlpha: 0.1 })
+  assert.equal(manual.overridden, true)
+  assert.ok(manual.appliedAlpha >= 0.3)
+  assert.equal(manual.ratio >= 4.5, true)
+  // the cap wins over a very low floor.
+  const capped = decide({ baseAlpha: 0, threshold: 7, guard: 'strong' })
+  assert.ok(capped.appliedAlpha <= 0.7)
+})
+
+test('v2.5.0 presets: recipe v3 accepts an optional surfaces section and still reads v1/v2', () => {
+  assert.ok(typeof surfacesProbe.readTl5RecipeObject === 'function', 'recipe reader must be reachable')
+  const read = surfacesProbe.readTl5RecipeObject
+  // v3 with only the new section: a shareable recipe in its own right.
+  const v3 = read({
+    format: 'tianlight-preset',
+    version: 3,
+    surfaces: { v: 1, guard: 'strong', sidebar: { alpha: 0.58 }, workspace: { alpha: 0.54 } },
+  })
+  assert.ok(v3 !== null && v3.count === 1, 'the surfaces section alone is a valid v3 recipe')
+  // v1/v2 keep importing exactly as before.
+  const v2 = read({ format: 'tianlight-recipe', version: 2, glass: 1, layers: { version: 2, slots: [] } })
+  assert.ok(v2 !== null && v2.count === 2, 'a v2 recipe still counts its old sections')
+  const v1 = read({ format: 'tianlight-preset', version: 1 })
+  assert.equal(v1, null, 'an empty recipe is still refused')
+  // a version above the supported range is refused instead of half-applied.
+  assert.equal(read({ format: 'tianlight-preset', version: 4, surfaces: { guard: 'off' } }), null)
+  // a foreign format is refused.
+  assert.equal(read({ format: 'other-format', version: 3, surfaces: { guard: 'off' } }), null)
+})
+
+test('v2.5.0 presets: the factory recipe validates the surfaces fields key by key', () => {
+  const shipped = JSON.parse(readFileSync(new URL('../presets/bright-wallpaper-dark.json', import.meta.url), 'utf8'))
+  assert.equal(shipped.format, 'tianlight-preset')
+  assert.equal(shipped.version, 3)
+  assert.deepEqual(shipped.surfaces, { v: 1, guard: 'strong', sidebar: { alpha: 0.58 }, workspace: { alpha: 0.54 } })
+  // the curated copy in CURATED_PRESETS must match the shipped file.
+  assert.match(CLIENT_SOURCE, /id: "bright-wallpaper-dark"/, 'the curated preset list carries the factory recipe')
+  assert.match(CLIENT_SOURCE, /surfaces: \{ v: 1, guard: "strong", sidebar: \{ alpha: 0\.58 \}, workspace: \{ alpha: 0\.54 \} \}/)
+  // the apply path only copies an enum guard and a numeric-or-null alpha.
+  assert.match(CLIENT_SOURCE, /SURFACES_GUARDS\.indexOf\(value\.surfaces\.guard\) >= 0/)
+  assert.match(CLIENT_SOURCE, /entry\.alpha !== null && Number\.isFinite\(entry\.alpha\) === false/)
+  // the export path writes the section.
+  assert.match(CLIENT_SOURCE, /recipe\.surfaces = surfacesController\.read\(\)/)
+  // v3 is accepted, v4 is not.
+  assert.match(CLIENT_SOURCE, /version < 1 \|\| version > 3/)
+})
+
 
 // ---- v2.0.1: persistent user data (see lib/host-paths.js header for the DSH evidence) ----
 test('v2.0.1 persistent data root is <DSH profile dir>/tianlight', () => {

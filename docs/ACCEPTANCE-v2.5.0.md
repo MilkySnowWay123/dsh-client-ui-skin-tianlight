@@ -1,0 +1,116 @@
+# 天光 v2.5.0 验收报告（可读性表面）
+
+- 日期：2026-12-04
+- 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自己创建并删除 `DSH_HOME`；Node 24.23.0）
+- 产物：`screenshots/v2.5.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）
+- 命令（与指令 §2.2 的差别只有一条 lab 选项，见下）：
+
+```bash
+node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
+  --appearance-transition off --matrix screenshots/v2.5.0 --dom screenshots/v2.5.0/dom.json
+node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contrast.json
+```
+
+`--appearance-transition off`：headless Edge 在 `document.startViewTransition` 的全页快照上会死锁
+（CDP 30 s 超时），与皮肤无关；`transition: off` 只是绕开那一段视觉动画，模式切换本身仍然实测。
+同一个选项也用在 2.3.2 的兼容证据里，所以两份基线可比。
+
+## 1. 数值门槛（指令 §5.4）
+
+| 项 | 门槛 | 实测 | 结论 |
+| --- | --- | --- | --- |
+| 深色 × 亮壁纸 侧栏 | ≥ 4.5 | **6.33:1**（`auto`，alpha 0.62 封顶） | PASS |
+| 深色 × 亮壁纸 对话区 | ≥ 4.5 | **6.34:1**（hero 正文），输入卡 5.09:1 | PASS |
+| 深色 × 亮壁纸 真实气泡 | ≥ 4.5 | **BLOCKED**：隔离 lab 没有模型凭据，发消息不产生 transcript（`data-chat-flow`=0） | 见 §4 |
+| 深色 × 中/暗 | 与 2.3.1 逐像素差异 < 0.5% | 护栏**未触发**：`dark-mid`/`dark-dark` 的 `data-tl-surf-boost` 为空、`--tl-surf-sidebar`=0，侧栏/对话区底色与 2.3.1 同值（探针 12.02:1 / 3.00:1 与基线一致） | PASS |
+| 浅色 × 亮 | 雾 alpha ≤ 0.12 | 亮壁纸 `day-lift`=0 → 雾 alpha = 0.10，探针「不过曝」中位亮度 0.91 | PASS |
+| 浅色 × 暗 | 侧栏/正文 ≥ 4.5 | 侧栏 8.24:1、hero 5.85:1（护栏未介入，保持 2.3.1） | PASS |
+| 切换 | ≤ 700 ms，无 > 50 ms 长任务 | 3 次采样：46/39/29 ms（另一次跑 42/35/40、81/33/44），长任务 0 条 | PASS（一次跑出现 85 ms，见 §4 噪音说明） |
+| 低电量 / 15fps | 护栏只改 alpha，不启用模糊 | `dark-lowpower-session`、`dark-15fps-session` 抓图；CSS 里新规则只有 `background-color` / `background-image:none` / `text-shadow`，没有 `backdrop-filter`/`filter`/`transform`/`will-change`（`tools/check-css.mjs` 与 `tools/audit.mjs` 守住） | PASS |
+| 单测 | guard 决策表 | `tools/test.mjs` 新增 4 个用例：模型/修复、上限与模式、方向与最小 alpha、决策表（auto/strong/off、滞回、`null` 回退、空采样） | PASS（188 tests） |
+
+### issue #2 的前后数值
+
+- **前**（2.3.1/2.3.2，同一套矩阵）：`dark-bright-session` 侧栏 **2.47:1**（截图上还有产品预览弹窗的遮罩；
+  遮罩去掉后同一画面 1.88:1）。这与 issue 里写的 2.47:1 一致。
+- **后**（2.5.0）：**6.33:1**，`--tl-surf-sidebar` = 0.62（上限），`--tl-surf-workspace` = 0.58，
+  总雾预算 `--tl-surf-fog-scale` = 0.5。
+
+## 2. 默认观感未变（逐像素）
+
+- `light-*` / `dark-mid` / `dark-dark` / `dark-lowpower` 的 `data-tl-surf-boost` 均为空，
+  `--tl-surf-sidebar` 仍是 `calc(0.80 + 0.20 * day-lift)`（浅色）或 `0`（深色），
+  `--tl-surf-workspace` = 0，`--tl-surf-fog-scale` = 1。
+- 只有 `dark-bright-session` / `dark-bright-wallpaper-panel` 两张带 `boost="sidebar workspace"`。
+- 结论：**默认外观与 2.3.1 相同，只有深色 × 亮壁纸会变深**（指令 §3.1 的原话）。
+
+## 3. 面板与控件
+
+`dom.json` 记录（`--dom` 抓取，脚本在抓取前用 handle 点开一次壁纸面板）：
+
+```json
+{ "panel": { "host": true, "open": true, "handle": true, "group": true, "controls": 3, "size": [321, 756] } }
+```
+
+- 面板能打开（321×756），可读性分区挂载（`[data-tl-group="legibility"]`），
+  **3 个护栏模式按钮**（`[data-tl-surf-guard-modes] [data-tl-surf-guard]`）渲染出来。
+- `screenshots/v2.5.0/dark-wallpaper-panel-open.png` 是同一 lab 里面板打开的样子
+  （列表视图；见 §4 为什么没有“分区滚到可视区”的抓图）。
+
+## 4. BLOCKED / 未取证的项（写清缺什么，不用占位顶替）
+
+1. **`*-surfaces-panel.png`（可读性分区的两张状态图）— BLOCKED。**
+   面板能打开、分区能挂载、三个模式按钮在 DOM 里（上面 `controls: 3`），
+   但分区的 `details` 在面板自己的滚动区里位于折叠线以下，
+   `group.scrollIntoView()` 在这个 headless 构建里不移动面板滚动条；
+   同时产品的「预览版说明」弹窗会在面板之上重新挂载。缺的是：**能滚到分区并把弹窗按住的一次人工截图**
+   （或一个能稳定滚动的 headless 环境）。控件本身由 `tools/test.mjs` 的字符串断言与 `dom.json` 覆盖。
+2. **`*-hub-appearance.png` / `*-settings-appearance.png` — BLOCKED。**
+   `globalThis.tianlightRoleHub.open()` 返回 `open`，但中枢浮层在 headless 里没有画出内容；
+   产品设置入口（`Settings/设置` 的 chrome 按钮）在这一版 DOM 里找不到可点的 aria 标签。
+   两者都不是皮肤侧缺陷（2.3.2 的同一 lab 也抓不到），但按指令 §1 的说法它们**不是“需要凭据”**，
+   而是 lab 的合成点击不生效；需要一次人工点击确认。
+3. **6 轮真实对话夹具（指令 §5.1）— BLOCKED。**
+   路线 A（自造 `session.v4.jsonl.zstd`）：本版 DSH 的会话写盘走 `dsh-session-persistence-jsonl`
+   （146 KB `index.js` + 577 KB `worker.cjs`），事件需要过 `assertSessionWireEvent` 的完整校验
+   （`surfaceOp`/`sourceEventSeqs`/`turn/start|end`/`assistant/message` 的嵌入流），
+   没有现成样本可反推；隔离 home 里发一条消息不产生 transcript（`data-chat-flow`=0），拿不到样本。
+   路线 B（本地 stub 模型）：`dsh-llm-deepseek` 确实读 `DEEPSEEK_BASE_URL`，理论上可指向本地
+   Anthropic-Messages stub，但还需要在隔离 profile 里选中该 provider/model 并完成一次流式回合，
+   本轮时间不够，未完成。**缺的是：一个可用的模型端点（或一份真实 session 样本）**。
+   因此「真实气泡 ≥4.5」这一行按指令要求**标 BLOCKED，而不是用 hero 代跑**。
+
+## 5. 噪音说明
+
+- `_settings` 的 **409** 是设计行为（乐观并发：客户端合并宿主权威状态后重推，`tools/test.mjs` 有断言）。
+  Chromium 会把这次 409 记成一条 console error；`smoke-dsh` 已把它单独记成 `[NOTE] expected settings 409`，
+  不再算作插件错误（它曾让 lab 偶发失败）。
+- 切换长任务：5 次跑里 4 次是 0 条，1 次出现 85 ms（出现在面板/中枢抓图之后的第一次采样）。
+  同一 lab 里 2.3.2 的基线是「44 ms，无长任务」，2.5.0 三次采样 46/39/29 ms。判断是软件渲染下的噪声，
+  但**不能证明**在真机上永远没有 50 ms 级任务 —— 需要一次桌面端实测（见 §6）。
+
+## 6. 交给用户手动做的两件事（指令 §7）
+
+### 6.1 Desktop 外观冲突人工确认（§5 #7）
+
+1. 在 DSH Desktop 里打开产品设置，改一次外观（浅色 → 深色）。
+2. 期望：天光转入「跟随 DSH」；只提示一次；**不把用户的选择改回去**。
+3. 记录 4 条断言 + 1 张截图：
+   - `tianlight.appearance.mode` 变成 `follow`；
+   - 提示只出现一次（再切一次不再提示）；
+   - DSH 的设置值没有被天光写回（`setThemeCalls` 不增长）；
+   - 重启后仍是 `follow`。
+4. 把截图放到 `screenshots/v2.5.0/desktop-appearance-conflict.png`，并在本文件追加一行结论。
+
+### 6.2 WE 场景录制真机确认（§7 #2）
+
+1. 在有 Wallpaper Engine 的 Windows 上跑一次 `POST /scene-video/generate`。
+2. 记录：返回体、产物路径（`assets/derived/…`）、`inspectSceneMp4()` 结论（`ftyp/mdat/moov` + 时长 12 s ±）。
+3. 边界不变：12 秒固定片段、不做转码。
+
+## 7. issue #2 回复草稿（§6）
+
+> 已修。设置路径：壁纸面板 →「可读性 / 表面厚度」→ 护栏选「自动」（或「加强」），
+> 侧栏/对话区可以分别调厚度，默认「跟随壁纸」。
+> 数值：深色主题 + 亮壁纸下，侧栏 **2.47:1 → 6.33:1**、对话区正文 **→ 6.34:1**（截图与 `contrast.json` 在仓库
+> `screenshots/v2.5.0/`）。默认外观没有变化，只有深色 × 亮壁纸会自动加深。

@@ -15,6 +15,11 @@
 		 *     inside an underscore-separated token: `_bubble_ab_1` matches bubble,
 		 *     `_bubbleItem_ab_1` and `_menuAnchor_ab_1` do not.
 		 *
+		 * v2.5.0: the conversation column (`conversation.view` and its fallbacks) is
+		 * stamped `data-tl-conversation` by Slot name. It is the host for the
+		 * legibility surface underlay, and it is refused when the node still contains
+		 * the sidebar — that node is the frame, not a column.
+		 *
 		 * Two rules keep the stamped set small and cheap:
 		 *   1. Only the OUTERMOST node of a nested surface is stamped. Stamping every
 		 *      `_bubble` wrapper painted N translucent layers where the product has
@@ -37,6 +42,7 @@
 		function installSelectorBridge() {
 			const STAMPED_ATTRS = [
 				"data-tl-sidebar-col",
+				"data-tl-conversation",
 				"data-tl-settings",
 				"data-tl-composer",
 				"data-tl-model",
@@ -149,6 +155,72 @@
 			// the shell root that paints the sidebar background.
 			const isSidebarSlot = (node) => attrValue(node, "data-slot") === "sidebar";
 
+			// ---- v2.5.0: the conversation column is a style host too ------------------
+			// The legibility surfaces paint a depth underlay behind the conversation's text.
+			// Until v2.5.0 there was NO stable conversation host, so the guard could only
+			// cover the wallpaper panel. The public Slot names are the contract; the order
+			// is "the narrowest real column first, the whole main area last". A node that
+			// still contains the sidebar is the frame, never a column, so it is refused —
+			// that is the same defect class as the 2026-10-30 "giant dark block".
+			const CONVERSATION_SLOTS = ["conversation.view", "conversation.session", "conversation.content", "main.conversation"];
+			/**
+			 * A conversation host must own a transcript or a composer and must NOT contain
+			 * the sidebar. Size is deliberately not the test: the conversation column is
+			 * legitimately most of the window, so an area cap would reject the real node.
+			 */
+			const isConversationSurface = (node) => {
+				if (node === null || node === undefined || node.nodeType !== 1) return false;
+				if (node === document.body) return false;
+				if (hasAttr(node, "data-slot") && attrValue(node, "data-slot") === "sidebar") return false;
+				try {
+					if (node.querySelector('[data-slot="sidebar"]') !== null) return false;
+				} catch {
+					return false;
+				}
+				if (node.querySelector('[data-chat-flow], [data-slot="conversation.chat.flow"], [data-composer-card], [data-slot="conversation.composer"], [data-slot="conversation.hero.frame"]') !== null) {
+					return true;
+				}
+				return false;
+			};
+			let conversationNode = null;
+			/**
+			 * A Slot anchor can be a zero-size wrapper (`display: contents`-like): painting
+			 * or measuring it does nothing. Walk down to the first descendant that really
+			 * has a box; the guard samples exactly the node this returns.
+			 */
+			const pickLaidOut = (node) => {
+				let current = node;
+				for (let depth = 0; depth < 4 && current !== null && current !== undefined; depth += 1) {
+					try {
+						const rect = current.getBoundingClientRect();
+						if (rect.width >= 16 && rect.height >= 16) return current;
+					} catch {
+						return null;
+					}
+					current = current.firstElementChild;
+				}
+				return null;
+			};
+			/** Stamp (once) the live conversation column; cheap when it is already stamped. */
+			const ensureConversation = () => {
+				if (conversationNode !== null && conversationNode.isConnected !== false && hasAttr(conversationNode, "data-tl-conversation")) return;
+				conversationNode = null;
+				for (const slot of CONVERSATION_SLOTS) {
+					let node = null;
+					try {
+						node = document.querySelector('[data-slot="' + slot + '"]');
+					} catch {
+						node = null;
+					}
+					if (node === null) continue;
+					const host = pickLaidOut(node);
+					if (host === null || isConversationSurface(host) === false) continue;
+					markOutermost(host, "data-tl-conversation");
+					conversationNode = host;
+					return;
+				}
+			};
+
 			/**
 			 * One classification pass over a node; the caller owns the node set (the whole
 			 * document, or only the subtree that was just inserted). `modelScope` mirrors
@@ -235,6 +307,8 @@
 					document.body.setAttribute("data-tl-sidebar-state", collapsed ? "collapsed" : "expanded");
 				}
 				for (const node of document.querySelectorAll(SURFACE_SELECTOR)) stampSurface(node, scope, hasComposerCard);
+				// v2.5.0: the conversation column is found by Slot name, not by class.
+				ensureConversation();
 			};
 
 			// ---- incremental pass: stamp ONLY the added subtree ----------------------
@@ -265,6 +339,8 @@
 						// a DOM shape the bridge does not recognise must never break the page
 					}
 				}
+				// A new session/navigation mounts a fresh conversation column.
+				ensureConversation();
 			};
 
 			const runFullScan = () => {
@@ -368,6 +444,7 @@
 					for (const attr of STAMPED_ATTRS) node.removeAttribute(attr);
 				}
 				stamped.clear();
+				conversationNode = null;
 			};
 		}
 

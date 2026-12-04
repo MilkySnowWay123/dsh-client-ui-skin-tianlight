@@ -27,7 +27,7 @@
 		 * must equal `package.json` `version`; tools/test.mjs fails the chain when the
 		 * two drift (the 2.1.0-2.1.3 builds printed a stale "2.0.4").
 		 */
-		const TL_BUILD_VERSION = "2.3.2";
+		const TL_BUILD_VERSION = "2.5.0";
 
 		/**
 		 * Host identity last reported by `_engines`: `build` is the host's
@@ -139,6 +139,74 @@
 		} catch (error) {
 			React = null;
 			note("react-missing", { message: String(error?.message ?? error) });
+		}
+
+		/**
+		 * v2.5.0 可读性表面（legibility surfaces）。
+		 *
+		 * 侧栏与对话区可以**分别**调底色的“厚度”，护栏（legibility guard）在
+		 * 不够清楚时自动加深。这里只有一处状态：`tianlight.surfaces`。它进 schema
+		 * 迁移与宿主同步（配置，不是数据），不进 `TL5_DATA_KEYS`。
+		 *
+		 * 三条硬约束（本文件只是常量，执行在 58-legibility.js）：
+		 *   - 只动文字底下的底色 alpha 与既有文字阴影，绝不新增模糊层；
+		 *   - 每区域有硬上限，`strong` 模式只加 0.08，绝对天花板 0.72；
+		 *   - 默认值（`alpha: null`）必须与 2.3.1 的公式逐像素一致。
+		 */
+		const SURFACES_KEY = "tianlight.surfaces";
+		const SURFACES_VERSION = 1;
+		const SURFACES_GUARDS = ["auto", "strong", "off"];
+		/** 可单独调厚度的区域；面板（壁纸/排版浮层）沿用 LEGIBILITY_FILL_ALPHA。 */
+		const SURFACES_ZONES = ["sidebar", "workspace"];
+		/**
+		 * 每区域硬上限（§3.3）：侧栏 ≤ 0.62、工作区 ≤ 0.58；面板维持 0.40
+		 * （`LEGIBILITY_FILL_ALPHA`，它防的是“玻璃变塑料”，本轮不动它）。
+		 */
+		const SURFACES_CAPS = { sidebar: 0.62, workspace: 0.58, panel: 0.4 };
+		/** `strong` 模式每区域 +0.08，绝对天花板 0.72。 */
+		const SURFACES_STRONG_BONUS = 0.08;
+		const SURFACES_CEILING = 0.72;
+		/** `strong` 模式的目标对比度 = 阈值 + 1.5。 */
+		const SURFACES_STRONG_MARGIN = 1.5;
+		/** 抬升/释放的滞回带：与既有 LEGIBILITY_HYSTERESIS 同一口径。 */
+		const SURFACES_HYSTERESIS = 0.25;
+		/** 现场自检“按结果加深”留的余量。 */
+		const SURFACES_SELF_CHECK_MARGIN = 0.1;
+		/** 区域采样：每个区域取背后矩形的 8% 最亮/最暗簇（与 contrast-probe 同口径）。 */
+		const SURFACES_CLUSTER_RATIO = 0.08;
+
+		/** 新的表面默认值（每次调用都是新对象，避免共享可变状态）。 */
+		function tl5SurfacesDefaults() {
+			return { v: SURFACES_VERSION, guard: "auto", sidebar: { alpha: null }, workspace: { alpha: null } };
+		}
+
+		/** 区域上限；`strong` 模式的加成与天花板都在这里收口。 */
+		function tl5SurfacesCap(zone, guard) {
+			const cap = SURFACES_CAPS[zone];
+			if (cap === undefined) return SURFACES_CAPS.panel;
+			if (guard !== "strong") return cap;
+			// 0.58 + 0.08 is 0.6599999999999999 in floating point; the cap is a promise
+			// shown in the panel, so round it to the thousandth like every other alpha.
+			return Math.round(Math.min(SURFACES_CEILING, cap + SURFACES_STRONG_BONUS) * 1000) / 1000;
+		}
+
+		/** 护栏目标对比度：`auto` 用用户阈值，`strong` 加 1.5，`off` 不介入。 */
+		function tl5SurfacesTarget(guard, threshold) {
+			const base = Number.isFinite(threshold) ? threshold : 4.5;
+			if (guard === "off") return 0;
+			if (guard === "strong") return base + SURFACES_STRONG_MARGIN;
+			return base;
+		}
+
+		/**
+		 * 生效的护栏模式。面板既有的 `tianlight.legibility.enabled` 开关（排版浮窗里
+		 * 也有一个同款）优先：关掉它就是 off；其余情况取 `tianlight.surfaces.guard`。
+		 * 两个控件因此永远不会互相打架。
+		 */
+		function tl5SurfacesEffectiveGuard(state, enabled) {
+			if (enabled === false) return "off";
+			const guard = state !== null && typeof state === "object" ? state.guard : null;
+			return SURFACES_GUARDS.indexOf(guard) >= 0 ? guard : "auto";
 		}
 		//#endregion
 

@@ -38,11 +38,29 @@ v2 在 v1 字段（`zones` / `glass` / `lowPower` / `wallpaper` / `shader` / `la
 | `tech-scan.json` | 科技扫描：火花点击特效、扫描线+光晕、zoom 转场 | B2 点击 / B4 转场 |
 | `paper-reading.json` | 纸感阅读：衬线阅读字体、12 号以上正文、较宽内容栏与段距、轻暗角 | D4 排版增强 / D5 可读性 |
 
+## v2.5.0 配方（`tianlight-preset` v3）
+
+v3 在 v2 之外只多一个**可选** `surfaces` 段（`tianlight.surfaces` v1）：
+
+```json
+{ "v": 1, "guard": "auto", "sidebar": { "alpha": null }, "workspace": { "alpha": null } }
+```
+
+- `alpha: null` = 跟随壁纸（沿用公式，默认观感与 2.3.1 一致）；`0..1` = 该区域底色厚度。
+- 导入端逐键同类型校验：`guard` 只接受 `auto` / `strong` / `off`，每个区域的 `alpha` 只接受数字或 `null`，
+  **非法字段直接忽略**，不会把坏值写进设置。
+- v1 / v2 老配方导入行为完全不变（没有 `surfaces` 段就跳过）。
+
+| 文件 | 内容 | 依赖的新能力 |
+|---|---|---|
+| `bright-wallpaper-dark.json` | 深色主题 + 亮壁纸：`guard: strong`、侧栏 58%、对话区 54% | 2.5.0 可读性表面 |
+
 ## 使用与兼容
 
 - 面板「⑥ 保存/分享 → 导入配方」粘贴 JSON；或把整个文件内容存成自己的配方副本。
-- `format` 接受 `tianlight-preset` 与 `tianlight-recipe`（分享链接用的格式），`version` 1–2。
+- `format` 接受 `tianlight-preset` 与 `tianlight-recipe`（分享链接用的格式），`version` 1–3。
 - **v0.4.0 面板**导入 v2 配方时会忽略不认识的 `effects` / `context` / `legibility` / `typography` 段，
   其余（叠加层、玻璃、省电等）照常应用；不会报错。
+- **2.4.x 及更早的面板**导入 v3 配方时会忽略 `surfaces` 段，其余照常应用。
 - `manualPeriod` 只在 `context.timeOfDay=true` 时生效：非 `auto` 表示固定该时段外观，不再随时钟变化。
 - 配方只写配置，不包含任何壁纸/媒体文件；分享链接也不含文件，只含配置。

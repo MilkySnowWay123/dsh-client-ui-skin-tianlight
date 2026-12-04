@@ -72,6 +72,20 @@
 						layers: { version: 2, slots: [presetSlot("none", "none", 0.55, "normal"), presetSlot("none", "none", 0.55, "normal")] },
 					},
 				},
+				// v2.5.0 factory recipe for issue #2: a bright wallpaper in the dark theme is
+				// the one screen where the shipped defaults sit around 2.5:1. `guard: strong`
+				// plus an explicit depth for both zones fixes it without touching the
+				// wallpaper. Also shipped as presets/bright-wallpaper-dark.json.
+				{
+					id: "bright-wallpaper-dark",
+					labelKey: "lib.preset.brightWallpaperDark.label",
+					descKey: "lib.preset.brightWallpaperDark.desc",
+					value: {
+						format: "tianlight-preset",
+						version: 3,
+						surfaces: { v: 1, guard: "strong", sidebar: { alpha: 0.58 }, workspace: { alpha: 0.54 } },
+					},
+				},
 			];
 
 			const WallpaperPanel = (props) => {
@@ -515,7 +529,9 @@
 				const buildShareRecipe = () => {
 					const recipe = {
 						format: "tianlight-recipe",
-						version: 2,
+						// v3 (2.5.0) adds the optional `surfaces` section. v1/v2 recipes stay
+						// importable and keep their old behaviour: a missing section is skipped.
+						version: 3,
 						zones: readZones(),
 						glass: readGlass(),
 						lowPower: readLowPowerMode(),
@@ -548,6 +564,13 @@
 						}
 					} catch {
 						// optional
+					}
+					try {
+						if (typeof surfacesController !== "undefined" && surfacesController !== null && typeof surfacesController.read === "function") {
+							recipe.surfaces = surfacesController.read();
+						}
+					} catch {
+						// optional (v2.5.0)
 					}
 					try {
 						if (typeof readTypography === "function") recipe.typography = readTypography();
@@ -669,6 +692,28 @@
 								typeof LEGIBILITY_DEFAULTS === "undefined" ? null : LEGIBILITY_DEFAULTS,
 								value.legibility,
 							);
+						}
+						// v3 (2.5.0): the surfaces section is validated per key — only the
+						// guard enum and a numeric-or-null per-zone alpha survive. An illegal
+						// field is ignored, never applied as a guess.
+						if (
+							typeof surfacesController !== "undefined" &&
+							surfacesController !== null &&
+							typeof surfacesController.apply === "function" &&
+							value.surfaces !== null &&
+							typeof value.surfaces === "object" &&
+							Array.isArray(value.surfaces) === false
+						) {
+							const surfacePatch = {};
+							if (SURFACES_GUARDS.indexOf(value.surfaces.guard) >= 0) surfacePatch.guard = value.surfaces.guard;
+							for (const zoneName of SURFACES_ZONES) {
+								const entry = value.surfaces[zoneName];
+								if (entry === null || typeof entry !== "object" || Array.isArray(entry)) continue;
+								if (Object.prototype.hasOwnProperty.call(entry, "alpha") === false) continue;
+								if (entry.alpha !== null && Number.isFinite(entry.alpha) === false) continue;
+								surfacePatch[zoneName] = { alpha: entry.alpha };
+							}
+							if (Object.keys(surfacePatch).length > 0) surfacesController.apply(surfacePatch);
 						}
 						if (typeof readTypography === "function" && typeof applyTypography === "function") {
 							const typography = value.typography;

@@ -363,6 +363,8 @@
 				"lib.preset.nightGlow.desc": "保留当前壁纸，叠加冷色光晕与扫描线",
 				"lib.preset.clean.label": "纯净",
 				"lib.preset.clean.desc": "清空两层叠加，回到干净壁纸",
+				"lib.preset.brightWallpaperDark.label": "深色 × 亮壁纸",
+				"lib.preset.brightWallpaperDark.desc": "深色主题配亮壁纸：护栏加强，侧栏 58%、对话区 54%",
 				"lib.preset.applied": "已应用精选：{name}",
 				"lib.recipeApplied": "配方已应用",
 				"lib.recipeAppliedShader": "配方已应用（着色器源码无效，已保留原设置）",
@@ -730,6 +732,8 @@
 				"lib.preset.nightGlow.desc": "Keep the current wallpaper, add a cold glow + scanlines",
 				"lib.preset.clean.label": "Clean",
 				"lib.preset.clean.desc": "Clear both overlay slots for a clean wallpaper",
+				"lib.preset.brightWallpaperDark.label": "Dark × bright wallpaper",
+				"lib.preset.brightWallpaperDark.desc": "Dark theme on a bright wallpaper: guard strong, sidebar 58%, conversation 54%",
 				"lib.preset.applied": "Applied preset: {name}",
 				"lib.recipeApplied": "Recipe applied",
 				"lib.recipeAppliedShader": "Recipe applied (invalid shader source; original settings kept)",
@@ -1056,6 +1060,8 @@ body[data-dsh-tianlight] [data-tl-wall] .tl-wall-badge-hint {
 			"context",
 			"legibility",
 			"typography",
+			// v3 (2.5.0): per-zone surface depth + guard mode.
+			"surfaces",
 		];
 		const PANEL_SHARE_MAX = 512 * 1024;
 		/** D2 导入包上限：超过后先提示，绝不把大文件读进内存。 */
@@ -1088,7 +1094,8 @@ body[data-dsh-tianlight] [data-tl-wall] .tl-wall-badge-hint {
 			const format = typeof value.format === "string" ? value.format : "";
 			if (format !== "" && PANEL_SHARE_FORMATS.includes(format) === false) return null;
 			const version = Number(value.version);
-			if (!Number.isFinite(version) || version < 1 || version > 2) return null;
+			// v3 (2.5.0) adds `surfaces`; v1/v2 keep importing exactly as before.
+			if (!Number.isFinite(version) || version < 1 || version > 3) return null;
 			let count = 0;
 			for (const key of PANEL_SHARE_KEYS) {
 				const present = value[key] !== undefined && value[key] !== null;

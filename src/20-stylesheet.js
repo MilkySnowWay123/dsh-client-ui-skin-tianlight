@@ -67,7 +67,17 @@ body[data-dsh-tianlight] {
 	   only run when liquid glass is on; with depth off the rail would otherwise be a
 	   transparent hole, and dark body text on a dark wallpaper is unreadable — so the
 	   light theme carries its own base fill at every glass level. */
-	--tl-sidebar-fill: rgba(252, 253, 255, calc(0.80 + 0.20 * var(--tl-day-lift, 0)));
+	/* v2.5.0 legibility surfaces: the sidebar alpha is the SHIPPED formula verbatim
+	   (0.80 + 0.20 * day-lift) and the conversation column stays at 0 — the default
+	   look is pixel-identical to 2.3.1. The guard only ever raises these two numbers
+	   (src/58-legibility.js writes them on <body>), and the panel keeps its own
+	   LEGIBILITY_FILL_ALPHA ceiling. Two tokens, one source of truth. */
+	--tl-surf-sidebar: calc(0.80 + 0.20 * var(--tl-day-lift, 0));
+	--tl-surf-workspace: 0;
+	--tl-surf-sidebar-fill: rgba(252, 253, 255, var(--tl-surf-sidebar));
+	--tl-surf-workspace-fill: rgba(250, 252, 255, var(--tl-surf-workspace));
+	--tl-surf-fog-scale: 1;
+	--tl-sidebar-fill: var(--tl-surf-sidebar-fill);
 	/* Role-hub scrim/panel/shadow (dark values below are the shipped v2.2.x ones). */
 	--tl-hub-mask: rgba(20, 40, 70, 0.10);
 	--tl-hub-panel: rgba(250, 252, 255, 0.86);
@@ -220,7 +230,16 @@ body[data-dsh-tianlight][data-ds-dark-theme] {
 	--tl-particle-snow-edge: transparent;
 	/* Declared for light/dark symmetry; the dark rail keeps its shipped transparent
 	   look (the depth recipes paint it), so this token is never applied in the dark. */
-	--tl-sidebar-fill: transparent;
+	/* v2.5.0 legibility surfaces (dark): both zone alphas default to 0, so the fills
+	   are fully transparent and the shipped dark look is untouched. The guard writes
+	   a number on <body>; the fill token then composites a smoked underlay behind the
+	   text without adding a blur layer. */
+	--tl-surf-sidebar: 0;
+	--tl-surf-workspace: 0;
+	--tl-surf-sidebar-fill: rgba(9, 16, 28, var(--tl-surf-sidebar));
+	--tl-surf-workspace-fill: rgba(6, 12, 22, var(--tl-surf-workspace));
+	--tl-surf-fog-scale: 1;
+	--tl-sidebar-fill: var(--tl-surf-sidebar-fill);
 	--tl-hub-mask: rgba(6, 16, 28, 0.18);
 	--tl-hub-panel: rgba(12, 22, 38, 0.30);
 	--tl-hub-shadow: 0 28px 80px rgba(4, 14, 26, 0.45);
@@ -375,9 +394,12 @@ body[data-dsh-tianlight][data-ds-dark-theme] [data-tl-scene] > [data-tl-veil] {
 	/* v2.3.0: the shipped night gradient is kept verbatim as the second layer; the first
 	   layer is the symmetric guard for a very bright wallpaper and is invisible
 	   (alpha 0) until --tl-night-lift rises above 0.38 luma, so mid/dark wallpapers are
-	   pixel-identical to the v2.2.x baseline. */
+	   pixel-identical to the v2.2.x baseline.
+	   v2.5.0: --tl-surf-fog-scale (default 1) is the total-fog budget. When a zone
+	   underlay is doing the legibility work the guard halves this full-page veil
+	   (0.5x) instead of washing the whole wallpaper out. */
 	background:
-		linear-gradient(180deg, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0))) 0%, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0))) 100%),
+		linear-gradient(180deg, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0) * var(--tl-surf-fog-scale, 1))) 0%, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0) * var(--tl-surf-fog-scale, 1))) 100%),
 		linear-gradient(180deg, rgba(120, 180, 240, 0.06) 0%, transparent 42%, rgba(2, 8, 18, 0.30) 100%);
 }
 /* v1.6.2: the fixed top-left "dawn burst" corner artwork was removed on user feedback

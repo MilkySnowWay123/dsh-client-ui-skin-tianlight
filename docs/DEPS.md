@@ -18,20 +18,20 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | 指标 | 数值 |
 | --- | --- |
 | 片段数 | 44 |
-| 共享顶层名字 | 1350（声明点 1350） |
-| 跨片段引用（去重） | 725 |
-| 跨片段引用（出现次数） | 3714 |
-| 依赖边 | 187 |
+| 共享顶层名字 | 1383（声明点 1383） |
+| 跨片段引用（去重） | 747 |
+| 跨片段引用（出现次数） | 3787 |
+| 依赖边 | 188 |
 
 ## 2. 片段表
 
 | 片段 | region | 声明数 | 顶层引用数 | 依赖的片段（名字数） | 被哪些片段依赖（名字数） |
 | --- | --- | --- | --- | --- | --- |
 | `00-envelope.js` |  | 0 | 16 | — | — |
-| `10-constants.js` | constants | 23 | 35 | — | `11-platform` (1), `12-schema` (2), `12b-schema-sync` (1), `12c-schema-eng` (1), `13-i18n` (2), `20d-stylesheet-hub` (2), `30-wallpaper` (3), `30b-wallpaper-scene` (4), `31-engine-extra` (3), `32-effects` (2), `35-context` (2), `40-companion` (2), `40b-companion-install` (2), `40c-companion-duty` (1), `42-life` (3), `44-pet-brain` (1), `44b-pet-state` (4), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (2), `55-lowpower` (1), `57-glass` (3), `58-legibility` (2), `59-splash` (2), `59c-splash-film-runtime` (1), `59d-splash-film-install` (2), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (7), `72-we-library` (3), `76-role-hub` (3), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (2), `99-apply` (3) |
+| `10-constants.js` | constants | 38 | 59 | — | `11-platform` (1), `12-schema` (5), `12b-schema-sync` (2), `12c-schema-eng` (1), `13-i18n` (2), `20d-stylesheet-hub` (2), `30-wallpaper` (3), `30b-wallpaper-scene` (4), `31-engine-extra` (3), `32-effects` (2), `35-context` (2), `40-companion` (2), `40b-companion-install` (2), `40c-companion-duty` (1), `42-life` (3), `44-pet-brain` (1), `44b-pet-state` (4), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (2), `55-lowpower` (1), `57-glass` (3), `58-legibility` (13), `59-splash` (2), `59c-splash-film-runtime` (1), `59d-splash-film-install` (2), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (9), `72-we-library` (3), `76-role-hub` (3), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (2), `99-apply` (3) |
 | `11-platform.js` | platform | 74 | 619 | `10-constants` (1), `30-wallpaper` (1) | `12-schema` (2), `12b-schema-sync` (3), `12c-schema-eng` (5), `13-i18n` (1), `20d-stylesheet-hub` (1), `30-wallpaper` (2), `30b-wallpaper-scene` (2), `31-engine-extra` (5), `32-effects` (9), `35-context` (5), `40b-companion-install` (1), `42-life` (1), `56-appearance` (11), `58-legibility` (5), `59-splash` (1), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (10), `72-we-library` (4), `76b-role-hub-install` (2), `90-font` (7), `95-a11y` (6), `99-apply` (8) |
-| `12-schema.js` | schema | 70 | 471 | `10-constants` (2), `11-platform` (2), `13-i18n` (1) | `12b-schema-sync` (44), `12c-schema-eng` (1), `13-i18n` (1), `56-appearance` (10), `76b-role-hub-install` (1) |
-| `12b-schema-sync.js` | schema | 51 | 1029 | `10-constants` (1), `11-platform` (3), `12-schema` (44), `13-i18n` (2) | `12c-schema-eng` (2), `70b-wallpaper-sidebar-panel` (1), `99-apply` (3) |
+| `12-schema.js` | schema | 72 | 492 | `10-constants` (5), `11-platform` (2), `13-i18n` (1) | `12b-schema-sync` (45), `12c-schema-eng` (1), `13-i18n` (1), `56-appearance` (10), `58-legibility` (3), `76b-role-hub-install` (1) |
+| `12b-schema-sync.js` | schema | 51 | 1031 | `10-constants` (2), `11-platform` (3), `12-schema` (45), `13-i18n` (2) | `12c-schema-eng` (2), `70b-wallpaper-sidebar-panel` (1), `99-apply` (3) |
 | `12c-schema-eng.js` | schema | 3 | 151 | `10-constants` (1), `11-platform` (5), `12-schema` (1), `12b-schema-sync` (2), `13-i18n` (2) | — |
 | `13-i18n.js` | i18n | 19 | 153 | `10-constants` (2), `11-platform` (1), `12-schema` (1) | `12-schema` (1), `12b-schema-sync` (2), `12c-schema-eng` (2), `30-wallpaper` (2), `30b-wallpaper-scene` (1), `31-engine-extra` (3), `32-effects` (2), `35-context` (4), `40-companion` (2), `40b-companion-install` (2), `42-life` (2), `44-pet-brain` (1), `44b-pet-state` (1), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (3), `55-lowpower` (2), `56-appearance` (2), `58-legibility` (2), `59-splash` (1), `70-sidebar` (1), `70b-wallpaper-sidebar-panel` (3), `72-we-library` (4), `76-role-hub` (2), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (4), `99-apply` (3) |
 | `20-stylesheet.js` | stylesheet | 1 | 1 | — | `20d-stylesheet-hub` (1) |
@@ -56,15 +56,15 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `55-lowpower.js` | low power | 4 | 164 | `10-constants` (1), `13-i18n` (2), `30-wallpaper` (2), `60-zones` (1) | `30b-wallpaper-scene` (1), `32-effects` (1), `44d-pet-mind` (1), `59-splash` (1), `70b-wallpaper-sidebar-panel` (2), `99-apply` (1) |
 | `56-appearance.js` | appearance | 59 | 645 | `11-platform` (11), `12-schema` (10), `13-i18n` (2), `30-wallpaper` (3), `35-context` (1), `59-splash` (1), `95-a11y` (1) | `30b-wallpaper-scene` (1), `76b-role-hub-install` (4), `99-apply` (1) |
 | `57-glass.js` | glass opacity | 37 | 281 | `10-constants` (3) | `35-context` (1), `44b-pet-state` (1), `70b-wallpaper-sidebar-panel` (2), `76-role-hub` (1), `99-apply` (3) |
-| `58-legibility.js` | legibility | 24 | 326 | `10-constants` (2), `11-platform` (5), `13-i18n` (2), `30-wallpaper` (1) | `70b-wallpaper-sidebar-panel` (2), `90-font` (3), `99-apply` (1) |
+| `58-legibility.js` | legibility | 40 | 777 | `10-constants` (13), `11-platform` (5), `12-schema` (3), `13-i18n` (2), `30-wallpaper` (1) | `70b-wallpaper-sidebar-panel` (3), `90-font` (3), `99-apply` (1) |
 | `59-splash.js` | splash | 42 | 389 | `10-constants` (2), `11-platform` (1), `13-i18n` (1), `55-lowpower` (1), `59d-splash-film-install` (1) | `56-appearance` (1), `76b-role-hub-install` (6), `99-apply` (2) |
 | `59b-splash-film.js` | splash | 3 | 0 | — | `59d-splash-film-install` (3) |
 | `59c-splash-film-runtime.js` | splash | 1 | 648 | `10-constants` (1) | `59d-splash-film-install` (1) |
 | `59d-splash-film-install.js` | splash | 1 | 183 | `10-constants` (2), `59b-splash-film` (3), `59c-splash-film-runtime` (1) | `59-splash` (1) |
 | `60-zones.js` | zone framing | 13 | 198 | `10-constants` (1), `11-platform` (1), `30-wallpaper` (1) | `55-lowpower` (1), `70b-wallpaper-sidebar-panel` (6), `99-apply` (1) |
-| `65-bridge.js` | selector bridge | 2 | 199 | — | `99-apply` (2) |
+| `65-bridge.js` | selector bridge | 2 | 242 | — | `99-apply` (2) |
 | `70-sidebar.js` | wallpaper sidebar | 13 | 95 | `10-constants` (2), `11-platform` (2), `13-i18n` (1) | `70b-wallpaper-sidebar-panel` (6), `99-apply` (1) |
-| `70b-wallpaper-sidebar-panel.js` | wallpaper sidebar | 45 | 1317 | `10-constants` (7), `11-platform` (10), `12b-schema-sync` (1), `13-i18n` (3), `30-wallpaper` (24), `32-effects` (2), `35-context` (2), `55-lowpower` (2), `57-glass` (2), `58-legibility` (2), `60-zones` (6), `70-sidebar` (6), `90-font` (2) | — |
+| `70b-wallpaper-sidebar-panel.js` | wallpaper sidebar | 45 | 1344 | `10-constants` (9), `11-platform` (10), `12b-schema-sync` (1), `13-i18n` (3), `30-wallpaper` (24), `32-effects` (2), `35-context` (2), `55-lowpower` (2), `57-glass` (2), `58-legibility` (3), `60-zones` (6), `70-sidebar` (6), `90-font` (2) | — |
 | `72-we-library.js` | we library | 57 | 642 | `10-constants` (3), `11-platform` (4), `13-i18n` (4), `30-wallpaper` (2) | `99-apply` (1) |
 | `76-role-hub.js` | role hub | 54 | 408 | `10-constants` (3), `13-i18n` (2), `44d-pet-mind` (1), `48-pet-agent` (1), `57-glass` (1) | `76b-role-hub-install` (53) |
 | `76b-role-hub-install.js` | role hub | 1 | 3756 | `10-constants` (1), `11-platform` (2), `12-schema` (1), `13-i18n` (1), `30-wallpaper` (1), `44b-pet-state` (1), `56-appearance` (4), `59-splash` (6), `76-role-hub` (53) | `99-apply` (1) |
@@ -82,7 +82,10 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `12-schema.js` | `MODULE_DEFS` | `11-platform.js` | 2 |
 | `12-schema.js` | `note` | `10-constants.js` | 1 |
 | `12-schema.js` | `registerTl5Strings` | `13-i18n.js` | 1 |
+| `12-schema.js` | `SURFACES_GUARDS` | `10-constants.js` | 1 |
+| `12-schema.js` | `SURFACES_ZONES` | `10-constants.js` | 1 |
 | `12-schema.js` | `tl5MediaKindFromName` | `11-platform.js` | 1 |
+| `12-schema.js` | `tl5SurfacesDefaults` | `10-constants.js` | 1 |
 | `12b-schema-sync.js` | `MODULE_DEFS` | `11-platform.js` | 1 |
 | `12b-schema-sync.js` | `moduleController` | `11-platform.js` | 2 |
 | `12b-schema-sync.js` | `registerSchemaStrings` | `12-schema.js` | 2 |
@@ -101,11 +104,13 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `12b-schema-sync.js` | `repairPlaybackSetting` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `repairRotationSetting` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `repairShaderSetting` | `12-schema.js` | 1 |
+| `12b-schema-sync.js` | `repairSurfacesSetting` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `repairSyncRevisionSetting` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `repairWallpaperSetting` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `repairZonesSetting` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `setTl5Language` | `13-i18n.js` | 1 |
 | `12b-schema-sync.js` | `STORAGE_KEY` | `10-constants.js` | 1 |
+| `12b-schema-sync.js` | `SURFACES_KEY` | `10-constants.js` | 1 |
 | `12b-schema-sync.js` | `TL5_APPEARANCE_KEY` | `12-schema.js` | 1 |
 | `12b-schema-sync.js` | `TL5_BACKUP_KEY` | `12-schema.js` | 2 |
 | `12b-schema-sync.js` | `TL5_BACKUP_MAX_BYTES` | `12-schema.js` | 1 |
@@ -538,14 +543,28 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `57-glass.js` | `note` | `10-constants.js` | 6 |
 | `57-glass.js` | `readRenderTier` | `10-constants.js` | 2 |
 | `57-glass.js` | `renderTierController` | `10-constants.js` | 1 |
-| `58-legibility.js` | `note` | `10-constants.js` | 6 |
-| `58-legibility.js` | `React` | `10-constants.js` | 20 |
-| `58-legibility.js` | `registerTl5Css` | `11-platform.js` | 1 |
+| `58-legibility.js` | `normalizeSurfacesValue` | `12-schema.js` | 2 |
+| `58-legibility.js` | `note` | `10-constants.js` | 11 |
+| `58-legibility.js` | `React` | `10-constants.js` | 36 |
+| `58-legibility.js` | `registerTl5Css` | `11-platform.js` | 2 |
 | `58-legibility.js` | `registerTl5PanelSection` | `11-platform.js` | 1 |
 | `58-legibility.js` | `registerTl5Strings` | `13-i18n.js` | 1 |
-| `58-legibility.js` | `tl5Diag` | `11-platform.js` | 2 |
+| `58-legibility.js` | `SURFACES_CEILING` | `10-constants.js` | 1 |
+| `58-legibility.js` | `SURFACES_CLUSTER_RATIO` | `10-constants.js` | 1 |
+| `58-legibility.js` | `SURFACES_GUARDS` | `10-constants.js` | 3 |
+| `58-legibility.js` | `SURFACES_KEY` | `10-constants.js` | 2 |
+| `58-legibility.js` | `SURFACES_SELF_CHECK_MARGIN` | `10-constants.js` | 1 |
+| `58-legibility.js` | `SURFACES_VERSION` | `10-constants.js` | 1 |
+| `58-legibility.js` | `SURFACES_ZONES` | `10-constants.js` | 7 |
+| `58-legibility.js` | `tl5Diag` | `11-platform.js` | 3 |
+| `58-legibility.js` | `tl5IsPlainObject` | `12-schema.js` | 2 |
+| `58-legibility.js` | `tl5Json` | `12-schema.js` | 1 |
 | `58-legibility.js` | `tl5OnScheme` | `11-platform.js` | 2 |
 | `58-legibility.js` | `tl5Scheme` | `11-platform.js` | 1 |
+| `58-legibility.js` | `tl5SurfacesCap` | `10-constants.js` | 4 |
+| `58-legibility.js` | `tl5SurfacesDefaults` | `10-constants.js` | 2 |
+| `58-legibility.js` | `tl5SurfacesEffectiveGuard` | `10-constants.js` | 3 |
+| `58-legibility.js` | `tl5SurfacesTarget` | `10-constants.js` | 5 |
 | `58-legibility.js` | `useTl5I18n` | `13-i18n.js` | 1 |
 | `58-legibility.js` | `wallpaperController` | `30-wallpaper.js` | 1 |
 | `59-splash.js` | `BODY_ATTR` | `10-constants.js` | 2 |
@@ -619,6 +638,9 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `70b-wallpaper-sidebar-panel.js` | `SHADER_SOURCES` | `30-wallpaper.js` | 2 |
 | `70b-wallpaper-sidebar-panel.js` | `shaderController` | `30-wallpaper.js` | 4 |
 | `70b-wallpaper-sidebar-panel.js` | `subscribeTl5I18n` | `13-i18n.js` | 1 |
+| `70b-wallpaper-sidebar-panel.js` | `SURFACES_GUARDS` | `10-constants.js` | 1 |
+| `70b-wallpaper-sidebar-panel.js` | `SURFACES_ZONES` | `10-constants.js` | 1 |
+| `70b-wallpaper-sidebar-panel.js` | `surfacesController` | `58-legibility.js` | 8 |
 | `70b-wallpaper-sidebar-panel.js` | `TL_T` | `13-i18n.js` | 3 |
 | `70b-wallpaper-sidebar-panel.js` | `tl5Base64UrlEncode` | `70-sidebar.js` | 1 |
 | `70b-wallpaper-sidebar-panel.js` | `tl5MediaKindFromName` | `11-platform.js` | 1 |
@@ -808,12 +830,12 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | --- | --- | --- | --- |
 | `11-platform.js` | `10-constants.js` | 1 | 2 |
 | `11-platform.js` | `30-wallpaper.js` | 1 | 2 |
-| `12-schema.js` | `10-constants.js` | 2 | 2 |
+| `12-schema.js` | `10-constants.js` | 5 | 5 |
 | `12-schema.js` | `11-platform.js` | 2 | 3 |
 | `12-schema.js` | `13-i18n.js` | 1 | 1 |
-| `12b-schema-sync.js` | `10-constants.js` | 1 | 1 |
+| `12b-schema-sync.js` | `10-constants.js` | 2 | 2 |
 | `12b-schema-sync.js` | `11-platform.js` | 3 | 14 |
-| `12b-schema-sync.js` | `12-schema.js` | 44 | 106 |
+| `12b-schema-sync.js` | `12-schema.js` | 45 | 107 |
 | `12b-schema-sync.js` | `13-i18n.js` | 2 | 2 |
 | `12c-schema-eng.js` | `10-constants.js` | 1 | 46 |
 | `12c-schema-eng.js` | `11-platform.js` | 5 | 10 |
@@ -909,8 +931,9 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `56-appearance.js` | `59-splash.js` | 1 | 2 |
 | `56-appearance.js` | `95-a11y.js` | 1 | 2 |
 | `57-glass.js` | `10-constants.js` | 3 | 9 |
-| `58-legibility.js` | `10-constants.js` | 2 | 26 |
-| `58-legibility.js` | `11-platform.js` | 5 | 7 |
+| `58-legibility.js` | `10-constants.js` | 13 | 77 |
+| `58-legibility.js` | `11-platform.js` | 5 | 9 |
+| `58-legibility.js` | `12-schema.js` | 3 | 5 |
 | `58-legibility.js` | `13-i18n.js` | 2 | 2 |
 | `58-legibility.js` | `30-wallpaper.js` | 1 | 1 |
 | `59-splash.js` | `10-constants.js` | 2 | 10 |
@@ -928,7 +951,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `70-sidebar.js` | `10-constants.js` | 2 | 3 |
 | `70-sidebar.js` | `11-platform.js` | 2 | 2 |
 | `70-sidebar.js` | `13-i18n.js` | 1 | 1 |
-| `70b-wallpaper-sidebar-panel.js` | `10-constants.js` | 7 | 376 |
+| `70b-wallpaper-sidebar-panel.js` | `10-constants.js` | 9 | 378 |
 | `70b-wallpaper-sidebar-panel.js` | `11-platform.js` | 10 | 12 |
 | `70b-wallpaper-sidebar-panel.js` | `12b-schema-sync.js` | 1 | 6 |
 | `70b-wallpaper-sidebar-panel.js` | `13-i18n.js` | 3 | 5 |
@@ -937,7 +960,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `70b-wallpaper-sidebar-panel.js` | `35-context.js` | 2 | 8 |
 | `70b-wallpaper-sidebar-panel.js` | `55-lowpower.js` | 2 | 11 |
 | `70b-wallpaper-sidebar-panel.js` | `57-glass.js` | 2 | 8 |
-| `70b-wallpaper-sidebar-panel.js` | `58-legibility.js` | 2 | 8 |
+| `70b-wallpaper-sidebar-panel.js` | `58-legibility.js` | 3 | 16 |
 | `70b-wallpaper-sidebar-panel.js` | `60-zones.js` | 6 | 23 |
 | `70b-wallpaper-sidebar-panel.js` | `70-sidebar.js` | 6 | 8 |
 | `70b-wallpaper-sidebar-panel.js` | `90-font.js` | 2 | 6 |

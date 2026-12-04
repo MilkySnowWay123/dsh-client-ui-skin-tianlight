@@ -64,6 +64,8 @@ const DYNAMIC_FAMILIES = {
   'ctx.': ['dawn', 'day', 'dusk', 'night'],
   'lang.': ['auto', 'zh', 'en'],
   'fx.': ['none', 'rain', 'snow', 'spots'],
+  // v2.5.0: the guard mode buttons are rendered from SURFACES_GUARDS.
+  'legibility.guard.': ['auto', 'strong', 'off'],
 }
 
 /** Collect key literals and dynamic-family prefixes from the product source. */

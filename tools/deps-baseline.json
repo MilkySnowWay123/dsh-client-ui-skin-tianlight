@@ -4,12 +4,12 @@
   "note": "Reviewed cross-fragment top-level references. Regenerate deliberately with `node tools/deps.mjs`; `npm run check` fails on any reference missing here.",
   "totals": {
     "fragments": 44,
-    "declarations": 1350,
-    "declarationSites": 1350,
-    "references": 725,
-    "referenceOccurrences": 3714,
-    "edges": 187,
-    "unused": 3
+    "declarations": 1383,
+    "declarationSites": 1383,
+    "references": 747,
+    "referenceOccurrences": 3787,
+    "edges": 188,
+    "unused": 4
   },
   "references": [
     {
@@ -50,8 +50,26 @@
     },
     {
       "from": "12-schema.js",
+      "name": "SURFACES_GUARDS",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "12-schema.js",
+      "name": "SURFACES_ZONES",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "12-schema.js",
       "name": "tl5MediaKindFromName",
       "declaredIn": "11-platform.js",
+      "count": 1
+    },
+    {
+      "from": "12-schema.js",
+      "name": "tl5SurfacesDefaults",
+      "declaredIn": "10-constants.js",
       "count": 1
     },
     {
@@ -164,6 +182,12 @@
     },
     {
       "from": "12b-schema-sync.js",
+      "name": "repairSurfacesSetting",
+      "declaredIn": "12-schema.js",
+      "count": 1
+    },
+    {
+      "from": "12b-schema-sync.js",
       "name": "repairSyncRevisionSetting",
       "declaredIn": "12-schema.js",
       "count": 1
@@ -189,6 +213,12 @@
     {
       "from": "12b-schema-sync.js",
       "name": "STORAGE_KEY",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "12b-schema-sync.js",
+      "name": "SURFACES_KEY",
       "declaredIn": "10-constants.js",
       "count": 1
     },
@@ -2786,21 +2816,27 @@
     },
     {
       "from": "58-legibility.js",
+      "name": "normalizeSurfacesValue",
+      "declaredIn": "12-schema.js",
+      "count": 2
+    },
+    {
+      "from": "58-legibility.js",
       "name": "note",
       "declaredIn": "10-constants.js",
-      "count": 6
+      "count": 11
     },
     {
       "from": "58-legibility.js",
       "name": "React",
       "declaredIn": "10-constants.js",
-      "count": 20
+      "count": 36
     },
     {
       "from": "58-legibility.js",
       "name": "registerTl5Css",
       "declaredIn": "11-platform.js",
-      "count": 1
+      "count": 2
     },
     {
       "from": "58-legibility.js",
@@ -2816,9 +2852,63 @@
     },
     {
       "from": "58-legibility.js",
+      "name": "SURFACES_CEILING",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "SURFACES_CLUSTER_RATIO",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "SURFACES_GUARDS",
+      "declaredIn": "10-constants.js",
+      "count": 3
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "SURFACES_KEY",
+      "declaredIn": "10-constants.js",
+      "count": 2
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "SURFACES_SELF_CHECK_MARGIN",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "SURFACES_VERSION",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "SURFACES_ZONES",
+      "declaredIn": "10-constants.js",
+      "count": 7
+    },
+    {
+      "from": "58-legibility.js",
       "name": "tl5Diag",
       "declaredIn": "11-platform.js",
+      "count": 3
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "tl5IsPlainObject",
+      "declaredIn": "12-schema.js",
       "count": 2
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "tl5Json",
+      "declaredIn": "12-schema.js",
+      "count": 1
     },
     {
       "from": "58-legibility.js",
@@ -2831,6 +2921,30 @@
       "name": "tl5Scheme",
       "declaredIn": "11-platform.js",
       "count": 1
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "tl5SurfacesCap",
+      "declaredIn": "10-constants.js",
+      "count": 4
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "tl5SurfacesDefaults",
+      "declaredIn": "10-constants.js",
+      "count": 2
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "tl5SurfacesEffectiveGuard",
+      "declaredIn": "10-constants.js",
+      "count": 3
+    },
+    {
+      "from": "58-legibility.js",
+      "name": "tl5SurfacesTarget",
+      "declaredIn": "10-constants.js",
+      "count": 5
     },
     {
       "from": "58-legibility.js",
@@ -3269,6 +3383,24 @@
       "name": "subscribeTl5I18n",
       "declaredIn": "13-i18n.js",
       "count": 1
+    },
+    {
+      "from": "70b-wallpaper-sidebar-panel.js",
+      "name": "SURFACES_GUARDS",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "70b-wallpaper-sidebar-panel.js",
+      "name": "SURFACES_ZONES",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "70b-wallpaper-sidebar-panel.js",
+      "name": "surfacesController",
+      "declaredIn": "58-legibility.js",
+      "count": 8
     },
     {
       "from": "70b-wallpaper-sidebar-panel.js",

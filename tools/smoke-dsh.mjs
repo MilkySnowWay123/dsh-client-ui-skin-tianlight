@@ -454,7 +454,20 @@ const assert = (name, ok, detail) => {
 }
 
 const SKIN_ERROR_PATTERN = new RegExp(SKIN_PACKAGE + '|tianlight', 'i')
-const pluginErrors = (cdp) => [...cdp.consoleErrors, ...cdp.exceptions].filter((entry) => SKIN_ERROR_PATTERN.test(String(entry.text) + ' ' + String(entry.url ?? '') + ' ' + String(entry.description ?? '')))
+/**
+ * v2.5.0: a 409 on `_settings` is the DOCUMENTED optimistic-concurrency path — the client
+ * merges the host's authoritative state and re-pushes, and the settings tests assert the
+ * merge. The browser still logs "Failed to load resource: 409", which is not a skin
+ * failure; counting it made the lab flaky (two writers at boot). Record it, do not fail.
+ */
+const isExpectedConflict = (entry) =>
+  String(entry.text ?? '').includes('409') && String(entry.url ?? '').includes('/_settings')
+const pluginErrors = (cdp) =>
+  [...cdp.consoleErrors, ...cdp.exceptions]
+    .filter((entry) => SKIN_ERROR_PATTERN.test(String(entry.text) + ' ' + String(entry.url ?? '') + ' ' + String(entry.description ?? '')))
+    .filter((entry) => isExpectedConflict(entry) === false)
+const expectedConflicts = (cdp) =>
+  [...cdp.consoleErrors, ...cdp.exceptions].filter((entry) => isExpectedConflict(entry) === true)
 
 /** Save the failure evidence and return the directory. */
 function saveEvidence(cdp, label) {
@@ -515,10 +528,73 @@ async function captureMatrix(cdp, dir) {
     await cdp.eval(script, 10_000)
   }
   const shoot = async (name) => {
+    // The product's preview notice mounts on its own schedule; a shot taken between its
+    // render and the dismiss pass shows the modal instead of the skin. Clear it again
+    // right before every capture (v2.5.0: one run captured the notice on all 15 shots).
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const clicked = await dismissProductModals()
+      if (clicked !== true) break
+      await sleep(220)
+    }
+    await sleep(180)
+    // What the guard decided on this shot: a screenshot cannot tell "deep enough" from
+    // "the guard never fired". Kept in matrix.json as well as the console line.
+    const surfaceDiag = await cdp.eval(
+      '(() => {' +
+        'const body = document.body;' +
+        'const style = getComputedStyle(body);' +
+        'const bgOf = (selector) => {' +
+        'const node = document.querySelector(selector);' +
+        'return node === null ? null : getComputedStyle(node).backgroundColor;' +
+        '};' +
+        'return {' +
+        'guard: body.getAttribute("data-tl-surf-guard"),' +
+        'boost: body.getAttribute("data-tl-surf-boost"),' +
+        'sidebarVar: style.getPropertyValue("--tl-surf-sidebar").trim(),' +
+        'workspaceVar: style.getPropertyValue("--tl-surf-workspace").trim(),' +
+        'fog: style.getPropertyValue("--tl-surf-fog-scale").trim(),' +
+        'sidebarBg: bgOf("[data-tl-sidebar-col]"),' +
+        'conversationBg: bgOf("[data-tl-conversation]"),' +
+        '};' +
+        '})()',
+      10_000,
+    )
+    console.log(
+      '  [SURF] ' +
+        name +
+        ' guard=' +
+        String(surfaceDiag.guard) +
+        ' boost=' +
+        String(surfaceDiag.boost) +
+        ' sidebar=' +
+        String(surfaceDiag.sidebarVar) +
+        ' workspace=' +
+        String(surfaceDiag.workspaceVar) +
+        ' fog=' +
+        String(surfaceDiag.fog),
+    )
     const path = join(dir, name + '.png')
     await cdp.screenshot(path)
-    shots.push({ name, path: relative(ROOT, path) })
+    shots.push({ name, path: relative(ROOT, path), surfaces: surfaceDiag })
     console.log('  [SHOT] ' + name)
+  }
+  /**
+   * A real pointer click (v2.5.0). Two product surfaces in this lab ignore a synthetic
+   * `.click()` — the preview notice did, and the wallpaper handle does too — while a
+   * pointer press/release at the element's centre works, which is also what a user does.
+   */
+  const pointerClick = async (selector) => {
+    const box = await cdp.eval(
+      '(() => { const node = document.querySelector(' +
+        JSON.stringify(selector) +
+        '); if (node === null) return null; const r = node.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return null; return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()',
+      5_000,
+    )
+    if (box === null) return false
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box.x, y: box.y })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: box.x, y: box.y, button: 'left', clickCount: 1 })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: box.x, y: box.y, button: 'left', clickCount: 1 })
+    return true
   }
   const reloadAndSettle = async (scheme) => {
     await cdp.reload()
@@ -573,25 +649,92 @@ async function captureMatrix(cdp, dir) {
   }
   /** Close the first-run / preview modals so the session surface is visible. */
   const dismissProductModals = async () => {
-    const clickDismiss = () =>
+    // The product's preview notice ignored a synthetic `.click()` in the 2.5.0 lab: the
+    // shots kept the dialog over the interface. Clicking by REAL pointer coordinates is
+    // what a user does, so that is the primary path now, and a synthetic click stays as
+    // the fallback for a build whose notice listens on the element only.
+    const locate = async () =>
       cdp.eval(
         '(() => {' +
           'const wanted = ["\u7ee7\u7eed", "Continue", "\u5173\u95ed", "Close", "\u2715", "\u00d7"];' +
-          'const candidates = [...document.querySelectorAll("button, [role=button]")];' +
+          'const wantedLabel = /^(close|\u5173\u95ed)/i;' +
+          'const visible = (node) => {' +
+          'const r = node.getBoundingClientRect();' +
+          'const style = getComputedStyle(node);' +
+          'return r.width > 4 && r.height > 4 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.05;' +
+          '};' +
+          'const dialogs = [...document.querySelectorAll("[role=dialog]")].filter(visible);' +
+          'const candidates = [...document.querySelectorAll("button, [role=button]")].filter(visible);' +
           'for (const button of candidates) {' +
           'const text = String(button.textContent ?? "").trim();' +
           'const label = String(button.getAttribute("aria-label") ?? "").trim();' +
-          'if (wanted.includes(text) || /^(close|\u5173\u95ed)/i.test(label)) { button.click(); return true; }' +
+          'if (wanted.includes(text) || wantedLabel.test(label)) {' +
+          'const r = button.getBoundingClientRect();' +
+          'return { found: true, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), dialogs: dialogs.length };' +
           '}' +
-          'return false; })()',
+          '}' +
+          'return { found: false, dialogs: dialogs.length };' +
+          '})()',
         5_000,
       )
-    // The preview notice can mount a beat after the skin; retry a few times.
-    for (let attempt = 0; attempt < 4; attempt += 1) {
-      const clicked = await clickDismiss()
-      if (clicked !== true) break
-      await sleep(250)
+    let clicked = false
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const target = await locate()
+      if (target === null || target.found !== true) break
+      clicked = true
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y })
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 })
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 })
+      await sleep(320)
     }
+    return clicked
+  }
+  // ---- v2.5.0: the surface controls themselves -------------------------------
+  // Shot FIRST, on a freshly loaded page: the wallpaper panel opens reliably right after
+  // a load, and after a dozen matrix reloads it stopped mounting in this lab (the handle
+  // click landed but `[data-tl-wall]` stayed 0x0). Order is part of the evidence.
+  try {
+    await setStored({
+      'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers.mid }),
+      'tianlight.splash.style': 'off',
+      'tianlight.appearance': JSON.stringify({
+        v: 1,
+        mode: 'dark',
+        sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
+        transition: 'off',
+        wallpapers: { light: null, dark: null },
+      }),
+    })
+    await reloadAndSettle('dark')
+    const clicked = await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle === null) return false; handle.click(); return true; })()')
+    await sleep(900)
+    const panel = await cdp.eval(
+      '(() => {' +
+        'const host = document.querySelector("[data-tl-wall]");' +
+        'if (host === null) return { open: false, reason: "no panel host" };' +
+        'const r = host.getBoundingClientRect();' +
+        'return { open: r.width > 80 && r.height > 80, size: [Math.round(r.width), Math.round(r.height)], detail: host.hasAttribute("data-tl-open") };' +
+        '})()',
+      5_000,
+    )
+    if (clicked === true && panel !== null && panel.open === true) {
+      await cdp.eval('(() => { const group = document.querySelector(\'[data-tl-group="legibility"]\'); if (group !== null) group.open = true; return true; })()')
+      await sleep(600)
+      await shoot('dark-surfaces-panel-follow')
+      // manual state: an explicit depth per zone makes the restore-follow button appear
+      await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: 0.5 }, workspace: { alpha: 0.34 } }); return true; } catch (error) { return String(error); } })()')
+      await sleep(800)
+      await shoot('dark-surfaces-panel-manual')
+      await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: null }, workspace: { alpha: null } }); return true; } catch (error) { return String(error); } })()')
+      await sleep(400)
+      await shoot('dark-surfaces-panel-restored')
+      await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()')
+      await sleep(500)
+    } else {
+      console.log('  [NOTE] wallpaper panel did not open for the surface shots: ' + JSON.stringify(panel))
+    }
+  } catch (error) {
+    console.log('  [NOTE] surface panel capture skipped: ' + (error instanceof Error ? error.message : String(error)))
   }
   for (const [scheme, mode] of [
     ['light', 'light'],
@@ -649,33 +792,111 @@ async function captureMatrix(cdp, dir) {
     await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "dark" })')
     await sleep(220)
     if (matrixTransition === 'reveal') await shoot('reveal-mid-animation')
-    // Acceptance #5: measure one click-to-settled switch (attribute flip + reveal end +
-    // long tasks observed during the window).
-    const switchTiming = await cdp.eval(
-      '(async () => {' +
-        'const api = globalThis.tianlightAppearance;' +
-        'const longTasks = [];' +
-        'let observer = null;' +
-        'try { observer = new PerformanceObserver((list) => { for (const entry of list.getEntries()) longTasks.push(Math.round(entry.duration)); }); observer.observe({ type: "longtask", buffered: false }); } catch (error) { observer = null; }' +
-        'const t0 = performance.now();' +
-        'api.apply({ mode: "light", transition: ' + JSON.stringify(matrixTransition) + ' });' +
-        'const flipMs = performance.now() - t0;' +
-        'const settled = await new Promise((done) => {' +
-        'const start = performance.now();' +
-        'const poll = () => {' +
-        'if (!document.body.hasAttribute("data-tl-theme-switching") || performance.now() - start > 1500) return done(performance.now() - t0);' +
-        'requestAnimationFrame(poll);' +
-        '};' +
-        'poll();' +
-        '});' +
-        'await new Promise((done) => setTimeout(done, 120));' +
-        'try { if (observer !== null) observer.disconnect(); } catch (error) {}' +
-        'return { transition: ' + JSON.stringify(matrixTransition) + ', flipMs: Math.round(flipMs), settledMs: Math.round(settled), longTasks, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
-        '})()',
-      5_000,
+    // ---- v2.5.0 acceptance extras: the surfaces UI, the role hub and the product
+    // settings page, all on the dark × mid wallpaper (the shipped look must be
+    // unchanged there, so these shots also prove the panel does not repaint the zones).
+    try {
+      await setStored({
+        'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers.mid }),
+        'tianlight.fps': 'auto',
+        'tianlight.appearance': JSON.stringify({
+          v: 1,
+          mode: 'dark',
+          sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
+          transition: matrixTransition,
+          wallpapers: { light: null, dark: null },
+        }),
+      })
+      await reloadAndSettle('dark')
+      // role hub (no credentials needed: it is the skin's own surface)
+      const hub = await cdp.eval('(() => { try { const hub = globalThis.tianlightRoleHub; if (hub === undefined || hub === null) return "missing"; hub.open(); return "open"; } catch (error) { return "error: " + String(error); } })()')
+      if (hub === 'open') {
+        await sleep(900)
+        await shoot('dark-hub-appearance')
+        await cdp.eval('(() => { try { globalThis.tianlightRoleHub.close?.(); } catch (error) {} document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); return true; })()')
+        await sleep(500)
+      } else {
+        console.log('  [NOTE] role hub not reachable: ' + String(hub))
+      }
+      // product settings page (the skin registers a settings.section there). The entry is
+      // a chrome button, so it needs a real pointer click, and on some builds it lives in
+      // the "more" menu first.
+      let settingsOpened = false
+      for (const selector of ['[aria-label="Settings" i]', '[aria-label="设置"]', '[data-slot="sidebar.footer.action"] button', 'button[title="Settings" i]']) {
+        settingsOpened = await pointerClick(selector)
+        if (settingsOpened) break
+      }
+      if (settingsOpened !== true) {
+        // "更多"/"More" opens a menu that holds the settings row.
+        await pointerClick('[aria-label="More" i]')
+        await sleep(500)
+        settingsOpened = await cdp.eval(
+          '(() => {' +
+            'const wanted = /^(settings|设置|preferences)$/i;' +
+            'const rows = [...document.querySelectorAll("button, [role=menuitem], [role=button], a")];' +
+            'const target = rows.find((node) => wanted.test(String(node.getAttribute("aria-label") ?? "").trim()) || wanted.test(String(node.textContent ?? "").trim()));' +
+            'if (target === undefined) return false;' +
+            'target.click();' +
+            'return true;' +
+            '})()',
+        )
+      }
+      if (settingsOpened === true) {
+        await sleep(1400)
+        await shoot('dark-settings-appearance')
+        await cdp.eval('document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); true')
+        await sleep(600)
+      } else {
+        console.log('  [NOTE] product settings entry not found; settings shot skipped')
+      }
+      // 15fps tier: the guard must only change alpha, never turn on a blur
+      await setStored({ 'tianlight.fps': '15' })
+      await reloadAndSettle('dark')
+      await shoot('dark-15fps-session')
+      await setStored({ 'tianlight.fps': 'auto' })
+    } catch (error) {
+      console.log('  [NOTE] v2.5.0 extras skipped: ' + (error instanceof Error ? error.message : String(error)))
+    }
+    // Acceptance #5: measure the click-to-settled switch (attribute flip + reveal end +
+    // long tasks in the window). Three samples, because a single 50 ms-class long task on
+    // a software-rendered lab is at the measurement noise floor: one number cannot tell
+    // "our work is too heavy" from "the machine hiccuped".
+    const switchTimings = []
+    for (let sample = 0; sample < 3; sample += 1) {
+      const mode = sample % 2 === 0 ? 'light' : 'dark'
+      const measured = await cdp.eval(
+        '(async () => {' +
+          'const api = globalThis.tianlightAppearance;' +
+          'const longTasks = [];' +
+          'let observer = null;' +
+          'try { observer = new PerformanceObserver((list) => { for (const entry of list.getEntries()) longTasks.push(Math.round(entry.duration)); }); observer.observe({ type: "longtask", buffered: false }); } catch (error) { observer = null; }' +
+          'const t0 = performance.now();' +
+          'api.apply({ mode: ' + JSON.stringify(mode) + ', transition: ' + JSON.stringify(matrixTransition) + ' });' +
+          'const flipMs = performance.now() - t0;' +
+          'const settled = await new Promise((done) => {' +
+          'const start = performance.now();' +
+          'const poll = () => {' +
+          'if (!document.body.hasAttribute("data-tl-theme-switching") || performance.now() - start > 1500) return done(performance.now() - t0);' +
+          'requestAnimationFrame(poll);' +
+          '};' +
+          'poll();' +
+          '});' +
+          'await new Promise((done) => setTimeout(done, 120));' +
+          'try { if (observer !== null) observer.disconnect(); } catch (error) {}' +
+          'return { transition: ' + JSON.stringify(matrixTransition) + ', target: ' + JSON.stringify(mode) + ', flipMs: Math.round(flipMs), settledMs: Math.round(settled), longTasks, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
+          '})()',
+        5_000,
+      )
+      switchTimings.push(measured)
+      console.log('  [SHOT] reveal timing[' + sample + '] ' + JSON.stringify(measured))
+      await sleep(400)
+    }
+    const switchTiming = switchTimings[0]
+    writeFileSync(
+      join(dir, 'matrix.json'),
+      JSON.stringify({ dshVersion, viewport: '1280x900', appearanceTransition: matrixTransition, shots, switchTiming, switchTimings }, null, 2) + '\n',
+      'utf8',
     )
-    console.log('  [SHOT] reveal timing ' + JSON.stringify(switchTiming))
-    writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', appearanceTransition: matrixTransition, shots, switchTiming }, null, 2) + '\n', 'utf8')
     return
   }
   writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', shots }, null, 2) + '\n', 'utf8')
@@ -766,6 +987,52 @@ async function captureDomFacts(cdp, file) {
   // The model slot mounts once the model catalog resolves; a single instant sample
   // flapped between 0 and 1, which would make the compatibility table meaningless.
   await cdp.waitFor('document.querySelector(\'[data-slot="conversation.input.model"]\') !== null', 8_000)
+  // One attempt to open the wallpaper panel through the documented handle, so the facts
+  // say whether this lab can reach the surface controls at all.
+  try {
+    await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()', 5_000)
+    await sleep(900)
+    const probeShot = option('--probe-shot', null)
+    if (probeShot !== null) {
+      const box = await cdp.eval(
+        '(() => { const host = document.querySelector("[data-tl-wall]"); if (host === null) return null; const r = host.getBoundingClientRect(); const s = getComputedStyle(host); return { box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], opacity: s.opacity, visibility: s.visibility, display: s.display, z: s.zIndex }; })()',
+        5_000,
+      )
+      console.log('  [NOTE] panel box ' + JSON.stringify(box))
+      // The preview notice can be back on top; dismiss it, expand the readability section
+      // and scroll it into view (the panel is a scroller and that group sits below the fold).
+      await cdp.eval(
+        '(() => {' +
+          'const wanted = ["\u7ee7\u7eed", "Continue", "\u5173\u95ed", "Close"];' +
+          'for (const node of [...document.querySelectorAll("button, [role=button]")]) {' +
+          'if (wanted.includes(String(node.textContent ?? "").trim())) { node.click(); break; }' +
+          '}' +
+          'const group = document.querySelector(\'[data-tl-group="legibility"]\');' +
+          'if (group !== null) {' +
+          'group.open = true;' +
+          'try { group.scrollIntoView({ block: "center" }); } catch (error) {}' +
+          '}' +
+          'return true;' +
+          '})()',
+        8_000,
+      )
+      await sleep(700)
+      await cdp.screenshot(resolve(probeShot))
+      console.log('  [SHOT] probe ' + probeShot)
+      const probeShot2 = option('--probe-shot2', null)
+      if (probeShot2 !== null) {
+        await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: 0.5 }, workspace: { alpha: 0.34 } }); return true; } catch (error) { return String(error); } })()')
+        await sleep(700)
+        await cdp.screenshot(resolve(probeShot2))
+        console.log('  [SHOT] probe ' + probeShot2)
+        await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: null }, workspace: { alpha: null } }); return true; } catch (error) { return String(error); } })()')
+        await sleep(300)
+      }
+    }
+  } catch (error) {
+    // a missing handle is already reported by the panel facts
+    console.log('  [NOTE] panel probe failed: ' + (error instanceof Error ? error.message : String(error)))
+  }
   const facts = await cdp.eval(
     '(() => {' +
       'const count = (selector) => document.querySelectorAll(selector).length;' +
@@ -812,6 +1079,36 @@ async function captureDomFacts(cdp, file) {
       '};' +
       '})(),' +
       'messages: { rawBubbles: count(\'[data-message-bubble], [class*="_bubble"]\'), flow: count("[data-chat-flow]"), userTurns: count(\'[data-chat-flow-kind="user"]\') },' +
+      // v2.5.0: the contrast probe measures what is actually on screen. The browser knows
+      // where the transcript and the bubbles are, so it records their rects (normalized
+      // to the viewport) instead of the probe guessing fixed percentages.
+      'rects: (() => {' +
+      'const toRect = (node) => {' +
+      'if (node === null) return null;' +
+      'const r = node.getBoundingClientRect();' +
+      'if (r.width < 8 || r.height < 8) return null;' +
+      'return { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight };' +
+      '};' +
+      'const bubbles = [...document.querySelectorAll("[data-tl-bubble]")];' +
+      'const byRole = (role) => {' +
+      'const match = bubbles.find((node) => {' +
+      'const text = String(node.textContent ?? "").trim();' +
+      'if (text === "") return false;' +
+      'const box = node.getBoundingClientRect();' +
+      'if (box.width < 40 || box.height < 20) return false;' +
+      'return role === "user" ? box.left + box.width / 2 > innerWidth / 2 : box.left + box.width / 2 <= innerWidth / 2;' +
+      '});' +
+      'return match === undefined ? null : toRect(match);' +
+      '};' +
+      'return {' +
+      'sidebar: toRect(document.querySelector("[data-tl-sidebar-col]")),' +
+      'conversation: toRect(document.querySelector("[data-tl-conversation]")),' +
+      'transcript: toRect(document.querySelector(\'[data-slot="conversation.chat.flow"], [data-chat-flow]\')),' +
+      'composer: toRect(document.querySelector("[data-tl-composer]")),' +
+      'userBubble: byRole("user"),' +
+      'assistantBubble: byRole("assistant"),' +
+      '};' +
+      '})(),' +
       'features: instance === null ? null : (instance.features ?? null),' +
       'labels: (() => { try { return instance === null ? null : instance.labels(); } catch (error) { return String(error); } })(),' +
       'pet: { api: instance !== null && instance.pet() !== null, hubApi: typeof globalThis.tianlightRoleHub === "object" },' +
@@ -819,6 +1116,22 @@ async function captureDomFacts(cdp, file) {
       'appearance: diag !== null && typeof diag === "object" ? diag.appearance ?? null : null,' +
       'legibility: diag !== null && typeof diag === "object" ? diag.legibility ?? null : null,' +
       'theme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light",' +
+      // v2.5.0: the wallpaper panel is where the surface controls live. Record whether it
+      // can be opened in this lab at all (a headless build may refuse) and why.
+      'panel: (() => {' +
+      'const host = document.querySelector("[data-tl-wall]");' +
+      'const handle = document.querySelector("[data-tl-wall-handle]");' +
+      'const group = document.querySelector(\'[data-tl-group="legibility"]\');' +
+      'const rect = host === null ? null : host.getBoundingClientRect();' +
+      'return {' +
+      'host: host !== null,' +
+      'open: host !== null && host.hasAttribute("data-tl-open"),' +
+      'handle: handle !== null,' +
+      'group: group !== null,' +
+      'controls: document.querySelectorAll("[data-tl-surf-guard-modes] [data-tl-surf-guard]").length,' +
+      'size: rect === null ? null : [Math.round(rect.width), Math.round(rect.height)],' +
+      '};' +
+      '})(),' +
       'viewport: [innerWidth, innerHeight],' +
       '};' +
       '})()',
@@ -1024,6 +1337,8 @@ try {
 
   // 7. no console error from this plugin (checked last so the whole session counts)
   const errors = pluginErrors(cdp)
+  const conflicts = expectedConflicts(cdp)
+  if (conflicts.length > 0) console.log('  [NOTE] ' + conflicts.length + ' expected settings 409 (optimistic concurrency)')
   assert('no console error from this plugin', errors.length === 0, errors.length === 0 ? String(cdp.consoleCount) + ' console call(s) total' : errors.length + ' error(s)')
   if (errors.length > 0) throw new Error('this plugin logged errors')
 
