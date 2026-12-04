@@ -1,0 +1,164 @@
+{
+  "dshVersion": "0.2.3-alpha.3",
+  "chrome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "stamp": "2026-12-04T05-38-53-275Z",
+  "facts": {
+    "slots": {
+      "sidebar": 1,
+      "model": 1,
+      "inputRight": 1,
+      "conversationView": 0,
+      "mainConversation": 1,
+      "settingsSection": 4,
+      "sidebarFooterAction": 1
+    },
+    "stamped": {
+      "sidebarCol": 2,
+      "conversation": 1,
+      "composer": 1,
+      "model": 1,
+      "bubble": 0,
+      "menu": 0,
+      "newChat": 1,
+      "settings": 0
+    },
+    "tokens": {
+      "--dsw-alias-bg-base": "rgba(252, 253, 255, 0)",
+      "--dsw-alias-bg-layer-1": "rgba(255, 255, 255, 0)",
+      "--dsw-alias-bg-layer-2": "rgba(243, 248, 255, max(0.70, calc(0.70 * 0.98)))",
+      "--dsw-alias-bg-overlay": "rgba(249, 252, 255, max(0.76, calc(0.76 * 0.98)))",
+      "--dsw-specific-sidebar-fill": "rgba(250, 252, 255, 0)",
+      "--dsw-alias-border-l1": "rgba(28, 62, 104, 0.08)",
+      "--dsw-alias-border-l2": "rgba(28, 62, 104, 0.14)",
+      "--dsw-alias-brand-primary": "#2c6fd1",
+      "--dsw-alias-label-primary": "#0d2136",
+      "--dsw-alias-label-secondary": "#36536f"
+    },
+    "tokenCount": 10,
+    "composer": {
+      "found": true,
+      "editor": true,
+      "disabled": false,
+      "text": ""
+    },
+    "messages": {
+      "rawBubbles": 0,
+      "flow": 0,
+      "userTurns": 0
+    },
+    "rects": {
+      "sidebar": {
+        "x": 0,
+        "y": 0,
+        "w": 0.2247191011235955,
+        "h": 1
+      },
+      "conversation": {
+        "x": 0.2247191011235955,
+        "y": 0,
+        "w": 0.7752808988764045,
+        "h": 1
+      },
+      "transcript": null,
+      "composer": {
+        "x": 0.3218298555377207,
+        "y": 0.4880952380952381,
+        "w": 0.5714285714285714,
+        "h": 0.15608465608465608
+      },
+      "userBubble": null,
+      "assistantBubble": null
+    },
+    "features": {
+      "slotMarkers": true,
+      "modelSlot": true,
+      "composerCard": true,
+      "sidebarCollapsed": false,
+      "triggerMenu": false,
+      "messageBubble": false,
+      "classNaming": "hash_name",
+      "desktopChrome": false
+    },
+    "labels": [
+      "ui-skin-tianlight: stylesheet",
+      "ui-skin-tianlight: glass opacity",
+      "ui-skin-tianlight: glass depth",
+      "ui-skin-tianlight: low power",
+      "ui-skin-tianlight: i18n",
+      "ui-skin-tianlight: selector bridge",
+      "ui-skin-tianlight: body attribute",
+      "ui-skin-tianlight: settings sync",
+      "ui-skin-tianlight: theme bridge",
+      "ui-skin-tianlight: splash",
+      "module: wallpaper",
+      "module: zones",
+      "module: effects",
+      "module: context",
+      "module: audio",
+      "module: companion",
+      "module: rheostat",
+      "module: typography",
+      "module: legibility",
+      "module: panel",
+      "ui-skin-tianlight: we library",
+      "ui-skin-tianlight: duty channel",
+      "ui-skin-tianlight: weather chip",
+      "ui-skin-tianlight: appearance",
+      "ui-skin-tianlight: life rhythm",
+      "ui-skin-tianlight: pet brain",
+      "ui-skin-tianlight: pet agent",
+      "ui-skin-tianlight: role hub",
+      "ui-skin-tianlight: accessibility"
+    ],
+    "pet": {
+      "api": true,
+      "hubApi": true
+    },
+    "themeService": false,
+    "appearance": {
+      "mode": "follow",
+      "transition": "off",
+      "themeService": true,
+      "themeAttempts": 1,
+      "themeInjected": 0,
+      "themeError": "prop: cannot get property \"theme\" without inject",
+      "setThemeCalls": 0,
+      "luma": null,
+      "dayLift": 0.55,
+      "nightLift": 0
+    },
+    "legibility": {
+      "guard": "auto",
+      "sidebar": {
+        "ratio": 3.93,
+        "boosted": false
+      },
+      "workspace": {
+        "ratio": 1.5,
+        "boosted": false
+      },
+      "ratio": 2.38,
+      "boosted": true,
+      "threshold": 4.5,
+      "sampled": false,
+      "afterRatio": 5.24,
+      "source": "video"
+    },
+    "theme": "light",
+    "panel": {
+      "host": true,
+      "open": true,
+      "handle": true,
+      "group": true,
+      "controls": 3,
+      "size": [
+        321,
+        756
+      ]
+    },
+    "viewport": [
+      1246,
+      756
+    ]
+  }
+}

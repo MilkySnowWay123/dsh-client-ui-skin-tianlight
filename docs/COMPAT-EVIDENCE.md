@@ -15,6 +15,8 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.2.2-rc.5 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: >=24.9.0`） | 89 | 18/18 | `screenshots/v2.3.2-rc5/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 52 ms）、`contrast-probe` PASS | 基线通过 |
 | 0.2.3-alpha.3 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: ^24.22.3 \|\| >=26.13.1`，本机 24.23.0 满足） | 103 | 18/18 | `screenshots/v2.3.2-alpha3/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 53 ms）、`contrast-probe` PASS | 已实测通过 |
+| 0.2.2-rc.5（**2.5.0 构建复跑**） | 2026-12-04 | 24.23.0 | 89 | 18/18 | `screenshots/v2.5.0/` | `smoke-dsh` PASS（22 张抓图；切换 46/39/29 ms，长任务 0）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.33:1） | 2.5.0 通过 |
+| 0.2.3-alpha.3（**2.5.0 构建复跑**） | 2026-12-04 | 24.23.0 | 103 | 18/18 | `screenshots/v2.5.0-alpha3/` | `smoke-dsh` PASS（22 张抓图；切换 59/59/48 ms，两次 60–62 ms 长任务）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.37:1） | 2.5.0 通过 |
 
 ## 0.2.2-rc.5（基线复跑）
 
@@ -70,3 +72,6 @@
    产品弹窗（及其全屏遮罩）压在界面上。它不改变兼容结论（钩子/DOM 事实来自 `dom.json`），
    但对比度读数会被遮罩影响（深色 × 亮壁纸侧栏读到 2.47:1 而不是 1.88:1）。
    2.5.0 的矩阵已修好这一点（弹窗被关掉），`screenshots/v2.5.0/` 里没有遮罩。
+5. **连续跑多个 lab 会留下僵尸 Edge**：一次 alpha.3 复跑连续两次「long film never started」，
+   实际是 18 个残留 `msedge` 进程把 boot 拖到 10 s 预算之外；清掉后同一命令 3.8 s 通过。
+   跑矩阵前先 `Get-Process msedge | Stop-Process`，否则会把机器负载误读成产品回归。

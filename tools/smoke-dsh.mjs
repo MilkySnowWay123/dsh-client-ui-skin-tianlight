@@ -1138,6 +1138,14 @@ async function captureDomFacts(cdp, file) {
     20_000,
   )
   const payload = { dshVersion, chrome, stamp, facts }
+  // Leave the page as found: the panel opened for this probe is closed again so a
+  // following screenshot is the interface, not the panel.
+  try {
+    await cdp.eval('(() => { const host = document.querySelector("[data-tl-wall]"); if (host !== null && host.hasAttribute("data-tl-open")) { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); } return true; })()', 5_000)
+    await sleep(400)
+  } catch {
+    // closing is best-effort; the matrix reloads anyway
+  }
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, JSON.stringify(payload, null, 2) + '\n', 'utf8')
   console.log(
@@ -1313,11 +1321,16 @@ try {
   }
 
   // 5d. v2.3.2 evidence: one real message (optional) then the DOM facts snapshot.
-  if (sendText !== null) {
-    const sent = await sendOneMessage(cdp, sendText)
-    console.log('  [SEND] ' + JSON.stringify(sent))
+  // v2.5.0: run AFTER the splash assertions. Opening the product panel here measurably
+  // delayed the next boot's film start on 0.2.3-alpha.3 (103 bundles), so a lab step
+  // would have decided a product budget. The facts are the same on a settled page.
+  const captureEvidence = async () => {
+    if (sendText !== null) {
+      const sent = await sendOneMessage(cdp, sendText)
+      console.log('  [SEND] ' + JSON.stringify(sent))
+    }
+    if (domFile !== null) await captureDomFacts(cdp, resolve(domFile))
   }
-  if (domFile !== null) await captureDomFacts(cdp, resolve(domFile))
 
   // 6. splash long -> film starts, ends within budget, page usable
   await cdp.seed('long')
@@ -1343,6 +1356,7 @@ try {
   if (errors.length > 0) throw new Error('this plugin logged errors')
 
   // 8. optional v2.3.0 appearance screenshot matrix (same lab instance).
+  await captureEvidence()
   if (matrixDir !== null) await captureMatrix(cdp, resolve(matrixDir))
 
   // Optional pixel evidence: `--shot <file>` writes the final page for a visual review

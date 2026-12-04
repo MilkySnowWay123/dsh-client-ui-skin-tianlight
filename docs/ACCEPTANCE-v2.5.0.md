@@ -2,6 +2,8 @@
 
 - 日期：2026-12-04
 - 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自己创建并删除 `DSH_HOME`；Node 24.23.0）
+- 交叉复核：同一套命令在 **0.2.3-alpha.3** 上复跑通过 —— `screenshots/v2.5.0-alpha3/`，
+  深色 × 亮壁纸侧栏 **6.37:1**、护栏只在同一场景触发、`contrast-probe` PASS。
 - 产物：`screenshots/v2.5.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）
 - 命令（与指令 §2.2 的差别只有一条 lab 选项，见下）：
 
