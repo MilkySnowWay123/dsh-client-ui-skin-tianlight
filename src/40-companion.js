@@ -93,6 +93,16 @@
 				"pet.action.hub": "角色中枢",
 				"pet.action.chat": "AI 对话",
 				"pet.action.history": "对话历史",
+				// v2.5.0: the user-facing companion switch (panel section + menu item).
+				"pet.action.hide": "收起桌宠",
+				"pet.hide.confirm": "确认收起？",
+				"pet.hide.done": "已收起桌宠，Alt+W 可以再打开",
+				"pet.panel.toggle": "显示桌宠",
+				"pet.panel.stateOn": "显示中",
+				"pet.panel.stateOff": "已收起",
+				"pet.panel.onHint": "点击桌宠打开互动菜单；右键打开角色中枢。",
+				"pet.panel.offHint": "已收起：不占内存、不发消息、不提醒。位置、心情、对话与授权都保留。",
+				"pet.panel.reopenHint": "按 Alt+W 或点击屏幕边缘的「天光」手柄可回到这里。",
 				"pet.chat.placeholder": "和我说点什么…",
 				"pet.chat.send": "发送",
 				"pet.chat.close": "关闭",
@@ -167,6 +177,16 @@
 				"pet.action.hub": "Role hub",
 				"pet.action.chat": "AI chat",
 				"pet.action.history": "Chat history",
+				// v2.5.0: the user-facing companion switch (panel section + menu item).
+				"pet.action.hide": "Hide pet",
+				"pet.hide.confirm": "Hide it?",
+				"pet.hide.done": "Pet hidden \u2014 Alt+W brings it back",
+				"pet.panel.toggle": "Show companion",
+				"pet.panel.stateOn": "Shown",
+				"pet.panel.stateOff": "Hidden",
+				"pet.panel.onHint": "Click the cat for its menu; right-click opens the role hub.",
+				"pet.panel.offHint": "Hidden: no memory use, no messages, no reminders. Position, mood, chats and permissions are kept.",
+				"pet.panel.reopenHint": "Press Alt+W or click the edge handle to come back here.",
 				"pet.chat.placeholder": "Say something to me…",
 				"pet.chat.send": "Send",
 				"pet.chat.close": "Close",
@@ -945,6 +965,120 @@
 			} catch {
 				/* storage is a convenience, never a requirement */
 			}
+		}
+
+		// ---- v2.5.0 A3/A5: the user-facing companion switch ----------------------
+		/**
+		 * A5: after「收起桌宠」the control the user pressed is removed together with the pet
+		 * root. Focus must never be left on a removed (or invisible) node, so it goes to
+		 * the always-on edge handle — the documented recovery entry (Alt+W) — when that
+		 * handle is really on screen, and otherwise back to `<body>`.
+		 */
+		function tl5CompanionRestoreFocus() {
+			try {
+				if (typeof document === "undefined" || document === null) return;
+				const handle = typeof document.querySelector === "function" ? document.querySelector("[data-tl-wall-handle]") : null;
+				if (handle !== null && handle !== undefined && typeof handle.focus === "function") {
+					let visible = true;
+					try {
+						const rect = typeof handle.getBoundingClientRect === "function" ? handle.getBoundingClientRect() : null;
+						const style = typeof getComputedStyle === "function" ? getComputedStyle(handle) : null;
+						if (rect !== null && rect !== undefined && (rect.width < 4 || rect.height < 4)) visible = false;
+						if (style !== null && style !== undefined && (style.visibility === "hidden" || style.display === "none")) visible = false;
+					} catch (error) {
+						visible = false;
+						note("companion:restore-focus-measure", error);
+					}
+					if (visible === true) {
+						handle.focus();
+						return;
+					}
+				}
+				const active = document.activeElement;
+				if (active !== null && active !== undefined && active !== document.body && typeof active.blur === "function") active.blur();
+			} catch (error) {
+				note("companion:restore-focus", error);
+			}
+		}
+
+		/**
+		 * A3: the panel's「桌宠」section — the main, bidirectional switch and the one
+		 * reliable way back in after the pet is gone (it is a section of its own rather
+		 * than a row inside 工程, at order 640 so it sits right after ①–⑥).
+		 *
+		 * Single source of truth is `moduleController` (`tianlight.modules`); this
+		 * component owns no second visibility flag, no `display:none` and no body
+		 * attribute. Turning the module off disposes the companion installer, so the
+		 * pet, its timers, its pointers and its globals all go away together.
+		 */
+		function PetPanelSection() {
+			const i18n = useTl5I18n();
+			const t = i18n.t;
+			const [on, setOn] = React.useState(() => moduleController.isEnabled("companion") === true);
+			React.useEffect(
+				() =>
+					moduleController.subscribe(() => {
+						setOn(moduleController.isEnabled("companion") === true);
+					}),
+				[],
+			);
+			const toggle = () => {
+				const next = on !== true;
+				// The write is synchronous; mirror it immediately so the button/label never
+				// shows a stale state while the controller does the real work.
+				if (moduleController.set("companion", next) === false) {
+					setOn(moduleController.isEnabled("companion") === true);
+					return;
+				}
+				setOn(next);
+			};
+			const hints = on === true ? [t("pet.panel.onHint")] : [t("pet.panel.offHint"), t("pet.panel.reopenHint")];
+			return React.createElement(
+				"details",
+				{ className: "tl-wall-group", "data-tl-group": "pet", open: false },
+				React.createElement(
+					"summary",
+					{ className: "tl-wall-group-summary" },
+					// ⑦/⑧ stay the engineering区 numbering; ✦ matches the other extension groups.
+					React.createElement("span", { className: "tl-wall-step" }, "✦"),
+					React.createElement("span", { className: "tl-wall-group-title" }, t("section.pet")),
+					React.createElement(
+						"span",
+						{ className: "tl-wall-summary-value", title: t("section.petHint") },
+						on === true ? t("pet.panel.stateOn") : t("pet.panel.stateOff"),
+					),
+				),
+				React.createElement(
+					"div",
+					{ className: "tl5-eng" },
+					React.createElement(
+						"div",
+						{ className: "tl5-eng-block" },
+						React.createElement("p", { className: "tl5-eng-label" }, t("pet.panel.toggle")),
+						React.createElement(
+							"div",
+							{ className: "tl-font-options" },
+							React.createElement(
+								"button",
+								{
+									type: "button",
+									className: "tl-font-option",
+									"data-active": on === true ? "" : undefined,
+									"aria-pressed": on === true ? "true" : "false",
+									"data-tl-pet-toggle": "",
+									onClick: toggle,
+								},
+								on === true ? t("common.on") : t("common.off"),
+							),
+						),
+						hints.map((line) => React.createElement("p", { key: line, className: "tl-wall-hint" }, line)),
+					),
+				),
+			);
+		}
+
+		if (React !== null) {
+			registerTl5PanelSection({ id: "pet", order: 640, title: "section.pet", Component: PetPanelSection });
 		}
 
 		//#endregion

@@ -14,9 +14,9 @@ DSH 的客户端插件加载约定是"一个插件只有一个 ESM 文件"（见
 | 2 | `10-constants.js` | constants | 5749 | 常量、`HOST_API` 契约、`TL_BUILD_VERSION`、诊断入口 `note`/`tl5Diag` |
 | 3 | `11-platform.js` | platform | 24569 | 模块注册表、TL5 指标/诊断总线、平台环境探测 |
 | 4 | `12-schema.js` | schema | 29827 | 设置 schema、默认外观、数据键与 repair 校验（存储/同步见 12b，工程面板见 12c） |
-| 5 | `12b-schema-sync.js` | schema | 60912 | 设置镜像与宿主同步：迁移、冲突重放、备份/恢复、跨标签广播 |
+| 5 | `12b-schema-sync.js` | schema | 63735 | 设置镜像与宿主同步：迁移、冲突重放、备份/恢复、跨标签广播；v2.5.0 起运行期的 `tianlight:settings` 外部写入也会对齐模块控制器 |
 | 6 | `12c-schema-eng.js` | schema | 14643 | 模块标签/描述与工程面板分区（含 tl5-eng 样式） |
-| 7 | `13-i18n.js` | i18n | 16333 | 中英文字典与 `registerTl5Strings` |
+| 7 | `13-i18n.js` | i18n | 16670 | 中英文字典与 `registerTl5Strings` |
 | 8 | `20-stylesheet.js` | stylesheet | 19284 | 全部 CSS：玻璃、分区、字体、无障碍、开机动画 |
 | 9 | `20b-stylesheet-shell.js` | stylesheet | 40848 | CSS 外壳层：产品 DOM 抬高、字体面板、覆盖层、取景、桥接面 |
 | 10 | `20c-stylesheet-glass.js` | stylesheet | 40824 | CSS 桌宠/省电/液态玻璃（三档 + 实时透镜） |
@@ -26,14 +26,14 @@ DSH 的客户端插件加载约定是"一个插件只有一个 ESM 文件"（见
 | 14 | `31-engine-extra.js` | wallpaper engine extras | 56604 | WebWallGL 场景引擎桥与预览 |
 | 15 | `32-effects.js` | ambient effects | 41348 | 环境特效（光斑、雨雪、尘埃） |
 | 16 | `35-context.js` | smart context | 99750 | 智能情境：时段、天气、专注联动 |
-| 17 | `40-companion.js` | companion | 37749 | 桌宠外观、形象库、动作包与聊天记录存储（运行时见 40b，职责通道见 40c） |
-| 18 | `40b-companion-install.js` | companion | 65125 | 桌宠运行时：拖拽、心情、互动菜单（installCompanion） |
+| 17 | `40-companion.js` | companion | 43684 | 桌宠外观、形象库、动作包与聊天记录存储；v2.5.0 起还注册面板「桌宠」分区（总开关）与关闭后的焦点归位（运行时见 40b，职责通道见 40c） |
+| 18 | `40b-companion-install.js` | companion | 69310 | 桌宠运行时：拖拽、心情、互动菜单（installCompanion）；v2.5.0 菜单末项「收起桌宠」= 二段确认 → 关闭模块 |
 | 19 | `40c-companion-duty.js` | companion | 8503 | 桌宠职责通道：role pack 动作归一化与派发 |
-| 20 | `42-life.js` | life rhythm | 52033 | 生活节奏、预算、回忆与延后队列 |
+| 20 | `42-life.js` | life rhythm | 52555 | 生活节奏、预算、回忆与延后队列；桌宠关闭时 gate 直接返回 `companion-off` |
 | 21 | `44-pet-brain.js` | pet brain | 26187 | 桌宠权限模型、能力分级与提示词常量 |
-| 22 | `44b-pet-state.js` | pet brain | 48648 | 桌宠状态：存储、权限/暂停/配额、审计、本地回复 |
-| 23 | `44c-pet-llm.js` | pet brain | 29224 | 桌宠 LLM 通道：适配器、能力调用、聊天/历史/上下文 |
-| 24 | `44d-pet-mind.js` | pet brain | 32285 | 桌宠私密思考引擎：预算、思考、tick 与 API |
+| 22 | `44b-pet-state.js` | pet brain | 49458 | 桌宠状态：存储、权限/暂停/配额、审计、本地回复；`petCompanionOff()` 是「模块是否关着」的唯一写法 |
+| 23 | `44c-pet-llm.js` | pet brain | 29567 | 桌宠 LLM 通道：适配器、能力调用、聊天/历史/上下文；桌宠关闭时主动说话早退且不写审计 |
+| 24 | `44d-pet-mind.js` | pet brain | 32409 | 桌宠私密思考引擎：预算、思考、tick 与 API；`companion-off` 作为可读跳过原因 |
 | 25 | `48-pet-agent.js` | pet agent | 23685 | 桌宠接入 DSH Agent（受控） |
 | 26 | `50-rheostat.js` | reasoning rheostat | 20501 | 推理滑杆（只影响本会话展示） |
 | 27 | `55-lowpower.js` | low power | 10650 | 省电模式：三输入一决策，暂停壁纸与镜像 |
@@ -159,6 +159,15 @@ DSH 的客户端插件加载约定是"一个插件只有一个 ESM 文件"（见
   - 对话区宿主：`src/65-bridge.js` 按 Slot 名打 `data-tl-conversation`（`conversation.view` → `conversation.session` → `conversation.content` → `main.conversation`），拒绝包含侧栏的节点（那就是 frame）；找不到就 fail-soft，面板写明「此版本 DSH 未提供对话区宿主」并置灰滑杆，绝不做成「看起来能调、实际没效果」。
   - 现场自检：分区里的「检查当前画面」手动全量采样三处（不等 1.5 s 节流）并给出真实比值；「按结果加深」把两个区域写到刚好达标 + 0.1 余量。没有壁纸帧 / 视频 `readyState < 2` / 采样失败 → 显示「暂不可测」及原因，**不给假数字**。
 - **门禁**：`check-css` 断言明暗 token 块对称、组件规则不出现新裸色（存量基线在 `tools/css-color-baseline.json`）、`::view-transition-*` 只出现在外观片段；`test.mjs` 覆盖模式校验/日落边界/跨午夜/冲突规则/晨雾与夜雾公式，以及 v2.4.0 的护栏决策表（auto/strong/off、方向、上限、滞回、空采样、`null` 回退）与配方 v3 的 `surfaces` 段校验。
+
+## 5.3 v2.5.0 桌宠总开关：一个模块开关，两个入口
+
+- **唯一真相**：桌宠的显隐就是 `MODULE_DEFS` 里 `companion` 这个模块开关，即 `tianlight.modules`（`moduleController.set("companion", on)`）。**没有**第二个「是否显示」存储键、**没有** `display:none`、**没有** body 属性假关闭；关掉 = 走模块运行时的 `disable()` → 复用 `installCompanion()` 返回的 disposer（DOM、指针/缩放监听、idleTimer、nearTimer、气泡、i18n 订阅、聊天/历史浮层、duty 气泡、视频、`globalThis.tianlightPetActions`/`PetChats` 全部一起走）。schema 仍是 v6，本轮不新增设置键。
+- **两个入口**：壁纸面板新增「桌宠」分区（`registerTl5PanelSection({ id:"pet", order:640 })`，`✦` 不占用 ⑦/⑧ 的工程区编号）——开关是双向的，也是桌宠收起后唯一可靠的回来路径；桌宠互动菜单末项「收起桌宠」是快捷入口，**二段确认**（第一次只是把标签换成「确认收起？」并起 3s `later()` 计时器，第二次才真的关）。
+- **关闭后完全安静**：`petCompanionOff()`（`44b-pet-state.js`）是「模块是否关着」的唯一写法；`petMindSafety()` 增 `companion-off`（60s `petMindTick` 与 `petMindThink` 两条路径都被挡，`petMindStatus()` 把它作为可读 `skipReason` 暴露），`petMaybeProactive()` 关闭时**在审计之前**直接返回 false，`lifeGate()` 返回 `{ allow:false, reason:"companion-off" }` 且**不排队、不消耗预算**。用户存的「自主思考已启用」偏好不动，只是被闸门挡住，开回来即恢复。
+- **数据全留**：disposer 不清 `dsh-tianlight:cat:v1` / `tianlight.petChats.v1` / `tianlight.petMind.v1` / 权限 / 形象。
+- **焦点与提示**：关闭瞬间若焦点在被移除的按钮上，移到 `[data-tl-wall-handle]`（存在且在屏内）否则回 `<body>`；瞬时提示走常驻层的共享 live region（`tl5Announce`，`role="status"`），不挂在桌宠自己的 DOM 上（气泡会随 DOM 一起卸载）。
+- **跨窗口**：`12b-schema-sync.js` 的 settings runtime 在 `tianlight:settings` 事件上补了一条 `reconcileSettingsConsumers(["tianlight.modules"])`，所以 A 窗口收起后 B 窗口数秒内也收起（此前只有启动与宿主导入两条路径会 reconcile，运行期只有 localStorage 被写回、运行时没对齐）。监听器由同一个 always-on effect 持有，disposer 里成对移除；对齐写入用 `settingsSuppressMirror`，B 窗口不会把刚收到的值回推宿主。
 
 ## 6. 兼容策略与每日巡检
 

@@ -416,6 +416,23 @@
 		let petGrants = {};
 		let petAdapter = null;
 		/**
+		 * v2.5.0 A2: is the switchable companion module currently off?
+		 *
+		 * The AI layers (brain/mind/life) are always-on infrastructure while the companion
+		 * is a user-switchable module (`MODULE_DEFS`, `tianlight.modules`), so they must
+		 * ASK the module controller instead of owning a second "is it hidden" flag. This
+		 * helper is the one place that question is written down; callers use it to stay
+		 * silent (no bubble, no LLM call, no audit entry) while the pet is away. Unknown
+		 * state (controller missing) degrades to "not off", i.e. the pre-2.5.0 behaviour.
+		 */
+		function petCompanionOff() {
+			try {
+				return typeof moduleController === "undefined" || moduleController === null || moduleController.isEnabled("companion") !== true;
+			} catch (error) {
+				return false;
+			}
+		}
+		/**
 		 * v2.0.0: last cached `_engines.capabilities.petLlm` answer. `reason` is the host's
 		 * own availability reason ("unknown" before the first probe); provider/model are
 		 * the host's CURRENT DSH default selection (informational only — the model always

@@ -72,6 +72,9 @@
 				"module.legibilityDesc": "常驻：面板对比度不足时自动提亮",
 				"section.engineering": "工程",
 				"section.engineeringHint": "配置宿主化、schema 迁移、模块开关与渲染预算",
+				// v2.5.0: the companion switch has its own user-facing section.
+				"section.pet": "桌宠",
+				"section.petHint": "显示或收起桌面上的薄荷小猫。",
 				"section.effects": "特效与氛围",
 				"section.context": "智能情境",
 				"section.audio": "音频与 Now Playing",
@@ -139,6 +142,9 @@
 				"module.legibilityDesc": "Always on: brightens the panel when contrast drops",
 				"section.engineering": "Engineering",
 				"section.engineeringHint": "Host settings, schema migration, module switches, render budget",
+				// v2.5.0: the companion switch has its own user-facing section.
+				"section.pet": "Companion",
+				"section.petHint": "Show or hide the mint cat on your desktop.",
 				"section.effects": "Effects & ambiance",
 				"section.context": "Smart context",
 				"section.audio": "Audio & Now Playing",

@@ -498,6 +498,13 @@ const LIFE_PAUSE_REPLAY_MS = 60 * 1000;
 				const state = lifeEnsureState();
 				const now = Date.now();
 				lifeEnsureDay(state, now);
+				// v2.5.0 A2: a hidden companion has no bubble, so nothing may be shown — not
+				// even queued for later. This is the outermost gate (above mute/quiet/asleep/
+				// budget): returning before the budget block also keeps the daily quota
+				// untouched while the pet is off. Re-enabling the pet resumes the normal gates.
+				if (typeof moduleController !== "undefined" && moduleController !== null && moduleController.isEnabled("companion") !== true) {
+					return { allow: false, reason: "companion-off" };
+				}
 				const interrupt = lifeIsInterrupt(action);
 				const critical = lifeIsCritical(action);
 				if (state.muteUntil > now) {

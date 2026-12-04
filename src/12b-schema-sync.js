@@ -226,6 +226,8 @@
 			restore: null,
 			eventTarget: null,
 			onStorage: null,
+			/** v2.5.0 A1：`tianlight:settings` 监听器（运行期外部写入 → 模块控制器）。 */
+			onExternalSettings: null,
 			channel: null,
 			onChannelMessage: null,
 			timer: 0,
@@ -695,6 +697,26 @@
 				target.dispatchEvent(new EventCtor("tianlight:settings", { bubbles: true, detail: { source: source, keys: keys.slice() } }));
 			} catch (error) {
 				note("settings:event", error);
+			}
+		}
+
+		/**
+		 * v2.5.0 A1：外部（BroadcastChannel / storage / 宿主）把 `tianlight.modules`
+		 * 写回本地后，只有启动与宿主导入两条路径会 reconcile；这里补上运行期路径，
+		 * 否则另一个窗口收起的桌宠在本窗口会一直活到刷新。
+		 *
+		 * 只做“对齐运行时”这一件事：`reconcileSettingsConsumers` 内部已有等值判断，
+		 * 并且用 `settingsSuppressMirror` 抑制镜像，所以本窗口不会把刚收到的值又
+		 * PUT 回宿主（A 窗口关 → B 窗口也关，但 B 不回推 true）。
+		 */
+		function settingsOnExternalSettings(event) {
+			const detail = event === null || event === undefined ? null : event.detail;
+			const keys = detail !== null && detail !== undefined ? detail.keys : null;
+			if (Array.isArray(keys) !== true || keys.indexOf("tianlight.modules") < 0) return;
+			try {
+				reconcileSettingsConsumers(["tianlight.modules"]);
+			} catch (error) {
+				note("settings:external-reconcile", error);
 			}
 		}
 
@@ -1259,6 +1281,20 @@
 				}
 			};
 			window.addEventListener("storage", settingsMirror.onStorage);
+			// v2.5.0 A1: listen on the SAME node `dispatchSettingsEvent` writes to (body,
+			// which is what `settingsMirror.eventTarget` holds; window when body is gone).
+			// The event bubbles, so a window-level listener still sees a body dispatch, but
+			// attaching to the actual dispatch node keeps both halves on one target.
+			const externalTarget =
+				settingsMirror.eventTarget !== null && settingsMirror.eventTarget !== undefined
+					? settingsMirror.eventTarget
+					: typeof globalThis.window !== "undefined"
+						? globalThis.window
+						: null;
+			settingsMirror.onExternalSettings = settingsOnExternalSettings;
+			if (externalTarget !== null && externalTarget !== undefined && typeof externalTarget.addEventListener === "function") {
+				externalTarget.addEventListener("tianlight:settings", settingsMirror.onExternalSettings);
+			}
 			try {
 				if (typeof BroadcastChannel === "function") {
 					settingsMirror.channel = new BroadcastChannel(TL5_BC_NAME);
@@ -1296,6 +1332,14 @@
 				if (settingsMirror.onStorage !== null) {
 					window.removeEventListener("storage", settingsMirror.onStorage);
 					settingsMirror.onStorage = null;
+				}
+				// v2.5.0 A1: the external-settings listener is owned by this effect; a
+				// re-installed runtime must register exactly one.
+				if (settingsMirror.onExternalSettings !== null) {
+					if (externalTarget !== null && externalTarget !== undefined && typeof externalTarget.removeEventListener === "function") {
+						externalTarget.removeEventListener("tianlight:settings", settingsMirror.onExternalSettings);
+					}
+					settingsMirror.onExternalSettings = null;
 				}
 				if (settingsMirror.channel !== null) {
 					try {

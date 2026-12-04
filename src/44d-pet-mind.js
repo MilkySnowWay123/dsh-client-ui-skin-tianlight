@@ -188,6 +188,9 @@
 					version: PET_MIND_VERSION,
 					installed: petInstalled === true,
 					enabled: petMindState.enabled === true,
+					// v2.5.0 A2: the readable skip reason, so a status surface can say
+					// "companion-off" instead of showing a mind that looks busy forever.
+					skipReason: petMindSafety(),
 					intervalMin,
 					autonomousSpeech: petMindState.autonomousSpeech === true,
 					llmAssist: petMindState.llmAssist === true,
@@ -209,6 +212,7 @@
 					version: PET_MIND_VERSION,
 					installed: false,
 					enabled: false,
+					skipReason: "disabled",
 					intervalMin: PET_MIND_DEFAULT_INTERVAL,
 					autonomousSpeech: true,
 					llmAssist: false,
@@ -443,14 +447,13 @@
 		/** Why the loop/thinkNow must stay quiet ("" means allowed). */
 		function petMindSafety() {
 			if (petInstalled !== true) return "disabled";
+			if (petCompanionOff() === true) return "companion-off";
 			if (petMindState.enabled !== true) return "disabled";
 			if (petPaused === true) return "paused";
 			const doc = petMindDocument();
 			if (doc !== null && doc.hidden === true) return "hidden";
 			if (petMindLowPower() === true) return "lowpower";
-			// S1: autonomous thinking observes the life rhythm too. Quiet hours, sleep and
-			// an active focus session suppress thinking (the same gates as proactive
-			// speech); the skip is recorded as a reason and consumes no budget.
+			// S1: the mind observes the life rhythm too (quiet/sleep/focus are skip reasons).
 			const life = petLifeStatus();
 			if (life !== null) {
 				if (life.quiet === true) return "quiet-hours";

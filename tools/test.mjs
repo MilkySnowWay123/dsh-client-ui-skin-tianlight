@@ -4095,6 +4095,160 @@ await testAsync('S1 client: proactive speech and the private mind respect pause/
   }
 })
 
+// ---- v2.5.0: one user-facing companion switch, and "off" really means silent ----
+// 2.4.0 had no user-facing off switch and no regression test for the off semantics.
+// These assertions pin the four decisions the switch depends on:
+//   D1 one source of truth (`tianlight.modules`; no second key, no fake hide),
+//   D2 off = the module runtime disposes the companion installer,
+//   D4 off = completely quiet (no thought, no audit entry, no duty interrupt),
+//   D5 the disposer keeps every user datum, and A1 lets another window's write land here.
+await testAsync('v2.5.0 client: the companion switch is one module call, silent when off, and cross-window aware', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tl-v25-'))
+  const productSource = readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8')
+  const instrumented = productSource.replace(
+    'exports.apply = apply;',
+    [
+      'exports.apply = apply;',
+      '\t\texports.__v25 = {',
+      '\t\t\tmoduleController, MODULE_DEFS, TL5_SCHEMA_VERSION,',
+      '\t\t\tpetCompanionOff, petMindSafety, petMindStatus, petMindThink, petMaybeProactive, petAuditRead, installPetBrain,',
+      '\t\t\tlifeGate, lifeEnsureState,',
+      '\t\t\tsettingsOnExternalSettings,',
+      '\t\t};',
+    ].join('\n'),
+  )
+  assert.notEqual(instrumented, productSource, 'instrumentation point present')
+  const clientFile = join(dir, 'client.mjs')
+  writeFileSync(clientFile, instrumented)
+  const saved = {
+    window: globalThis.window,
+    document: globalThis.document,
+    localStorage: globalThis.localStorage,
+  }
+  const local = new Map()
+  const fakeStorage = {
+    getItem: (key) => (local.has(String(key)) ? local.get(String(key)) : null),
+    setItem: (key, value) => void local.set(String(key), String(value)),
+    removeItem: (key) => void local.delete(String(key)),
+    key: (index) => [...local.keys()][index] ?? null,
+    get length() {
+      return local.size
+    },
+  }
+  const bodyAttrs = {}
+  let loaded = null
+  globalThis.localStorage = fakeStorage
+  globalThis.window = {
+    __ModuleLoader__: { load: (spec) => { loaded = spec } },
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => true,
+    setTimeout: (fn, ms) => setTimeout(fn, ms),
+    clearTimeout: (id) => clearTimeout(id),
+    setInterval: () => 1,
+    clearInterval() {},
+    innerWidth: 1000,
+    innerHeight: 700,
+    location: { protocol: 'http:', hash: '' },
+  }
+  globalThis.document = {
+    hidden: false,
+    activeElement: null,
+    body: {
+      hasAttribute: (name) => Object.prototype.hasOwnProperty.call(bodyAttrs, name),
+      getAttribute: (name) => (Object.prototype.hasOwnProperty.call(bodyAttrs, name) ? bodyAttrs[name] : null),
+      setAttribute(name, value) {
+        bodyAttrs[name] = String(value)
+      },
+      removeAttribute(name) {
+        delete bodyAttrs[name]
+      },
+    },
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => true,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  }
+  let disposeBrain = null
+  try {
+    await import(pathToFileURL(clientFile).href + '?stamp=' + Date.now())
+    const v25 = loaded.factory(() => null).__v25
+    assert.ok(v25 !== undefined, 'instrumented product exposes the v2.5.0 hooks')
+
+    // D1/D6 static guarantees: no second switch, no new schema key, module row untouched.
+    assert.equal(productSource.includes('tianlight.petHidden'), false, 'no second "is it hidden" storage key exists')
+    assert.equal(v25.TL5_SCHEMA_VERSION, 6, 'the companion switch adds no schema key (schema stays 6)')
+    assert.equal(v25.MODULE_DEFS.map((def) => def.id).indexOf('companion'), 5, 'MODULE_DEFS order is unchanged')
+    const companionDef = v25.MODULE_DEFS.find((def) => def.id === 'companion')
+    assert.equal(companionDef.switchable, true, 'companion is still switchable: the panel switch only calls the controller')
+    assert.equal(/removeItem\([^)]*(?:dsh-tianlight:cat|tianlight\.pet)/.test(productSource), false, 'no disposer removes a pet data key')
+
+    // Seed the data the switch must never touch, then install the always-on brain half.
+    const catKey = 'dsh-tianlight:cat:v1'
+    const chatsKey = 'tianlight.petChats.v1'
+    fakeStorage.setItem(catKey, JSON.stringify({ x: 120, y: 340, mood: 71 }))
+    fakeStorage.setItem(chatsKey, JSON.stringify({ version: 1, activeId: 'c1', conversations: [{ id: 'c1', title: 't', createdAt: 1, updatedAt: 1, messages: [{ id: 'm1', role: 'user', text: 'hello', at: 1 }] }] }))
+    disposeBrain = v25.installPetBrain()
+
+    // Default state is untouched: the companion is on and nothing is gated by it.
+    assert.equal(v25.moduleController.isEnabled('companion'), true)
+    assert.equal(v25.petCompanionOff(), false)
+    assert.notEqual(v25.petMindSafety(), 'companion-off')
+
+    // D1: one switch — the existing module key, persisted and mirrored on the body attr.
+    assert.equal(v25.moduleController.set('companion', false), true)
+    assert.equal(v25.moduleController.isEnabled('companion'), false)
+    assert.equal(JSON.parse(fakeStorage.getItem('tianlight.modules')).companion, false, 'tianlight.modules is the single source of truth')
+    assert.equal(String(bodyAttrs['data-tl-modules'] ?? '').split(' ').includes('companion'), false, 'body[data-tl-modules] no longer lists the companion')
+
+    // D4/A2: a hidden pet is completely quiet, and the skip reason is readable.
+    assert.equal(v25.petCompanionOff(), true)
+    assert.equal(v25.petMindSafety(), 'companion-off')
+    assert.equal(v25.petMindStatus().skipReason, 'companion-off', 'status exposes the readable skip reason')
+    const auditBefore = v25.petAuditRead(200).length
+    assert.equal(v25.petMaybeProactive({ source: 'v25-test' }), false, 'proactive speech is refused while hidden')
+    assert.equal(v25.petAuditRead(200).length, auditBefore, 'a refused proactive check writes no audit entry')
+    const think = await v25.petMindThink('manual')
+    assert.equal(think.ok, false, 'the mind never thinks while hidden')
+    assert.equal(think.reason, 'companion-off')
+    const gate = v25.lifeGate({ type: 'interrupt', signalId: 'v25-sig', text: 'x', choices: [] })
+    assert.deepEqual(gate, { allow: false, reason: 'companion-off' }, 'the duty gate refuses while hidden')
+    assert.equal(v25.lifeEnsureState().budget.used, 0, 'a refused interrupt consumes no life budget')
+
+    // D5: switching off keeps every user datum.
+    assert.ok(fakeStorage.getItem(catKey) !== null, 'position/mood data survives the switch')
+    assert.ok(fakeStorage.getItem(chatsKey) !== null, 'chat data survives the switch')
+
+    // A1: another window's write reaches the controller here, and only that key does.
+    fakeStorage.setItem('tianlight.modules', JSON.stringify({ companion: true }))
+    v25.settingsOnExternalSettings({ detail: { keys: ['tianlight.modules'] } })
+    assert.equal(v25.moduleController.isEnabled('companion'), true, 'an external tianlight:settings write re-enables the companion in this window')
+    assert.equal(v25.moduleController.set('companion', false), true)
+    v25.settingsOnExternalSettings({ detail: { keys: ['tianlight.effects'] } })
+    assert.equal(v25.moduleController.isEnabled('companion'), false, 'only tianlight.modules is reconciled')
+    // A malformed or unrelated event must be a silent no-op (it is dispatched on body/window).
+    v25.settingsOnExternalSettings({ detail: {} })
+    v25.settingsOnExternalSettings({})
+    v25.settingsOnExternalSettings(null)
+    assert.equal(v25.moduleController.isEnabled('companion'), false)
+  } finally {
+    try {
+      if (typeof disposeBrain === 'function') disposeBrain()
+    } catch {
+      // teardown is best effort in the test process
+    }
+    const restore = (name, value) => {
+      if (value === undefined) delete globalThis[name]
+      else globalThis[name] = value
+    }
+    restore('window', saved.window)
+    restore('document', saved.document)
+    restore('localStorage', saved.localStorage)
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 // ---- S4: the shared client helpers (one implementation per concept) ----
 await testAsync('S4 client: shared media-kind, upload and recent-list helpers behave consistently', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'tl-s4-'))

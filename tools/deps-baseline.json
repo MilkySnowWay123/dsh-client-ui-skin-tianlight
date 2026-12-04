@@ -4,11 +4,11 @@
   "note": "Reviewed cross-fragment top-level references. Regenerate deliberately with `node tools/deps.mjs`; `npm run check` fails on any reference missing here.",
   "totals": {
     "fragments": 44,
-    "declarations": 1383,
-    "declarationSites": 1383,
-    "references": 747,
-    "referenceOccurrences": 3787,
-    "edges": 188,
+    "declarations": 1388,
+    "declarationSites": 1388,
+    "references": 758,
+    "referenceOccurrences": 3825,
+    "edges": 190,
     "unused": 4
   },
   "references": [
@@ -1148,9 +1148,27 @@
     },
     {
       "from": "40-companion.js",
+      "name": "moduleController",
+      "declaredIn": "11-platform.js",
+      "count": 5
+    },
+    {
+      "from": "40-companion.js",
       "name": "note",
       "declaredIn": "10-constants.js",
+      "count": 16
+    },
+    {
+      "from": "40-companion.js",
+      "name": "React",
+      "declaredIn": "10-constants.js",
       "count": 14
+    },
+    {
+      "from": "40-companion.js",
+      "name": "registerTl5PanelSection",
+      "declaredIn": "11-platform.js",
+      "count": 1
     },
     {
       "from": "40-companion.js",
@@ -1169,6 +1187,12 @@
       "name": "TL_T",
       "declaredIn": "13-i18n.js",
       "count": 2
+    },
+    {
+      "from": "40-companion.js",
+      "name": "useTl5I18n",
+      "declaredIn": "13-i18n.js",
+      "count": 1
     },
     {
       "from": "40b-companion-install.js",
@@ -1204,6 +1228,12 @@
       "from": "40b-companion-install.js",
       "name": "loadState",
       "declaredIn": "40-companion.js",
+      "count": 1
+    },
+    {
+      "from": "40b-companion-install.js",
+      "name": "moduleController",
+      "declaredIn": "11-platform.js",
       "count": 1
     },
     {
@@ -1330,7 +1360,19 @@
       "from": "40b-companion-install.js",
       "name": "TL_T",
       "declaredIn": "13-i18n.js",
-      "count": 45
+      "count": 47
+    },
+    {
+      "from": "40b-companion-install.js",
+      "name": "tl5Announce",
+      "declaredIn": "11-platform.js",
+      "count": 2
+    },
+    {
+      "from": "40b-companion-install.js",
+      "name": "tl5CompanionRestoreFocus",
+      "declaredIn": "40-companion.js",
+      "count": 1
     },
     {
       "from": "40b-companion-install.js",
@@ -1385,6 +1427,12 @@
       "name": "companionDutyBridge",
       "declaredIn": "40-companion.js",
       "count": 10
+    },
+    {
+      "from": "42-life.js",
+      "name": "moduleController",
+      "declaredIn": "11-platform.js",
+      "count": 3
     },
     {
       "from": "42-life.js",
@@ -1457,6 +1505,12 @@
       "name": "HOST_API",
       "declaredIn": "10-constants.js",
       "count": 1
+    },
+    {
+      "from": "44b-pet-state.js",
+      "name": "moduleController",
+      "declaredIn": "11-platform.js",
+      "count": 3
     },
     {
       "from": "44b-pet-state.js",
@@ -1817,6 +1871,12 @@
       "name": "petClipText",
       "declaredIn": "44b-pet-state.js",
       "count": 11
+    },
+    {
+      "from": "44c-pet-llm.js",
+      "name": "petCompanionOff",
+      "declaredIn": "44b-pet-state.js",
+      "count": 1
     },
     {
       "from": "44c-pet-llm.js",
@@ -2188,6 +2248,12 @@
       "from": "44d-pet-mind.js",
       "name": "petClockLabel",
       "declaredIn": "44c-pet-llm.js",
+      "count": 1
+    },
+    {
+      "from": "44d-pet-mind.js",
+      "name": "petCompanionOff",
+      "declaredIn": "44b-pet-state.js",
       "count": 1
     },
     {
@@ -2824,7 +2890,7 @@
       "from": "58-legibility.js",
       "name": "note",
       "declaredIn": "10-constants.js",
-      "count": 11
+      "count": 12
     },
     {
       "from": "58-legibility.js",

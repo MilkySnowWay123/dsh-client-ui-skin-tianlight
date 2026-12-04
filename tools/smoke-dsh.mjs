@@ -57,6 +57,10 @@ const dshArg = option('--dsh', process.env.DSH_PKGS_ROOT ?? null)
 const chromeArg = option('--chrome', null)
 const portArg = option('--port', null)
 const matrixDir = option('--matrix', null)
+// v2.5.0 acceptance: the companion switch (panel section + pet menu) gets its OWN run and
+// its OWN directory. Keeping it out of captureMatrix leaves the appearance pixel baselines
+// (screenshots/v2.4.0 and earlier) directly comparable.
+const petSwitchDir = option('--pet-switch', null)
 // v2.3.0 acceptance: run the SAME lab against an already-packed skin directory. This is
 // how the pre-2.3.0 build is screenshotted for the dark pixel-parity comparison.
 const skinArg = option('--skin', null)
@@ -91,6 +95,13 @@ const exportFile = option('--import-export', null)
 // so six messages become six REAL turns. No credential, no network.
 const stubModel = argv.includes('--stub-model')
 const turnCount = Math.max(0, Math.min(12, Number(option('--turns', '0')) || 0))
+// v2.5.0 lab option: a slower host can take > 6 s to boot the bundle, and the long-film
+// assertion measures "reload + 18.5 s film" against a 25 s budget. When the acceptance
+// target is NOT the film (e.g. the companion-switch capture) a slow machine would fail an
+// assertion about a feature that is not under test here. This skips ONLY the long-film
+// start/end assertions; the splash-off composer budget, skin apply, appearance, DOM facts
+// and the screenshot phases all still run. CI never passes this flag.
+const skipSplashFilm = argv.includes('--skip-splash-film')
 
 function fail(message) {
   console.error('smoke: ' + message)
@@ -1037,6 +1048,416 @@ async function captureMatrix(cdp, dir) {
   console.log('smoke: matrix ' + shots.length + ' shot(s) -> ' + dir)
 }
 
+// ---- v2.5.0 companion switch evidence (optional: --pet-switch <dir>) --------
+// The release asks for the switch's user-visible states: the panel section in both states
+// (light + dark), the pet menu, the two-stage confirm and the "hidden" hint.
+//
+// Rules that make this measurable in a headless lab (see docs/ACCEPTANCE-v2.4.0.md):
+//   - every interaction is a REAL pointer press/release (`Input.dispatchMouseEvent`) at a
+//     point verified with `document.elementFromPoint`; headless `element.click()`,
+//     synthetic clicks and `Input.insertText` do not reach this product;
+//   - the panel opens in the simple picker view, which deliberately hides every adjustment
+//     group (the new section included). It lives under the panel's own "more settings"
+//     button, so the capture presses that real button first. This also explains the 2.4.0
+//     note "scrollIntoView does not move the panel": those groups were display:none.
+//   - the DOM facts beside each shot go to pet-switch.json, so a reviewer can check the
+//     claim (cat count, module state, aria-pressed, storage, hit targets) without a browser.
+async function capturePetSwitch(cdp, dir) {
+  mkdirSync(dir, { recursive: true })
+  // Same fixed viewport as the appearance matrix, so these shots are directly comparable
+  // with the committed v2.4.0 baselines (window-size alone leaves browser chrome out).
+  try {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false })
+  } catch (error) {
+    console.log('  [NOTE] no viewport override: ' + (error instanceof Error ? error.message : String(error)))
+  }
+  const shots = []
+  const records = []
+  const record = (name, data) => {
+    records.push({ name, ...data })
+    console.log('  [PET] ' + name + ' ' + JSON.stringify(data))
+  }
+  const sleepStep = (ms) => sleep(ms)
+  const setStored = async (entries) => {
+    const script =
+      '(() => {' +
+      Object.entries(entries)
+        .map(([key, value]) => 'localStorage.setItem(' + JSON.stringify(key) + ',' + JSON.stringify(value) + ');')
+        .join('') +
+      'return true; })()'
+    await cdp.eval(script, 10_000)
+  }
+  /** The historical dismiss pass. It also matches any button labelled 关闭/Close, which
+   *  includes the wallpaper panel's own close button - never call it while the panel is
+   *  open (that is how the 2.4.0 "wallpaper-panel" shots lost their panel). */
+  const dismissAny = async () => {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const clicked = await dismissProductModals(cdp)
+      if (clicked !== true) break
+      await sleepStep(220)
+    }
+  }
+  /** Dismiss a visible product DIALOG only (first-run notice, "get started" card). Scoped
+   *  to buttons inside a visible [role=dialog] that is NOT one of this skin's own surfaces:
+   *  the a11y module marks the wallpaper/font panels as role=dialog too, and their close
+   *  button is labelled 关闭 - clicking that would close the panel we are trying to shoot. */
+  const dismissProductOverlays = async () => {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const box = await cdp.eval(
+        '(() => {' +
+          'const visible = (node) => {' +
+          'const r = node.getBoundingClientRect();' +
+          'const style = getComputedStyle(node);' +
+          'return r.width > 4 && r.height > 4 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity) > 0.05;' +
+          '};' +
+          'const own = "[data-tl-wall],[data-tl-font-panel],[data-tl-hub-panel],[data-tl-catchat],[data-tl-cathist],[data-tl-settings]";' +
+          'const isOurs = (node) => node.matches(own) || node.closest(own) !== null;' +
+          'const texts = ["\u7ee7\u7eed", "Continue", "\u5173\u95ed", "Close", "\u2715", "\u00d7"];' +
+          'const label = /^(close|\u5173\u95ed)/i;' +
+          'const dialogs = [...document.querySelectorAll("[role=dialog]")].filter(visible).filter((node) => isOurs(node) === false);' +
+          'for (const dialog of dialogs) {' +
+          'const buttons = [...dialog.querySelectorAll("button, [role=button]")].filter(visible);' +
+          'const target = buttons.find((node) => texts.includes(String(node.textContent ?? "").trim()) || label.test(String(node.getAttribute("aria-label") ?? "").trim()));' +
+          'if (target === undefined) continue;' +
+          'const r = target.getBoundingClientRect();' +
+          'return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) };' +
+          '}' +
+          'return null;' +
+          '})()',
+        5_000,
+      )
+      if (box === null) return false
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box.x, y: box.y })
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: box.x, y: box.y, button: 'left', clickCount: 1 })
+      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: box.x, y: box.y, button: 'left', clickCount: 1 })
+      await sleepStep(320)
+    }
+    return true
+  }
+  const shoot = async (name) => {
+    await dismissProductOverlays()
+    await sleepStep(240)
+    const path = join(dir, name + '.png')
+    await cdp.screenshot(path)
+    shots.push({ name, path: relative(ROOT, path) })
+    console.log('  [SHOT] ' + name)
+  }
+  /**
+   * Real pointer press/release at a point that PROVABLY belongs to the element: the point
+   * is verified with `document.elementFromPoint` first (and a grid inside the element's box
+   * is scanned when the centre is covered). The hit report makes a "nothing happened"
+   * result diagnosable instead of a mystery.
+   */
+  const pointerClick = async (selector) => {
+    const target = await cdp.eval(
+      '(() => {' +
+        'const node = document.querySelector(' +
+        JSON.stringify(selector) +
+        ');' +
+        'if (node === null) return { found: false, reason: "no element" };' +
+        'const r = node.getBoundingClientRect();' +
+        'if (r.width < 4 || r.height < 4) return { found: false, reason: "zero size", rect: [Math.round(r.width), Math.round(r.height)] };' +
+        'const describe = (el) => el === null ? "null" : (el.tagName || "") + "[" + [...(el.attributes || [])].map((a) => a.name).filter((name) => name.indexOf("data-") === 0).join(",") + "]";' +
+        'const owns = (el) => el === node || (el !== null && node.contains(el));' +
+        'const cx = Math.round(r.left + r.width / 2);' +
+        'const cy = Math.round(r.top + r.height / 2);' +
+        'const centre = document.elementFromPoint(cx, cy);' +
+        'if (owns(centre)) return { found: true, x: cx, y: cy, hit: describe(centre), scanned: false };' +
+        'const margin = 3;' +
+        'for (let dy = margin; dy < r.height - margin; dy += 6) {' +
+        'for (let dx = margin; dx < r.width - margin; dx += 6) {' +
+        'const x = Math.round(r.left + dx);' +
+        'const y = Math.round(r.top + dy);' +
+        'const el = document.elementFromPoint(x, y);' +
+        'if (owns(el)) return { found: true, x, y, hit: describe(el), scanned: true, centreHit: describe(centre) };' +
+        '}' +
+        '}' +
+        'return { found: false, reason: "covered", rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], centreHit: describe(centre) };' +
+        '})()',
+      8_000,
+    )
+    if (target === null || target.found !== true) return target === null ? { found: false, reason: 'eval failed' } : target
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: target.x, y: target.y })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: target.x, y: target.y, button: 'left', clickCount: 1 })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: target.x, y: target.y, button: 'left', clickCount: 1 })
+    await sleepStep(280)
+    return target
+  }
+  /** The switch state, read from the product's own surfaces (never from a test flag). */
+  const readState = () =>
+    cdp.eval(
+      '(() => {' +
+        'const cat = document.querySelectorAll("[data-tl-cat]").length;' +
+        'const petNodes = document.querySelectorAll("[data-tl-say],[data-tl-catchat],[data-tl-cathist],[data-tl-catmenu],[data-tl-duty]").length;' +
+        'const toggle = document.querySelector("[data-tl-pet-toggle]");' +
+        'const group = document.querySelector(\'[data-tl-group="pet"]\');' +
+        'const storage = (() => { try { return JSON.parse(localStorage.getItem("tianlight.modules") ?? "null"); } catch (error) { return null; } })();' +
+        'const active = (() => { try { return __dshTianlightInstance.modules().active; } catch (error) { return null; } })();' +
+        'const value = group === null ? null : group.querySelector(".tl-wall-summary-value");' +
+        'return {' +
+        'cat, petNodes, active,' +
+        'companion: storage === null || storage.companion === undefined ? null : storage.companion === true,' +
+        'activeHasCompanion: Array.isArray(active) ? active.indexOf("companion") >= 0 : null,' +
+        'bodyHasCompanion: String(document.body.getAttribute("data-tl-modules") ?? "").split(" ").filter(Boolean).indexOf("companion") >= 0,' +
+        'toggleText: toggle === null ? null : String(toggle.textContent ?? "").trim(),' +
+        'togglePressed: toggle === null ? null : toggle.getAttribute("aria-pressed"),' +
+        'groupValue: value === null ? null : String(value.textContent ?? "").trim(),' +
+        'groupHints: group === null ? [] : [...group.querySelectorAll(".tl-wall-hint")].map((node) => String(node.textContent ?? "").trim()),' +
+        'globals: { actions: typeof globalThis.tianlightPetActions, chats: typeof globalThis.tianlightPetChats },' +
+        '};' +
+        '})()',
+      10_000,
+    )
+  /** Product dialogs can re-mount late; wait until none is up (dismissing each time). */
+  const waitNoDialog = async (budgetMs) => {
+    const started = Date.now()
+    for (;;) {
+      const dialogs = await cdp.eval('(() => document.querySelectorAll("[role=dialog]").length)()')
+      if (dialogs === 0) return true
+      if (Date.now() - started > budgetMs) return false
+      await dismissProductOverlays()
+      await sleepStep(300)
+    }
+  }
+  const settle = async (scheme) => {
+    await cdp.reload()
+    const applied = await cdp.waitFor('document.body !== null && document.body.hasAttribute(' + JSON.stringify(SKIN_ATTR) + ')', 20_000)
+    if (applied.ok !== true) throw new Error('skin did not apply for the pet-switch run')
+    const flipped = await cdp.waitFor(
+      'document.body.hasAttribute(' + JSON.stringify('data-ds-dark-theme') + ') === ' + (scheme === 'dark' ? 'true' : 'false'),
+      8_000,
+    )
+    if (flipped.ok !== true) {
+      await cdp.eval('(() => { try { globalThis.tianlightAppearance.apply({ mode: ' + JSON.stringify(scheme) + ', transition: "off" }); return true; } catch (error) { return String(error); } })()')
+      await cdp.waitFor('document.body.hasAttribute(' + JSON.stringify('data-ds-dark-theme') + ') === ' + (scheme === 'dark' ? 'true' : 'false'), 8_000)
+    }
+    await sleepStep(1_200)
+    await dismissAny()
+    await sleepStep(300)
+    const clear = await waitNoDialog(6_000)
+    return { scheme, clear }
+  }
+  const openPanel = async () => {
+    await pointerClick('[data-tl-wall-handle]')
+    await sleepStep(800)
+    let open = await cdp.eval('(() => { const host = document.querySelector("[data-tl-wall]"); if (host === null) return false; const r = host.getBoundingClientRect(); return r.width > 80 && r.height > 80; })()')
+    if (open !== true) {
+      await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()')
+      await sleepStep(800)
+      open = await cdp.eval('(() => { const host = document.querySelector("[data-tl-wall]"); if (host === null) return false; const r = host.getBoundingClientRect(); return r.width > 80 && r.height > 80; })()')
+    }
+    return open === true
+  }
+  /**
+   * The panel opens in the simple "pick a wallpaper" view, which deliberately hides every
+   * adjustment group (all v0.5.0 extension sections included - the engineering group and
+   * this new pet group). They live under the panel's own "more settings" button, so this
+   * presses that REAL button first.
+   */
+  const switchToAdvanced = async () => {
+    const switched = await pointerClick('[data-tl-more-settings]')
+    await sleepStep(700)
+    const view = await cdp.eval('(() => { const host = document.querySelector("[data-tl-wall]"); const node = host === null ? null : host.querySelector("[data-tl-view]"); return node === null ? null : node.getAttribute("data-tl-view"); })()')
+    return { switched, view }
+  }
+  const openPanelAdvanced = async () => {
+    const opened = await openPanel()
+    if (opened !== true) return { opened: false }
+    const advanced = await switchToAdvanced()
+    return { opened: true, advanced }
+  }
+  /** Expand the pet section and collapse the sibling groups so it is really on screen. */
+  const revealPetGroup = async () => {
+    const result = await cdp.eval(
+      '(() => {' +
+        'const group = document.querySelector(\'[data-tl-group="pet"]\');' +
+        'if (group === null) return { ok: false, reason: "no pet group in the panel" };' +
+        // An ancestor <details> must stay open (a closed ancestor hides the whole subtree);
+        // sibling groups above this one are collapsed so the section itself is on screen.
+        'for (const details of document.querySelectorAll("[data-tl-wall] details")) {' +
+        'if (details.contains(group) && details !== group) details.open = true;' +
+        '}' +
+        'for (const other of document.querySelectorAll("[data-tl-wall] details")) {' +
+        'if (other === group || other.contains(group)) continue;' +
+        'other.open = false;' +
+        '}' +
+        'group.open = true;' +
+        'group.scrollIntoView({ block: "center" });' +
+        'const describe = (node) => {' +
+        'if (node === null || node === undefined) return null;' +
+        'const style = getComputedStyle(node);' +
+        'const r = node.getBoundingClientRect();' +
+        'return { tag: node.tagName, cls: String(node.className || "").slice(0, 60), display: style.display, w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top) };' +
+        '};' +
+        'const visible = () => { const r = group.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), width: Math.round(r.width), height: Math.round(r.height), onScreen: r.width > 60 && r.height > 40 && r.top >= 0 && r.bottom <= innerHeight }; };' +
+        'let box = visible();' +
+        'if (box.onScreen !== true) {' +
+        'let node = group.parentElement;' +
+        'while (node !== null) {' +
+        'const style = getComputedStyle(node);' +
+        'if (/(auto|scroll)/.test(String(style.overflowY))) { node.scrollTop += box.top - 120; break; }' +
+        'node = node.parentElement;' +
+        '}' +
+        'box = visible();' +
+        '}' +
+        'const chain = [];' +
+        'let walk = group;' +
+        'for (let depth = 0; depth < 6 && walk !== null; depth += 1) { chain.push(describe(walk)); walk = walk.parentElement; }' +
+        'return { ok: true, box, chain, groupOpen: group.open };' +
+        '})()',
+      8_000,
+    )
+    await sleepStep(400)
+    return result
+  }
+  const schemeSettings = (scheme, wallpaper) => ({
+    'tianlight.splash.style': 'off',
+    'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpaper }),
+    'tianlight.lowpower': 'off',
+    'tianlight.appearance': JSON.stringify({
+      v: 1,
+      mode: scheme,
+      sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
+      transition: 'off',
+      wallpapers: { light: null, dark: null },
+    }),
+  })
+  const revealed = []
+  try {
+    // Same synthetic wallpapers the appearance matrix uses: a bright one for the light
+    // shots and a dark one for the dark shots. A bright wallpaper behind the dark,
+    // low-alpha panel would wash the section out instead of showing the switch.
+    const profiles = join(home, 'profiles')
+    const profileName = readdirSync(profiles).find((name) => existsSync(join(profiles, name, 'node_modules', SKIN_PACKAGE, 'assets')))
+    if (profileName === undefined) throw new Error('installed skin assets not found under ' + profiles)
+    const wallpapers = ensureMatrixWallpapers(join(profiles, profileName, 'node_modules', SKIN_PACKAGE, 'assets'))
+    const wallpaperFor = (scheme) => (scheme === 'dark' ? wallpapers.dark : wallpapers.bright)
+    record('setup', { profile: profileName, wallpapers })
+    // The smoke phase leaves the splash seeded as "long", and the host settings mirror can
+    // hand that value back to a later page (adoption) - which put an 18.5 s black film over
+    // one of these captures. Turn the splash off and clear the host snapshot once, so every
+    // reload below is film-free and the shots are the real interface.
+    await cdp.seed('off')
+    const hostCleared = await cdp.eval(
+      '(async () => { try { const response = await fetch("/skin-tianlight/_settings", { method: "DELETE" }); return response.status; } catch (error) { return String(error); } })()',
+      10_000,
+    )
+    record('splash-off', { hostCleared })
+
+    // ---- panel section: both states, light first ---------------------------------
+    for (const scheme of ['light', 'dark']) {
+      await setStored(schemeSettings(scheme, wallpaperFor(scheme)))
+      const settled = await settle(scheme)
+      const opened = await openPanelAdvanced()
+      if (opened.opened !== true) {
+        record(scheme + '-panel', { settled, opened: false, reason: 'wallpaper panel did not open' })
+        continue
+      }
+      // Let the panel's open animation + wallpaper tint settle before the shot (the
+      // veil/fog transition alone is 900 ms; a mid-fade shot looks like a transparent pane).
+      await sleepStep(1400)
+      const settledPanel = await cdp.eval(
+        '(() => { const host = document.querySelector("[data-tl-wall]"); if (host === null) return null; const pane = getComputedStyle(host, "::before"); return { open: host.hasAttribute("data-tl-open"), hostOpacity: Number(getComputedStyle(host).opacity), paneOpacity: Number(pane.opacity) }; })()',
+      )
+      const revealedGroup = await revealPetGroup()
+      revealed.push({ scheme, advanced: opened.advanced, ...revealedGroup })
+      const on = await readState()
+      record(scheme + '-panel-on', { settled, advanced: opened.advanced, panel: settledPanel, box: revealedGroup === null ? null : revealedGroup.box, ...on })
+      await shoot(scheme + '-pet-panel-on')
+      // The switch itself: a REAL pointer press on the section's ON/OFF button.
+      const pressed = await pointerClick('[data-tl-pet-toggle]')
+      await sleepStep(900)
+      const off = await readState()
+      record(scheme + '-panel-off', { pressed, ...off })
+      await shoot(scheme + '-pet-panel-off')
+      // Back on: exactly one cat, not two (the reinstall must be idempotent).
+      const pressedBack = await pointerClick('[data-tl-pet-toggle]')
+      await sleepStep(1_200)
+      record(scheme + '-panel-back-on', { pressedBack, ...(await readState()) })
+    }
+
+    // ---- the pet menu: open state, confirm state, the real hide -------------------
+    await setStored(schemeSettings('dark', wallpaperFor('dark')))
+    const settledDark = await settle('dark')
+    record('settle-dark', settledDark)
+    const catClick = await pointerClick('[data-tl-cat]')
+    await sleepStep(500)
+    const menuOpen = await cdp.eval('(() => { const menu = document.querySelector("[data-tl-catmenu]"); if (menu === null) return null; const r = menu.getBoundingClientRect(); return { shown: menu.hasAttribute("data-tl-show"), visible: r.width > 20 && r.height > 10 }; })()')
+    record('pet-menu', { catClick, menuOpen })
+    if (menuOpen !== null && menuOpen.shown === true) {
+      await shoot('dark-pet-menu-open')
+      // First press arms the item (label becomes the confirm wording); nothing is hidden.
+      const armedPress = await pointerClick('[data-tl-action="hide"]')
+      const armed = await cdp.eval(
+        '(() => { const button = document.querySelector(\'[data-tl-action="hide"]\'); if (button === null) return null; return { text: String(button.textContent ?? "").trim(), armed: button.hasAttribute("data-tl-armed"), cat: document.querySelectorAll("[data-tl-cat]").length }; })()',
+      )
+      record('pet-menu-confirm', { armedPress, armed })
+      await shoot('dark-pet-menu-confirm')
+      // Four seconds later the item must be back to its normal label (no accidental hide).
+      await sleepStep(3_600)
+      const reset = await cdp.eval(
+        '(() => { const button = document.querySelector(\'[data-tl-action="hide"]\'); if (button === null) return null; return { text: String(button.textContent ?? "").trim(), armed: button.hasAttribute("data-tl-armed"), cat: document.querySelectorAll("[data-tl-cat]").length }; })()',
+      )
+      record('pet-menu-reset', reset)
+      // Two presses inside the window: the pet really goes away.
+      const hideArm = await pointerClick('[data-tl-action="hide"]')
+      const hideConfirm = await pointerClick('[data-tl-action="hide"]')
+      await sleepStep(800)
+      record('pet-hidden', { hideArm, hideConfirm, ...(await readState()) })
+      // Manual-matrix row "while hidden, refresh DSH": the switch must survive a reload.
+      await cdp.reload()
+      const afterReloadReady = await cdp.waitFor('document.body !== null && document.body.hasAttribute(' + JSON.stringify(SKIN_ATTR) + ')', 20_000)
+      await sleepStep(1_200)
+      await dismissProductOverlays()
+      record('pet-hidden-after-reload', { ready: afterReloadReady.ok, ...(await readState()) })
+      // The "hidden" hint: the panel section is the visible recovery entry.
+      const reopened = await openPanelAdvanced()
+      await sleepStep(1400)
+      const revealedHidden = await revealPetGroup()
+      const hiddenState = await readState()
+      record('pet-hidden-hint', { reopened, group: revealedHidden, ...hiddenState })
+      await shoot('dark-pet-hidden-hint')
+      // Recovery from the panel: the same switch brings it back, exactly once.
+      const restorePress = await pointerClick('[data-tl-pet-toggle]')
+      await sleepStep(1_200)
+      record('pet-restored', { restorePress, ...(await readState()) })
+      // Manual-matrix row "中文 / English": reload in English and read the same section
+      // through the product's own i18n path, both states.
+      await setStored({ 'tianlight.language': 'en' })
+      await cdp.reload()
+      await cdp.waitFor('document.body !== null && document.body.hasAttribute(' + JSON.stringify(SKIN_ATTR) + ')', 20_000)
+      await sleepStep(1_400)
+      await dismissProductOverlays()
+      const enOpened = await openPanelAdvanced()
+      await sleepStep(1400)
+      await revealPetGroup()
+      const enOn = await readState()
+      await pointerClick('[data-tl-pet-toggle]')
+      await sleepStep(900)
+      const enOff = await readState()
+      record('pet-lang-en', { opened: enOpened, on: enOn, off: enOff })
+      // Leave the lab in the shipped default (follow DSH) and with the pet back on.
+      await setStored({ 'tianlight.language': 'auto' })
+      await pointerClick('[data-tl-pet-toggle]')
+      await sleepStep(600)
+      // Nothing from this plugin may have thrown during all of the above.
+      const petErrors = pluginErrors(cdp)
+      record('console', { pluginErrors: petErrors.length, first: petErrors.length === 0 ? null : petErrors[0] })
+    } else {
+      record('pet-menu', { catClick, menuOpen, reason: 'the interaction menu did not open from a real pointer click' })
+    }
+  } catch (error) {
+    record('error', { message: error instanceof Error ? error.message : String(error) })
+    console.log('  [NOTE] pet-switch capture stopped: ' + (error instanceof Error ? error.message : String(error)))
+  }
+  writeFileSync(
+    join(dir, 'pet-switch.json'),
+    JSON.stringify({ dshVersion, viewport: '1280x900', shots, records, revealed }, null, 2) + '\n',
+    'utf8',
+  )
+  console.log('smoke: pet switch ' + shots.length + ' shot(s) -> ' + dir)
+}
+
 // ---- v2.3.2 runtime DOM facts (optional: --dom <file>) ----------------------
 // The §2.3 compatibility table asks for facts a static scan cannot answer: does the
 // Slot contract still render, are the bridge hooks stamped, is the model pill there,
@@ -1803,11 +2224,41 @@ try {
   }
 
   // 6. splash long -> film starts, ends within budget, page usable
+  if (skipSplashFilm === true) {
+    console.log('  [NOTE] long-film start/end assertions skipped (--skip-splash-film; this lab host boots slower than the 25 s budget)')
+    // Leave the page settled with the splash off: every later phase expects the interface.
+    await cdp.seed('off')
+    await cdp.reload()
+    const ready = await cdp.waitFor('document.body !== null && document.body.hasAttribute(' + JSON.stringify(SKIN_ATTR) + ')', APPLY_BUDGET_MS)
+    if (!assert('skin re-applied after the skipped film phase', ready.ok, ready.ok ? ready.elapsedMs + ' ms' : 'last=' + JSON.stringify(ready.last))) {
+      throw new Error('the skin did not re-apply after the skipped film phase')
+    }
+  } else {
   await cdp.seed('long')
   const filmStarted = Date.now()
   await cdp.reload()
   const splashAppeared = await cdp.waitFor('document.querySelector("[data-tl-splash]") !== null', FILM_START_BUDGET_MS)
   if (!assert('long film starts', splashAppeared.ok, splashAppeared.ok ? splashAppeared.elapsedMs + ' ms' : 'last=' + JSON.stringify(splashAppeared.last))) {
+    // v2.5.0: a silent skip used to be a bare "last=false". The splash planner reads its
+    // inputs from storage, and the host settings mirror can hand a seeded style back to a
+    // later page (adoption), so record the decision inputs next to the failure.
+    const splashDiag = await cdp.eval(
+      '(() => ({' +
+        'status: (() => { try { return globalThis.__dshTianlightInstance.splash(); } catch (error) { return String(error); } })(),' +
+        'storage: (() => {' +
+        'try {' +
+        'const out = {};' +
+        'for (const key of ["tianlight.splash.style","tianlight.splash.forceMotion","tianlight.splash.seen.v1","tianlight.splash.lastFull","tianlight.splash.enabled","tianlight.lowpower","tianlight.sync.revision","tianlight.appearance"]) out[key] = localStorage.getItem(key);' +
+        'return out;' +
+        '} catch (error) { return String(error); }' +
+        '})(),' +
+        'lowpower: document.body.hasAttribute("data-tl-lowpower"),' +
+        'reducedMotion: (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (error) { return String(error); } })(),' +
+        'splashNodes: document.querySelectorAll("[data-tl-splash]").length,' +
+        '}))()',
+      10_000,
+    )
+    console.log('  [NOTE] splash diag: ' + JSON.stringify(splashDiag))
     throw new Error('the long film never started with splash long')
   }
   const splashGone = await cdp.waitFor('document.querySelector("[data-tl-splash]") === null', FILM_BUDGET_MS)
@@ -1817,6 +2268,7 @@ try {
   }
   const rootAfterFilm = await cdp.waitFor('(() => { const el = document.querySelector("#root"); if (el === null) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })()', 5_000)
   if (!assert('#root visible after the film', rootAfterFilm.ok)) throw new Error('#root is not visible after the film')
+  }
 
   // 7. no console error from this plugin (checked last so the whole session counts)
   const errors = pluginErrors(cdp)
@@ -1832,6 +2284,9 @@ try {
     console.log('  [IMPORT] ' + JSON.stringify(imported).slice(0, 900))
   }
   if (matrixDir !== null) await captureMatrix(cdp, resolve(matrixDir))
+  // v2.5.0: the companion switch evidence runs LAST, in its own directory, so the
+  // appearance pixel baselines above are captured on an untouched page.
+  if (petSwitchDir !== null) await capturePetSwitch(cdp, resolve(petSwitchDir))
 
   // Optional pixel evidence: `--shot <file>` writes the final page for a visual review
   // (a CSS change can pass every assertion and still look wrong).

@@ -519,6 +519,11 @@
 		 */
 		function petMaybeProactive(context) {
 			try {
+				// v2.5.0 A2: with the companion switched off there is no bubble to speak
+				// into, so this returns false BEFORE the verdict/audit: a hidden pet must not
+				// grow `proactive-check` history (the audit is the user's record of what the
+				// cat did, and a torn-down pet did nothing).
+				if (petCompanionOff() === true) return false;
 				const verdict = petProactiveVerdict(context);
 				petAudit("proactive-check", "proactive", verdict.allowed === true, {
 					reason: verdict.reason === "" ? undefined : verdict.reason,

@@ -1,0 +1,760 @@
+{
+  "dshVersion": "0.2.2-rc.5",
+  "viewport": "1280x900",
+  "shots": [
+    {
+      "name": "light-pet-panel-on",
+      "path": "screenshots\\v2.5.0\\light-pet-panel-on.png"
+    },
+    {
+      "name": "light-pet-panel-off",
+      "path": "screenshots\\v2.5.0\\light-pet-panel-off.png"
+    },
+    {
+      "name": "dark-pet-panel-on",
+      "path": "screenshots\\v2.5.0\\dark-pet-panel-on.png"
+    },
+    {
+      "name": "dark-pet-panel-off",
+      "path": "screenshots\\v2.5.0\\dark-pet-panel-off.png"
+    },
+    {
+      "name": "dark-pet-menu-open",
+      "path": "screenshots\\v2.5.0\\dark-pet-menu-open.png"
+    },
+    {
+      "name": "dark-pet-menu-confirm",
+      "path": "screenshots\\v2.5.0\\dark-pet-menu-confirm.png"
+    },
+    {
+      "name": "dark-pet-hidden-hint",
+      "path": "screenshots\\v2.5.0\\dark-pet-hidden-hint.png"
+    }
+  ],
+  "records": [
+    {
+      "name": "setup",
+      "profile": "web",
+      "wallpapers": {
+        "bright": "/skin-tianlight/matrix-bright.svg",
+        "mid": "/skin-tianlight/matrix-mid.svg",
+        "dark": "/skin-tianlight/matrix-dark.svg"
+      }
+    },
+    {
+      "name": "splash-off",
+      "hostCleared": 200
+    },
+    {
+      "name": "light-panel-on",
+      "settled": {
+        "scheme": "light",
+        "clear": true
+      },
+      "advanced": {
+        "switched": {
+          "found": true,
+          "x": 233,
+          "y": 27,
+          "hit": "BUTTON[data-tl-more-settings]",
+          "scanned": false
+        },
+        "view": "advanced"
+      },
+      "panel": {
+        "open": true,
+        "hostOpacity": 1,
+        "paneOpacity": 1
+      },
+      "box": {
+        "top": 409,
+        "bottom": 518,
+        "width": 282,
+        "height": 109,
+        "onScreen": true
+      },
+      "cat": 1,
+      "petNodes": 5,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "companion",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": null,
+      "activeHasCompanion": true,
+      "bodyHasCompanion": true,
+      "toggleText": "开",
+      "togglePressed": "true",
+      "groupValue": "显示中",
+      "groupHints": [
+        "点击桌宠打开互动菜单；右键打开角色中枢。"
+      ],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "light-panel-off",
+      "pressed": {
+        "found": true,
+        "x": 43,
+        "y": 476,
+        "hit": "BUTTON[data-active,data-tl-pet-toggle]",
+        "scanned": false
+      },
+      "cat": 0,
+      "petNodes": 0,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": false,
+      "activeHasCompanion": false,
+      "bodyHasCompanion": false,
+      "toggleText": "关",
+      "togglePressed": "false",
+      "groupValue": "已收起",
+      "groupHints": [
+        "已收起：不占内存、不发消息、不提醒。位置、心情、对话与授权都保留。",
+        "按 Alt+W 或点击屏幕边缘的「天光」手柄可回到这里。"
+      ],
+      "globals": {
+        "actions": "undefined",
+        "chats": "undefined"
+      }
+    },
+    {
+      "name": "light-panel-back-on",
+      "pressedBack": {
+        "found": true,
+        "x": 43,
+        "y": 476,
+        "hit": "BUTTON[data-tl-pet-toggle]",
+        "scanned": false
+      },
+      "cat": 1,
+      "petNodes": 5,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel",
+        "companion"
+      ],
+      "companion": true,
+      "activeHasCompanion": true,
+      "bodyHasCompanion": true,
+      "toggleText": "开",
+      "togglePressed": "true",
+      "groupValue": "显示中",
+      "groupHints": [
+        "点击桌宠打开互动菜单；右键打开角色中枢。"
+      ],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "dark-panel-on",
+      "settled": {
+        "scheme": "dark",
+        "clear": true
+      },
+      "advanced": {
+        "switched": {
+          "found": true,
+          "x": 233,
+          "y": 27,
+          "hit": "BUTTON[data-tl-more-settings]",
+          "scanned": false
+        },
+        "view": "advanced"
+      },
+      "panel": {
+        "open": true,
+        "hostOpacity": 1,
+        "paneOpacity": 1
+      },
+      "box": {
+        "top": 409,
+        "bottom": 518,
+        "width": 282,
+        "height": 109,
+        "onScreen": true
+      },
+      "cat": 1,
+      "petNodes": 5,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "companion",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": true,
+      "activeHasCompanion": true,
+      "bodyHasCompanion": true,
+      "toggleText": "开",
+      "togglePressed": "true",
+      "groupValue": "显示中",
+      "groupHints": [
+        "点击桌宠打开互动菜单；右键打开角色中枢。"
+      ],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "dark-panel-off",
+      "pressed": {
+        "found": true,
+        "x": 43,
+        "y": 476,
+        "hit": "BUTTON[data-active,data-tl-pet-toggle]",
+        "scanned": false
+      },
+      "cat": 0,
+      "petNodes": 0,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": false,
+      "activeHasCompanion": false,
+      "bodyHasCompanion": false,
+      "toggleText": "关",
+      "togglePressed": "false",
+      "groupValue": "已收起",
+      "groupHints": [
+        "已收起：不占内存、不发消息、不提醒。位置、心情、对话与授权都保留。",
+        "按 Alt+W 或点击屏幕边缘的「天光」手柄可回到这里。"
+      ],
+      "globals": {
+        "actions": "undefined",
+        "chats": "undefined"
+      }
+    },
+    {
+      "name": "dark-panel-back-on",
+      "pressedBack": {
+        "found": true,
+        "x": 43,
+        "y": 476,
+        "hit": "BUTTON[data-tl-pet-toggle]",
+        "scanned": false
+      },
+      "cat": 1,
+      "petNodes": 5,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel",
+        "companion"
+      ],
+      "companion": true,
+      "activeHasCompanion": true,
+      "bodyHasCompanion": true,
+      "toggleText": "开",
+      "togglePressed": "true",
+      "groupValue": "显示中",
+      "groupHints": [
+        "点击桌宠打开互动菜单；右键打开角色中枢。"
+      ],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "settle-dark",
+      "scheme": "dark",
+      "clear": true
+    },
+    {
+      "name": "pet-menu",
+      "catClick": {
+        "found": true,
+        "x": 1173,
+        "y": 647,
+        "hit": "DIV[data-tl-cat-body,data-tl-cat-media]",
+        "scanned": false
+      },
+      "menuOpen": {
+        "shown": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "pet-menu-confirm",
+      "armedPress": {
+        "found": true,
+        "x": 1210,
+        "y": 772,
+        "hit": "BUTTON[data-tl-action]",
+        "scanned": false
+      },
+      "armed": {
+        "text": "确认收起？",
+        "armed": true,
+        "cat": 1
+      }
+    },
+    {
+      "name": "pet-menu-reset",
+      "text": "收起桌宠",
+      "armed": false,
+      "cat": 1
+    },
+    {
+      "name": "pet-hidden",
+      "hideArm": {
+        "found": true,
+        "x": 1210,
+        "y": 772,
+        "hit": "BUTTON[data-tl-action]",
+        "scanned": false
+      },
+      "hideConfirm": {
+        "found": true,
+        "x": 1129,
+        "y": 800,
+        "hit": "BUTTON[data-tl-action,data-tl-armed]",
+        "scanned": false
+      },
+      "cat": 0,
+      "petNodes": 0,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": false,
+      "activeHasCompanion": false,
+      "bodyHasCompanion": false,
+      "toggleText": null,
+      "togglePressed": null,
+      "groupValue": null,
+      "groupHints": [],
+      "globals": {
+        "actions": "undefined",
+        "chats": "undefined"
+      }
+    },
+    {
+      "name": "pet-hidden-after-reload",
+      "ready": true,
+      "cat": 0,
+      "petNodes": 0,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": false,
+      "activeHasCompanion": false,
+      "bodyHasCompanion": false,
+      "toggleText": null,
+      "togglePressed": null,
+      "groupValue": null,
+      "groupHints": [],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "pet-hidden-hint",
+      "reopened": {
+        "opened": true,
+        "advanced": {
+          "switched": {
+            "found": true,
+            "x": 233,
+            "y": 27,
+            "hit": "BUTTON[data-tl-more-settings]",
+            "scanned": false
+          },
+          "view": "advanced"
+        }
+      },
+      "group": {
+        "ok": true,
+        "box": {
+          "top": 369,
+          "bottom": 532,
+          "width": 282,
+          "height": 163,
+          "onScreen": true
+        },
+        "chain": [
+          {
+            "tag": "DETAILS",
+            "cls": "tl-wall-group",
+            "display": "flex",
+            "w": 282,
+            "h": 163,
+            "top": 369
+          },
+          {
+            "tag": "DIV",
+            "cls": "tl-wall-inner",
+            "display": "flex",
+            "w": 310,
+            "h": 1022,
+            "top": -108
+          },
+          {
+            "tag": "DIV",
+            "cls": "tl-wall-sidebar",
+            "display": "flex",
+            "w": 321,
+            "h": 900,
+            "top": 0
+          },
+          {
+            "tag": "BODY",
+            "cls": "",
+            "display": "block",
+            "w": 1280,
+            "h": 900,
+            "top": 0
+          },
+          {
+            "tag": "HTML",
+            "cls": "",
+            "display": "block",
+            "w": 1280,
+            "h": 900,
+            "top": 0
+          }
+        ],
+        "groupOpen": true
+      },
+      "cat": 0,
+      "petNodes": 0,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel"
+      ],
+      "companion": false,
+      "activeHasCompanion": false,
+      "bodyHasCompanion": false,
+      "toggleText": "关",
+      "togglePressed": "false",
+      "groupValue": "已收起",
+      "groupHints": [
+        "已收起：不占内存、不发消息、不提醒。位置、心情、对话与授权都保留。",
+        "按 Alt+W 或点击屏幕边缘的「天光」手柄可回到这里。"
+      ],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "pet-restored",
+      "restorePress": {
+        "found": true,
+        "x": 43,
+        "y": 436,
+        "hit": "BUTTON[data-tl-pet-toggle]",
+        "scanned": false
+      },
+      "cat": 1,
+      "petNodes": 5,
+      "active": [
+        "wallpaper",
+        "zones",
+        "effects",
+        "context",
+        "audio",
+        "rheostat",
+        "typography",
+        "legibility",
+        "panel",
+        "companion"
+      ],
+      "companion": true,
+      "activeHasCompanion": true,
+      "bodyHasCompanion": true,
+      "toggleText": "开",
+      "togglePressed": "true",
+      "groupValue": "显示中",
+      "groupHints": [
+        "点击桌宠打开互动菜单；右键打开角色中枢。"
+      ],
+      "globals": {
+        "actions": "object",
+        "chats": "object"
+      }
+    },
+    {
+      "name": "pet-lang-en",
+      "opened": {
+        "opened": true,
+        "advanced": {
+          "switched": {
+            "found": true,
+            "x": 219,
+            "y": 27,
+            "hit": "BUTTON[data-tl-more-settings]",
+            "scanned": false
+          },
+          "view": "advanced"
+        }
+      },
+      "on": {
+        "cat": 1,
+        "petNodes": 5,
+        "active": [
+          "wallpaper",
+          "zones",
+          "effects",
+          "context",
+          "audio",
+          "companion",
+          "rheostat",
+          "typography",
+          "legibility",
+          "panel"
+        ],
+        "companion": true,
+        "activeHasCompanion": true,
+        "bodyHasCompanion": true,
+        "toggleText": "On",
+        "togglePressed": "true",
+        "groupValue": "Shown",
+        "groupHints": [
+          "Click the cat for its menu; right-click opens the role hub."
+        ],
+        "globals": {
+          "actions": "object",
+          "chats": "object"
+        }
+      },
+      "off": {
+        "cat": 0,
+        "petNodes": 0,
+        "active": [
+          "wallpaper",
+          "zones",
+          "effects",
+          "context",
+          "audio",
+          "rheostat",
+          "typography",
+          "legibility",
+          "panel"
+        ],
+        "companion": false,
+        "activeHasCompanion": false,
+        "bodyHasCompanion": false,
+        "toggleText": "Off",
+        "togglePressed": "false",
+        "groupValue": "Hidden",
+        "groupHints": [
+          "Hidden: no memory use, no messages, no reminders. Position, mood, chats and permissions are kept.",
+          "Press Alt+W or click the edge handle to come back here."
+        ],
+        "globals": {
+          "actions": "undefined",
+          "chats": "undefined"
+        }
+      }
+    },
+    {
+      "name": "console",
+      "pluginErrors": 0,
+      "first": null
+    }
+  ],
+  "revealed": [
+    {
+      "scheme": "light",
+      "advanced": {
+        "switched": {
+          "found": true,
+          "x": 233,
+          "y": 27,
+          "hit": "BUTTON[data-tl-more-settings]",
+          "scanned": false
+        },
+        "view": "advanced"
+      },
+      "ok": true,
+      "box": {
+        "top": 409,
+        "bottom": 518,
+        "width": 282,
+        "height": 109,
+        "onScreen": true
+      },
+      "chain": [
+        {
+          "tag": "DETAILS",
+          "cls": "tl-wall-group",
+          "display": "flex",
+          "w": 282,
+          "h": 109,
+          "top": 409
+        },
+        {
+          "tag": "DIV",
+          "cls": "tl-wall-inner",
+          "display": "flex",
+          "w": 310,
+          "h": 968,
+          "top": -68
+        },
+        {
+          "tag": "DIV",
+          "cls": "tl-wall-sidebar",
+          "display": "flex",
+          "w": 321,
+          "h": 900,
+          "top": 0
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "display": "block",
+          "w": 1280,
+          "h": 900,
+          "top": 0
+        },
+        {
+          "tag": "HTML",
+          "cls": "",
+          "display": "block",
+          "w": 1280,
+          "h": 900,
+          "top": 0
+        }
+      ],
+      "groupOpen": true
+    },
+    {
+      "scheme": "dark",
+      "advanced": {
+        "switched": {
+          "found": true,
+          "x": 233,
+          "y": 27,
+          "hit": "BUTTON[data-tl-more-settings]",
+          "scanned": false
+        },
+        "view": "advanced"
+      },
+      "ok": true,
+      "box": {
+        "top": 409,
+        "bottom": 518,
+        "width": 282,
+        "height": 109,
+        "onScreen": true
+      },
+      "chain": [
+        {
+          "tag": "DETAILS",
+          "cls": "tl-wall-group",
+          "display": "flex",
+          "w": 282,
+          "h": 109,
+          "top": 409
+        },
+        {
+          "tag": "DIV",
+          "cls": "tl-wall-inner",
+          "display": "flex",
+          "w": 310,
+          "h": 968,
+          "top": -68
+        },
+        {
+          "tag": "DIV",
+          "cls": "tl-wall-sidebar",
+          "display": "flex",
+          "w": 321,
+          "h": 900,
+          "top": 0
+        },
+        {
+          "tag": "BODY",
+          "cls": "",
+          "display": "block",
+          "w": 1280,
+          "h": 900,
+          "top": 0
+        },
+        {
+          "tag": "HTML",
+          "cls": "",
+          "display": "block",
+          "w": 1280,
+          "h": 900,
+          "top": 0
+        }
+      ],
+      "groupOpen": true
+    }
+  ]
+}

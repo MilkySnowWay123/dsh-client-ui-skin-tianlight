@@ -18,22 +18,22 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | 指标 | 数值 |
 | --- | --- |
 | 片段数 | 44 |
-| 共享顶层名字 | 1383（声明点 1383） |
-| 跨片段引用（去重） | 747 |
-| 跨片段引用（出现次数） | 3787 |
-| 依赖边 | 188 |
+| 共享顶层名字 | 1388（声明点 1388） |
+| 跨片段引用（去重） | 758 |
+| 跨片段引用（出现次数） | 3825 |
+| 依赖边 | 190 |
 
 ## 2. 片段表
 
 | 片段 | region | 声明数 | 顶层引用数 | 依赖的片段（名字数） | 被哪些片段依赖（名字数） |
 | --- | --- | --- | --- | --- | --- |
 | `00-envelope.js` |  | 0 | 16 | — | — |
-| `10-constants.js` | constants | 38 | 59 | — | `11-platform` (1), `12-schema` (5), `12b-schema-sync` (2), `12c-schema-eng` (1), `13-i18n` (2), `20d-stylesheet-hub` (2), `30-wallpaper` (3), `30b-wallpaper-scene` (4), `31-engine-extra` (3), `32-effects` (2), `35-context` (2), `40-companion` (2), `40b-companion-install` (2), `40c-companion-duty` (1), `42-life` (3), `44-pet-brain` (1), `44b-pet-state` (4), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (2), `55-lowpower` (1), `57-glass` (3), `58-legibility` (13), `59-splash` (2), `59c-splash-film-runtime` (1), `59d-splash-film-install` (2), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (9), `72-we-library` (3), `76-role-hub` (3), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (2), `99-apply` (3) |
-| `11-platform.js` | platform | 74 | 619 | `10-constants` (1), `30-wallpaper` (1) | `12-schema` (2), `12b-schema-sync` (3), `12c-schema-eng` (5), `13-i18n` (1), `20d-stylesheet-hub` (1), `30-wallpaper` (2), `30b-wallpaper-scene` (2), `31-engine-extra` (5), `32-effects` (9), `35-context` (5), `40b-companion-install` (1), `42-life` (1), `56-appearance` (11), `58-legibility` (5), `59-splash` (1), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (10), `72-we-library` (4), `76b-role-hub-install` (2), `90-font` (7), `95-a11y` (6), `99-apply` (8) |
+| `10-constants.js` | constants | 38 | 59 | — | `11-platform` (1), `12-schema` (5), `12b-schema-sync` (2), `12c-schema-eng` (1), `13-i18n` (2), `20d-stylesheet-hub` (2), `30-wallpaper` (3), `30b-wallpaper-scene` (4), `31-engine-extra` (3), `32-effects` (2), `35-context` (2), `40-companion` (3), `40b-companion-install` (2), `40c-companion-duty` (1), `42-life` (3), `44-pet-brain` (1), `44b-pet-state` (4), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (2), `55-lowpower` (1), `57-glass` (3), `58-legibility` (13), `59-splash` (2), `59c-splash-film-runtime` (1), `59d-splash-film-install` (2), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (9), `72-we-library` (3), `76-role-hub` (3), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (2), `99-apply` (3) |
+| `11-platform.js` | platform | 74 | 619 | `10-constants` (1), `30-wallpaper` (1) | `12-schema` (2), `12b-schema-sync` (3), `12c-schema-eng` (5), `13-i18n` (1), `20d-stylesheet-hub` (1), `30-wallpaper` (2), `30b-wallpaper-scene` (2), `31-engine-extra` (5), `32-effects` (9), `35-context` (5), `40-companion` (2), `40b-companion-install` (3), `42-life` (2), `44b-pet-state` (1), `56-appearance` (11), `58-legibility` (5), `59-splash` (1), `60-zones` (1), `70-sidebar` (2), `70b-wallpaper-sidebar-panel` (10), `72-we-library` (4), `76b-role-hub-install` (2), `90-font` (7), `95-a11y` (6), `99-apply` (8) |
 | `12-schema.js` | schema | 72 | 492 | `10-constants` (5), `11-platform` (2), `13-i18n` (1) | `12b-schema-sync` (45), `12c-schema-eng` (1), `13-i18n` (1), `56-appearance` (10), `58-legibility` (3), `76b-role-hub-install` (1) |
-| `12b-schema-sync.js` | schema | 51 | 1031 | `10-constants` (2), `11-platform` (3), `12-schema` (45), `13-i18n` (2) | `12c-schema-eng` (2), `70b-wallpaper-sidebar-panel` (1), `99-apply` (3) |
+| `12b-schema-sync.js` | schema | 52 | 1059 | `10-constants` (2), `11-platform` (3), `12-schema` (45), `13-i18n` (2) | `12c-schema-eng` (2), `70b-wallpaper-sidebar-panel` (1), `99-apply` (3) |
 | `12c-schema-eng.js` | schema | 3 | 151 | `10-constants` (1), `11-platform` (5), `12-schema` (1), `12b-schema-sync` (2), `13-i18n` (2) | — |
-| `13-i18n.js` | i18n | 19 | 153 | `10-constants` (2), `11-platform` (1), `12-schema` (1) | `12-schema` (1), `12b-schema-sync` (2), `12c-schema-eng` (2), `30-wallpaper` (2), `30b-wallpaper-scene` (1), `31-engine-extra` (3), `32-effects` (2), `35-context` (4), `40-companion` (2), `40b-companion-install` (2), `42-life` (2), `44-pet-brain` (1), `44b-pet-state` (1), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (3), `55-lowpower` (2), `56-appearance` (2), `58-legibility` (2), `59-splash` (1), `70-sidebar` (1), `70b-wallpaper-sidebar-panel` (3), `72-we-library` (4), `76-role-hub` (2), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (4), `99-apply` (3) |
+| `13-i18n.js` | i18n | 19 | 153 | `10-constants` (2), `11-platform` (1), `12-schema` (1) | `12-schema` (1), `12b-schema-sync` (2), `12c-schema-eng` (2), `30-wallpaper` (2), `30b-wallpaper-scene` (1), `31-engine-extra` (3), `32-effects` (2), `35-context` (4), `40-companion` (3), `40b-companion-install` (2), `42-life` (2), `44-pet-brain` (1), `44b-pet-state` (1), `44c-pet-llm` (1), `44d-pet-mind` (1), `50-rheostat` (3), `55-lowpower` (2), `56-appearance` (2), `58-legibility` (2), `59-splash` (1), `70-sidebar` (1), `70b-wallpaper-sidebar-panel` (3), `72-we-library` (4), `76-role-hub` (2), `76b-role-hub-install` (1), `90-font` (2), `95-a11y` (4), `99-apply` (3) |
 | `20-stylesheet.js` | stylesheet | 1 | 1 | — | `20d-stylesheet-hub` (1) |
 | `20b-stylesheet-shell.js` | stylesheet | 1 | 1 | — | `20d-stylesheet-hub` (1) |
 | `20c-stylesheet-glass.js` | stylesheet | 1 | 1 | — | `20d-stylesheet-hub` (1) |
@@ -43,26 +43,26 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `31-engine-extra.js` | wallpaper engine extras | 27 | 640 | `10-constants` (3), `11-platform` (5), `13-i18n` (3), `30-wallpaper` (6), `32-effects` (1), `35-context` (1) | `30b-wallpaper-scene` (1), `99-apply` (1) |
 | `32-effects.js` | ambient effects | 14 | 727 | `10-constants` (2), `11-platform` (9), `13-i18n` (2), `30-wallpaper` (1), `55-lowpower` (1) | `31-engine-extra` (1), `35-context` (1), `70b-wallpaper-sidebar-panel` (2), `99-apply` (1) |
 | `35-context.js` | smart context | 88 | 2142 | `10-constants` (2), `11-platform` (5), `13-i18n` (4), `30-wallpaper` (1), `32-effects` (1), `57-glass` (1) | `30b-wallpaper-scene` (1), `31-engine-extra` (1), `56-appearance` (1), `70b-wallpaper-sidebar-panel` (2), `99-apply` (2) |
-| `40-companion.js` | companion | 66 | 541 | `10-constants` (2), `13-i18n` (2) | `40b-companion-install` (20), `40c-companion-duty` (5), `42-life` (1), `44b-pet-state` (1), `44c-pet-llm` (2), `44d-pet-mind` (1) |
-| `40b-companion-install.js` | companion | 1 | 1064 | `10-constants` (2), `11-platform` (1), `13-i18n` (2), `30-wallpaper` (1), `40-companion` (20), `44b-pet-state` (1), `44d-pet-mind` (1) | `99-apply` (1) |
+| `40-companion.js` | companion | 68 | 622 | `10-constants` (3), `11-platform` (2), `13-i18n` (3) | `40b-companion-install` (21), `40c-companion-duty` (5), `42-life` (1), `44b-pet-state` (1), `44c-pet-llm` (2), `44d-pet-mind` (1) |
+| `40b-companion-install.js` | companion | 1 | 1103 | `10-constants` (2), `11-platform` (3), `13-i18n` (2), `30-wallpaper` (1), `40-companion` (21), `44b-pet-state` (1), `44d-pet-mind` (1) | `99-apply` (1) |
 | `40c-companion-duty.js` | companion | 3 | 198 | `10-constants` (1), `40-companion` (5) | `99-apply` (2) |
-| `42-life.js` | life rhythm | 91 | 901 | `10-constants` (3), `11-platform` (1), `13-i18n` (2), `40-companion` (1), `44d-pet-mind` (1) | `99-apply` (1) |
+| `42-life.js` | life rhythm | 91 | 910 | `10-constants` (3), `11-platform` (2), `13-i18n` (2), `40-companion` (1), `44d-pet-mind` (1) | `99-apply` (1) |
 | `44-pet-brain.js` | pet brain | 54 | 4 | `10-constants` (1), `13-i18n` (1) | `44b-pet-state` (31), `44c-pet-llm` (14), `44d-pet-mind` (14) |
-| `44b-pet-state.js` | pet brain | 85 | 1065 | `10-constants` (4), `13-i18n` (1), `40-companion` (1), `44-pet-brain` (31), `44c-pet-llm` (1), `44d-pet-mind` (1), `57-glass` (1) | `40b-companion-install` (1), `44c-pet-llm` (38), `44d-pet-mind` (52), `48-pet-agent` (3), `76b-role-hub-install` (1) |
-| `44c-pet-llm.js` | pet brain | 27 | 679 | `10-constants` (1), `13-i18n` (1), `40-companion` (2), `44-pet-brain` (14), `44b-pet-state` (38), `44d-pet-mind` (1) | `44b-pet-state` (1), `44d-pet-mind` (17) |
-| `44d-pet-mind.js` | pet brain | 32 | 747 | `10-constants` (1), `13-i18n` (1), `40-companion` (1), `44-pet-brain` (14), `44b-pet-state` (52), `44c-pet-llm` (17), `55-lowpower` (1) | `40b-companion-install` (1), `42-life` (1), `44b-pet-state` (1), `44c-pet-llm` (1), `76-role-hub` (1), `99-apply` (1) |
+| `44b-pet-state.js` | pet brain | 86 | 1075 | `10-constants` (4), `11-platform` (1), `13-i18n` (1), `40-companion` (1), `44-pet-brain` (31), `44c-pet-llm` (1), `44d-pet-mind` (1), `57-glass` (1) | `40b-companion-install` (1), `44c-pet-llm` (39), `44d-pet-mind` (53), `48-pet-agent` (3), `76b-role-hub-install` (1) |
+| `44c-pet-llm.js` | pet brain | 27 | 684 | `10-constants` (1), `13-i18n` (1), `40-companion` (2), `44-pet-brain` (14), `44b-pet-state` (39), `44d-pet-mind` (1) | `44b-pet-state` (1), `44d-pet-mind` (17) |
+| `44d-pet-mind.js` | pet brain | 32 | 751 | `10-constants` (1), `13-i18n` (1), `40-companion` (1), `44-pet-brain` (14), `44b-pet-state` (53), `44c-pet-llm` (17), `55-lowpower` (1) | `40b-companion-install` (1), `42-life` (1), `44b-pet-state` (1), `44c-pet-llm` (1), `76-role-hub` (1), `99-apply` (1) |
 | `48-pet-agent.js` | pet agent | 38 | 440 | `44b-pet-state` (3) | `76-role-hub` (1), `99-apply` (1) |
 | `50-rheostat.js` | reasoning rheostat | 2 | 314 | `10-constants` (2), `13-i18n` (3) | `99-apply` (1) |
 | `55-lowpower.js` | low power | 4 | 164 | `10-constants` (1), `13-i18n` (2), `30-wallpaper` (2), `60-zones` (1) | `30b-wallpaper-scene` (1), `32-effects` (1), `44d-pet-mind` (1), `59-splash` (1), `70b-wallpaper-sidebar-panel` (2), `99-apply` (1) |
 | `56-appearance.js` | appearance | 59 | 645 | `11-platform` (11), `12-schema` (10), `13-i18n` (2), `30-wallpaper` (3), `35-context` (1), `59-splash` (1), `95-a11y` (1) | `30b-wallpaper-scene` (1), `76b-role-hub-install` (4), `99-apply` (1) |
 | `57-glass.js` | glass opacity | 37 | 281 | `10-constants` (3) | `35-context` (1), `44b-pet-state` (1), `70b-wallpaper-sidebar-panel` (2), `76-role-hub` (1), `99-apply` (3) |
-| `58-legibility.js` | legibility | 40 | 777 | `10-constants` (13), `11-platform` (5), `12-schema` (3), `13-i18n` (2), `30-wallpaper` (1) | `70b-wallpaper-sidebar-panel` (3), `90-font` (3), `99-apply` (1) |
+| `58-legibility.js` | legibility | 41 | 827 | `10-constants` (13), `11-platform` (5), `12-schema` (3), `13-i18n` (2), `30-wallpaper` (1) | `70b-wallpaper-sidebar-panel` (3), `90-font` (3), `99-apply` (1) |
 | `59-splash.js` | splash | 42 | 389 | `10-constants` (2), `11-platform` (1), `13-i18n` (1), `55-lowpower` (1), `59d-splash-film-install` (1) | `56-appearance` (1), `76b-role-hub-install` (6), `99-apply` (2) |
 | `59b-splash-film.js` | splash | 3 | 0 | — | `59d-splash-film-install` (3) |
 | `59c-splash-film-runtime.js` | splash | 1 | 648 | `10-constants` (1) | `59d-splash-film-install` (1) |
 | `59d-splash-film-install.js` | splash | 1 | 183 | `10-constants` (2), `59b-splash-film` (3), `59c-splash-film-runtime` (1) | `59-splash` (1) |
 | `60-zones.js` | zone framing | 13 | 198 | `10-constants` (1), `11-platform` (1), `30-wallpaper` (1) | `55-lowpower` (1), `70b-wallpaper-sidebar-panel` (6), `99-apply` (1) |
-| `65-bridge.js` | selector bridge | 2 | 242 | — | `99-apply` (2) |
+| `65-bridge.js` | selector bridge | 2 | 255 | — | `99-apply` (2) |
 | `70-sidebar.js` | wallpaper sidebar | 13 | 95 | `10-constants` (2), `11-platform` (2), `13-i18n` (1) | `70b-wallpaper-sidebar-panel` (6), `99-apply` (1) |
 | `70b-wallpaper-sidebar-panel.js` | wallpaper sidebar | 45 | 1344 | `10-constants` (9), `11-platform` (10), `12b-schema-sync` (1), `13-i18n` (3), `30-wallpaper` (24), `32-effects` (2), `35-context` (2), `55-lowpower` (2), `57-glass` (2), `58-legibility` (3), `60-zones` (6), `70-sidebar` (6), `90-font` (2) | — |
 | `72-we-library.js` | we library | 57 | 642 | `10-constants` (3), `11-platform` (4), `13-i18n` (4), `30-wallpaper` (2) | `99-apply` (1) |
@@ -265,16 +265,21 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `35-context.js` | `TL5_DIAG` | `11-platform.js` | 1 |
 | `35-context.js` | `tl5Diag` | `11-platform.js` | 4 |
 | `35-context.js` | `useTl5I18n` | `13-i18n.js` | 1 |
-| `40-companion.js` | `note` | `10-constants.js` | 14 |
+| `40-companion.js` | `moduleController` | `11-platform.js` | 5 |
+| `40-companion.js` | `note` | `10-constants.js` | 16 |
+| `40-companion.js` | `React` | `10-constants.js` | 14 |
+| `40-companion.js` | `registerTl5PanelSection` | `11-platform.js` | 1 |
 | `40-companion.js` | `registerTl5Strings` | `13-i18n.js` | 1 |
 | `40-companion.js` | `STORAGE_KEY` | `10-constants.js` | 2 |
 | `40-companion.js` | `TL_T` | `13-i18n.js` | 2 |
+| `40-companion.js` | `useTl5I18n` | `13-i18n.js` | 1 |
 | `40b-companion-install.js` | `CAT_SVG` | `40-companion.js` | 4 |
 | `40b-companion-install.js` | `companionDutyBridge` | `40-companion.js` | 2 |
 | `40b-companion-install.js` | `DUTY_CHOICE_LABELS` | `40-companion.js` | 1 |
 | `40b-companion-install.js` | `lastSavedState` | `40-companion.js` | 1 |
 | `40b-companion-install.js` | `LINES` | `40-companion.js` | 7 |
 | `40b-companion-install.js` | `loadState` | `40-companion.js` | 1 |
+| `40b-companion-install.js` | `moduleController` | `11-platform.js` | 1 |
 | `40b-companion-install.js` | `note` | `10-constants.js` | 33 |
 | `40b-companion-install.js` | `PET_CHATS_USER_MAX` | `40-companion.js` | 2 |
 | `40b-companion-install.js` | `petActionsApi` | `40-companion.js` | 2 |
@@ -295,7 +300,9 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `40b-companion-install.js` | `resolveCompanionArt` | `30-wallpaper.js` | 1 |
 | `40b-companion-install.js` | `saveState` | `40-companion.js` | 2 |
 | `40b-companion-install.js` | `subscribeTl5I18n` | `13-i18n.js` | 1 |
-| `40b-companion-install.js` | `TL_T` | `13-i18n.js` | 45 |
+| `40b-companion-install.js` | `TL_T` | `13-i18n.js` | 47 |
+| `40b-companion-install.js` | `tl5Announce` | `11-platform.js` | 2 |
+| `40b-companion-install.js` | `tl5CompanionRestoreFocus` | `40-companion.js` | 1 |
 | `40b-companion-install.js` | `tl5OverlayRegister` | `11-platform.js` | 2 |
 | `40c-companion-duty.js` | `companionDutyBridge` | `40-companion.js` | 13 |
 | `40c-companion-duty.js` | `DUTY_ACTION_EVENT` | `40-companion.js` | 1 |
@@ -305,6 +312,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `40c-companion-duty.js` | `note` | `10-constants.js` | 6 |
 | `42-life.js` | `ASSET_BASE` | `10-constants.js` | 4 |
 | `42-life.js` | `companionDutyBridge` | `40-companion.js` | 10 |
+| `42-life.js` | `moduleController` | `11-platform.js` | 3 |
 | `42-life.js` | `note` | `10-constants.js` | 36 |
 | `42-life.js` | `petBrainInternal` | `44d-pet-mind.js` | 6 |
 | `42-life.js` | `readRenderTier` | `10-constants.js` | 2 |
@@ -317,6 +325,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `44b-pet-state.js` | `companionDutyBridge` | `40-companion.js` | 1 |
 | `44b-pet-state.js` | `glassDepthController` | `57-glass.js` | 6 |
 | `44b-pet-state.js` | `HOST_API` | `10-constants.js` | 1 |
+| `44b-pet-state.js` | `moduleController` | `11-platform.js` | 3 |
 | `44b-pet-state.js` | `note` | `10-constants.js` | 12 |
 | `44b-pet-state.js` | `PET_AI_KEY` | `44-pet-brain.js` | 2 |
 | `44b-pet-state.js` | `PET_AUDIT_ACTIONS` | `44-pet-brain.js` | 1 |
@@ -377,6 +386,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `44c-pet-llm.js` | `petChargeLlm` | `44b-pet-state.js` | 1 |
 | `44c-pet-llm.js` | `petChatsRecentContext` | `40-companion.js` | 2 |
 | `44c-pet-llm.js` | `petClipText` | `44b-pet-state.js` | 11 |
+| `44c-pet-llm.js` | `petCompanionOff` | `44b-pet-state.js` | 1 |
 | `44c-pet-llm.js` | `petEnsureDay` | `44b-pet-state.js` | 5 |
 | `44c-pet-llm.js` | `petGranted` | `44b-pet-state.js` | 7 |
 | `44c-pet-llm.js` | `petHostLlmProbe` | `44b-pet-state.js` | 2 |
@@ -439,6 +449,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `44d-pet-mind.js` | `petClearLLM` | `44c-pet-llm.js` | 2 |
 | `44d-pet-mind.js` | `petClipText` | `44b-pet-state.js` | 6 |
 | `44d-pet-mind.js` | `petClockLabel` | `44c-pet-llm.js` | 1 |
+| `44d-pet-mind.js` | `petCompanionOff` | `44b-pet-state.js` | 1 |
 | `44d-pet-mind.js` | `petDayKey` | `44b-pet-state.js` | 2 |
 | `44d-pet-mind.js` | `petGrant` | `44b-pet-state.js` | 2 |
 | `44d-pet-mind.js` | `petGranted` | `44b-pet-state.js` | 1 |
@@ -544,7 +555,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `57-glass.js` | `readRenderTier` | `10-constants.js` | 2 |
 | `57-glass.js` | `renderTierController` | `10-constants.js` | 1 |
 | `58-legibility.js` | `normalizeSurfacesValue` | `12-schema.js` | 2 |
-| `58-legibility.js` | `note` | `10-constants.js` | 11 |
+| `58-legibility.js` | `note` | `10-constants.js` | 12 |
 | `58-legibility.js` | `React` | `10-constants.js` | 36 |
 | `58-legibility.js` | `registerTl5Css` | `11-platform.js` | 2 |
 | `58-legibility.js` | `registerTl5PanelSection` | `11-platform.js` | 1 |
@@ -878,25 +889,27 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `35-context.js` | `30-wallpaper.js` | 1 | 4 |
 | `35-context.js` | `32-effects.js` | 1 | 5 |
 | `35-context.js` | `57-glass.js` | 1 | 9 |
-| `40-companion.js` | `10-constants.js` | 2 | 16 |
-| `40-companion.js` | `13-i18n.js` | 2 | 3 |
+| `40-companion.js` | `10-constants.js` | 3 | 32 |
+| `40-companion.js` | `11-platform.js` | 2 | 6 |
+| `40-companion.js` | `13-i18n.js` | 3 | 4 |
 | `40b-companion-install.js` | `10-constants.js` | 2 | 34 |
-| `40b-companion-install.js` | `11-platform.js` | 1 | 2 |
-| `40b-companion-install.js` | `13-i18n.js` | 2 | 46 |
+| `40b-companion-install.js` | `11-platform.js` | 3 | 5 |
+| `40b-companion-install.js` | `13-i18n.js` | 2 | 48 |
 | `40b-companion-install.js` | `30-wallpaper.js` | 1 | 1 |
-| `40b-companion-install.js` | `40-companion.js` | 20 | 46 |
+| `40b-companion-install.js` | `40-companion.js` | 21 | 47 |
 | `40b-companion-install.js` | `44b-pet-state.js` | 1 | 2 |
 | `40b-companion-install.js` | `44d-pet-mind.js` | 1 | 3 |
 | `40c-companion-duty.js` | `10-constants.js` | 1 | 6 |
 | `40c-companion-duty.js` | `40-companion.js` | 5 | 27 |
 | `42-life.js` | `10-constants.js` | 3 | 42 |
-| `42-life.js` | `11-platform.js` | 1 | 1 |
+| `42-life.js` | `11-platform.js` | 2 | 4 |
 | `42-life.js` | `13-i18n.js` | 2 | 2 |
 | `42-life.js` | `40-companion.js` | 1 | 10 |
 | `42-life.js` | `44d-pet-mind.js` | 1 | 6 |
 | `44-pet-brain.js` | `10-constants.js` | 1 | 2 |
 | `44-pet-brain.js` | `13-i18n.js` | 1 | 1 |
 | `44b-pet-state.js` | `10-constants.js` | 4 | 15 |
+| `44b-pet-state.js` | `11-platform.js` | 1 | 3 |
 | `44b-pet-state.js` | `13-i18n.js` | 1 | 35 |
 | `44b-pet-state.js` | `40-companion.js` | 1 | 1 |
 | `44b-pet-state.js` | `44-pet-brain.js` | 31 | 66 |
@@ -907,13 +920,13 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `44c-pet-llm.js` | `13-i18n.js` | 1 | 8 |
 | `44c-pet-llm.js` | `40-companion.js` | 2 | 3 |
 | `44c-pet-llm.js` | `44-pet-brain.js` | 14 | 28 |
-| `44c-pet-llm.js` | `44b-pet-state.js` | 38 | 141 |
+| `44c-pet-llm.js` | `44b-pet-state.js` | 39 | 142 |
 | `44c-pet-llm.js` | `44d-pet-mind.js` | 1 | 1 |
 | `44d-pet-mind.js` | `10-constants.js` | 1 | 2 |
 | `44d-pet-mind.js` | `13-i18n.js` | 1 | 22 |
 | `44d-pet-mind.js` | `40-companion.js` | 1 | 1 |
 | `44d-pet-mind.js` | `44-pet-brain.js` | 14 | 34 |
-| `44d-pet-mind.js` | `44b-pet-state.js` | 52 | 146 |
+| `44d-pet-mind.js` | `44b-pet-state.js` | 53 | 147 |
 | `44d-pet-mind.js` | `44c-pet-llm.js` | 17 | 29 |
 | `44d-pet-mind.js` | `55-lowpower.js` | 1 | 4 |
 | `48-pet-agent.js` | `44b-pet-state.js` | 3 | 3 |
@@ -931,7 +944,7 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `56-appearance.js` | `59-splash.js` | 1 | 2 |
 | `56-appearance.js` | `95-a11y.js` | 1 | 2 |
 | `57-glass.js` | `10-constants.js` | 3 | 9 |
-| `58-legibility.js` | `10-constants.js` | 13 | 77 |
+| `58-legibility.js` | `10-constants.js` | 13 | 78 |
 | `58-legibility.js` | `11-platform.js` | 5 | 9 |
 | `58-legibility.js` | `12-schema.js` | 3 | 5 |
 | `58-legibility.js` | `13-i18n.js` | 2 | 2 |

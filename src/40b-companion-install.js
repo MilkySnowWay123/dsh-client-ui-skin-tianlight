@@ -239,6 +239,9 @@
 				// sidebar/settings entry anymore; this menu item and the right-click
 				// context menu are the only ways in.
 				{ id: "hub", labelKey: "pet.action.hub" },
+				// v2.5.0: the quick switch, last in the row and deliberately two-stage
+				// (see doAction): a single accidental tap must never make the pet vanish.
+				{ id: "hide", labelKey: "pet.action.hide" },
 			];
 			for (const action of ACTIONS) {
 				const button = document.createElement("button");
@@ -629,6 +632,52 @@
 				const custom = pack === null ? null : pack[id];
 				if (custom !== null && custom !== undefined && Array.isArray(custom.lines) && custom.lines.length > 0) return custom.lines;
 				return LINES[id] ?? [];
+			};
+			// ---- v2.5.0 A4: two-stage「收起桌宠」confirmation -------------------------
+			// The state belongs to the OPEN MENU, not to the module: closing or reopening
+			// the menu and switching language all disarm it, and the reset runs through
+			// later() so the installer's disposer owns the timer (never a bare setTimeout).
+			// The armed label is announced through the always-on live region as well, so a
+			// keyboard user hears「确认收起？」without having to read the pill.
+			const HIDE_CONFIRM_MS = 3000;
+			let hideArmedAt = 0;
+			let hideConfirmTimer = 0;
+			const hideButton = () => menu.querySelector('[data-tl-action="hide"]');
+			const disarmHideConfirm = () => {
+				hideArmedAt = 0;
+				if (hideConfirmTimer !== 0) {
+					window.clearTimeout(hideConfirmTimer);
+					timers.delete(hideConfirmTimer);
+					hideConfirmTimer = 0;
+				}
+				const button = hideButton();
+				if (button === null) return;
+				delete button.dataset.tlArmed;
+				const action = ACTIONS.find((candidate) => candidate.id === "hide");
+				if (action === undefined) return;
+				const label = actionLabel(action);
+				button.textContent = label;
+				button.setAttribute("aria-label", label);
+			};
+			const armHideConfirm = () => {
+				hideArmedAt = Date.now();
+				const confirmLabel = TL_T("pet.hide.confirm");
+				const button = hideButton();
+				if (button !== null) {
+					button.dataset.tlArmed = "";
+					button.textContent = confirmLabel;
+					button.setAttribute("aria-label", confirmLabel);
+				}
+				tl5Announce(confirmLabel);
+				if (hideConfirmTimer !== 0) {
+					window.clearTimeout(hideConfirmTimer);
+					timers.delete(hideConfirmTimer);
+					hideConfirmTimer = 0;
+				}
+				hideConfirmTimer = later(() => {
+					hideConfirmTimer = 0;
+					disarmHideConfirm();
+				}, HIDE_CONFIRM_MS);
 			};
 			const setChatStatus = (key) => {
 				chatStatusKey = typeof key === "string" && key !== "" ? key : "";
@@ -1183,6 +1232,9 @@
 
 			// 语言切换（跟随 DSH 或手动）时刷新可读文案与正在显示的台词，不重建 DOM。
 			const refreshCompanionLabels = () => {
+				// v2.5.0 A4: a language switch disarms the「确认收起？」state (its label is a
+				// dictionary key, so it must be re-resolved rather than frozen in the old one).
+				disarmHideConfirm();
 				root.setAttribute("aria-label", TL_T("pet.aria"));
 				for (const button of menu.querySelectorAll("[data-tl-action]")) {
 					const action = ACTIONS.find((candidate) => candidate.id === button.dataset.tlAction);
@@ -1245,6 +1297,33 @@
 			const doAction = (id) => {
 				const action = ACTIONS.find((candidate) => candidate.id === id);
 				if (action === undefined) return;
+				// v2.5.0 A4: the quick "hide" switch is two-stage. The first press only arms
+				// the item (label becomes「确认收起？」for HIDE_CONFIRM_MS); a second press in
+				// that window really switches the module off. D1/D2: the module controller is
+				// the only switch, and disabling runs the installer's disposer — the pet, its
+				// pointers, its timers and its globals all leave with it. Data is kept.
+				if (id === "hide") {
+					const armed = hideArmedAt !== 0 && Date.now() - hideArmedAt <= HIDE_CONFIRM_MS;
+					if (armed !== true) {
+						armHideConfirm();
+						return;
+					}
+					// Focus is about to be removed together with the pet root: remember whether
+					// it was inside the pet BEFORE the disposer runs.
+					const active = document.activeElement;
+					const focusInside = active !== null && active !== undefined && typeof root.contains === "function" && root.contains(active) === true;
+					disarmHideConfirm();
+					closeMenu();
+					const applied = moduleController.set("companion", false);
+					// After moduleController.set() the root/menu/state belong to a disposed
+					// installer: never touch them again (not even say()/closeMenu()).
+					if (applied !== true) return;
+					if (focusInside === true) tl5CompanionRestoreFocus();
+					// A5: the transient「已收起」hint goes through the always-on live region
+					// (role=status, sr-only), never through a node owned by the pet.
+					tl5Announce(TL_T("pet.hide.done"));
+					return;
+				}
 				// v1.3.0: the pet is the only role-hub entry point. Opening is silent when
 				// the hub is absent: no mood change, no speech, no error.
 				if (id === "hub") {
@@ -1315,6 +1394,8 @@
 
 			let menuOpen = false;
 			const openMenu = () => {
+				// v2.5.0 A4: a (re)opened menu always starts from a disarmed state.
+				disarmHideConfirm();
 				// v1.6.4: the cat menu hangs BELOW the pet while the chat composer sits ABOVE
 				// it, so both can be visible; that keeps「AI 对话」a real toggle (click it
 				// again from the menu to close the composer).
@@ -1338,6 +1419,9 @@
 			const closeMenu = () => {
 				menuOpen = false;
 				delete menu.dataset.tlShow;
+				// v2.5.0 A4: a closed menu must never keep a「确认收起？」armed, or a later
+				// single tap would turn the switch off without a second confirmation.
+				disarmHideConfirm();
 			};
 
 			// ---- drag + click ----
