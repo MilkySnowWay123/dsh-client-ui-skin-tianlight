@@ -4,7 +4,8 @@
 - 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自己创建并删除 `DSH_HOME`；Node 24.23.0）
 - 交叉复核：同一套命令在 **0.2.3-alpha.3** 上复跑通过 —— `screenshots/v2.4.0-alpha3/`，
   深色 × 亮壁纸侧栏 **6.37:1**、护栏只在同一场景触发、`contrast-probe` PASS。
-- 产物：`screenshots/v2.4.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）；
+- 产物：`screenshots/v2.4.0/`（**16 张抓图** + `matrix.json` + `dom.json` + `contrast.json`；
+  `matrix.json` 记 20 条测量，其中 4 条是 §4 的 BLOCKED 项，只留 DOM/SURF 事实、没有图）；
   **真实 6 轮对话**单独两套：`screenshots/v2.4.0-session/`（rc.5）与
   `screenshots/v2.4.0-alpha3-session/`（alpha.3），各 6 张 `*-session-6turns.png` +
   `session-dom.json` + `contrast.json`

@@ -15,8 +15,8 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.2.2-rc.5 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: >=24.9.0`） | 89 | 18/18 | `screenshots/v2.3.2-rc5/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 52 ms）、`contrast-probe` PASS | 基线通过 |
 | 0.2.3-alpha.3 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: ^24.22.3 \|\| >=26.13.1`，本机 24.23.0 满足） | 103 | 18/18 | `screenshots/v2.3.2-alpha3/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 53 ms）、`contrast-probe` PASS | 已实测通过 |
-| 0.2.2-rc.5（**2.4.0 构建复跑**） | 2026-12-04 | 24.23.0 | 89 | 18/18 | `screenshots/v2.4.0/` | `smoke-dsh` PASS（22 张抓图；切换 46/39/29 ms，长任务 0）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.33:1） | 2.4.0 通过 |
-| 0.2.3-alpha.3（**2.4.0 构建复跑**） | 2026-12-04 | 24.23.0 | 103 | 18/18 | `screenshots/v2.4.0-alpha3/` | `smoke-dsh` PASS（22 张抓图；切换 59/59/48 ms，两次 60–62 ms 长任务）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.37:1） | 2.4.0 通过 |
+| 0.2.2-rc.5（**2.4.0 构建复跑**） | 2026-12-04 | 24.23.0 | 89 | 18/18 | `screenshots/v2.4.0/` | `smoke-dsh` PASS（16 张抓图 + 6 张真实 6 轮对话；切换 46/39/29 ms，长任务 0）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.33:1、用户气泡 9.29:1） | 2.4.0 通过 |
+| 0.2.3-alpha.3（**2.4.0 构建复跑**） | 2026-12-04 | 24.23.0 | 103 | 18/18 | `screenshots/v2.4.0-alpha3/` | `smoke-dsh` PASS（16 张抓图 + 6 张真实 6 轮对话；切换 59/59/48 ms，两次 60–62 ms 长任务）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.37:1、用户气泡 9.27:1） | 2.4.0 通过 |
 
 ## 0.2.2-rc.5（基线复跑）
 
