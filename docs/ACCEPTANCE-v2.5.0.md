@@ -87,15 +87,33 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
    产品设置入口（`Settings/设置` 的 chrome 按钮）在这一版 DOM 里找不到可点的 aria 标签。
    两者都不是皮肤侧缺陷（2.3.2 的同一 lab 也抓不到），但按指令 §1 的说法它们**不是“需要凭据”**，
    而是 lab 的合成点击不生效；需要一次人工点击确认。
-3. **6 轮真实对话夹具（指令 §5.1）— BLOCKED。**
-   路线 A（自造 `session.v4.jsonl.zstd`）：本版 DSH 的会话写盘走 `dsh-session-persistence-jsonl`
-   （146 KB `index.js` + 577 KB `worker.cjs`），事件需要过 `assertSessionWireEvent` 的完整校验
-   （`surfaceOp`/`sourceEventSeqs`/`turn/start|end`/`assistant/message` 的嵌入流），
-   没有现成样本可反推；隔离 home 里发一条消息不产生 transcript（`data-chat-flow`=0），拿不到样本。
-   路线 B（本地 stub 模型）：`dsh-llm-deepseek` 确实读 `DEEPSEEK_BASE_URL`，理论上可指向本地
-   Anthropic-Messages stub，但还需要在隔离 profile 里选中该 provider/model 并完成一次流式回合，
-   本轮时间不够，未完成。**缺的是：一个可用的模型端点（或一份真实 session 样本）**。
-   因此「真实气泡 ≥4.5」这一行按指令要求**标 BLOCKED，而不是用 hero 代跑**。
+3. **6 轮真实对话夹具（指令 §5.1）— BLOCKED。** 三条路线都试过，逐条写清进展与缺口：
+
+   - **路线 A（会话夹具）— 文件写成了，产品不认。**
+     本版会话格式已完整反推（真实样本，同一构建）：`sessions/<workspace>/session-<id>/session.v4.jsonl.zstd`，
+     zstd 压缩的 JSONL，首行是
+     `{type:"session",version:4,id,createdAt,cwd,isSeeded,delegationDepth,agentPreset}`，
+     之后是 `turn/start → user/message → assistant/message → turn/end`；
+     枚举值实测为 `message.role=user|assistant`、`message.source.kind=user|model`、`content.type=text`、
+     `surfaceOp:"append"`、`turn/end.reason.kind=completed`、`replayState.response.kind=deepseek-messages`。
+     `tools/fixtures/seed-session.mjs` 能写出这份文件（2.7 KB，6 轮中英混合）。
+     **为什么还是看不到**：本版不扫描 `sessions/` 目录——先后修对了
+     ① 工作区目录名的编码（`C:\Users\x` → `--C-Users-x--`，连续分隔符合并成一个 `-`）、
+     ② 工作区注册表 `storages/workspace.json` 的 `tables.workspaces[id].sessionIds`
+     （产品把它叫 "sessions accounted to this Workspace"），
+     侧栏**仍然只显示「新会话」**，`[data-tl-bubble]` 始终为 0。
+     还缺的是「会话变得可列出」所依赖的那一步索引：最可能是启动时的索引重建，
+     或 `storages/session_projcache/sessions/<id>.json` 这份 5619 字节、version 7、
+     约 20 个 projection 行的派生记录。这两者都无法从外部猜测到正确形状。
+   - **路线 B（本地 stub 模型）— 没走通。** `dsh-llm-deepseek` 的 `baseURL` 确实是配置项
+     （`cordis.patch.yml` 的 `llm-deepseek` 条目可直接覆盖），请求是 Anthropic Messages
+     的 SSE（`message_start` / `content_block_*` / `message_delta` / `message_stop`），
+     理论上可以指向本地 stub；但还要求隔离 profile 里选中该 provider/model 并完成一次完整的
+     流式回合（`request/header` + `assistant/message` + `surfaceOp` 校验），本轮时间不够。
+   - **结论**：按指令「两条都不通就停下写清楚缺什么」，这一条标 **BLOCKED**，并且
+     **没有**用 hero / 占位文本代跑。`contrast-probe` 的 `--require-session` 会在没有真实气泡时
+     直接报 `INVALID REGION`，所以将来夹具补上后不会出现「安静地假 PASS」。
+     缺的东西一句话：**要么一个可用模型端点（可以走通路线 B），要么告诉我本版会话索引在哪里重建**。
 
 ## 5. 噪音说明
 

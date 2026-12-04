@@ -79,6 +79,10 @@ if (appearanceTransition !== null && ['off', 'reveal', 'fade'].includes(appearan
 // be counted for real instead of being inferred from source.
 const domFile = option('--dom', null)
 const sendText = option('--send', null)
+// v2.5.0 acceptance §5.1: seed a real 6-turn session so the contrast probe can measure
+// actual bubbles instead of falling back to the hero headline. The lab has no model, so
+// the session is written in the product's own on-disk format (tools/fixtures/).
+const seedTurns = option('--seed-session', null)
 
 function fail(message) {
   console.error('smoke: ' + message)
@@ -762,6 +766,30 @@ async function captureMatrix(cdp, dir) {
         await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()')
         await sleep(400)
       }
+      // v2.5.0 §5.1: the seeded 6-turn conversation on this wallpaper. Opened last so the
+      // new-session shots above stay the shipped first-run screen.
+      if (seedTurns !== null) {
+        const openedSession = await cdp.eval(
+          '(() => {' +
+            // Prefer a row whose text mentions the seeded conversation, then any row that
+            // looks like a session entry (the product reuses several class families).
+            'const rows = [...document.querySelectorAll(\'[data-slot^="sidebar.session.row"], [class*="sessionRow"], [class*="session_row"], [class*="sessionRow"], a[href*="session"], button[data-session-id]\')];' +
+            'const preferred = rows.find((node) => /侧栏|对话区|Surface depth/i.test(String(node.textContent ?? "")));' +
+            'const target = preferred ?? rows.find((node) => String(node.textContent ?? "").trim().length > 0) ?? null;' +
+            'if (target === null) return false;' +
+            'target.click();' +
+            'return true;' +
+            '})()',
+        )
+        if (openedSession === true) {
+          const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 8_000)
+          if (transcript.ok !== true) console.log('  [NOTE] seeded session opened but no [data-tl-bubble] was stamped')
+          await sleep(700)
+          await shoot(scheme + '-' + entry.luma + '-session-6turns')
+        } else {
+          console.log('  [NOTE] no session row found for the seeded 6-turn shot')
+        }
+      }
     }
     // Low-power variant on the mid wallpaper: glass flattened, no live blur.
     await setStored({
@@ -1206,6 +1234,18 @@ try {
     windowsHide: true,
   })
   if (install.status !== 0) throw new Error('installer failed (status ' + String(install.status) + '); see ' + installLog)
+
+  // 2b. v2.5.0 §5.1: seed the 6-turn session into this throwaway home. The session file
+  // is the product's own format, so the transcript renders exactly like a real one.
+  if (seedTurns !== null) {
+    const seed = spawnSync(process.execPath, [join(HERE, 'fixtures', 'seed-session.mjs'), '--home', home, '--turns', String(Number(seedTurns) || 6)], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      windowsHide: true,
+    })
+    if (seed.status !== 0) throw new Error('seed-session failed (status ' + String(seed.status) + '): ' + String(seed.stderr ?? '').slice(0, 400))
+    console.log('  [SEED] ' + String(seed.stdout ?? '').trim())
+  }
 
   // 3. start the real instance and attach a headless browser
   runPort = await freePort()
