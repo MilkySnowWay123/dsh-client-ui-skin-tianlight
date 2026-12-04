@@ -15,8 +15,8 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.2.2-rc.5 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: >=24.9.0`） | 89 | 18/18 | `screenshots/v2.3.2-rc5/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 52 ms）、`contrast-probe` PASS | 基线通过 |
 | 0.2.3-alpha.3 | 2026-12-03 | 24.23.0（lab；包内 `engines.node: ^24.22.3 \|\| >=26.13.1`，本机 24.23.0 满足） | 103 | 18/18 | `screenshots/v2.3.2-alpha3/` | `compat-matrix` COMPATIBLE、`upgrade-check` 全 PASS、`smoke-dsh` PASS（15 张抓图 + 切换 53 ms）、`contrast-probe` PASS | 已实测通过 |
-| 0.2.2-rc.5（**2.5.0 构建复跑**） | 2026-12-04 | 24.23.0 | 89 | 18/18 | `screenshots/v2.5.0/` | `smoke-dsh` PASS（22 张抓图；切换 46/39/29 ms，长任务 0）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.33:1） | 2.5.0 通过 |
-| 0.2.3-alpha.3（**2.5.0 构建复跑**） | 2026-12-04 | 24.23.0 | 103 | 18/18 | `screenshots/v2.5.0-alpha3/` | `smoke-dsh` PASS（22 张抓图；切换 59/59/48 ms，两次 60–62 ms 长任务）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.37:1） | 2.5.0 通过 |
+| 0.2.2-rc.5（**2.4.0 构建复跑**） | 2026-12-04 | 24.23.0 | 89 | 18/18 | `screenshots/v2.4.0/` | `smoke-dsh` PASS（22 张抓图；切换 46/39/29 ms，长任务 0）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.33:1） | 2.4.0 通过 |
+| 0.2.3-alpha.3（**2.4.0 构建复跑**） | 2026-12-04 | 24.23.0 | 103 | 18/18 | `screenshots/v2.4.0-alpha3/` | `smoke-dsh` PASS（22 张抓图；切换 59/59/48 ms，两次 60–62 ms 长任务）、`contrast-probe` PASS（深色×亮壁纸侧栏 6.37:1） | 2.4.0 通过 |
 
 ## 0.2.2-rc.5（基线复跑）
 
@@ -55,7 +55,7 @@
 | `--dsw-*` token | 抽查 10 个全部非空 | 10/10 非空 | 同 |
 | 主题服务 | `slots`/`theme`/`locale` 服务均在，外观控制器可读写 | 同 | 同 |
 | 外观：浅/深切换 | 属性切换 PASS、无插件报错 | PASS | 同（alpha 多一个 53 ms 长任务，>50 ms 门槛边缘，重跑需观察） |
-| 桌宠 | `__dshTianlightInstance.pet()` 非空、`tianlightRoleHub` 已发布 | 同 | 同 |
+| 桌宠 | 安装、拖动、右键开中枢（开关属后续版本，本次不验证）：`__dshTianlightInstance.pet()` 非空、`tianlightRoleHub` 已发布 | 同 | 同 |
 
 ### 已知 lab 限制（不影响结论，但要写明）
 
@@ -64,14 +64,14 @@
    「揭开动效」设为关闭），**模式切换本身仍然实测**；reveal 的视觉与计时由矩阵的 mid-transition 抓图负责。
    这是浏览器/环境限制，与皮肤无关（rc.5 与 alpha.3 表现一致）。
 2. **会话气泡**：隔离 home 没有模型凭据，发消息不会产生 transcript。两版一致；`tools/fixtures/` 的
-   6 轮夹具是 2.5.0 的验收项（见 `docs/ACCEPTANCE-v2.5.0.md`）。
+   6 轮夹具是 2.4.0 的验收项（见 `docs/ACCEPTANCE-v2.4.0.md`）。
 3. **`_settings` 409**：隔离 home 首次启动时两个并发写会走一次乐观并发冲突（设计行为，客户端合并后重推），
    Chromium 会把这次 409 记成一条 console error。抓图运行未触发；若复现，`smoke-dsh` 的
    「no console error」断言会把它算作插件错误。
 4. **2.3.2 的抓图里有产品「预览版说明」弹窗**：那批矩阵跑在 `dismissProductModals` 改用真实指针坐标之前，
    产品弹窗（及其全屏遮罩）压在界面上。它不改变兼容结论（钩子/DOM 事实来自 `dom.json`），
    但对比度读数会被遮罩影响（深色 × 亮壁纸侧栏读到 2.47:1 而不是 1.88:1）。
-   2.5.0 的矩阵已修好这一点（弹窗被关掉），`screenshots/v2.5.0/` 里没有遮罩。
+   2.4.0 的矩阵已修好这一点（弹窗被关掉），`screenshots/v2.4.0/` 里没有遮罩。
 5. **连续跑多个 lab 会留下僵尸 Edge**：一次 alpha.3 复跑连续两次「long film never started」，
    实际是 18 个残留 `msedge` 进程把 boot 拖到 10 s 预算之外；清掉后同一命令 3.8 s 通过。
    跑矩阵前先 `Get-Process msedge | Stop-Process`，否则会把机器负载误读成产品回归。

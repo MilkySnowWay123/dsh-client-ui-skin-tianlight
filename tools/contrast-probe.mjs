@@ -1,4 +1,4 @@
-// Screenshot legibility probe, v2 (2.5.0).
+// Screenshot legibility probe, v2 (2.4.0).
 //
 // The acceptance criteria are numeric, so they are measured instead of eyeballed.
 // v2 changes three things the v1 probe could not do:
@@ -15,7 +15,7 @@
 //
 //   node tools/contrast-probe.mjs <dir> [--json <file>] [--dom <file>] [--require-session]
 //
-// `--require-session` makes the session regions mandatory (the 2.5.0 acceptance).
+// `--require-session` makes the session regions mandatory (the 2.4.0 acceptance).
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { decodePng, hsvSaturation, pixelAt, regionStats, wcagLuminance } from './png-probe.mjs'

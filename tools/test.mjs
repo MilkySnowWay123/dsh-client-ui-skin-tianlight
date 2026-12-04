@@ -5106,7 +5106,7 @@ test('default appearance keeps only appearance keys and points the wallpaper at 
     'tianlight.effects',
     'tianlight.context',
     'tianlight.legibility',
-    // v2.5.0: the per-zone surface depth + guard mode are part of the author default, so
+    // v2.4.0: the per-zone surface depth + guard mode are part of the author default, so
     // «restore default appearance» also returns both depth sliders to "follow wallpaper".
     'tianlight.surfaces',
     'tianlight.playback',
@@ -5146,7 +5146,7 @@ test('default appearance is applied only on a fresh install and is reachable fro
   assert.match(CLIENT_SOURCE, /hub\.appearance\.reset/)
 })
 
-// ---- v2.5.0: legibility surfaces (tianlight.surfaces v1) -------------------
+// ---- v2.4.0: legibility surfaces (tianlight.surfaces v1) -------------------
 // The guard's decision table is pure: no DOM, no canvas, no timers. The product is
 // loaded once through the same loader stub the i18n audit uses, and the named
 // functions are pulled out of the factory exports.
@@ -5181,7 +5181,7 @@ const surfacesProbe = await (async () => {
   }
 })()
 
-test('v2.5.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad guard -> auto)', () => {
+test('v2.4.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad guard -> auto)', () => {
   assert.ok(surfacesProbe !== null, 'client must expose the surfaces pure functions')
   const defaults = surfacesProbe.tl5SurfacesDefaults()
   assert.deepEqual(defaults, { v: 1, guard: 'auto', sidebar: { alpha: null }, workspace: { alpha: null } })
@@ -5211,7 +5211,7 @@ test('v2.5.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad
   )
 })
 
-test('v2.5.0 surfaces: caps, targets and the effective guard follow the documented table', () => {
+test('v2.4.0 surfaces: caps, targets and the effective guard follow the documented table', () => {
   assert.equal(surfacesProbe.tl5SurfacesCap('sidebar', 'auto'), 0.62)
   assert.equal(surfacesProbe.tl5SurfacesCap('workspace', 'auto'), 0.58)
   assert.equal(surfacesProbe.tl5SurfacesCap('sidebar', 'strong'), 0.7)
@@ -5227,7 +5227,7 @@ test('v2.5.0 surfaces: caps, targets and the effective guard follow the document
   assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard(null, true), 'auto')
 })
 
-test('v2.5.0 surfaces: the guard raises alpha toward the fill colour, never past the cap', () => {
+test('v2.4.0 surfaces: the guard raises alpha toward the fill colour, never past the cap', () => {
   const lightFill = { r: 250, g: 252, b: 255 }
   const darkFill = { r: 9, g: 16, b: 28 }
   const darkInk = (() => {
@@ -5258,7 +5258,7 @@ test('v2.5.0 surfaces: the guard raises alpha toward the fill colour, never past
   assert.equal(surfacesProbe.surfacesClusterStats([]), null, 'an empty sample is invalid, not a fake PASS')
 })
 
-test('v2.5.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {
+test('v2.4.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {
   const fill = { r: 250, g: 252, b: 255 }
   const sample = { r: 96, g: 96, b: 96 }
   const ink = 0.02
@@ -5313,7 +5313,7 @@ test('v2.5.0 surfaces: the decision table covers auto/strong/off, hysteresis and
   assert.ok(capped.appliedAlpha <= 0.7)
 })
 
-test('v2.5.0 presets: recipe v3 accepts an optional surfaces section and still reads v1/v2', () => {
+test('v2.4.0 presets: recipe v3 accepts an optional surfaces section and still reads v1/v2', () => {
   assert.ok(typeof surfacesProbe.readTl5RecipeObject === 'function', 'recipe reader must be reachable')
   const read = surfacesProbe.readTl5RecipeObject
   // v3 with only the new section: a shareable recipe in its own right.
@@ -5334,7 +5334,7 @@ test('v2.5.0 presets: recipe v3 accepts an optional surfaces section and still r
   assert.equal(read({ format: 'other-format', version: 3, surfaces: { guard: 'off' } }), null)
 })
 
-test('v2.5.0 presets: the factory recipe validates the surfaces fields key by key', () => {
+test('v2.4.0 presets: the factory recipe validates the surfaces fields key by key', () => {
   const shipped = JSON.parse(readFileSync(new URL('../presets/bright-wallpaper-dark.json', import.meta.url), 'utf8'))
   assert.equal(shipped.format, 'tianlight-preset')
   assert.equal(shipped.version, 3)

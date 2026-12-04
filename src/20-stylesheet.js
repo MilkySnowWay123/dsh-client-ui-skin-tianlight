@@ -67,7 +67,7 @@ body[data-dsh-tianlight] {
 	   only run when liquid glass is on; with depth off the rail would otherwise be a
 	   transparent hole, and dark body text on a dark wallpaper is unreadable — so the
 	   light theme carries its own base fill at every glass level. */
-	/* v2.5.0 legibility surfaces: the sidebar alpha is the SHIPPED formula verbatim
+	/* v2.4.0 legibility surfaces: the sidebar alpha is the SHIPPED formula verbatim
 	   (0.80 + 0.20 * day-lift) and the conversation column stays at 0 — the default
 	   look is pixel-identical to 2.3.1. The guard only ever raises these two numbers
 	   (src/58-legibility.js writes them on <body>), and the panel keeps its own
@@ -230,7 +230,7 @@ body[data-dsh-tianlight][data-ds-dark-theme] {
 	--tl-particle-snow-edge: transparent;
 	/* Declared for light/dark symmetry; the dark rail keeps its shipped transparent
 	   look (the depth recipes paint it), so this token is never applied in the dark. */
-	/* v2.5.0 legibility surfaces (dark): both zone alphas default to 0, so the fills
+	/* v2.4.0 legibility surfaces (dark): both zone alphas default to 0, so the fills
 	   are fully transparent and the shipped dark look is untouched. The guard writes
 	   a number on <body>; the fill token then composites a smoked underlay behind the
 	   text without adding a blur layer. */
@@ -395,7 +395,7 @@ body[data-dsh-tianlight][data-ds-dark-theme] [data-tl-scene] > [data-tl-veil] {
 	   layer is the symmetric guard for a very bright wallpaper and is invisible
 	   (alpha 0) until --tl-night-lift rises above 0.38 luma, so mid/dark wallpapers are
 	   pixel-identical to the v2.2.x baseline.
-	   v2.5.0: --tl-surf-fog-scale (default 1) is the total-fog budget. When a zone
+	   v2.4.0: --tl-surf-fog-scale (default 1) is the total-fog budget. When a zone
 	   underlay is doing the legibility work the guard halves this full-page veil
 	   (0.5x) instead of washing the whole wallpaper out. */
 	background:

@@ -27,7 +27,7 @@
 		 * must equal `package.json` `version`; tools/test.mjs fails the chain when the
 		 * two drift (the 2.1.0-2.1.3 builds printed a stale "2.0.4").
 		 */
-		const TL_BUILD_VERSION = "2.5.0";
+		const TL_BUILD_VERSION = "2.4.0";
 
 		/**
 		 * Host identity last reported by `_engines`: `build` is the host's
@@ -142,7 +142,7 @@
 		}
 
 		/**
-		 * v2.5.0 可读性表面（legibility surfaces）。
+		 * v2.4.0 可读性表面（legibility surfaces）。
 		 *
 		 * 侧栏与对话区可以**分别**调底色的“厚度”，护栏（legibility guard）在
 		 * 不够清楚时自动加深。这里只有一处状态：`tianlight.surfaces`。它进 schema

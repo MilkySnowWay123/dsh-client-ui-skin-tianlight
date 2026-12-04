@@ -25,7 +25,7 @@ export const DATA_HOOKS = [
 export const SLOT_HOOKS = [
   'conversation.input.model',
   'sidebar',
-  // v2.5.0: the conversation column became a style host (legibility surfaces paint a
+  // v2.4.0: the conversation column became a style host (legibility surfaces paint a
   // depth underlay behind the transcript). `conversation.view` is the column the
   // product's own scroll code addresses, so it is the primary target.
   'conversation.view',

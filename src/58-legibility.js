@@ -38,7 +38,7 @@
 				"legibility.statusBoosted": "对比度 {ratio}:1 · 已提亮面板",
 				"legibility.statusIdle": "未采样到壁纸画面，暂不介入",
 				"legibility.hint": "只调整面板底色与文字阴影，不改变壁纸本身的观感。",
-				// v2.5.0 可读性表面（tianlight.surfaces v1）
+				// v2.4.0 可读性表面（tianlight.surfaces v1）
 				"section.readability": "可读性",
 				"legibility.surfaces": "表面厚度",
 				"legibility.sidebar": "侧栏",
@@ -75,7 +75,7 @@
 				"legibility.statusBoosted": "Contrast {ratio}:1 · panel brightened",
 				"legibility.statusIdle": "No wallpaper frame sampled yet — guard idle",
 				"legibility.hint": "Only the panel fill and text shadow change; the wallpaper itself is untouched.",
-				// v2.5.0 legibility surfaces (tianlight.surfaces v1)
+				// v2.4.0 legibility surfaces (tianlight.surfaces v1)
 				"section.readability": "Readability",
 				"legibility.surfaces": "Surface depth",
 				"legibility.sidebar": "Sidebar",
@@ -133,14 +133,14 @@ body[data-dsh-tianlight][data-tl-legibility="boost"]:not([data-tl-lowpower]):not
 `);
 
 		/**
-		 * v2.5.0 可读性表面：只画「文字底下那一层底色」。
+		 * v2.4.0 可读性表面：只画「文字底下那一层底色」。
 		 *
 		 * 侧栏沿用 `--tl-sidebar-fill`（= `--tl-surf-sidebar-fill`），这里只补对话区；
 		 * 两处的 alpha 都由 `tianlight.surfaces` 决定，护栏只会**抬高**它。没有
 		 * backdrop-filter / filter / transform，所以低电量与 15fps 档位下行为不变。
 		 */
 		registerTl5Css(String.raw`
-/* ---- v2.5.0 legibility surfaces: the conversation column's text underlay ---- */
+/* ---- v2.4.0 legibility surfaces: the conversation column's text underlay ---- */
 body[data-dsh-tianlight] [data-tl-conversation] {
 	background-color: var(--tl-surf-workspace-fill) !important;
 	background-image: none !important;
@@ -330,7 +330,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 		}
 
 		/* ======================================================================
-		 * v2.5.0 可读性表面（legibility surfaces）
+		 * v2.4.0 可读性表面（legibility surfaces）
 		 *
 		 * 根因（issue #2）：护栏的作用域只有 `[data-tl-wall]` / `[data-tl-font-panel]`，
 		 * 侧栏与对话区根本不在覆盖范围内，所以「深色 × 亮壁纸」时侧栏只有约 2.47:1。
@@ -426,7 +426,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					workspace: { ...surfacesState.workspace, ...(tl5IsPlainObject(source.workspace) ? source.workspace : {}) },
 				};
 				Object.assign(surfacesState, normalizeSurfacesValue(merged));
-				// v2.5.0: 面板既有的「开关」与新的「护栏模式」必须是同一个决定：
+				// v2.4.0: 面板既有的「开关」与新的「护栏模式」必须是同一个决定：
 				// off 关掉面板提亮，auto/strong 打开它。否则两个控件会互相打架。
 				if (typeof source.guard === "string" && SURFACES_GUARDS.indexOf(source.guard) >= 0) {
 					try {
@@ -558,7 +558,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			const floor = userAlpha === null ? baseAlpha : Math.max(baseAlpha, userAlpha);
 			const ratioAtFloor = surfacesZoneRatio(fill, sample, ink, floor);
 			const boosted = input.boosted === true;
-			// v2.5.0: the AUTOMATIC guard is the dark theme's counterpart of 夜雾 — it only
+			// v2.4.0: the AUTOMATIC guard is the dark theme's counterpart of 夜雾 — it only
 			// intervenes where that fog is already saturated (a bright wallpaper in the dark
 			// theme, i.e. the issue #2 case). The light theme's 晨雾 already does this job and
 			// the shipped light look must stay pixel-identical, so `auto` never deepens it.
@@ -679,7 +679,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			// 壁纸刚换源时视频还没解出帧：有限次重试（仍受 ≥1.5s 节流约束），
 			// 让默认状态下的 diag 也能拿到真实对比度，而不是永远停在 idle。
 			let sampleMisses = 0;
-			// v2.5.0: 对话区宿主可能比第一帧晚挂载；同样只重试有限次。
+			// v2.4.0: 对话区宿主可能比第一帧晚挂载；同样只重试有限次。
 			let zoneMisses = 0;
 			// S2: cached original (un-boosted) panel fill per theme. Reading the host's
 			// computed background while [data-tl-legibility="boost"] is set returns the
@@ -687,7 +687,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			let baseFill = null;
 			let baseKey = "";
 			const canvas = document.createElement("canvas");
-			// v2.5.0: 64x36 而不是 32x18 —— 区域采样要对「侧栏/对话区背后的那一块」
+			// v2.4.0: 64x36 而不是 32x18 —— 区域采样要对「侧栏/对话区背后的那一块」
 			// 取 8% 簇，32x18 上一块区域只剩十几个像素，簇就没有意义了。
 			canvas.width = 64;
 			canvas.height = 36;
@@ -700,7 +700,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 
 			/**
 			 * 采样当前壁纸：shader 快照 → 静态图 → 视频帧；拿不到返回 null。
-			 * v2.5.0：一次绘制同时供给整幅均值（面板阈值）与区域簇（表面护栏）。
+			 * v2.4.0：一次绘制同时供给整幅均值（面板阈值）与区域簇（表面护栏）。
 			 */
 			const readWallpaperFrame = () => {
 				if (canvasCtx === null) return null;
@@ -904,7 +904,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			};
 
 			/**
-			 * v2.5.0 区域护栏：每区域的状态（是否已加深）。它只作为决策的输入
+			 * v2.4.0 区域护栏：每区域的状态（是否已加深）。它只作为决策的输入
 			 * "already boosted"，与面板的 `boosted` 同一套滞回写法。
 			 */
 			const surfaceBoosted = { sidebar: false, workspace: false };
@@ -946,7 +946,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			/**
 			 * 区域文字色：取最不利的那一档，而不是宿主继承色。
 			 * 侧栏导航用的是二级/三级字色，比列的继承色更暗；只看继承色会低估需求，
-			 * 让护栏「以为达标」而画面仍然读不清（2.5.0 实测：0.40 时模型说 4.5、
+			 * 让护栏「以为达标」而画面仍然读不清（2.4.0 实测：0.40 时模型说 4.5、
 			 * 截图只有 3.92）。只取有文字的叶子节点，最多 40 个。
 			 */
 			const readZoneInkLuminance = (host, dark) => {
@@ -1166,7 +1166,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const settings = legibilityState;
 				// v2.3.0: one shared scheme reader (platform region), never a private snapshot.
 				const dark = tl5Scheme() === "dark";
-				// v2.5.0: the per-zone work (two extra canvas reads + a binary search per
+				// v2.4.0: the per-zone work (two extra canvas reads + a binary search per
 				// zone) must not land inside the theme-switch window — the acceptance
 				// budget is "no long task above 50 ms" for a switch. Defer one throttled
 				// window instead; nothing visual changes because the switch already paints.
@@ -1255,7 +1255,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					threshold: settings.threshold,
 					source: sample.source,
 				});
-				// v2.5.0: 面板结果出来之后，用同一帧同时评两个区域（侧栏 / 对话区）。
+				// v2.4.0: 面板结果出来之后，用同一帧同时评两个区域（侧栏 / 对话区）。
 				evaluateSurfaces(frame, dark, ratio, selfCheck === true);
 			};
 
@@ -1283,7 +1283,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					subtree: true,
 					// v2.3.0: the scheme flip is NOT watched here any more — the shared
 					// tl5OnScheme observer owns it, so the two cannot schedule twice.
-					// v2.5.0: `data-tl-conversation` is the bridge stamping the conversation
+					// v2.4.0: `data-tl-conversation` is the bridge stamping the conversation
 					// column. Without it the zone evaluates before React mounts the column and
 					// stays "unavailable" for the whole session (a childList-only change never
 					// reaches an attributeFilter observer).
@@ -1295,7 +1295,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			}
 			const disposeSchemeWatch = typeof tl5OnScheme === "function" ? tl5OnScheme(() => schedule(false)) : () => {};
 			/**
-			 * v2.5.0: 区域护栏的运行时。`checkNow` 是“检查当前画面”的入口 —— 手动
+			 * v2.4.0: 区域护栏的运行时。`checkNow` 是“检查当前画面”的入口 —— 手动
 			 * 全量采样一次，不等 1.5s 节流；它返回真实结果，失败时带原因。
 			 */
 			const checkNow = () => {
@@ -1371,7 +1371,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 		/**
 		 * 壁纸面板「可读性」分区（常驻，排版面板关闭时也能改阈值）。
 		 *
-		 * v2.5.0：在同一个分区里长出面厚控制 —— 护栏模式（自动/加强/关闭）、
+		 * v2.4.0：在同一个分区里长出面厚控制 —— 护栏模式（自动/加强/关闭）、
 		 * 侧栏与对话区两条滑杆（null 显示「跟随壁纸」并给「恢复跟随」）、每区域
 		 * 一行真实对比度、以及「检查当前画面 / 按结果加深」。所有控件都读写
 		 * `tianlight.surfaces` 与既有的 `tianlight.legibility`，没有第二套状态。

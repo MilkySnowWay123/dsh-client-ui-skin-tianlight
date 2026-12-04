@@ -18,7 +18,7 @@
 			{ key: "tianlight.effects", repair: repairJsonObjectSetting },
 			{ key: "tianlight.context", repair: repairJsonObjectSetting },
 			{ key: "tianlight.legibility", repair: repairJsonObjectSetting },
-			// v2.5.0: per-zone surface depth + guard mode. Repaired to the canonical
+			// v2.4.0: per-zone surface depth + guard mode. Repaired to the canonical
 			// v1 model (bad alpha -> null, unknown guard -> auto) before it is mirrored.
 			{ key: SURFACES_KEY, repair: repairSurfacesSetting },
 			{ key: "tianlight.transition", repair: repairJsonObjectSetting },

@@ -64,7 +64,7 @@ const DYNAMIC_FAMILIES = {
   'ctx.': ['dawn', 'day', 'dusk', 'night'],
   'lang.': ['auto', 'zh', 'en'],
   'fx.': ['none', 'rain', 'snow', 'spots'],
-  // v2.5.0: the guard mode buttons are rendered from SURFACES_GUARDS.
+  // v2.4.0: the guard mode buttons are rendered from SURFACES_GUARDS.
   'legibility.guard.': ['auto', 'strong', 'off'],
 }
 

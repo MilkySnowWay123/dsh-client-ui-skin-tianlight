@@ -1,11 +1,11 @@
 {
-  "dshVersion": "0.2.3-alpha.3",
+  "dshVersion": "0.2.2-rc.5",
   "viewport": "1280x900",
   "appearanceTransition": "off",
   "shots": [
     {
       "name": "dark-surfaces-panel-follow",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-surfaces-panel-follow.png",
+      "path": "screenshots\\v2.4.0\\dark-surfaces-panel-follow.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -18,7 +18,7 @@
     },
     {
       "name": "dark-surfaces-panel-manual",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-surfaces-panel-manual.png",
+      "path": "screenshots\\v2.4.0\\dark-surfaces-panel-manual.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -31,7 +31,7 @@
     },
     {
       "name": "dark-surfaces-panel-restored",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-surfaces-panel-restored.png",
+      "path": "screenshots\\v2.4.0\\dark-surfaces-panel-restored.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -44,7 +44,7 @@
     },
     {
       "name": "light-bright-session",
-      "path": "screenshots\\v2.5.0-alpha3\\light-bright-session.png",
+      "path": "screenshots\\v2.4.0\\light-bright-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -57,7 +57,7 @@
     },
     {
       "name": "light-bright-wallpaper-panel",
-      "path": "screenshots\\v2.5.0-alpha3\\light-bright-wallpaper-panel.png",
+      "path": "screenshots\\v2.4.0\\light-bright-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -70,7 +70,7 @@
     },
     {
       "name": "light-mid-session",
-      "path": "screenshots\\v2.5.0-alpha3\\light-mid-session.png",
+      "path": "screenshots\\v2.4.0\\light-mid-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -83,7 +83,7 @@
     },
     {
       "name": "light-mid-wallpaper-panel",
-      "path": "screenshots\\v2.5.0-alpha3\\light-mid-wallpaper-panel.png",
+      "path": "screenshots\\v2.4.0\\light-mid-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -96,7 +96,7 @@
     },
     {
       "name": "light-dark-session",
-      "path": "screenshots\\v2.5.0-alpha3\\light-dark-session.png",
+      "path": "screenshots\\v2.4.0\\light-dark-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -109,7 +109,7 @@
     },
     {
       "name": "light-dark-wallpaper-panel",
-      "path": "screenshots\\v2.5.0-alpha3\\light-dark-wallpaper-panel.png",
+      "path": "screenshots\\v2.4.0\\light-dark-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -122,7 +122,7 @@
     },
     {
       "name": "light-lowpower-session",
-      "path": "screenshots\\v2.5.0-alpha3\\light-lowpower-session.png",
+      "path": "screenshots\\v2.4.0\\light-lowpower-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -135,7 +135,7 @@
     },
     {
       "name": "dark-bright-session",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-bright-session.png",
+      "path": "screenshots\\v2.4.0\\dark-bright-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -148,7 +148,7 @@
     },
     {
       "name": "dark-bright-wallpaper-panel",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-bright-wallpaper-panel.png",
+      "path": "screenshots\\v2.4.0\\dark-bright-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -161,7 +161,7 @@
     },
     {
       "name": "dark-mid-session",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-mid-session.png",
+      "path": "screenshots\\v2.4.0\\dark-mid-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -174,7 +174,7 @@
     },
     {
       "name": "dark-mid-wallpaper-panel",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-mid-wallpaper-panel.png",
+      "path": "screenshots\\v2.4.0\\dark-mid-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -187,7 +187,7 @@
     },
     {
       "name": "dark-dark-session",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-dark-session.png",
+      "path": "screenshots\\v2.4.0\\dark-dark-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -200,7 +200,7 @@
     },
     {
       "name": "dark-dark-wallpaper-panel",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-dark-wallpaper-panel.png",
+      "path": "screenshots\\v2.4.0\\dark-dark-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -213,7 +213,7 @@
     },
     {
       "name": "dark-lowpower-session",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-lowpower-session.png",
+      "path": "screenshots\\v2.4.0\\dark-lowpower-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -226,7 +226,7 @@
     },
     {
       "name": "dark-hub-appearance",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-hub-appearance.png",
+      "path": "screenshots\\v2.4.0\\dark-hub-appearance.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -239,7 +239,7 @@
     },
     {
       "name": "dark-settings-appearance",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-settings-appearance.png",
+      "path": "screenshots\\v2.4.0\\dark-settings-appearance.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -252,7 +252,7 @@
     },
     {
       "name": "dark-15fps-session",
-      "path": "screenshots\\v2.5.0-alpha3\\dark-15fps-session.png",
+      "path": "screenshots\\v2.4.0\\dark-15fps-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -267,42 +267,40 @@
   "switchTiming": {
     "transition": "off",
     "target": "light",
-    "flipMs": 59,
-    "settledMs": 59,
+    "flipMs": 81,
+    "settledMs": 81,
     "longTasks": [
-      62
+      85
     ],
-    "maxLongTaskMs": 62,
+    "maxLongTaskMs": 85,
     "scheme": "light"
   },
   "switchTimings": [
     {
       "transition": "off",
       "target": "light",
-      "flipMs": 59,
-      "settledMs": 59,
+      "flipMs": 81,
+      "settledMs": 81,
       "longTasks": [
-        62
+        85
       ],
-      "maxLongTaskMs": 62,
+      "maxLongTaskMs": 85,
       "scheme": "light"
     },
     {
       "transition": "off",
       "target": "dark",
-      "flipMs": 59,
-      "settledMs": 59,
-      "longTasks": [
-        60
-      ],
-      "maxLongTaskMs": 60,
+      "flipMs": 33,
+      "settledMs": 33,
+      "longTasks": [],
+      "maxLongTaskMs": 0,
       "scheme": "dark"
     },
     {
       "transition": "off",
       "target": "light",
-      "flipMs": 48,
-      "settledMs": 48,
+      "flipMs": 44,
+      "settledMs": 44,
       "longTasks": [],
       "maxLongTaskMs": 0,
       "scheme": "light"

@@ -15,7 +15,7 @@
 		 *     inside an underscore-separated token: `_bubble_ab_1` matches bubble,
 		 *     `_bubbleItem_ab_1` and `_menuAnchor_ab_1` do not.
 		 *
-		 * v2.5.0: the conversation column (`conversation.view` and its fallbacks) is
+		 * v2.4.0: the conversation column (`conversation.view` and its fallbacks) is
 		 * stamped `data-tl-conversation` by Slot name. It is the host for the
 		 * legibility surface underlay, and it is refused when the node still contains
 		 * the sidebar — that node is the frame, not a column.
@@ -155,9 +155,9 @@
 			// the shell root that paints the sidebar background.
 			const isSidebarSlot = (node) => attrValue(node, "data-slot") === "sidebar";
 
-			// ---- v2.5.0: the conversation column is a style host too ------------------
+			// ---- v2.4.0: the conversation column is a style host too ------------------
 			// The legibility surfaces paint a depth underlay behind the conversation's text.
-			// Until v2.5.0 there was NO stable conversation host, so the guard could only
+			// Until v2.4.0 there was NO stable conversation host, so the guard could only
 			// cover the wallpaper panel. The public Slot names are the contract; the order
 			// is "the narrowest real column first, the whole main area last". A node that
 			// still contains the sidebar is the frame, never a column, so it is refused —
@@ -307,7 +307,7 @@
 					document.body.setAttribute("data-tl-sidebar-state", collapsed ? "collapsed" : "expanded");
 				}
 				for (const node of document.querySelectorAll(SURFACE_SELECTOR)) stampSurface(node, scope, hasComposerCard);
-				// v2.5.0: the conversation column is found by Slot name, not by class.
+				// v2.4.0: the conversation column is found by Slot name, not by class.
 				ensureConversation();
 			};
 

@@ -38,7 +38,7 @@ v2 在 v1 字段（`zones` / `glass` / `lowPower` / `wallpaper` / `shader` / `la
 | `tech-scan.json` | 科技扫描：火花点击特效、扫描线+光晕、zoom 转场 | B2 点击 / B4 转场 |
 | `paper-reading.json` | 纸感阅读：衬线阅读字体、12 号以上正文、较宽内容栏与段距、轻暗角 | D4 排版增强 / D5 可读性 |
 
-## v2.5.0 配方（`tianlight-preset` v3）
+## v2.4.0 配方（`tianlight-preset` v3）
 
 v3 在 v2 之外只多一个**可选** `surfaces` 段（`tianlight.surfaces` v1）：
 
@@ -53,7 +53,7 @@ v3 在 v2 之外只多一个**可选** `surfaces` 段（`tianlight.surfaces` v1�
 
 | 文件 | 内容 | 依赖的新能力 |
 |---|---|---|
-| `bright-wallpaper-dark.json` | 深色主题 + 亮壁纸：`guard: strong`、侧栏 58%、对话区 54% | 2.5.0 可读性表面 |
+| `bright-wallpaper-dark.json` | 深色主题 + 亮壁纸：`guard: strong`、侧栏 58%、对话区 54% | 2.4.0 可读性表面 |
 
 ## 使用与兼容
 

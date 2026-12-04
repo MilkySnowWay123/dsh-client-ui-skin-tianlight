@@ -151,14 +151,14 @@ DSH 的客户端插件加载约定是"一个插件只有一个 ESM 文件"（见
 - **随天光**：日出/日落来自天气模块的同一次 Open-Meteo 请求（`daily=sunrise,sunset`，不新开网络链路；失败/无定位回落手动时间）；只在边界时刻用一个 `setTimeout` 调度，`visibilitychange` 回前台重算，**不轮询**。
 - **可读性双向护栏**：`tl5SampleWallpaperLuma()` 取壁纸中间阅读区（x 25–75%、y 12–88%）的 WCAG 相对亮度 `L`；浅色写 `--tl-day-lift`（`clamp((0.42-L)/0.32,0,1)`，采样不到取 0.55）驱动晨雾，深色写 `--tl-night-lift`（`clamp((L-0.38)/0.30,0,1)`）驱动夜雾。深色 `L ≤ 0.38` 时 lift=0，**mid/暗壁纸与 v2.2.x 像素一致**（发版基准对比的通过条件）。采样只在换壁纸（600ms/1.5s 各一次）、模式切换、回到前台时跑，**不轮询视频帧**。
 - **不迁移 `overrideTokens`**：现有 `!important` token 覆盖在 0.2.0–0.2.2 全系验证过，迁移风险大于收益；将来若产品移除内联 token 覆盖再迁移（备忘，不在 v2.3.0 做）。
-- **可读性表面（v2.5.0）**：壁纸雾解决的是「正文压在壁纸上」，但**侧栏与对话区不在** `[data-tl-wall]` / `[data-tl-font-panel]` 的护栏作用域内，深色 × 亮壁纸时侧栏只有 **2.47:1**（issue #2）。2.5.0 在同一套采样/阈值/滞回上扩出每区域底色，不新开体系：
+- **可读性表面（v2.4.0）**：壁纸雾解决的是「正文压在壁纸上」，但**侧栏与对话区不在** `[data-tl-wall]` / `[data-tl-font-panel]` 的护栏作用域内，深色 × 亮壁纸时侧栏只有 **2.47:1**（issue #2）。2.4.0 在同一套采样/阈值/滞回上扩出每区域底色，不新开体系：
   - 状态只有一个键：`tianlight.surfaces = { v:1, guard: auto|strong|off, sidebar:{alpha:null|0..1}, workspace:{alpha:null|0..1} }`；`alpha:null` = 沿用公式（浅色侧栏 `0.80+0.20*day-lift`，其余 0），所以默认观感与 2.3.1 逐像素一致。schema v6 负责坏值修复，进宿主同步，**不进** `TL5_DATA_KEYS`。
   - 渲染契约：两个 CSS 变量 `--tl-surf-sidebar` / `--tl-surf-workspace`（0–1）+ 两个派生填充色 `--tl-surf-sidebar-fill` / `--tl-surf-workspace-fill`（只在 token 块里声明，组件规则只吃 `var()`）；属性 `body[data-tl-surf-guard="auto|strong|off"]` 与 `body[data-tl-surf-boost~="sidebar"]` / `~="workspace"`（空格列表，便于将来加区域）。**只改 alpha 与既有 `--tl-legibility-shadow`**：没有新增 `backdrop-filter` / `filter` / `transform` / `will-change`。
   - 硬上限：侧栏 0.62、对话区 0.58、面板维持 `LEGIBILITY_FILL_ALPHA` 0.40；`strong` 每区域 +0.08，绝对天花板 0.72。上限抬的是**护栏能写到多深**，不是把出厂公式压下去（浅色侧栏公式本来就在 0.80–1.00）。
   - 算法：每个区域取该区域背后的矩形（`getBoundingClientRect`，画布按视口比例映射）做亮度聚类，取最亮/最暗 8% 簇（与 `tools/contrast-probe.mjs` 同口径）；深色主题用亮簇、浅色用暗簇算最不利对比度；低于目标（`auto` = 阈值，`strong` = 阈值 + 1.5）就二分求最小 alpha，`off` 完全不介入。滞回沿用既有 0.25 带：只有明确高过阈值才退出。区域衬底生效时把 `--tl-night-lift` 的全页贡献压到 0.5×（`--tl-surf-fog-scale`），优先解决文字底下那一层。
   - 对话区宿主：`src/65-bridge.js` 按 Slot 名打 `data-tl-conversation`（`conversation.view` → `conversation.session` → `conversation.content` → `main.conversation`），拒绝包含侧栏的节点（那就是 frame）；找不到就 fail-soft，面板写明「此版本 DSH 未提供对话区宿主」并置灰滑杆，绝不做成「看起来能调、实际没效果」。
   - 现场自检：分区里的「检查当前画面」手动全量采样三处（不等 1.5 s 节流）并给出真实比值；「按结果加深」把两个区域写到刚好达标 + 0.1 余量。没有壁纸帧 / 视频 `readyState < 2` / 采样失败 → 显示「暂不可测」及原因，**不给假数字**。
-- **门禁**：`check-css` 断言明暗 token 块对称、组件规则不出现新裸色（存量基线在 `tools/css-color-baseline.json`）、`::view-transition-*` 只出现在外观片段；`test.mjs` 覆盖模式校验/日落边界/跨午夜/冲突规则/晨雾与夜雾公式，以及 v2.5.0 的护栏决策表（auto/strong/off、方向、上限、滞回、空采样、`null` 回退）与配方 v3 的 `surfaces` 段校验。
+- **门禁**：`check-css` 断言明暗 token 块对称、组件规则不出现新裸色（存量基线在 `tools/css-color-baseline.json`）、`::view-transition-*` 只出现在外观片段；`test.mjs` 覆盖模式校验/日落边界/跨午夜/冲突规则/晨雾与夜雾公式，以及 v2.4.0 的护栏决策表（auto/strong/off、方向、上限、滞回、空采样、`null` 回退）与配方 v3 的 `surfaces` 段校验。
 
 ## 6. 兼容策略与每日巡检
 

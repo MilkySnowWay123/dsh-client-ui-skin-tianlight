@@ -3,7 +3,8 @@
 这是一次**纯补丁**：没有任何运行时逻辑变化，只把「已在一版真实 DSH 上跑过全套验证」这件事
 写进仓库。上一版 2.3.1 的登记停在 `0.2.2-rc.5`，alpha 线（0.2.3-alpha.3）此前没有实测。
 
-按指令 §0，2.4.0「桌宠开关」尚未落地，因此这次的兼容证据版号用 **2.3.2**（而不是 2.4.1）。
+按 2026-12-04 的范围与版本更正：桌宠开关不在本轮范围（它将是后续的 2.5.0），本轮从兼容验证直接开始，
+所以这一版是纯补丁 **2.3.2**，基线是线上 2.3.1。
 
 ## 1. 做了什么
 
@@ -39,13 +40,13 @@
 | bundle 数 | 89 | 103 | 变：+14 |
 | bridge hook 命中 | 18/18 | 18/18 | 同 |
 | slot 契约 | `sidebar`、`conversation.input.model`、`conversation.input.right`、`main.conversation` 均渲染 | 同 | 同 |
-| 会话气泡钩子 | 静态 `data-message-bubble` 命中；隔离 lab 无模型凭据 → 无 transcript | 同 | 同（运行时计数见 2.5.0 夹具） |
+| 会话气泡钩子 | 静态 `data-message-bubble` 命中；隔离 lab 无模型凭据 → 无 transcript | 同 | 同（运行时计数见 2.4.0 夹具） |
 | 输入卡 / 模型胶囊 | `data-tl-composer` / `data-tl-model` / `-label` / `-effort` | 同 | 同 |
 | 设置页结构 | `settings.*` slot、`sidebar.footer.action`、`data-tl-settings=0` | 同 | 同 |
 | `--dsw-*` token（抽查 10 个） | 10/10 非空 | 10/10 非空 | 同 |
 | 主题服务 | `slots`/`theme`/`locale` 全在 | 同 | 同 |
 | 外观：浅/深切换 | PASS，无插件报错 | PASS，多 1 个 53 ms 长任务 | 变（边缘） |
-| 桌宠 | `pet()` 非空、`tianlightRoleHub` 已发布 | 同 | 同 |
+| 桌宠 | 安装、拖动、右键开中枢（开关属后续版本，本次不验证）：`pet()` 非空、`tianlightRoleHub` 已发布 | 同 | 同 |
 | 对比度探针 | PASS（侧栏 6.21:1 / composer 6.18:1） | PASS（composer 占位 **4.36:1**，产品侧占位色变浅） | 变（仍达标） |
 
 细节、截图目录与逐项工具输出见 `docs/COMPAT-EVIDENCE.md`。
@@ -65,7 +66,7 @@
    与皮肤无关，两版一致。证据用 `--appearance-transition off` 跑，模式切换本身仍实测；
    reveal 的视觉由矩阵 mid-transition 抓图负责。
 2. **没有模型凭据就不发消息**：隔离 home 里发消息不产生 transcript，两版一致。真实 6 轮对话的
-   气泡验收放在 2.5.0 的夹具里（`tools/fixtures/`）。
+   气泡验收放在 2.4.0 的夹具里（`tools/fixtures/`）。
 3. **409 噪音**：隔离 home 首次启动的并发写会走一次乐观并发冲突（设计行为），Chromium 会把它记成
    一条 console error，可能让 `smoke-dsh` 的「无插件报错」断言变成偶发失败。
 4. **本版没有在 0.2.3 的 rc/正式版上验证**——它们还没发布。对外只说「已在 0.2.3-alpha.3 验证」。

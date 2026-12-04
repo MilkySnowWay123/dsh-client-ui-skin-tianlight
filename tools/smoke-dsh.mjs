@@ -26,7 +26,7 @@
 // fails with EPERM there while the file form works everywhere.
 
 import { spawn, spawnSync } from 'node:child_process'
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync, appendFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -63,7 +63,7 @@ const skinArg = option('--skin', null)
 // `--scheme-attr` lets the matrix force the scheme by body attribute on a build that has
 // no appearance controller (the pre-2.3.0 baseline).
 const schemeAttrMode = argv.includes('--scheme-attr')
-// v2.5.0 lab option: force the appearance transition for a run. The reveal transition is
+// v2.4.0 lab option: force the appearance transition for a run. The reveal transition is
 // a full-page view-transition snapshot; a headless browser without a GPU can deadlock on
 // it (CDP Runtime.evaluate then times out at 30 s), which says nothing about the skin.
 // The mode assertions only need the theme write, so a lab that cannot snapshot the page
@@ -79,10 +79,18 @@ if (appearanceTransition !== null && ['off', 'reveal', 'fade'].includes(appearan
 // be counted for real instead of being inferred from source.
 const domFile = option('--dom', null)
 const sendText = option('--send', null)
-// v2.5.0 acceptance §5.1: seed a real 6-turn session so the contrast probe can measure
+// v2.4.0 acceptance §5.1: seed a real 6-turn session so the contrast probe can measure
 // actual bubbles instead of falling back to the hero headline. The lab has no model, so
 // the session is written in the product's own on-disk format (tools/fixtures/).
 const seedTurns = option('--seed-session', null)
+// v2.4.0 acceptance §5.1, product-supported path: import a DeepSeek chat export ZIP via
+// the sidebar action. The host creates and registers the Session itself, so it is
+// listable — unlike a hand-written session file (see docs/ACCEPTANCE-v2.4.0.md §4.3).
+const exportFile = option('--import-export', null)
+// v2.4.0 acceptance §5.1, route B: a local Anthropic-Messages stub gives the lab a model,
+// so six messages become six REAL turns. No credential, no network.
+const stubModel = argv.includes('--stub-model')
+const turnCount = Math.max(0, Math.min(12, Number(option('--turns', '0')) || 0))
 
 function fail(message) {
   console.error('smoke: ' + message)
@@ -459,7 +467,7 @@ const assert = (name, ok, detail) => {
 
 const SKIN_ERROR_PATTERN = new RegExp(SKIN_PACKAGE + '|tianlight', 'i')
 /**
- * v2.5.0: a 409 on `_settings` is the DOCUMENTED optimistic-concurrency path — the client
+ * v2.4.0: a 409 on `_settings` is the DOCUMENTED optimistic-concurrency path — the client
  * merges the host's authoritative state and re-pushes, and the settings tests assert the
  * merge. The browser still logs "Failed to load resource: 409", which is not a skin
  * failure; counting it made the lab flaky (two writers at boot). Record it, do not fail.
@@ -534,7 +542,7 @@ async function captureMatrix(cdp, dir) {
   const shoot = async (name) => {
     // The product's preview notice mounts on its own schedule; a shot taken between its
     // render and the dismiss pass shows the modal instead of the skin. Clear it again
-    // right before every capture (v2.5.0: one run captured the notice on all 15 shots).
+    // right before every capture (v2.4.0: one run captured the notice on all 15 shots).
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const clicked = await dismissProductModals()
       if (clicked !== true) break
@@ -583,7 +591,7 @@ async function captureMatrix(cdp, dir) {
     console.log('  [SHOT] ' + name)
   }
   /**
-   * A real pointer click (v2.5.0). Two product surfaces in this lab ignore a synthetic
+   * A real pointer click (v2.4.0). Two product surfaces in this lab ignore a synthetic
    * `.click()` — the preview notice did, and the wallpaper handle does too — while a
    * pointer press/release at the element's centre works, which is also what a user does.
    */
@@ -653,7 +661,7 @@ async function captureMatrix(cdp, dir) {
   }
   /** Close the first-run / preview modals so the session surface is visible. */
   const dismissProductModals = async () => {
-    // The product's preview notice ignored a synthetic `.click()` in the 2.5.0 lab: the
+    // The product's preview notice ignored a synthetic `.click()` in the 2.4.0 lab: the
     // shots kept the dialog over the interface. Clicking by REAL pointer coordinates is
     // what a user does, so that is the primary path now, and a synthetic click stays as
     // the fallback for a build whose notice listens on the element only.
@@ -693,7 +701,7 @@ async function captureMatrix(cdp, dir) {
     }
     return clicked
   }
-  // ---- v2.5.0: the surface controls themselves -------------------------------
+  // ---- v2.4.0: the surface controls themselves -------------------------------
   // Shot FIRST, on a freshly loaded page: the wallpaper panel opens reliably right after
   // a load, and after a dozen matrix reloads it stopped mounting in this lab (the handle
   // click landed but `[data-tl-wall]` stayed 0x0). Order is part of the evidence.
@@ -766,9 +774,10 @@ async function captureMatrix(cdp, dir) {
         await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()')
         await sleep(400)
       }
-      // v2.5.0 §5.1: the seeded 6-turn conversation on this wallpaper. Opened last so the
-      // new-session shots above stay the shipped first-run screen.
-      if (seedTurns !== null) {
+      // v2.4.0 §5.1: the real 6-turn conversation on this wallpaper (a seeded file or a
+      // live stub-model conversation). Opened last so the new-session shots above stay
+      // the shipped first-run screen.
+      if (seedTurns !== null || (stubModel && turnCount > 0)) {
         const openedSession = await cdp.eval(
           '(() => {' +
             // Prefer a row whose text mentions the seeded conversation, then any row that
@@ -820,7 +829,7 @@ async function captureMatrix(cdp, dir) {
     await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "dark" })')
     await sleep(220)
     if (matrixTransition === 'reveal') await shoot('reveal-mid-animation')
-    // ---- v2.5.0 acceptance extras: the surfaces UI, the role hub and the product
+    // ---- v2.4.0 acceptance extras: the surfaces UI, the role hub and the product
     // settings page, all on the dark × mid wallpaper (the shipped look must be
     // unchanged there, so these shots also prove the panel does not repaint the zones).
     try {
@@ -883,7 +892,7 @@ async function captureMatrix(cdp, dir) {
       await shoot('dark-15fps-session')
       await setStored({ 'tianlight.fps': 'auto' })
     } catch (error) {
-      console.log('  [NOTE] v2.5.0 extras skipped: ' + (error instanceof Error ? error.message : String(error)))
+      console.log('  [NOTE] v2.4.0 extras skipped: ' + (error instanceof Error ? error.message : String(error)))
     }
     // Acceptance #5: measure the click-to-settled switch (attribute flip + reveal end +
     // long tasks in the window). Three samples, because a single 50 ms-class long task on
@@ -952,15 +961,44 @@ const DOM_TOKENS = [
 
 /** Type `text` into the composer and press Enter. Returns what actually happened. */
 async function sendOneMessage(cdp, text) {
+  // Focus it like a user does first: a real pointer click on the editor. `editor.focus()`
+  // alone left the composer unfocused in this lab, so typing produced nothing.
+  const box = await cdp.eval(
+    '(() => {' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return null;' +
+      'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
+      'if (editor === null) return null;' +
+      'const r = editor.getBoundingClientRect();' +
+      'if (r.width < 8 || r.height < 8) return null;' +
+      'return { x: Math.round(r.left + Math.min(80, r.width / 2)), y: Math.round(r.top + r.height / 2) };' +
+      '})()',
+    5_000,
+  )
+  if (box !== null) {
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box.x, y: box.y })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: box.x, y: box.y, button: 'left', clickCount: 1 })
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: box.x, y: box.y, button: 'left', clickCount: 1 })
+    await sleep(250)
+  }
   // execCommand("insertText") goes through the browser's editing pipeline, so a React
   // contenteditable really receives beforeinput/input; assigning .value or using
   // Input.insertText on a focused node does not (the composer stayed empty in the lab).
+  // v2.4.0: the product's composer ignored execCommand and Input.insertText even when
+  // focused, so the text is typed one character at a time through real key events —
+  // exactly what a keyboard does, and what every editor accepts.
+  for (const char of text) {
+    await cdp.send('Input.dispatchKeyEvent', { type: 'char', text: char, unmodifiedText: char })
+  }
+  await sleep(250)
   const typed = await cdp.eval(
     '(() => {' +
       'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
       'if (host === null) return { ok: false, reason: "no-composer" };' +
       'const editor = host.querySelector("textarea, [contenteditable=\\"true\\"], [role=\\"textbox\\"]");' +
       'if (editor === null) return { ok: false, reason: "no-editor" };' +
+      'const read = () => String(editor.value ?? editor.textContent ?? "");' +
+      'if (read().length === 0) {' +
       'editor.focus();' +
       'let inserted = false;' +
       'try { inserted = document.execCommand("insertText", false, ' +
@@ -979,8 +1017,8 @@ async function sendOneMessage(cdp, text) {
       JSON.stringify(text) +
       ', inputType: "insertText" }));' +
       '}' +
-      'const after = String(editor.value ?? editor.textContent ?? "");' +
-      'return { ok: after.length > 0, inserted, length: after.length, disabled: editor.disabled === true || editor.readOnly === true };' +
+      '}' +
+      'return { ok: read().length > 0, length: read().length, disabled: editor.disabled === true || editor.readOnly === true };' +
       '})()',
     10_000,
   )
@@ -1038,7 +1076,17 @@ async function captureDomFacts(cdp, file) {
           'const group = document.querySelector(\'[data-tl-group="legibility"]\');' +
           'if (group !== null) {' +
           'group.open = true;' +
-          'try { group.scrollIntoView({ block: "center" }); } catch (error) {}' +
+          // scrollIntoView does nothing here: the panel is its own scroller, so walk up to
+          // the first ancestor that actually scrolls and set its scrollTop directly.
+          'let node = group.parentElement;' +
+          'while (node !== null && node !== document.body) {' +
+          'if (node.scrollHeight > node.clientHeight + 8) {' +
+          'const top = group.getBoundingClientRect().top - node.getBoundingClientRect().top + node.scrollTop;' +
+          'node.scrollTop = Math.max(0, top - 24);' +
+          'break;' +
+          '}' +
+          'node = node.parentElement;' +
+          '}' +
           '}' +
           'return true;' +
           '})()',
@@ -1107,7 +1155,7 @@ async function captureDomFacts(cdp, file) {
       '};' +
       '})(),' +
       'messages: { rawBubbles: count(\'[data-message-bubble], [class*="_bubble"]\'), flow: count("[data-chat-flow]"), userTurns: count(\'[data-chat-flow-kind="user"]\') },' +
-      // v2.5.0: the contrast probe measures what is actually on screen. The browser knows
+      // v2.4.0: the contrast probe measures what is actually on screen. The browser knows
       // where the transcript and the bubbles are, so it records their rects (normalized
       // to the viewport) instead of the probe guessing fixed percentages.
       'rects: (() => {' +
@@ -1144,7 +1192,23 @@ async function captureDomFacts(cdp, file) {
       'appearance: diag !== null && typeof diag === "object" ? diag.appearance ?? null : null,' +
       'legibility: diag !== null && typeof diag === "object" ? diag.legibility ?? null : null,' +
       'theme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light",' +
-      // v2.5.0: the wallpaper panel is where the surface controls live. Record whether it
+      // v2.4.0: the composer's model area, so a lab can see which element opens the picker.
+      'modelArea: (() => {' +
+      'const slot = document.querySelector(\'[data-slot="conversation.input.model"]\');' +
+      'if (slot === null) return null;' +
+      'const text = String(slot.textContent ?? "").replace(/\\s+/g, " ").trim().slice(0, 80);' +
+      'const first = slot.firstElementChild;' +
+      'return { text, html: (slot.innerHTML ?? "").replace(/\\s+/g, " ").slice(0, 320), firstTag: first === null ? null : first.tagName, firstRole: first === null ? null : first.getAttribute("role") };' +
+      '})(),' +
+      // v2.4.0: the composer's editable nodes, so a lab can see WHICH node takes text.
+      'composerEditors: (() => {' +
+      'const host = document.querySelector("[data-tl-composer], [data-composer-card]");' +
+      'if (host === null) return null;' +
+      'return [...host.querySelectorAll(\'textarea, [contenteditable], [role="textbox"]\')].slice(0, 6).map((node) => {' +
+      'const r = node.getBoundingClientRect();' +
+      'return { tag: node.tagName, ce: node.getAttribute("contenteditable"), role: node.getAttribute("role"), cls: String(node.className ?? "").slice(0, 40), box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], placeholder: node.getAttribute("data-placeholder") ?? node.getAttribute("aria-placeholder") ?? null };' +
+      '});' +
+      '})(),' +
       // can be opened in this lab at all (a headless build may refuse) and why.
       'panel: (() => {' +
       'const host = document.querySelector("[data-tl-wall]");' +
@@ -1190,9 +1254,198 @@ async function captureDomFacts(cdp, file) {
   return facts
 }
 
+// ---- v2.4.0: a local model stub makes six REAL turns (optional: --stub-model --turns) --
+const TURN_TEXTS = [
+  '你好，帮我把侧栏和对话区的底色分开调一下。',
+  '默认效果会把我现在的样子改掉吗？',
+  'Can I set an exact percentage instead?',
+  '「加强」和「关闭」有什么区别？',
+  '检查当前画面能给我什么？',
+  'Good. Keep the wallpaper untouched.',
+]
+
+/** Point the app's `llm-deepseek` provider at the stub and give it a key. */
+function configureStubModel(port) {
+  // The credential store falls back to `$DSH_HOME/.env` below the managed store.
+  const envPath = join(home, '.env')
+  if (existsSync(envPath) === false) writeFileSync(envPath, 'DEEPSEEK_API_KEY=stub-local-key\n', 'utf8')
+  // Every profile gets the entry override: the provider package is already in the base
+  // bundle, so this is config only — no package install, no registry, no account.
+  const profilesDir = join(home, 'profiles')
+  for (const name of readdirSync(profilesDir)) {
+    const patchPath = join(profilesDir, name, 'cordis.patch.yml')
+    if (existsSync(patchPath) === false) continue
+    const block =
+      "# lab (tools/smoke-dsh.mjs --stub-model): point the DeepSeek provider at a local stub\n" +
+      "- id: llm-deepseek\n  name: '@deepseek-ai/dsh-llm-deepseek-api-key'\n  config:\n    baseURL: 'http://127.0.0.1:" +
+      port +
+      "'\n"
+    const text = readFileSync(patchPath, 'utf8')
+    // The shipped user layer is a comment block followed by an empty list (`[]`). A YAML
+    // file holds ONE root value, so the entries replace that `[]` instead of being
+    // appended after it (appending produced "end of the stream or a document separator").
+    const next = /^\[\]\s*$/m.test(text) ? text.replace(/^\[\]\s*$/m, block.trimEnd()) : text.replace(/\s*$/, '\n') + block
+    writeFileSync(patchPath, next, 'utf8')
+  }
+}
+
+/** Wait for the model picker, and select the stub's model when none is active. */
+async function selectStubModel(cdp) {
+  // The model slot mounts only after the provider catalog resolves; sending before that
+  // would type into a composer that cannot submit.
+  await cdp.waitFor(
+    'document.querySelector(\'[data-tl-model]\') !== null || document.querySelector(\'[data-slot="conversation.input.model"]\') !== null',
+    15_000,
+  )
+  const current = await cdp.eval(
+    '(() => {' +
+      'const trigger = document.querySelector("[data-tl-model]");' +
+      'if (trigger === null) return null;' +
+      'return { label: String(trigger.getAttribute("title") ?? trigger.getAttribute("aria-label") ?? trigger.textContent ?? "").trim().slice(0, 80), busy: trigger.getAttribute("aria-busy") };' +
+      '})()',
+    8_000,
+  )
+  // A configured provider usually auto-selects its first model, which is exactly the stub.
+  if (current !== null && /deepseek/i.test(current.label) && /选择模型|Select a model/i.test(current.label) === false) {
+    return { ok: true, picked: current.label, already: true }
+  }
+  const opened = await cdp.eval(
+    '(() => {' +
+      'const trigger = document.querySelector("[data-tl-model]") ?? [...document.querySelectorAll("button, [role=button]")].find((node) => /请选择模型|Select a model|Choose a model/i.test(String(node.textContent ?? "")));' +
+      'if (trigger === undefined || trigger === null) return false;' +
+      'trigger.click();' +
+      'return true;' +
+      '})()',
+    8_000,
+  )
+  if (opened !== true) return { ok: false, reason: 'model trigger not found', current }
+  await sleep(1000)
+  const picked = await cdp.eval(
+    '(() => {' +
+      'const items = [...document.querySelectorAll(\'[role="menuitem"], [role="option"], [role="menu"] button, [role="listbox"] button, [data-tl-menu] button\')]' +
+        '.filter((node) => /deepseek/i.test(String(node.textContent ?? "")) && node.disabled !== true);' +
+      'if (items.length === 0) return "no-model";' +
+      'items[0].click();' +
+      'return String(items[0].textContent ?? "").trim().slice(0, 60);' +
+      '})()',
+    8_000,
+  )
+  await sleep(1200)
+  return { ok: picked !== 'no-model' && picked !== null, picked, current }
+}
+
+/** Send `count` scripted messages and wait for each reply to settle. */
+async function sendTurns(cdp, count) {
+  const results = []
+  for (let index = 0; index < count; index += 1) {
+    const text = TURN_TEXTS[index % TURN_TEXTS.length]
+    const before = await cdp.eval('document.querySelectorAll("[data-tl-bubble]").length', 5_000)
+    const sent = await sendOneMessage(cdp, text)
+    const grew = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > ' + String(Number(before) || 0), 20_000)
+    // Let the reply finish streaming before the next turn.
+    await sleep(1200)
+    results.push({ turn: index + 1, text: text.slice(0, 18), sent: sent.ok === true, reason: sent.reason ?? null, typed: sent.typed ?? null, viaButton: sent.viaButton ?? null, bubbles: grew.ok === true })
+  }
+  return results
+}
+
+// ---- v2.4.0: import a DeepSeek chat export (optional: --import-export <zip>) --
+// The product ships `@deepseek-ai/dsh-deepseek-chat-import`: a sidebar action opens a
+// dialog, the hidden file input takes the ZIP, the host imports every conversation as a
+// stored Session in the chosen Workspace. Driving that path is what makes a real 6-turn
+// transcript exist in an isolated lab without any model call.
+async function importChatExport(cdp, zipPath) {
+  const describe = () =>
+    cdp.eval(
+      '(() => {' +
+        'const dialog = [...document.querySelectorAll(\'[role="dialog"]\')].find((node) => getComputedStyle(node).display !== "none");' +
+        'if (dialog === undefined) return { dialog: false };' +
+        'const buttons = [...dialog.querySelectorAll("button")].map((b) => String(b.textContent ?? "").trim()).filter((t) => t !== "");' +
+        'const inputs = [...dialog.querySelectorAll("input")].map((i) => ({ type: i.type, accept: i.getAttribute("accept") ?? "", files: i.files === null ? 0 : i.files.length }));' +
+        'const selects = dialog.querySelectorAll("select").length;' +
+        'return { dialog: true, buttons, inputs, selects, text: String(dialog.textContent ?? "").replace(/\\s+/g, " ").slice(0, 220) };' +
+        '})()',
+      8_000,
+    )
+  const clickByText = (labels) =>
+    cdp.eval(
+      '(() => {' +
+        'const wanted = ' + JSON.stringify(labels) + ';' +
+        'const nodes = [...document.querySelectorAll(\'[role="dialog"] button, [role="dialog"] [role=button], button, [role=button], a\')];' +
+        'const target = nodes.find((node) => wanted.includes(String(node.textContent ?? "").trim()));' +
+        'if (target === undefined) return false;' +
+        'target.click();' +
+        'return true;' +
+        '})()',
+      5_000,
+    )
+
+  // 1. the sidebar action
+  const opened = await cdp.eval(
+    '(() => {' +
+      'const wanted = [/导入 DeepSeek 会话/, /Import DeepSeek chat/i];' +
+      'const nodes = [...document.querySelectorAll("button, [role=button], a, [role=menuitem]")];' +
+      'const match = (node) => wanted.some((re) => re.test(String(node.getAttribute("aria-label") ?? "").trim()) || re.test(String(node.textContent ?? "").trim()));' +
+      'const target = nodes.find(match);' +
+      'if (target === undefined) return "no-entry";' +
+      'target.click();' +
+      'return "ok";' +
+      '})()',
+    8_000,
+  )
+  if (opened !== 'ok') return { ok: false, reason: 'import entry not found (' + String(opened) + ')' }
+  await sleep(900)
+  const before = await describe()
+  if (before === null || before.dialog !== true) return { ok: false, reason: 'dialog did not open', before }
+
+  // 2. the hidden file input takes the archive
+  try {
+    await cdp.send('DOM.enable')
+    const doc = await cdp.send('DOM.getDocument', { depth: -1, pierce: true })
+    const found = await cdp.send('DOM.querySelector', { nodeId: doc.root.nodeId, selector: 'input[type=file]' })
+    if (found === null || found.nodeId === 0) return { ok: false, reason: 'no file input in the dialog', before }
+    await cdp.send('DOM.setFileInputFiles', { files: [zipPath], nodeId: found.nodeId })
+  } catch (error) {
+    return { ok: false, reason: 'setFileInputFiles failed: ' + (error instanceof Error ? error.message : String(error)), before }
+  }
+  await sleep(1200)
+  const staged = await describe()
+
+  // 3. workspace picker: pick the first workspace when the dialog asks for one
+  if (staged !== null && staged.selects > 0) {
+    await cdp.eval('(() => { const s = document.querySelector(\'[role="dialog"] select\'); if (s !== null && s.value === "") { s.selectedIndex = 0; s.dispatchEvent(new Event("change", { bubbles: true })); } return true; })()', 5_000)
+    await sleep(300)
+  }
+
+  // 4. import
+  const started = await clickByText(['导入', 'Import', '开始导入', 'Import now'])
+  if (started !== true) return { ok: false, reason: 'import button not found', staged }
+  await sleep(600)
+  // 5. wait for a terminal state: the dialog closes, or it reports a result
+  const stateExpression =
+    '(() => {' +
+    'const dialog = [...document.querySelectorAll(\'[role="dialog"]\')].find((node) => getComputedStyle(node).display !== "none");' +
+    'if (dialog === undefined) return "closed";' +
+    'const text = String(dialog.textContent ?? "");' +
+    'if (/失败|错误|Failed|Error/i.test(text)) return "error:" + text.replace(/\\s+/g, " ").slice(0, 200);' +
+    'return false;' +
+    '})()'
+  let state = false
+  const deadline = Date.now() + 45_000
+  while (Date.now() < deadline) {
+    state = await cdp.eval(stateExpression, 10_000).catch(() => false)
+    if (state !== false && state !== null && state !== undefined) break
+    await sleep(600)
+  }
+  const after = await describe()
+  return { ok: typeof state === 'string' && state.startsWith('closed'), state, before, staged, after }
+}
+
 // ---- run --------------------------------------------------------------------
 let dsh = null
 let bootstrap = null
+let stub = null
+let stubPort = null
 let browser = null
 let cdp = null
 let runPort = null
@@ -1206,6 +1459,17 @@ try {
   // 1. bootstrap the throwaway home (creates profiles/<name> with the base bundles).
   //    A second, freshly allocated port is used for the measured run, so a port the
   //    bootstrap process has not released yet can never turn into a false failure.
+  //    The model stub starts first so the very first boot already has a provider.
+  if (stubModel) {
+    stubPort = await freePort()
+    stub = spawnLogged(
+      process.execPath,
+      [join(HERE, 'fixtures', 'stub-llm.mjs'), '--port', String(stubPort), '--log', join(logs, 'stub-requests.jsonl')],
+      { cwd: ROOT, logPath: join(logs, 'stub.log') },
+    )
+    await sleep(800)
+    console.log('smoke: local model stub on 127.0.0.1:' + stubPort)
+  }
   bootstrap = await startDsh(bootstrapPort, 'bootstrap')
   await stopDsh(bootstrap, bootstrapPort, 'bootstrap')
   if (!existsSync(join(home, 'profiles'))) throw new Error('dsh web did not create ' + join(home, 'profiles'))
@@ -1235,7 +1499,7 @@ try {
   })
   if (install.status !== 0) throw new Error('installer failed (status ' + String(install.status) + '); see ' + installLog)
 
-  // 2b. v2.5.0 §5.1: seed the 6-turn session into this throwaway home. The session file
+  // 2b. v2.4.0 §5.1: seed the 6-turn session into this throwaway home. The session file
   // is the product's own format, so the transcript renders exactly like a real one.
   if (seedTurns !== null) {
     const seed = spawnSync(process.execPath, [join(HERE, 'fixtures', 'seed-session.mjs'), '--home', home, '--turns', String(Number(seedTurns) || 6)], {
@@ -1245,6 +1509,12 @@ try {
     })
     if (seed.status !== 0) throw new Error('seed-session failed (status ' + String(seed.status) + '): ' + String(seed.stderr ?? '').slice(0, 400))
     console.log('  [SEED] ' + String(seed.stdout ?? '').trim())
+  }
+
+  // 2c. v2.4.0 §5.1 route B: configure the local model stub for this throwaway home.
+  if (stubModel) {
+    configureStubModel(stubPort)
+    console.log('  [STUB] llm-deepseek baseURL -> http://127.0.0.1:' + stubPort)
   }
 
   // 3. start the real instance and attach a headless browser
@@ -1361,7 +1631,7 @@ try {
   }
 
   // 5d. v2.3.2 evidence: one real message (optional) then the DOM facts snapshot.
-  // v2.5.0: run AFTER the splash assertions. Opening the product panel here measurably
+  // v2.4.0: run AFTER the splash assertions. Opening the product panel here measurably
   // delayed the next boot's film start on 0.2.3-alpha.3 (103 bundles), so a lab step
   // would have decided a product budget. The facts are the same on a settled page.
   const captureEvidence = async () => {
@@ -1370,6 +1640,18 @@ try {
       console.log('  [SEND] ' + JSON.stringify(sent))
     }
     if (domFile !== null) await captureDomFacts(cdp, resolve(domFile))
+  }
+
+  // 5e. v2.4.0 §5.1 route B: pick the stub model and have a REAL six-turn conversation.
+  if (stubModel && turnCount > 0) {
+    const picked = await selectStubModel(cdp)
+    console.log('  [MODEL] ' + JSON.stringify(picked))
+    if (picked.ok === true) {
+      const turns = await sendTurns(cdp, turnCount)
+      console.log('  [TURNS] ' + JSON.stringify(turns))
+    } else {
+      console.log('  [NOTE] no model could be selected; the 6-turn shots will be skipped')
+    }
   }
 
   // 6. splash long -> film starts, ends within budget, page usable
@@ -1397,6 +1679,10 @@ try {
 
   // 8. optional v2.3.0 appearance screenshot matrix (same lab instance).
   await captureEvidence()
+  if (exportFile !== null) {
+    const imported = await importChatExport(cdp, resolve(exportFile))
+    console.log('  [IMPORT] ' + JSON.stringify(imported).slice(0, 900))
+  }
   if (matrixDir !== null) await captureMatrix(cdp, resolve(matrixDir))
 
   // Optional pixel evidence: `--shot <file>` writes the final page for a visual review
@@ -1423,6 +1709,7 @@ try {
   killTree(browser)
   killTree(dsh?.child ?? null)
   killTree(bootstrap?.child ?? null)
+  killTree(stub ?? null)
   if (keep) {
     console.log('smoke: kept ' + work)
   } else {

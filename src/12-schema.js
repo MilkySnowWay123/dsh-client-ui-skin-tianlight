@@ -54,7 +54,7 @@
 		 * 见 tl5SyncableKey()。
 		 */
 		const TL5_SCHEMA_KEY = "tianlight.schema";
-		// v2.5.0: schema 6 adds `tianlight.surfaces` (per-zone depth + guard mode).
+		// v2.4.0: schema 6 adds `tianlight.surfaces` (per-zone depth + guard mode).
 		const TL5_SCHEMA_VERSION = 6;
 		const TL5_SETTINGS_ROUTE = ASSET_BASE + "/_settings";
 		const TL5_SYNC_REVISION_KEY = "tianlight.sync.revision";
@@ -738,7 +738,7 @@
 			return canonical === raw ? null : canonical;
 		}
 
-		/* ---- v2.5.0 legibility surfaces (tianlight.surfaces v1) ------------------
+		/* ---- v2.4.0 legibility surfaces (tianlight.surfaces v1) ------------------
 		 * One state object, no second source of truth:
 		 *   { v: 1, guard: "auto" | "strong" | "off",
 		 *     sidebar:   { alpha: null | 0..1 },

@@ -72,7 +72,7 @@
 						layers: { version: 2, slots: [presetSlot("none", "none", 0.55, "normal"), presetSlot("none", "none", 0.55, "normal")] },
 					},
 				},
-				// v2.5.0 factory recipe for issue #2: a bright wallpaper in the dark theme is
+				// v2.4.0 factory recipe for issue #2: a bright wallpaper in the dark theme is
 				// the one screen where the shipped defaults sit around 2.5:1. `guard: strong`
 				// plus an explicit depth for both zones fixes it without touching the
 				// wallpaper. Also shipped as presets/bright-wallpaper-dark.json.
@@ -529,7 +529,7 @@
 				const buildShareRecipe = () => {
 					const recipe = {
 						format: "tianlight-recipe",
-						// v3 (2.5.0) adds the optional `surfaces` section. v1/v2 recipes stay
+						// v3 (2.4.0) adds the optional `surfaces` section. v1/v2 recipes stay
 						// importable and keep their old behaviour: a missing section is skipped.
 						version: 3,
 						zones: readZones(),
@@ -570,7 +570,7 @@
 							recipe.surfaces = surfacesController.read();
 						}
 					} catch {
-						// optional (v2.5.0)
+						// optional (v2.4.0)
 					}
 					try {
 						if (typeof readTypography === "function") recipe.typography = readTypography();
@@ -693,7 +693,7 @@
 								value.legibility,
 							);
 						}
-						// v3 (2.5.0): the surfaces section is validated per key — only the
+						// v3 (2.4.0): the surfaces section is validated per key — only the
 						// guard enum and a numeric-or-null per-zone alpha survive. An illegal
 						// field is ignored, never applied as a guess.
 						if (

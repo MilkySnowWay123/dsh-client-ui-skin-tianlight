@@ -1060,7 +1060,7 @@ body[data-dsh-tianlight] [data-tl-wall] .tl-wall-badge-hint {
 			"context",
 			"legibility",
 			"typography",
-			// v3 (2.5.0): per-zone surface depth + guard mode.
+			// v3 (2.4.0): per-zone surface depth + guard mode.
 			"surfaces",
 		];
 		const PANEL_SHARE_MAX = 512 * 1024;
@@ -1094,7 +1094,7 @@ body[data-dsh-tianlight] [data-tl-wall] .tl-wall-badge-hint {
 			const format = typeof value.format === "string" ? value.format : "";
 			if (format !== "" && PANEL_SHARE_FORMATS.includes(format) === false) return null;
 			const version = Number(value.version);
-			// v3 (2.5.0) adds `surfaces`; v1/v2 keep importing exactly as before.
+			// v3 (2.4.0) adds `surfaces`; v1/v2 keep importing exactly as before.
 			if (!Number.isFinite(version) || version < 1 || version > 3) return null;
 			let count = 0;
 			for (const key of PANEL_SHARE_KEYS) {

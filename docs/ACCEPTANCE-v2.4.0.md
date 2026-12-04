@@ -1,16 +1,16 @@
-# 天光 v2.5.0 验收报告（可读性表面）
+# 天光 v2.4.0 验收报告（可读性表面）
 
 - 日期：2026-12-04
 - 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自己创建并删除 `DSH_HOME`；Node 24.23.0）
-- 交叉复核：同一套命令在 **0.2.3-alpha.3** 上复跑通过 —— `screenshots/v2.5.0-alpha3/`，
+- 交叉复核：同一套命令在 **0.2.3-alpha.3** 上复跑通过 —— `screenshots/v2.4.0-alpha3/`，
   深色 × 亮壁纸侧栏 **6.37:1**、护栏只在同一场景触发、`contrast-probe` PASS。
-- 产物：`screenshots/v2.5.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）
+- 产物：`screenshots/v2.4.0/`（22 张抓图 + `matrix.json` + `dom.json` + `contrast.json`）
 - 命令（与指令 §2.2 的差别只有一条 lab 选项，见下）：
 
 ```bash
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
-  --appearance-transition off --matrix screenshots/v2.5.0 --dom screenshots/v2.5.0/dom.json
-node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contrast.json
+  --appearance-transition off --matrix screenshots/v2.4.0 --dom screenshots/v2.4.0/dom.json
+node tools/contrast-probe.mjs screenshots/v2.4.0 --json screenshots/v2.4.0/contrast.json
 ```
 
 `--appearance-transition off`：headless Edge 在 `document.startViewTransition` 的全页快照上会死锁
@@ -35,7 +35,7 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
 
 - **前**（2.3.1/2.3.2，同一套矩阵）：`dark-bright-session` 侧栏 **2.47:1**（截图上还有产品预览弹窗的遮罩；
   遮罩去掉后同一画面 1.88:1）。这与 issue 里写的 2.47:1 一致。
-- **后**（2.5.0）：**6.33:1**，`--tl-surf-sidebar` = 0.62（上限），`--tl-surf-workspace` = 0.58，
+- **后**（2.4.0）：**6.33:1**，`--tl-surf-sidebar` = 0.62（上限），`--tl-surf-workspace` = 0.58，
   总雾预算 `--tl-surf-fog-scale` = 0.5。
 
 ## 2. 默认观感未变（逐像素）
@@ -48,7 +48,7 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
 
 ### 逐像素复核（`tools/png-diff.mjs`，阈值 8/255）
 
-把**打包好的 2.3.1**（`dist/dsh-client-ui-skin-tianlight-2.3.1`，用 `--skin` 装进隔离 home）与 2.5.0
+把**打包好的 2.3.1**（`dist/dsh-client-ui-skin-tianlight-2.3.1`，用 `--skin` 装进隔离 home）与 2.4.0
 的矩阵在同一 lab 里重跑后逐张比：
 
 | 抓图 | 差异像素 | 占比 |
@@ -71,7 +71,7 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
 
 - 面板能打开（321×756），可读性分区挂载（`[data-tl-group="legibility"]`），
   **3 个护栏模式按钮**（`[data-tl-surf-guard-modes] [data-tl-surf-guard]`）渲染出来。
-- `screenshots/v2.5.0/dark-wallpaper-panel-open.png` 是同一 lab 里面板打开的样子
+- `screenshots/v2.4.0/dark-wallpaper-panel-open.png` 是同一 lab 里面板打开的样子
   （列表视图；见 §4 为什么没有“分区滚到可视区”的抓图）。
 
 ## 4. BLOCKED / 未取证的项（写清缺什么，不用占位顶替）
@@ -105,15 +105,30 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
      还缺的是「会话变得可列出」所依赖的那一步索引：最可能是启动时的索引重建，
      或 `storages/session_projcache/sessions/<id>.json` 这份 5619 字节、version 7、
      约 20 个 projection 行的派生记录。这两者都无法从外部猜测到正确形状。
-   - **路线 B（本地 stub 模型）— 没走通。** `dsh-llm-deepseek` 的 `baseURL` 确实是配置项
-     （`cordis.patch.yml` 的 `llm-deepseek` 条目可直接覆盖），请求是 Anthropic Messages
-     的 SSE（`message_start` / `content_block_*` / `message_delta` / `message_stop`），
-     理论上可以指向本地 stub；但还要求隔离 profile 里选中该 provider/model 并完成一次完整的
-     流式回合（`request/header` + `assistant/message` + `surfaceOp` 校验），本轮时间不够。
+   - **路线 B（本地 stub 模型）— 模型通了，输入框没通。**
+     `tools/fixtures/stub-llm.mjs` 是一个本地 Anthropic-Messages stub（`GET /models` +
+     `POST /v1/messages` 的 SSE），`tools/smoke-dsh.mjs --stub-model` 把 lab profile 的
+     `llm-deepseek` 条目指向它，并在 `$DSH_HOME/.env` 写 `DEEPSEEK_API_KEY`。
+     **这一半确实成了**：composer 的模型胶囊自动变成 `DeepSeek-V4.1-Flash · High`
+     （`<button data-tl-model title="DeepSeek-V4.1-Flash · High">`），说明 provider 配置、
+     凭据回落、`/models` 解析、模型自动选择全部走通。
+     **卡住的是输入**：对 `div[contenteditable=true][role=textbox].uV2eYG_input`
+     （402,379 706×52）用真实指针点焦点后，`Input.insertText`、逐字符
+     `Input.dispatchKeyEvent{type:"char"}`、`document.execCommand("insertText")` 与原生
+     value/input 事件这四条路都读回 `length: 0` —— 输入框仍是空的，所以没有回合可发。
+     缺的是「这个 composer 接受什么样的输入事件」，可能要模拟它自己的 paste/beforeinput 流程。
+   - **路线 C（产品自带的 DeepSeek 会话导入）— 插件不在 web 组合里。**
+     `@deepseek-ai/dsh-deepseek-chat-import` 会把官网导出的 ZIP 变成真正的会话
+     （`format.d.ts` 的 zod schema 已读透，`tools/fixtures/chat-export.mjs` 能生成合法 ZIP）。
+     但 `dsh-base` / `dsh-web-app` 的 bundle 列表里没有这个包，
+     `dsh plugin --profile web add …` 又因为 lab profile 依赖未发布的本地皮肤 2.4.0 而解析失败
+     （`ERR_PNPM_NO_MATCHING_VERSION`）。缺的是：把它装进 lab profile 的一条可行路径
+     （把皮肤依赖改成 `file:` 或离线安装），然后 `--import-export` 就能直接产出真实会话。
    - **结论**：按指令「两条都不通就停下写清楚缺什么」，这一条标 **BLOCKED**，并且
      **没有**用 hero / 占位文本代跑。`contrast-probe` 的 `--require-session` 会在没有真实气泡时
      直接报 `INVALID REGION`，所以将来夹具补上后不会出现「安静地假 PASS」。
-     缺的东西一句话：**要么一个可用模型端点（可以走通路线 B），要么告诉我本版会话索引在哪里重建**。
+     缺的东西一句话：**要么让这个构建列出「直接写在盘上的会话」，要么告诉我它的 composer
+     接受哪种输入事件**（两条路都已经推进到最后一步，工具留在 `tools/fixtures/`）。
 
 ## 5. 噪音说明
 
@@ -121,7 +136,7 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
   Chromium 会把这次 409 记成一条 console error；`smoke-dsh` 已把它单独记成 `[NOTE] expected settings 409`，
   不再算作插件错误（它曾让 lab 偶发失败）。
 - 切换长任务：5 次跑里 4 次是 0 条，1 次出现 85 ms（出现在面板/中枢抓图之后的第一次采样）。
-  同一 lab 里 2.3.2 的基线是「44 ms，无长任务」，2.5.0 三次采样 46/39/29 ms。判断是软件渲染下的噪声，
+  同一 lab 里 2.3.2 的基线是「44 ms，无长任务」，2.4.0 三次采样 46/39/29 ms。判断是软件渲染下的噪声，
   但**不能证明**在真机上永远没有 50 ms 级任务 —— 需要一次桌面端实测（见 §6）。
 
 ## 6. 交给用户手动做的两件事（指令 §7）
@@ -135,7 +150,7 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
    - 提示只出现一次（再切一次不再提示）；
    - DSH 的设置值没有被天光写回（`setThemeCalls` 不增长）；
    - 重启后仍是 `follow`。
-4. 把截图放到 `screenshots/v2.5.0/desktop-appearance-conflict.png`，并在本文件追加一行结论。
+4. 把截图放到 `screenshots/v2.4.0/desktop-appearance-conflict.png`，并在本文件追加一行结论。
 
 ### 6.2 WE 场景录制真机确认（§7 #2）
 
@@ -148,4 +163,4 @@ node tools/contrast-probe.mjs screenshots/v2.5.0 --json screenshots/v2.5.0/contr
 > 已修。设置路径：壁纸面板 →「可读性 / 表面厚度」→ 护栏选「自动」（或「加强」），
 > 侧栏/对话区可以分别调厚度，默认「跟随壁纸」。
 > 数值：深色主题 + 亮壁纸下，侧栏 **2.47:1 → 6.33:1**、对话区正文 **→ 6.34:1**（截图与 `contrast.json` 在仓库
-> `screenshots/v2.5.0/`）。默认外观没有变化，只有深色 × 亮壁纸会自动加深。
+> `screenshots/v2.4.0/`）。默认外观没有变化，只有深色 × 亮壁纸会自动加深。

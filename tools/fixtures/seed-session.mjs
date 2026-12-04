@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Seed a reviewable 6-turn session into a throwaway DSH home (v2.5.0 acceptance §5.1).
+// Seed a reviewable 6-turn session into a throwaway DSH home (v2.4.0 acceptance §5.1).
 //
 //   node tools/fixtures/seed-session.mjs --home <DSH_HOME> [--workspace <cwd>] [--turns 6] [--json]
 //
@@ -12,7 +12,7 @@
 // consults before a session becomes listable — most likely a rebuild-on-boot step or the
 // projection cache under `storages/session_projcache/sessions/<id>.json` (5619-byte
 // derived record, version 7, ~20 projection rows). Recorded in
-// docs/ACCEPTANCE-v2.5.0.md §4.3; do not claim a working fixture until the product lists
+// docs/ACCEPTANCE-v2.4.0.md §4.3; do not claim a working fixture until the product lists
 // the seeded session.
 //
 // Why a file and not a model: the acceptance wants REAL bubbles, and an isolated lab has
