@@ -1,7 +1,7 @@
 {
   "dshVersion": "0.2.2-rc.5",
   "chrome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-  "stamp": "2026-12-05T10-09-41-580Z",
+  "stamp": "2026-12-05T11-28-11-509Z",
   "facts": {
     "slots": {
       "sidebar": 1,
@@ -133,8 +133,8 @@
       "themeInjected": 0,
       "themeError": "prop: cannot get property \"theme\" without inject",
       "setThemeCalls": 0,
-      "luma": 0.132,
-      "dayLift": 0.899,
+      "luma": 0.129,
+      "dayLift": 0.909,
       "nightLift": 0
     },
     "legibility": {
@@ -147,16 +147,16 @@
         "ratio": 9.83,
         "boosted": true
       },
-      "ratio": 9.03,
+      "ratio": 16.42,
       "boosted": false,
       "threshold": 4.5,
       "sampled": false,
-      "afterRatio": 9.03,
-      "baseRatio": 9.03,
+      "afterRatio": 16.42,
+      "baseRatio": 16.42,
       "source": "video",
       "inkNodes": 55,
-      "ms": 196.8,
-      "warmMs": 166.5
+      "ms": 163.7,
+      "warmMs": 243
     },
     "theme": "dark",
     "modelArea": {

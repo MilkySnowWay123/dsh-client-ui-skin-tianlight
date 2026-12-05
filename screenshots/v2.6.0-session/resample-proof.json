@@ -1,0 +1,62 @@
+{
+  "contract": "tianlight-resample-proof v1",
+  "sessionDir": "screenshots/v2.6.0-session",
+  "rows": [
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "full": 4.831,
+      "half": 3.542,
+      "deviation": 1.289
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "full": 4.854,
+      "half": 3.57,
+      "deviation": 1.284
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "region": "workspace",
+      "scheme": "dark",
+      "full": 11.176,
+      "half": 8.631,
+      "deviation": 2.546
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "region": "workspace",
+      "scheme": "dark",
+      "full": 11.165,
+      "half": 8.629,
+      "deviation": 2.535
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "full": 4.631,
+      "half": 3.387,
+      "deviation": 1.244
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "region": "sidebar",
+      "scheme": "dark",
+      "full": 6.751,
+      "half": 5.327,
+      "deviation": 1.424
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "full": 3.976,
+      "half": 3.029,
+      "deviation": 0.946
+    }
+  ]
+}

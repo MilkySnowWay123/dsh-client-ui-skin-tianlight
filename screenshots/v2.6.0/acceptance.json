@@ -212,15 +212,15 @@
           "region": "transcript",
           "value": null,
           "values": [
-            1.2368905373445513,
-            1.1786659472101437,
+            11.01097466171701,
+            11.460183092115257,
             8.110754221377784,
             8.12981013520704,
-            1.9578735898498876,
-            1.7727398484577486
+            11.961838805921655,
+            12.08539911634359
           ],
           "threshold": 4.8,
-          "status": "fail",
+          "status": "pass",
           "source": "contrast.json · light-hf-*-session-6turns.png ×6",
           "reason": null,
           "note": null,
@@ -235,12 +235,12 @@
           "samples": [
             {
               "shot": "light-hf-clouds-169-session-6turns.png",
-              "value": 1.2368905373445513,
+              "value": 11.01097466171701,
               "reason": null
             },
             {
               "shot": "light-hf-clouds-43-session-6turns.png",
-              "value": 1.1786659472101437,
+              "value": 11.460183092115257,
               "reason": null
             },
             {
@@ -255,23 +255,23 @@
             },
             {
               "shot": "light-hf-trees-169-session-6turns.png",
-              "value": 1.9578735898498876,
+              "value": 11.961838805921655,
               "reason": null
             },
             {
               "shot": "light-hf-trees-43-session-6turns.png",
-              "value": 1.7727398484577486,
+              "value": 12.08539911634359,
               "reason": null
             }
           ]
         }
       ],
       "summary": {
-        "pass": 7,
-        "fail": 1,
+        "pass": 8,
+        "fail": 0,
         "notMeasured": 0
       },
-      "status": "fail"
+      "status": "pass"
     },
     "pixels": {
       "available": true,
@@ -529,10 +529,10 @@
       "tolerance": 0.2,
       "summary": {
         "comparisons": 100,
-        "passed": 83,
-        "failed": 17,
+        "passed": 88,
+        "failed": 12,
         "invalid": 0,
-        "maxDeviation": 0.390988
+        "maxDeviation": 0.375159
       },
       "summaryFromFile": true,
       "failing": [
@@ -540,256 +540,193 @@
           "shot": "light-bright-session",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.87,
-          "probe": 4.629135,
-          "deviation": 0.240865,
+          "model": 4.86,
+          "probe": 4.630698,
+          "deviation": 0.229302,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "light-bright-wallpaper-panel",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.87,
-          "probe": 4.629139,
-          "deviation": 0.240861,
+          "model": 4.86,
+          "probe": 4.630702,
+          "deviation": 0.229298,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "light-bright-session-6turns",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.87,
-          "probe": 4.629139,
-          "deviation": 0.240861,
+          "model": 4.86,
+          "probe": 4.630702,
+          "deviation": 0.229298,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "light-hf-trees-169-session",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.54,
-          "probe": 4.886058,
-          "deviation": 0.346058,
+          "model": 4.56,
+          "probe": 4.887061,
+          "deviation": 0.327061,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "light-hf-trees-169-session-6turns",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.54,
-          "probe": 4.827635,
-          "deviation": 0.287635,
+          "model": 4.56,
+          "probe": 4.831162,
+          "deviation": 0.271162,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "light-hf-trees-43-session",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.54,
-          "probe": 4.913772,
-          "deviation": 0.373772,
+          "model": 4.56,
+          "probe": 4.917645,
+          "deviation": 0.357645,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "light-hf-trees-43-session-6turns",
           "scheme": "light",
           "region": "workspace",
-          "model": 4.54,
-          "probe": 4.853125,
-          "deviation": 0.313125,
+          "model": 4.56,
+          "probe": 4.854402,
+          "deviation": 0.294402,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "dark-hf-horizon-169-session",
           "scheme": "dark",
           "region": "workspace",
-          "model": 10.89,
-          "probe": 11.273534,
-          "deviation": 0.383534,
+          "model": 10.9,
+          "probe": 11.275159,
+          "deviation": 0.375159,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "dark-hf-horizon-169-session-6turns",
           "scheme": "dark",
           "region": "workspace",
-          "model": 10.89,
-          "probe": 11.177396,
-          "deviation": 0.287396,
+          "model": 10.9,
+          "probe": 11.176344,
+          "deviation": 0.276344,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "dark-hf-horizon-43-session",
           "scheme": "dark",
           "region": "workspace",
-          "model": 10.87,
-          "probe": 11.260988,
-          "deviation": 0.390988,
+          "model": 10.89,
+          "probe": 11.262541,
+          "deviation": 0.372541,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "dark-hf-horizon-43-session-6turns",
           "scheme": "dark",
           "region": "workspace",
-          "model": 10.87,
-          "probe": 11.162263,
-          "deviation": 0.292263,
+          "model": 10.89,
+          "probe": 11.164508,
+          "deviation": 0.274508,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
-        },
-        {
-          "shot": "dark-hf-trees-169-session",
-          "scheme": "dark",
-          "region": "workspace",
-          "model": 7.43,
-          "probe": 7.717158,
-          "deviation": 0.287158,
-          "status": "fail",
-          "rect": {
-            "x": 0.21875,
-            "y": 0,
-            "w": 0.78125,
-            "h": 1
-          }
-        },
-        {
-          "shot": "dark-hf-trees-169-session-6turns",
-          "scheme": "dark",
-          "region": "workspace",
-          "model": 7.43,
-          "probe": 7.643239,
-          "deviation": 0.213239,
-          "status": "fail",
-          "rect": {
-            "x": 0.21875,
-            "y": 0,
-            "w": 0.78125,
-            "h": 1
-          }
-        },
-        {
-          "shot": "dark-hf-trees-43-session",
-          "scheme": "dark",
-          "region": "sidebar",
-          "model": 7.44,
-          "probe": 7.646674,
-          "deviation": 0.206674,
-          "status": "fail",
-          "rect": {
-            "x": 0,
-            "y": 0,
-            "w": 0.21875,
-            "h": 1
-          }
+          },
+          "rectSource": "zone"
         },
         {
           "shot": "dark-hf-trees-43-session",
           "scheme": "dark",
           "region": "workspace",
-          "model": 7.23,
-          "probe": 7.522058,
-          "deviation": 0.292058,
+          "model": 7.32,
+          "probe": 7.522827,
+          "deviation": 0.202827,
           "status": "fail",
           "rect": {
             "x": 0.21875,
             "y": 0,
             "w": 0.78125,
             "h": 1
-          }
-        },
-        {
-          "shot": "dark-hf-trees-43-session-6turns",
-          "scheme": "dark",
-          "region": "sidebar",
-          "model": 7.44,
-          "probe": 7.646674,
-          "deviation": 0.206674,
-          "status": "fail",
-          "rect": {
-            "x": 0,
-            "y": 0,
-            "w": 0.21875,
-            "h": 1
-          }
-        },
-        {
-          "shot": "dark-hf-trees-43-session-6turns",
-          "scheme": "dark",
-          "region": "workspace",
-          "model": 7.23,
-          "probe": 7.451224,
-          "deviation": 0.221224,
-          "status": "fail",
-          "rect": {
-            "x": 0.21875,
-            "y": 0,
-            "w": 0.78125,
-            "h": 1
-          }
+          },
+          "rectSource": "zone"
         }
       ],
       "status": "fail",
@@ -798,7 +735,7 @@
           "section": "referee",
           "id": "referee-fail-1",
           "label": "light-bright-session workspace",
-          "value": 0.240865,
+          "value": 0.229302,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-bright-session · workspace",
@@ -808,7 +745,7 @@
           "section": "referee",
           "id": "referee-fail-2",
           "label": "light-bright-wallpaper-panel workspace",
-          "value": 0.240861,
+          "value": 0.229298,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-bright-wallpaper-panel · workspace",
@@ -818,7 +755,7 @@
           "section": "referee",
           "id": "referee-fail-3",
           "label": "light-bright-session-6turns workspace",
-          "value": 0.240861,
+          "value": 0.229298,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-bright-session-6turns · workspace",
@@ -828,7 +765,7 @@
           "section": "referee",
           "id": "referee-fail-4",
           "label": "light-hf-trees-169-session workspace",
-          "value": 0.346058,
+          "value": 0.327061,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-hf-trees-169-session · workspace",
@@ -838,7 +775,7 @@
           "section": "referee",
           "id": "referee-fail-5",
           "label": "light-hf-trees-169-session-6turns workspace",
-          "value": 0.287635,
+          "value": 0.271162,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-hf-trees-169-session-6turns · workspace",
@@ -848,7 +785,7 @@
           "section": "referee",
           "id": "referee-fail-6",
           "label": "light-hf-trees-43-session workspace",
-          "value": 0.373772,
+          "value": 0.357645,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-hf-trees-43-session · workspace",
@@ -858,7 +795,7 @@
           "section": "referee",
           "id": "referee-fail-7",
           "label": "light-hf-trees-43-session-6turns workspace",
-          "value": 0.313125,
+          "value": 0.294402,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · light-hf-trees-43-session-6turns · workspace",
@@ -868,7 +805,7 @@
           "section": "referee",
           "id": "referee-fail-8",
           "label": "dark-hf-horizon-169-session workspace",
-          "value": 0.383534,
+          "value": 0.375159,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · dark-hf-horizon-169-session · workspace",
@@ -878,7 +815,7 @@
           "section": "referee",
           "id": "referee-fail-9",
           "label": "dark-hf-horizon-169-session-6turns workspace",
-          "value": 0.287396,
+          "value": 0.276344,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · dark-hf-horizon-169-session-6turns · workspace",
@@ -888,7 +825,7 @@
           "section": "referee",
           "id": "referee-fail-10",
           "label": "dark-hf-horizon-43-session workspace",
-          "value": 0.390988,
+          "value": 0.372541,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · dark-hf-horizon-43-session · workspace",
@@ -898,7 +835,7 @@
           "section": "referee",
           "id": "referee-fail-11",
           "label": "dark-hf-horizon-43-session-6turns workspace",
-          "value": 0.292263,
+          "value": 0.274508,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · dark-hf-horizon-43-session-6turns · workspace",
@@ -907,61 +844,11 @@
         {
           "section": "referee",
           "id": "referee-fail-12",
-          "label": "dark-hf-trees-169-session workspace",
-          "value": 0.287158,
-          "threshold": 0.2,
-          "status": "fail",
-          "source": "model-vs-probe.json · dark-hf-trees-169-session · workspace",
-          "reason": "偏差超过 tolerance 0.20"
-        },
-        {
-          "section": "referee",
-          "id": "referee-fail-13",
-          "label": "dark-hf-trees-169-session-6turns workspace",
-          "value": 0.213239,
-          "threshold": 0.2,
-          "status": "fail",
-          "source": "model-vs-probe.json · dark-hf-trees-169-session-6turns · workspace",
-          "reason": "偏差超过 tolerance 0.20"
-        },
-        {
-          "section": "referee",
-          "id": "referee-fail-14",
-          "label": "dark-hf-trees-43-session sidebar",
-          "value": 0.206674,
-          "threshold": 0.2,
-          "status": "fail",
-          "source": "model-vs-probe.json · dark-hf-trees-43-session · sidebar",
-          "reason": "偏差超过 tolerance 0.20"
-        },
-        {
-          "section": "referee",
-          "id": "referee-fail-15",
           "label": "dark-hf-trees-43-session workspace",
-          "value": 0.292058,
+          "value": 0.202827,
           "threshold": 0.2,
           "status": "fail",
           "source": "model-vs-probe.json · dark-hf-trees-43-session · workspace",
-          "reason": "偏差超过 tolerance 0.20"
-        },
-        {
-          "section": "referee",
-          "id": "referee-fail-16",
-          "label": "dark-hf-trees-43-session-6turns sidebar",
-          "value": 0.206674,
-          "threshold": 0.2,
-          "status": "fail",
-          "source": "model-vs-probe.json · dark-hf-trees-43-session-6turns · sidebar",
-          "reason": "偏差超过 tolerance 0.20"
-        },
-        {
-          "section": "referee",
-          "id": "referee-fail-17",
-          "label": "dark-hf-trees-43-session-6turns workspace",
-          "value": 0.221224,
-          "threshold": 0.2,
-          "status": "fail",
-          "source": "model-vs-probe.json · dark-hf-trees-43-session-6turns · workspace",
           "reason": "偏差超过 tolerance 0.20"
         }
       ]
@@ -971,370 +858,370 @@
       "source": "screenshots/v2.6.0-session/surfaces-dom.json",
       "origin": "显式 --perf",
       "n": 50,
-      "p50": 3.3,
-      "p90": 6.8,
-      "max": 11.5,
-      "under8": 47,
+      "p50": 9.5,
+      "p90": 16.9,
+      "max": 19.5,
+      "under8": 21,
       "threshold": 8,
       "status": "fail",
       "missing": [],
       "samples": [
         {
           "shot": "dark-surfaces-panel-follow",
-          "ms": 1.8,
-          "inkMs": 0.1,
+          "ms": 6.1,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-surfaces-panel-manual",
-          "ms": 1.2,
-          "inkMs": 0,
+          "ms": 4.2,
+          "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-surfaces-panel-restored",
-          "ms": 2.7,
-          "inkMs": 0,
+          "ms": 5.9,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-bright-session",
-          "ms": 2.3,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-bright-wallpaper-panel",
-          "ms": 1.5,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-bright-session-6turns",
-          "ms": 1.7,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-mid-session",
-          "ms": 8.7,
-          "inkMs": 0,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-mid-wallpaper-panel",
-          "ms": 2.1,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-mid-session-6turns",
-          "ms": 1.9,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-dark-session",
-          "ms": 6.5,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-dark-wallpaper-panel",
-          "ms": 1.7,
-          "inkMs": 0,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-dark-session-6turns",
-          "ms": 1.2,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "light-lowpower-session",
-          "ms": 5.1,
-          "inkMs": 0.2,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "dark-bright-session",
-          "ms": 1.1,
-          "inkMs": 0,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "dark-bright-wallpaper-panel",
-          "ms": 1.5,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "dark-bright-session-6turns",
-          "ms": 1.3,
-          "inkMs": 0,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "dark-mid-session",
-          "ms": 7,
-          "inkMs": 0.1,
-          "inkNodes": 55,
-          "pixels": 5985
-        },
-        {
-          "shot": "dark-mid-wallpaper-panel",
           "ms": 2.8,
           "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
-          "shot": "dark-mid-session-6turns",
+          "shot": "light-bright-wallpaper-panel",
+          "ms": 3.3,
+          "inkMs": 0,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-bright-session-6turns",
+          "ms": 3.6,
+          "inkMs": 0.1,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-mid-session",
+          "ms": 19.2,
+          "inkMs": 0.2,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-mid-wallpaper-panel",
+          "ms": 3.6,
+          "inkMs": 0,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-mid-session-6turns",
+          "ms": 7.7,
+          "inkMs": 0.3,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-dark-session",
+          "ms": 12.5,
+          "inkMs": 0.3,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-dark-wallpaper-panel",
           "ms": 2.2,
           "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
+        },
+        {
+          "shot": "light-dark-session-6turns",
+          "ms": 9,
+          "inkMs": 0.1,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "light-lowpower-session",
+          "ms": 19.2,
+          "inkMs": 0.5,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "dark-bright-session",
+          "ms": 3.9,
+          "inkMs": 0.3,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "dark-bright-wallpaper-panel",
+          "ms": 5.4,
+          "inkMs": 0.2,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "dark-bright-session-6turns",
+          "ms": 13,
+          "inkMs": 1.3,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "dark-mid-session",
+          "ms": 8.4,
+          "inkMs": 0.3,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "dark-mid-wallpaper-panel",
+          "ms": 1.2,
+          "inkMs": 0,
+          "inkNodes": 55,
+          "pixels": 14400
+        },
+        {
+          "shot": "dark-mid-session-6turns",
+          "ms": 3.1,
+          "inkMs": 0.1,
+          "inkNodes": 55,
+          "pixels": 14400
         },
         {
           "shot": "dark-dark-session",
-          "ms": 6,
+          "ms": 8.8,
           "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-dark-wallpaper-panel",
-          "ms": 0.8,
+          "ms": 1.9,
           "inkMs": 0,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-dark-session-6turns",
           "ms": 1.2,
           "inkMs": 0,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-lowpower-session",
-          "ms": 3.4,
-          "inkMs": 0,
+          "ms": 8.2,
+          "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-clouds-169-session",
-          "ms": 3.5,
-          "inkMs": 0.1,
+          "ms": 3.1,
+          "inkMs": 0,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-clouds-169-session-6turns",
-          "ms": 3.5,
-          "inkMs": 0.1,
+          "ms": 3.1,
+          "inkMs": 0,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-clouds-43-session",
-          "ms": 3.6,
-          "inkMs": 0,
+          "ms": 5.5,
+          "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-clouds-43-session-6turns",
-          "ms": 3.6,
-          "inkMs": 0,
+          "ms": 5.5,
+          "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-horizon-169-session",
-          "ms": 11.5,
+          "ms": 9.5,
           "inkMs": 0.4,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-horizon-169-session-6turns",
-          "ms": 11.5,
+          "ms": 9.5,
           "inkMs": 0.4,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-horizon-43-session",
-          "ms": 4,
-          "inkMs": 0.2,
+          "ms": 10.3,
+          "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-horizon-43-session-6turns",
-          "ms": 4,
-          "inkMs": 0.2,
+          "ms": 10.3,
+          "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-trees-169-session",
-          "ms": 4.9,
+          "ms": 12.9,
           "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-trees-169-session-6turns",
-          "ms": 4.9,
+          "ms": 12.9,
           "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-trees-43-session",
-          "ms": 4.9,
+          "ms": 10.5,
           "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "light-hf-trees-43-session-6turns",
-          "ms": 4.9,
+          "ms": 10.5,
           "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-clouds-169-session",
-          "ms": 2.6,
+          "ms": 11,
           "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-clouds-169-session-6turns",
-          "ms": 2.6,
+          "ms": 11,
           "inkMs": 0.1,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-clouds-43-session",
-          "ms": 3.3,
-          "inkMs": 0.1,
+          "ms": 15.5,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-clouds-43-session-6turns",
-          "ms": 3.3,
-          "inkMs": 0.1,
+          "ms": 15.5,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-horizon-169-session",
-          "ms": 3.1,
-          "inkMs": 0,
+          "ms": 9.9,
+          "inkMs": 0.3,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-horizon-169-session-6turns",
-          "ms": 3.1,
-          "inkMs": 0,
+          "ms": 9.9,
+          "inkMs": 0.3,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-horizon-43-session",
-          "ms": 5.4,
-          "inkMs": 0.1,
+          "ms": 13,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-horizon-43-session-6turns",
-          "ms": 5.4,
-          "inkMs": 0.1,
+          "ms": 13,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-trees-169-session",
-          "ms": 4,
-          "inkMs": 0.1,
+          "ms": 19.5,
+          "inkMs": 0.6,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-trees-169-session-6turns",
-          "ms": 4,
-          "inkMs": 0.1,
+          "ms": 19.5,
+          "inkMs": 0.6,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-trees-43-session",
-          "ms": 2.8,
-          "inkMs": 0,
+          "ms": 16.9,
+          "inkMs": 0.3,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hf-trees-43-session-6turns",
-          "ms": 2.8,
-          "inkMs": 0,
+          "ms": 16.9,
+          "inkMs": 0.3,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-hub-appearance",
-          "ms": 2,
+          "ms": 3.8,
           "inkMs": 0,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-settings-appearance",
-          "ms": 1.1,
-          "inkMs": 0,
+          "ms": 5.7,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         },
         {
           "shot": "dark-15fps-session",
-          "ms": 6.8,
-          "inkMs": 0.1,
+          "ms": 13.6,
+          "inkMs": 0.2,
           "inkNodes": 55,
-          "pixels": 5985
+          "pixels": 14400
         }
       ],
       "ink": {
         "n": 50,
-        "p50": 0.1,
-        "p90": 0.2,
-        "max": 0.4
+        "p50": 0.2,
+        "p90": 0.4,
+        "max": 1.3
       },
       "inkNodes": {
         "n": 50,
@@ -1344,9 +1231,9 @@
       },
       "pixels": {
         "n": 50,
-        "p50": 5985,
-        "p90": 5985,
-        "max": 5985
+        "p50": 14400,
+        "p90": 14400,
+        "max": 14400
       },
       "rows": [
         {
@@ -1355,10 +1242,10 @@
           "label": "单次评估（model.status.perf.ms）",
           "value": {
             "n": 50,
-            "p50": 3.3,
-            "p90": 6.8,
-            "max": 11.5,
-            "under8": 47
+            "p50": 9.5,
+            "p90": 16.9,
+            "max": 19.5,
+            "under8": 21
           },
           "threshold": 8,
           "status": "fail",
@@ -1376,17 +1263,19 @@
         {
           "target": "light",
           "transition": "off",
-          "flipMs": 26,
-          "settledMs": 27,
-          "longTasks": null,
-          "maxLongTaskMs": 0,
-          "status": "pass"
+          "flipMs": 51,
+          "settledMs": 51,
+          "longTasks": [
+            55
+          ],
+          "maxLongTaskMs": 55,
+          "status": "fail"
         },
         {
           "target": "dark",
           "transition": "off",
-          "flipMs": 22,
-          "settledMs": 22,
+          "flipMs": 48,
+          "settledMs": 48,
           "longTasks": null,
           "maxLongTaskMs": 0,
           "status": "pass"
@@ -1394,8 +1283,8 @@
         {
           "target": "light",
           "transition": "off",
-          "flipMs": 17,
-          "settledMs": 17,
+          "flipMs": 46,
+          "settledMs": 46,
           "longTasks": null,
           "maxLongTaskMs": 0,
           "status": "pass"
@@ -1406,7 +1295,7 @@
         "settledMs": 700,
         "longTaskMs": 50
       },
-      "status": "pass",
+      "status": "fail",
       "rows": [
         {
           "section": "switch",
@@ -1415,16 +1304,18 @@
           "target": "light",
           "transition": "off",
           "value": {
-            "flipMs": 26,
-            "settledMs": 27,
-            "longTasks": null,
-            "maxLongTaskMs": 0
+            "flipMs": 51,
+            "settledMs": 51,
+            "longTasks": [
+              55
+            ],
+            "maxLongTaskMs": 55
           },
           "threshold": {
             "settledMs": 700,
             "longTaskMs": 50
           },
-          "status": "pass",
+          "status": "fail",
           "source": "matrix.json · switchTimings[0]",
           "reason": null
         },
@@ -1435,8 +1326,8 @@
           "target": "dark",
           "transition": "off",
           "value": {
-            "flipMs": 22,
-            "settledMs": 22,
+            "flipMs": 48,
+            "settledMs": 48,
             "longTasks": null,
             "maxLongTaskMs": 0
           },
@@ -1455,8 +1346,8 @@
           "target": "light",
           "transition": "off",
           "value": {
-            "flipMs": 17,
-            "settledMs": 17,
+            "flipMs": 46,
+            "settledMs": 46,
             "longTasks": null,
             "maxLongTaskMs": 0
           },
@@ -1643,15 +1534,15 @@
       "region": "transcript",
       "value": null,
       "values": [
-        1.2368905373445513,
-        1.1786659472101437,
+        11.01097466171701,
+        11.460183092115257,
         8.110754221377784,
         8.12981013520704,
-        1.9578735898498876,
-        1.7727398484577486
+        11.961838805921655,
+        12.08539911634359
       ],
       "threshold": 4.8,
-      "status": "fail",
+      "status": "pass",
       "source": "contrast.json · light-hf-*-session-6turns.png ×6",
       "reason": null,
       "note": null,
@@ -1666,12 +1557,12 @@
       "samples": [
         {
           "shot": "light-hf-clouds-169-session-6turns.png",
-          "value": 1.2368905373445513,
+          "value": 11.01097466171701,
           "reason": null
         },
         {
           "shot": "light-hf-clouds-43-session-6turns.png",
-          "value": 1.1786659472101437,
+          "value": 11.460183092115257,
           "reason": null
         },
         {
@@ -1686,12 +1577,12 @@
         },
         {
           "shot": "light-hf-trees-169-session-6turns.png",
-          "value": 1.9578735898498876,
+          "value": 11.961838805921655,
           "reason": null
         },
         {
           "shot": "light-hf-trees-43-session-6turns.png",
-          "value": 1.7727398484577486,
+          "value": 12.08539911634359,
           "reason": null
         }
       ]
@@ -1920,7 +1811,7 @@
       "section": "referee",
       "id": "referee-fail-1",
       "label": "light-bright-session workspace",
-      "value": 0.240865,
+      "value": 0.229302,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-bright-session · workspace",
@@ -1930,7 +1821,7 @@
       "section": "referee",
       "id": "referee-fail-2",
       "label": "light-bright-wallpaper-panel workspace",
-      "value": 0.240861,
+      "value": 0.229298,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-bright-wallpaper-panel · workspace",
@@ -1940,7 +1831,7 @@
       "section": "referee",
       "id": "referee-fail-3",
       "label": "light-bright-session-6turns workspace",
-      "value": 0.240861,
+      "value": 0.229298,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-bright-session-6turns · workspace",
@@ -1950,7 +1841,7 @@
       "section": "referee",
       "id": "referee-fail-4",
       "label": "light-hf-trees-169-session workspace",
-      "value": 0.346058,
+      "value": 0.327061,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-hf-trees-169-session · workspace",
@@ -1960,7 +1851,7 @@
       "section": "referee",
       "id": "referee-fail-5",
       "label": "light-hf-trees-169-session-6turns workspace",
-      "value": 0.287635,
+      "value": 0.271162,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-hf-trees-169-session-6turns · workspace",
@@ -1970,7 +1861,7 @@
       "section": "referee",
       "id": "referee-fail-6",
       "label": "light-hf-trees-43-session workspace",
-      "value": 0.373772,
+      "value": 0.357645,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-hf-trees-43-session · workspace",
@@ -1980,7 +1871,7 @@
       "section": "referee",
       "id": "referee-fail-7",
       "label": "light-hf-trees-43-session-6turns workspace",
-      "value": 0.313125,
+      "value": 0.294402,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · light-hf-trees-43-session-6turns · workspace",
@@ -1990,7 +1881,7 @@
       "section": "referee",
       "id": "referee-fail-8",
       "label": "dark-hf-horizon-169-session workspace",
-      "value": 0.383534,
+      "value": 0.375159,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · dark-hf-horizon-169-session · workspace",
@@ -2000,7 +1891,7 @@
       "section": "referee",
       "id": "referee-fail-9",
       "label": "dark-hf-horizon-169-session-6turns workspace",
-      "value": 0.287396,
+      "value": 0.276344,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · dark-hf-horizon-169-session-6turns · workspace",
@@ -2010,7 +1901,7 @@
       "section": "referee",
       "id": "referee-fail-10",
       "label": "dark-hf-horizon-43-session workspace",
-      "value": 0.390988,
+      "value": 0.372541,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · dark-hf-horizon-43-session · workspace",
@@ -2020,7 +1911,7 @@
       "section": "referee",
       "id": "referee-fail-11",
       "label": "dark-hf-horizon-43-session-6turns workspace",
-      "value": 0.292263,
+      "value": 0.274508,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · dark-hf-horizon-43-session-6turns · workspace",
@@ -2029,61 +1920,11 @@
     {
       "section": "referee",
       "id": "referee-fail-12",
-      "label": "dark-hf-trees-169-session workspace",
-      "value": 0.287158,
-      "threshold": 0.2,
-      "status": "fail",
-      "source": "model-vs-probe.json · dark-hf-trees-169-session · workspace",
-      "reason": "偏差超过 tolerance 0.20"
-    },
-    {
-      "section": "referee",
-      "id": "referee-fail-13",
-      "label": "dark-hf-trees-169-session-6turns workspace",
-      "value": 0.213239,
-      "threshold": 0.2,
-      "status": "fail",
-      "source": "model-vs-probe.json · dark-hf-trees-169-session-6turns · workspace",
-      "reason": "偏差超过 tolerance 0.20"
-    },
-    {
-      "section": "referee",
-      "id": "referee-fail-14",
-      "label": "dark-hf-trees-43-session sidebar",
-      "value": 0.206674,
-      "threshold": 0.2,
-      "status": "fail",
-      "source": "model-vs-probe.json · dark-hf-trees-43-session · sidebar",
-      "reason": "偏差超过 tolerance 0.20"
-    },
-    {
-      "section": "referee",
-      "id": "referee-fail-15",
       "label": "dark-hf-trees-43-session workspace",
-      "value": 0.292058,
+      "value": 0.202827,
       "threshold": 0.2,
       "status": "fail",
       "source": "model-vs-probe.json · dark-hf-trees-43-session · workspace",
-      "reason": "偏差超过 tolerance 0.20"
-    },
-    {
-      "section": "referee",
-      "id": "referee-fail-16",
-      "label": "dark-hf-trees-43-session-6turns sidebar",
-      "value": 0.206674,
-      "threshold": 0.2,
-      "status": "fail",
-      "source": "model-vs-probe.json · dark-hf-trees-43-session-6turns · sidebar",
-      "reason": "偏差超过 tolerance 0.20"
-    },
-    {
-      "section": "referee",
-      "id": "referee-fail-17",
-      "label": "dark-hf-trees-43-session-6turns workspace",
-      "value": 0.221224,
-      "threshold": 0.2,
-      "status": "fail",
-      "source": "model-vs-probe.json · dark-hf-trees-43-session-6turns · workspace",
       "reason": "偏差超过 tolerance 0.20"
     },
     {
@@ -2092,10 +1933,10 @@
       "label": "单次评估（model.status.perf.ms）",
       "value": {
         "n": 50,
-        "p50": 3.3,
-        "p90": 6.8,
-        "max": 11.5,
-        "under8": 47
+        "p50": 9.5,
+        "p90": 16.9,
+        "max": 19.5,
+        "under8": 21
       },
       "threshold": 8,
       "status": "fail",
@@ -2109,16 +1950,18 @@
       "target": "light",
       "transition": "off",
       "value": {
-        "flipMs": 26,
-        "settledMs": 27,
-        "longTasks": null,
-        "maxLongTaskMs": 0
+        "flipMs": 51,
+        "settledMs": 51,
+        "longTasks": [
+          55
+        ],
+        "maxLongTaskMs": 55
       },
       "threshold": {
         "settledMs": 700,
         "longTaskMs": 50
       },
-      "status": "pass",
+      "status": "fail",
       "source": "matrix.json · switchTimings[0]",
       "reason": null
     },
@@ -2129,8 +1972,8 @@
       "target": "dark",
       "transition": "off",
       "value": {
-        "flipMs": 22,
-        "settledMs": 22,
+        "flipMs": 48,
+        "settledMs": 48,
         "longTasks": null,
         "maxLongTaskMs": 0
       },
@@ -2149,8 +1992,8 @@
       "target": "light",
       "transition": "off",
       "value": {
-        "flipMs": 17,
-        "settledMs": 17,
+        "flipMs": 46,
+        "settledMs": 46,
         "longTasks": null,
         "maxLongTaskMs": 0
       },

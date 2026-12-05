@@ -1,7 +1,7 @@
 {
   "dshVersion": "0.2.3-alpha.3",
   "chrome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-  "stamp": "2026-12-05T09-26-30-177Z",
+  "stamp": "2026-12-05T11-13-11-639Z",
   "facts": {
     "slots": {
       "sidebar": 1,
@@ -17,7 +17,7 @@
       "conversation": 1,
       "composer": 1,
       "model": 1,
-      "bubble": 4,
+      "bubble": 5,
       "menu": 0,
       "newChat": 1,
       "settings": 0
@@ -42,9 +42,9 @@
       "text": ""
     },
     "messages": {
-      "rawBubbles": 4,
+      "rawBubbles": 5,
       "flow": 2,
-      "userTurns": 4
+      "userTurns": 5
     },
     "rects": {
       "sidebar": {
@@ -61,9 +61,9 @@
       },
       "transcript": {
         "x": 0.3346709470304976,
-        "y": -0.3253968253968254,
+        "y": -0.6097883597883598,
         "w": 0.5457463884430177,
-        "h": 1.126984126984127
+        "h": 1.4113756613756614
       },
       "composer": {
         "x": 0.3218298555377207,
@@ -72,9 +72,9 @@
         "h": 0.13756613756613756
       },
       "userBubble": {
-        "x": 0.6636361356340289,
-        "y": -0.3253968253968254,
-        "w": 0.21678119983948635,
+        "x": 0.673354735152488,
+        "y": -0.6097883597883598,
+        "w": 0.20706260032102727,
         "h": 0.0582010582010582
       },
       "assistantBubble": null
@@ -133,24 +133,30 @@
       "themeInjected": 0,
       "themeError": "prop: cannot get property \"theme\" without inject",
       "setThemeCalls": 0,
-      "luma": 0.138,
-      "dayLift": 0.882,
+      "luma": null,
+      "dayLift": 0.55,
       "nightLift": 0
     },
     "legibility": {
       "guard": "auto",
       "sidebar": {
-        "ratio": 0,
-        "boosted": false
+        "ratio": 10.16,
+        "boosted": true
       },
       "workspace": {
-        "ratio": 0,
-        "boosted": false
+        "ratio": 9.83,
+        "boosted": true
       },
-      "ratio": 0,
+      "ratio": 16.42,
       "boosted": false,
       "threshold": 4.5,
-      "sampled": false
+      "sampled": false,
+      "afterRatio": 16.42,
+      "baseRatio": 16.42,
+      "source": "video",
+      "inkNodes": 55,
+      "ms": 96.7,
+      "warmMs": 365.3
     },
     "theme": "dark",
     "modelArea": {

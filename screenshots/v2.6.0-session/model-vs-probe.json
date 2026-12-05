@@ -1,96 +1,102 @@
 {
-  "generatedFrom": "screenshots/v2.6.0-session",
+  "generatedFrom": "screenshots/v2.6.0-final10",
   "tolerance": 0.2,
   "comparisons": [
     {
       "shot": "dark-surfaces-panel-follow",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.744799,
-      "deviation": 0.045201,
+      "deviation": 0.055201,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-surfaces-panel-follow",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.733165,
-      "deviation": 0.023165,
+      "model": 6.73,
+      "probe": 6.73398,
+      "deviation": 0.00398,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-surfaces-panel-manual",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.744799,
-      "deviation": 0.045201,
+      "deviation": 0.055201,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-surfaces-panel-manual",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.733165,
-      "deviation": 0.023165,
+      "model": 6.73,
+      "probe": 6.73398,
+      "deviation": 0.00398,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-surfaces-panel-restored",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.744799,
-      "deviation": 0.045201,
+      "deviation": 0.055201,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-surfaces-panel-restored",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.733165,
-      "deviation": 0.023165,
+      "model": 6.73,
+      "probe": 6.73398,
+      "deviation": 0.00398,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-bright-session",
@@ -105,22 +111,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-bright-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.87,
-      "probe": 4.629135,
-      "deviation": 0.240865,
+      "model": 4.86,
+      "probe": 4.630698,
+      "deviation": 0.229302,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-bright-wallpaper-panel",
@@ -135,22 +143,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-bright-wallpaper-panel",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.87,
-      "probe": 4.629139,
-      "deviation": 0.240861,
+      "model": 4.86,
+      "probe": 4.630702,
+      "deviation": 0.229298,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-bright-session-6turns",
@@ -165,22 +175,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-bright-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.87,
-      "probe": 4.629139,
-      "deviation": 0.240861,
+      "model": 4.86,
+      "probe": 4.630702,
+      "deviation": 0.229298,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-mid-session",
@@ -195,22 +207,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-mid-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.02,
-      "probe": 4.055684,
-      "deviation": 0.035684,
+      "model": 4.01,
+      "probe": 4.053495,
+      "deviation": 0.043495,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-mid-wallpaper-panel",
@@ -225,22 +239,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-mid-wallpaper-panel",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.02,
-      "probe": 3.974914,
-      "deviation": 0.045086,
+      "model": 4.01,
+      "probe": 3.975828,
+      "deviation": 0.034172,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-mid-session-6turns",
@@ -255,22 +271,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-mid-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.02,
-      "probe": 3.974914,
-      "deviation": 0.045086,
+      "model": 4.01,
+      "probe": 3.975828,
+      "deviation": 0.034172,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-dark-session",
@@ -285,22 +303,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-dark-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.54,
-      "probe": 3.582779,
-      "deviation": 0.042779,
+      "model": 3.53,
+      "probe": 3.583319,
+      "deviation": 0.053319,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-dark-wallpaper-panel",
@@ -315,52 +335,56 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-dark-wallpaper-panel",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.54,
-      "probe": 3.513406,
-      "deviation": 0.026594,
+      "model": 3.53,
+      "probe": 3.513842,
+      "deviation": 0.016158,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-dark-session-6turns",
       "scheme": "light",
       "region": "sidebar",
       "model": 6.48,
-      "probe": 6.504759,
-      "deviation": 0.024759,
+      "probe": 6.495555,
+      "deviation": 0.015555,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-dark-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.54,
-      "probe": 3.513406,
-      "deviation": 0.026594,
+      "model": 3.53,
+      "probe": 3.513842,
+      "deviation": 0.016158,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-lowpower-session",
@@ -375,22 +399,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-lowpower-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.02,
-      "probe": 4.052526,
-      "deviation": 0.032526,
+      "model": 4.01,
+      "probe": 4.053495,
+      "deviation": 0.043495,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-bright-session",
@@ -405,22 +431,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-bright-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.17,
-      "probe": 6.189292,
-      "deviation": 0.019292,
+      "model": 6.18,
+      "probe": 6.189989,
+      "deviation": 0.009989,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-bright-wallpaper-panel",
@@ -435,22 +463,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-bright-wallpaper-panel",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.17,
-      "probe": 6.18928,
-      "deviation": 0.01928,
+      "model": 6.18,
+      "probe": 6.189978,
+      "deviation": 0.009978,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-bright-session-6turns",
@@ -465,232 +495,248 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-bright-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.17,
-      "probe": 6.18928,
-      "deviation": 0.01928,
+      "model": 6.18,
+      "probe": 6.189978,
+      "deviation": 0.009978,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-mid-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.777941,
-      "deviation": 0.012059,
+      "deviation": 0.022059,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-mid-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.796974,
-      "deviation": 0.086974,
+      "model": 6.73,
+      "probe": 6.797883,
+      "deviation": 0.067883,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-mid-wallpaper-panel",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.750631,
-      "deviation": 0.039369,
+      "deviation": 0.049369,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-mid-wallpaper-panel",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.733165,
-      "deviation": 0.023165,
+      "model": 6.73,
+      "probe": 6.73398,
+      "deviation": 0.00398,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-mid-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.750631,
-      "deviation": 0.039369,
+      "deviation": 0.049369,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-mid-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.733165,
-      "deviation": 0.023165,
+      "model": 6.73,
+      "probe": 6.73398,
+      "deviation": 0.00398,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-dark-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 9.89,
+      "model": 9.9,
       "probe": 9.896263,
-      "deviation": 0.006263,
+      "deviation": 0.003737,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-dark-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 9.97,
-      "probe": 10.154121,
-      "deviation": 0.184121,
+      "model": 10.03,
+      "probe": 10.156063,
+      "deviation": 0.126063,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-dark-wallpaper-panel",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 9.89,
+      "model": 9.9,
       "probe": 9.892755,
-      "deviation": 0.002755,
+      "deviation": 0.007245,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-dark-wallpaper-panel",
       "scheme": "dark",
       "region": "workspace",
-      "model": 9.97,
-      "probe": 10.059628,
-      "deviation": 0.089628,
+      "model": 10.03,
+      "probe": 10.061747,
+      "deviation": 0.031747,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-dark-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 9.89,
+      "model": 9.9,
       "probe": 9.892755,
-      "deviation": 0.002755,
+      "deviation": 0.007245,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-dark-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 9.97,
-      "probe": 10.059628,
-      "deviation": 0.089628,
+      "model": 10.03,
+      "probe": 10.061747,
+      "deviation": 0.031747,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-lowpower-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.777941,
-      "deviation": 0.012059,
+      "deviation": 0.022059,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-lowpower-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.796974,
-      "deviation": 0.086974,
+      "model": 6.73,
+      "probe": 6.797883,
+      "deviation": 0.067883,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-169-session",
@@ -705,82 +751,88 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-169-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.26,
-      "probe": 4.210767,
-      "deviation": 0.049233,
+      "model": 4.25,
+      "probe": 4.211801,
+      "deviation": 0.038199,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-169-session-6turns",
       "scheme": "light",
       "region": "sidebar",
       "model": 6.26,
-      "probe": 6.291751,
-      "deviation": 0.031751,
+      "probe": 6.297136,
+      "deviation": 0.037136,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-169-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.26,
-      "probe": 4.214192,
-      "deviation": 0.045808,
+      "model": 4.25,
+      "probe": 4.211801,
+      "deviation": 0.038199,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-43-session",
       "scheme": "light",
       "region": "sidebar",
       "model": 6.25,
-      "probe": 6.258753,
-      "deviation": 0.008753,
+      "probe": 6.264005,
+      "deviation": 0.014005,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-43-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.16,
-      "probe": 4.182301,
-      "deviation": 0.022301,
+      "model": 4.15,
+      "probe": 4.186673,
+      "deviation": 0.036673,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-43-session-6turns",
@@ -795,22 +847,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-clouds-43-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.16,
-      "probe": 4.106658,
-      "deviation": 0.053342,
+      "model": 4.15,
+      "probe": 4.107654,
+      "deviation": 0.042346,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-169-session",
@@ -825,22 +879,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-169-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.59,
-      "probe": 3.634244,
-      "deviation": 0.044244,
+      "model": 3.58,
+      "probe": 3.634653,
+      "deviation": 0.054653,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-169-session-6turns",
@@ -855,22 +911,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-169-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.59,
-      "probe": 3.565998,
-      "deviation": 0.024002,
+      "model": 3.58,
+      "probe": 3.563945,
+      "deviation": 0.016055,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-43-session",
@@ -885,22 +943,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-43-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.59,
-      "probe": 3.643791,
-      "deviation": 0.053791,
+      "model": 3.58,
+      "probe": 3.644246,
+      "deviation": 0.064246,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-43-session-6turns",
@@ -915,82 +975,88 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-horizon-43-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 3.59,
-      "probe": 3.572744,
-      "deviation": 0.017256,
+      "model": 3.58,
+      "probe": 3.573121,
+      "deviation": 0.006879,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-169-session",
       "scheme": "light",
       "region": "sidebar",
-      "model": 6.34,
+      "model": 6.35,
       "probe": 6.389646,
-      "deviation": 0.049646,
+      "deviation": 0.039646,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-169-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.54,
-      "probe": 4.886058,
-      "deviation": 0.346058,
+      "model": 4.56,
+      "probe": 4.887061,
+      "deviation": 0.327061,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-169-session-6turns",
       "scheme": "light",
       "region": "sidebar",
-      "model": 6.34,
+      "model": 6.35,
       "probe": 6.389646,
-      "deviation": 0.049646,
+      "deviation": 0.039646,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-169-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.54,
-      "probe": 4.827635,
-      "deviation": 0.287635,
+      "model": 4.56,
+      "probe": 4.831162,
+      "deviation": 0.271162,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-43-session",
@@ -1005,22 +1071,24 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-43-session",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.54,
-      "probe": 4.913772,
-      "deviation": 0.373772,
+      "model": 4.56,
+      "probe": 4.917645,
+      "deviation": 0.357645,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-43-session-6turns",
@@ -1035,488 +1103,520 @@
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "light-hf-trees-43-session-6turns",
       "scheme": "light",
       "region": "workspace",
-      "model": 4.54,
-      "probe": 4.853125,
-      "deviation": 0.313125,
+      "model": 4.56,
+      "probe": 4.854402,
+      "deviation": 0.294402,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-169-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.48,
+      "model": 7.51,
       "probe": 7.447425,
-      "deviation": 0.032575,
+      "deviation": 0.062575,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-169-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.98,
-      "probe": 6.978041,
-      "deviation": 0.001959,
+      "model": 7.01,
+      "probe": 6.978945,
+      "deviation": 0.031055,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-169-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.48,
+      "model": 7.51,
       "probe": 7.447425,
-      "deviation": 0.032575,
+      "deviation": 0.062575,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-169-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.98,
-      "probe": 6.979439,
-      "deviation": 0.000561,
+      "model": 7.01,
+      "probe": 6.978945,
+      "deviation": 0.031055,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-43-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.33,
+      "model": 7.35,
       "probe": 7.360381,
-      "deviation": 0.030381,
+      "deviation": 0.010381,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-43-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.85,
-      "probe": 6.950174,
-      "deviation": 0.100174,
+      "model": 6.89,
+      "probe": 6.950908,
+      "deviation": 0.060908,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-43-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.33,
-      "probe": 7.360381,
-      "deviation": 0.030381,
+      "model": 7.35,
+      "probe": 7.36028,
+      "deviation": 0.01028,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-clouds-43-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.85,
-      "probe": 6.885622,
-      "deviation": 0.035622,
+      "model": 6.89,
+      "probe": 6.886401,
+      "deviation": 0.003599,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-horizon-169-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 10.74,
-      "probe": 10.683986,
-      "deviation": 0.056014,
+      "model": 10.75,
+      "probe": 10.683731,
+      "deviation": 0.066269,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-horizon-169-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 10.89,
-      "probe": 11.273534,
-      "deviation": 0.383534,
+      "model": 10.9,
+      "probe": 11.275159,
+      "deviation": 0.375159,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-horizon-169-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 10.74,
-      "probe": 10.683986,
-      "deviation": 0.056014,
+      "model": 10.75,
+      "probe": 10.683731,
+      "deviation": 0.066269,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-horizon-169-session-6turns",
       "scheme": "dark",
       "region": "workspace",
+      "model": 10.9,
+      "probe": 11.176344,
+      "deviation": 0.276344,
+      "status": "fail",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 10.73,
+      "probe": 10.668961,
+      "deviation": 0.061039,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "scheme": "dark",
+      "region": "workspace",
       "model": 10.89,
-      "probe": 11.177396,
-      "deviation": 0.287396,
+      "probe": 11.262541,
+      "deviation": 0.372541,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
-    },
-    {
-      "shot": "dark-hf-horizon-43-session",
-      "scheme": "dark",
-      "region": "sidebar",
-      "model": 10.74,
-      "probe": 10.669199,
-      "deviation": 0.070801,
-      "status": "pass",
-      "rect": {
-        "x": 0,
-        "y": 0,
-        "w": 0.21875,
-        "h": 1
-      }
-    },
-    {
-      "shot": "dark-hf-horizon-43-session",
-      "scheme": "dark",
-      "region": "workspace",
-      "model": 10.87,
-      "probe": 11.260988,
-      "deviation": 0.390988,
-      "status": "fail",
-      "rect": {
-        "x": 0.21875,
-        "y": 0,
-        "w": 0.78125,
-        "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-horizon-43-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 10.74,
-      "probe": 10.669199,
-      "deviation": 0.070801,
+      "model": 10.73,
+      "probe": 10.668961,
+      "deviation": 0.061039,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-horizon-43-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 10.87,
-      "probe": 11.162263,
-      "deviation": 0.292263,
+      "model": 10.89,
+      "probe": 11.164508,
+      "deviation": 0.274508,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-169-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.66,
-      "probe": 7.837521,
-      "deviation": 0.177521,
+      "model": 7.72,
+      "probe": 7.837388,
+      "deviation": 0.117388,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-169-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 7.43,
-      "probe": 7.717158,
-      "deviation": 0.287158,
-      "status": "fail",
+      "model": 7.58,
+      "probe": 7.718248,
+      "deviation": 0.138248,
+      "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-169-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.66,
-      "probe": 7.837521,
-      "deviation": 0.177521,
+      "model": 7.72,
+      "probe": 7.837388,
+      "deviation": 0.117388,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-169-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 7.43,
-      "probe": 7.643239,
-      "deviation": 0.213239,
-      "status": "fail",
+      "model": 7.58,
+      "probe": 7.64428,
+      "deviation": 0.06428,
+      "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-43-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.44,
+      "model": 7.47,
       "probe": 7.646674,
-      "deviation": 0.206674,
-      "status": "fail",
+      "deviation": 0.176674,
+      "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-43-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 7.23,
-      "probe": 7.522058,
-      "deviation": 0.292058,
+      "model": 7.32,
+      "probe": 7.522827,
+      "deviation": 0.202827,
       "status": "fail",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-43-session-6turns",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 7.44,
+      "model": 7.47,
       "probe": 7.646674,
-      "deviation": 0.206674,
-      "status": "fail",
+      "deviation": 0.176674,
+      "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hf-trees-43-session-6turns",
       "scheme": "dark",
       "region": "workspace",
-      "model": 7.23,
-      "probe": 7.451224,
-      "deviation": 0.221224,
-      "status": "fail",
+      "model": 7.32,
+      "probe": 7.452117,
+      "deviation": 0.132117,
+      "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hub-appearance",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.779922,
-      "deviation": 0.010078,
+      "deviation": 0.020078,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-hub-appearance",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.737916,
-      "deviation": 0.027916,
+      "model": 6.73,
+      "probe": 6.738939,
+      "deviation": 0.008939,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-settings-appearance",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.779922,
-      "deviation": 0.010078,
+      "deviation": 0.020078,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-settings-appearance",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.737996,
-      "deviation": 0.027996,
+      "model": 6.73,
+      "probe": 6.738735,
+      "deviation": 0.008735,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-15fps-session",
       "scheme": "dark",
       "region": "sidebar",
-      "model": 6.79,
+      "model": 6.8,
       "probe": 6.779922,
-      "deviation": 0.010078,
+      "deviation": 0.020078,
       "status": "pass",
       "rect": {
         "x": 0,
         "y": 0,
         "w": 0.21875,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     },
     {
       "shot": "dark-15fps-session",
       "scheme": "dark",
       "region": "workspace",
-      "model": 6.71,
-      "probe": 6.795836,
-      "deviation": 0.085836,
+      "model": 6.73,
+      "probe": 6.796743,
+      "deviation": 0.066743,
       "status": "pass",
       "rect": {
         "x": 0.21875,
         "y": 0,
         "w": 0.78125,
         "h": 1
-      }
+      },
+      "rectSource": "zone"
     }
   ],
   "summary": {
     "shots": 50,
     "comparisons": 100,
-    "passed": 83,
-    "failed": 17,
+    "passed": 88,
+    "failed": 12,
     "invalid": 0,
     "missing": 0,
-    "maxDeviation": 0.390988,
+    "maxDeviation": 0.375159,
     "zones": {
       "comparisons": 100,
-      "passed": 83,
-      "failed": 17,
+      "passed": 88,
+      "failed": 12,
       "invalid": 0,
-      "maxDeviation": 0.390988
+      "maxDeviation": 0.375159
     },
     "panel": {
       "comparisons": 0,

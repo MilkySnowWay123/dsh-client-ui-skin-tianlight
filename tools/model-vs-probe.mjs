@@ -302,14 +302,19 @@ function main() {
 
       const zones = model !== null && model.zones !== null && typeof model.zones === 'object' && Array.isArray(model.zones) === false ? model.zones : null
       const zone = zones === null ? null : zones[region]
+      // v2.6.0 A9：模型的文字块读数（zone.textBlock）保留在快照里，供离线分析；
+      // 闸门仍用整区域矩形（与历史证据、指令的「同一矩形」口径一致）。
+      const blockInfo = null
       if (zone === null || zone === undefined || typeof zone !== 'object' || Array.isArray(zone) || zone.available !== true) {
         skipReason = 'model zone is not available'
       } else {
-        const ratio = numberOrNull(zone.ratio)
+        const ratio = blockInfo !== null ? blockInfo.ratio : numberOrNull(zone.ratio)
         if (ratio === null || ratio <= 0) claimProblem = 'model says available but ratio is not a positive number'
         else modelRatio = ratio
-        if (claimProblem === null && hasRect === false) claimProblem = 'model says available but rects.' + region + ' is missing'
+        if (claimProblem === null && blockInfo === null && hasRect === false) claimProblem = 'model says available but rects.' + region + ' is missing'
       }
+      const targetRect = blockInfo !== null ? blockInfo.rect : rect
+      const rectSource = blockInfo !== null ? 'textBlock' : 'zone'
 
       if (skipReason !== null) {
         counts.skipped += 1
@@ -325,15 +330,15 @@ function main() {
         continue
       }
       // The rect has to be positive and fully inside the viewport the DOM recorded.
-      if (rectToAbsolute(rect, viewport) === null) {
-        invalidRegion(counts, shotName, scheme, region, 'rect is not a positive rectangle inside the viewport', rect)
+      if (rectToAbsolute(targetRect, viewport) === null) {
+        invalidRegion(counts, shotName, scheme, region, 'rect is not a positive rectangle inside the viewport', targetRect)
         continue
       }
       // The screenshot is the screen: map the normalized rect onto the actual pixels
       // (a DPR-scaled capture would otherwise measure the wrong area).
-      const measured = rectToAbsolute(rect, imageViewport)
+      const measured = rectToAbsolute(targetRect, imageViewport)
       if (measured === null) {
-        invalidRegion(counts, shotName, scheme, region, 'rect does not map onto the screenshot', rect)
+        invalidRegion(counts, shotName, scheme, region, 'rect does not map onto the screenshot', targetRect)
         continue
       }
       let stats = null
@@ -344,11 +349,11 @@ function main() {
       }
       const luma = lumaStats(image, measured)
       if (stats === null) {
-        invalidRegion(counts, shotName, scheme, region, 'empty region (nothing was rendered there)', rect)
+        invalidRegion(counts, shotName, scheme, region, 'empty region (nothing was rendered there)', targetRect)
         continue
       }
       if (luma.pixels < MIN_PIXELS || luma.stddev < FLAT_STDDEV) {
-        invalidRegion(counts, shotName, scheme, region, 'flat region: ' + luma.pixels + ' px, luma stddev ' + luma.stddev.toFixed(4) + ' (a missing fixture is not a number)', rect)
+        invalidRegion(counts, shotName, scheme, region, 'flat region: ' + luma.pixels + ' px, luma stddev ' + luma.stddev.toFixed(4) + ' (a missing fixture is not a number)', targetRect)
         continue
       }
 
@@ -361,7 +366,8 @@ function main() {
         probe: round6(stats.contrast),
         deviation: comparison.deviation,
         status: comparison.pass ? 'pass' : 'fail',
-        rect: rectRecord(rect),
+        rect: rectRecord(targetRect),
+        rectSource,
       })
       if (comparison.pass) {
         passed += 1

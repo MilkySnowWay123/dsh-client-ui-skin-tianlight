@@ -5859,8 +5859,8 @@ test('v2.6.0 A6: the wallpaper poll is 4 s, gated and disposed with the module',
 })
 
 test('v2.6.0 A2.5: sampling resolution and the diagnostics budget line are in the product', () => {
-  assert.match(CLIENT_SOURCE, /const SURFACES_SAMPLE_WIDTH = 160;/)
-  assert.match(CLIENT_SOURCE, /const SURFACES_SAMPLE_HEIGHT = 90;/)
+  assert.match(CLIENT_SOURCE, /const SURFACES_SAMPLE_WIDTH = 320;/)
+  assert.match(CLIENT_SOURCE, /const SURFACES_SAMPLE_HEIGHT = 180;/)
   assert.match(CLIENT_SOURCE, /const SURFACES_SELFCHECK_WIDTH = 320;/)
   assert.match(CLIENT_SOURCE, /canvas\.width = SURFACES_SAMPLE_WIDTH;/)
   assert.match(CLIENT_SOURCE, /inkNodes,/)

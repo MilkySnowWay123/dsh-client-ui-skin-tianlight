@@ -934,24 +934,61 @@ async function captureMatrix(cdp, dir) {
    * the same path for the high-frequency wallpapers; `shotName` is the only per-combination
    * input, so the v2.3.0 shots keep byte-identical names and logic.
    */
+  const openSessionRow = () =>
+    cdp.eval(
+      '(() => {' +
+        // Prefer a row whose text mentions the seeded conversation, then any row that
+        // looks like a session entry (the product reuses several class families).
+        'const rows = [...document.querySelectorAll(\'[data-slot^="sidebar.session.row"], [class*="sessionRow"], [class*="session_row"], [class*="sessionRow"], a[href*="session"], button[data-session-id]\')];' +
+        'const preferred = rows.find((node) => /侧栏|对话区|Surface depth/i.test(String(node.textContent ?? "")));' +
+        'const target = preferred ?? rows.find((node) => String(node.textContent ?? "").trim().length > 0) ?? null;' +
+        'if (target === null) return false;' +
+        'target.click();' +
+        'return true;' +
+        '})()',
+    )
   const captureSixTurns = async (shotName) => {
     if (seedTurns !== null || (stubModel && turnCount > 0)) {
-      const openedSession = await cdp.eval(
-        '(() => {' +
-          // Prefer a row whose text mentions the seeded conversation, then any row that
-          // looks like a session entry (the product reuses several class families).
-          'const rows = [...document.querySelectorAll(\'[data-slot^="sidebar.session.row"], [class*="sessionRow"], [class*="session_row"], [class*="sessionRow"], a[href*="session"], button[data-session-id]\')];' +
-          'const preferred = rows.find((node) => /侧栏|对话区|Surface depth/i.test(String(node.textContent ?? "")));' +
-          'const target = preferred ?? rows.find((node) => String(node.textContent ?? "").trim().length > 0) ?? null;' +
-          'if (target === null) return false;' +
-          'target.click();' +
-          'return true;' +
-          '})()',
-      )
+      let openedSession = await openSessionRow()
+      if (openedSession !== true) {
+        // 偶发：侧栏会话行还没渲染出来。重载一次再试，别让整个组合缺一张抓图。
+        console.log('  [NOTE] session row missing, reloading once for ' + shotName)
+        await cdp.eval('(() => { location.reload(); return true; })()')
+        await sleep(3500)
+        openedSession = await openSessionRow()
+      }
       if (openedSession === true) {
         const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 12_000)
         if (transcript.ok !== true) console.log('  [NOTE] session opened but no [data-tl-bubble] was stamped')
         await sleep(900)
+        // v2.6.0 严格验收：会话刚打开时产品还会自己往下滚（新回复追加/自动滚动）。
+        // 如果矩形在滚动前记录、截图在滚动后拍，段落矩形会落在壁纸上，探针就会量出
+        // 「壁纸自身对比度」（1.2:1 那种伪影）。先把滚动钉到底部并等它稳定，再记录矩形。
+        try {
+          await cdp.eval(
+            '(() => {' +
+              'const flow = document.querySelector("[data-tl-conversation]");' +
+              'const node = flow ?? document.scrollingElement;' +
+              'if (node !== null) node.scrollTop = node.scrollHeight;' +
+              'return true;' +
+              '})()',
+          )
+          let previousScroll = -1
+          for (let attempt = 0; attempt < 20; attempt += 1) {
+            const current = await cdp.eval(
+              '(() => {' +
+                'const flow = document.querySelector("[data-tl-conversation]");' +
+                'const node = flow ?? document.scrollingElement;' +
+                'return node === null ? 0 : node.scrollTop;' +
+                '})()',
+            )
+            if (current === previousScroll) break
+            previousScroll = current
+            await sleep(120)
+          }
+        } catch (error) {
+          console.log('  [NOTE] scroll settle failed: ' + (error instanceof Error ? error.message : String(error)))
+        }
         // Record the REAL region rectangles while the transcript is on screen: the
         // contrast probe must measure bubbles where they are, not where a fixed
         // percentage guesses. Written next to the shots as session-dom.json.
@@ -975,13 +1012,39 @@ async function captureMatrix(cdp, dir) {
               '};' +
               // The assistant reply is plain body text (no bubble fill), so its region is
               // the union of the visible paragraphs left of the column centre.
+              // The assistant reply is plain body text (no bubble fill), so its region is
+              // the union of the visible paragraphs left of the column centre.
+              // v2.6.0 严格验收：inView 只看视口，挡不住「被父级 overflow 裁掉」的
+              // 段落——那种矩形落在壁纸上，探针会量出壁纸自身的对比度（1.2:1 的伪影）。
+              // 这里沿祖先链把矩形与每个滚动/裁切容器的 client rect 求交，被裁掉
+              // 一半以上的段落不算「看得见」。
+              'const clipped = (node) => {' +
+              'let rect = node.getBoundingClientRect();' +
+              'let cursor = node.parentElement;' +
+              'while (cursor !== null && cursor !== document.body && cursor !== document.documentElement) {' +
+              'const style = getComputedStyle(cursor);' +
+              'const overflow = style.overflow + style.overflowX + style.overflowY;' +
+              'if (/hidden|auto|scroll|clip/.test(overflow)) {' +
+              'const box = cursor.getBoundingClientRect();' +
+              'const top = Math.max(rect.top, box.top);' +
+              'const bottom = Math.min(rect.bottom, box.bottom);' +
+              'const left = Math.max(rect.left, box.left);' +
+              'const right = Math.min(rect.right, box.right);' +
+              'if (bottom - top < Math.min(8, rect.height * 0.5) || right - left < rect.width * 0.5) return true;' +
+              'rect = { top, bottom, left, right, width: right - left, height: bottom - top };' +
+              '}' +
+              'cursor = cursor.parentElement;' +
+              '}' +
+              'return false;' +
+              '};' +
               'const paragraphs = [...document.querySelectorAll("p")].filter((node) => {' +
               'if (inView(node) === false || String(node.textContent ?? "").trim() === "") return false;' +
               'const r = node.getBoundingClientRect();' +
               // Assistant body text STARTS left of the column centre; the user bubble sits
               // entirely right of it. Comparing the centre would exclude a full-width
               // paragraph, which is exactly how the first attempt lost the reply region.
-              'return r.left > 240 && r.left < innerWidth / 2;' +
+              'if (r.left <= 240 || r.left >= innerWidth / 2) return false;' +
+              'return clipped(node) === false;' +
               '});' +
               'const union = (nodes) => {' +
               'if (nodes.length === 0) return null;' +
@@ -1020,8 +1083,13 @@ async function captureMatrix(cdp, dir) {
               'assistantBubble: assistantText,' +
               // Per-paragraph rectangles: the union includes the gaps between messages and
               // dilutes the measurement, so the probe measures each line block and keeps
-              // the worst one.
-              'paragraphs: paragraphs.slice(-8).map(toRect).filter((rect) => rect !== null),' +
+              // the worst one. `text` lets the acceptance report separate BODY paragraphs
+              // from product status/meta lines ("已完成，用时 N 秒").
+              'paragraphs: paragraphs.slice(-8).map((node) => {' +
+              'const rect = toRect(node);' +
+              'if (rect === null) return null;' +
+              'return { ...rect, text: String(node.textContent ?? "").trim().slice(0, 48) };' +
+              '}).filter((rect) => rect !== null),' +
               '},' +
               '};' +
               '})()',
@@ -1035,6 +1103,8 @@ async function captureMatrix(cdp, dir) {
         } catch (error) {
           console.log('  [NOTE] session rects failed: ' + (error instanceof Error ? error.message : String(error)))
         }
+        // 矩形记录完再等一小会儿，确保截图与矩形处于同一个滚动位置。
+        await sleep(180)
         await shoot(shotName)
       } else {
         console.log('  [NOTE] no session row found for the 6-turn shot')
