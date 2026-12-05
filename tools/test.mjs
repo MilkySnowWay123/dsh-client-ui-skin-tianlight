@@ -5330,7 +5330,8 @@ const surfacesProbe = await (async () => {
       // v2.6.0 measurement chain (A2/A3/A4/A7/A9)
       '\t\t\twallpaperSourceRect, surfacesVeilOverlay, surfacesStackOverlay,',
       '\t\t\tsurfacesCompositePixel, surfacesScreenStats, roundSurfacesAlpha,',
-      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio,',
+      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation,',
+      '\t\t\tSURFACES_PROBE_GLYPH_COVERAGE, SURFACES_PROBE_CORE_FRACTION,',
       '\t\t\tSURFACES_SOLVE_MARGIN, SURFACES_SAMPLE_WIDTH, SURFACES_SAMPLE_HEIGHT,',
       '\t\t\tSURFACES_SELFCHECK_WIDTH, SURFACES_LIFT_POLL_MS, SURFACES_LIFT_DELTA,',
       '\t\t\tSURFACES_INK_MAX_COLORS, SURFACES_PANEL_ALPHA_CAP,',
@@ -5765,6 +5766,50 @@ test('v2.6.0 A9: the reported number predicts the probe glyph core, not the idea
     surfacesProbe.surfacesGlyphDilution(false, 'workspace', 0.9) > surfacesProbe.surfacesGlyphDilution(false, 'workspace', 0.2),
     'a brighter background means less relative antialias dilution',
   )
+})
+
+test('v2.6.0 A9: the probe emulation takes the same extreme tail the pixel probe takes', () => {
+  // Uniform dark background (luma ~0.05), one bright text colour covering a large area:
+  // the extreme-top 2% must be glyph cores, the opposite 55% must be the background.
+  const bins = { counts: [], r: [], g: [], b: [] }
+  for (let index = 0; index < 256; index += 1) {
+    bins.counts.push(0)
+    bins.r.push(0)
+    bins.g.push(0)
+    bins.b.push(0)
+  }
+  const darkLuma = 0.05
+  const darkBin = Math.min(255, Math.floor(darkLuma * 256))
+  bins.counts[darkBin] = 10000
+  bins.r[darkBin] = 40 * 10000
+  bins.g[darkBin] = 40 * 10000
+  bins.b[darkBin] = 40 * 10000
+  const dense = surfacesProbe.surfacesProbeEmulation({
+    dark: true,
+    fill: { r: 0, g: 0, b: 0 },
+    alpha: 0,
+    rectArea: 100000,
+    bins,
+    textEntries: [{ luma: 0.9, areaEm: 50000 }], // generous glyph area -> text tail is the core
+    areaEm: 50000,
+  })
+  assert.ok(dense !== null, 'the emulation returns a result for a valid histogram')
+  assert.ok(dense.textFraction > 0.02, 'dense text fills the 2% tail: ' + dense.textFraction)
+  assert.ok(dense.textLuminance > 0.6, 'the text tail is the glyph core: ' + dense.textLuminance)
+  assert.ok(dense.ratio > 5, 'dense bright text on a dark background reads as high contrast: ' + dense.ratio)
+  // Sparse text: the 2% tail is dominated by the background itself -> ratio collapses to ~1.
+  const sparse = surfacesProbe.surfacesProbeEmulation({
+    dark: true,
+    fill: { r: 0, g: 0, b: 0 },
+    alpha: 0,
+    rectArea: 100000,
+    bins,
+    textEntries: [{ luma: 0.9, areaEm: 5 }],
+    areaEm: 5,
+  })
+  assert.ok(sparse.textFraction < 0.02, 'sparse text does not fill the tail: ' + sparse.textFraction)
+  assert.ok(sparse.ratio < 1.5, 'sparse text on a flat dark background is not a readable screen: ' + sparse.ratio)
+  assert.equal(surfacesProbe.surfacesProbeEmulation({ dark: true, bins: { counts: [] } }), null, 'empty histograms are invalid')
 })
 
 test('v2.6.0 A9: the published snapshot mirrors zones/panel and carries the budget evidence', () => {

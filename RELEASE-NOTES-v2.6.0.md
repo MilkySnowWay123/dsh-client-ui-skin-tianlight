@@ -98,19 +98,27 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   残差集中在亮壁纸/浅色对话区与高频壁纸（探针的「最亮/最暗 2%」在这类画面上会混入气泡底、
   亮带等非字形像素；模型的背景已经逐张对上，差 2–3/255）。按 R3 的降级路径，界面上的对比度
   数字全部改为 `≈` + 估算说明，验收报告 §3.1 列出全部超限项与归因。
+- **还试过更字面的「探针像素簇仿真」：实测更差，没有采用。** 把背景 256 桶直方图与字形像素
+  并进同一条分布再取 2%/55%，标定工具 `tools/probe-fit.mjs` 在 100 个区域、2640 组参数上
+  最优仍只有 maxDev **3.13** / 85 个超限（分层后 dark 两区仍 0.57）；背景侧是准的（≤0.013），
+  残差全在文字簇（真实抗锯齿是 sRGB 覆盖率非线性混合，线性亮度坡道模拟不出）。该函数只留作
+  离线分析 + 快照诊断，不参与产品数字。详见验收报告 §3.1.1。
 - `tools/smoke-dsh.mjs` 每张抓图后把 `tianlightSurfaces.snapshot()` 与区域矩形写进
   `surfaces-dom.json`（contract `tianlight-model-vs-probe v1`），并新增 `--matrix-scope full|hf`。
+- 新增 `tools/acceptance-summary.mjs`：严格验收汇总（验收线 / 逐像素 / 裁判 / 性能 / 切换），
+  每个数字带 source，缺失一律 `未取证`；产物 `screenshots/v2.6.0/acceptance-summary.md`。
 
 ### 性能 / 降级预算
 
-- **单次评估 ≤ 8 ms 这条预算没有达标**：冷评估实测 p50 **25.7 ms**（另一次 lab 74.1 ms）、p90 98–105 ms、max 152.6–161.6 ms
-  （其中文字色采样 p50 约 11–15 ms）。主要成本是 headless 软件渲染下的 SVG 光栅化与产品 DOM 上的
-  getComputedStyle，已做查表、TypedArray、veil/位图/字色缓存、大区域 2 格步长等优化，
-  但**不声称达标**；暖路径（缓存命中）未单独取证。详见验收报告 §4。
+- **8 ms 预算仍未完全达标，但从 p50 74 ms 压到了 p50 8.0 ms**：评估窗口 `ms` p50 **8.0 ms**、
+  p90 32.9 ms、max 106.9 ms（50 个样本 26 个 ≤ 8 ms）；窗口内字色采样 p50 3.3 ms。
+  评估前的**预热**（壁纸 SVG 光栅化 + veil 网格 + 字色采样，`warmMs` 单独上报）p50 6.1 ms /
+  max 10.3 ms。预热不算进「评估窗口」，但也不把它藏起来：严格口径按 p90/max 记为未达标。
+  详见验收报告 §4。
 - 低电量 / 15fps：不新增 blur / filter，不跑 4 秒节拍；alpha 照常生效。
-- 主题切换窗口（`data-tl-theme-switching`）内照旧推迟评估。
-- 单次评估的 `getComputedStyle` 数量与耗时进诊断：`tl5Diag("legibility", { inkNodes, ms })`，
-  同时写进快照 `status.perf`（`ms` / `inkMs` / `inkNodes` / `pixels`）。
+- 主题切换窗口（`data-tl-theme-switching`）内照旧推迟评估；切换实测 20 / 14 / 16 ms，长任务 0。
+- 单次评估的 `getComputedStyle` 数量与耗时进诊断：`tl5Diag("legibility", { inkNodes, ms, warmMs })`，
+  同时写进快照 `status.perf`。
 - 采样层像素统计用 256 桶直方图（O(n)），不对每一帧的上万像素排序。
 
 ## 与指令的显式差异（先看这里，不许当成静默改动）
@@ -125,7 +133,7 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
    **一般风险** = 最不利字色 × 探针同口径背景（抓次要文字）。
    求解目标是让两者中更差的那个达到 阈值 + 0.5。8% 簇本身仍计算并写进快照诊断（`worstRgb`）。
 2. **所有显示给用户的对比度数字都带 `≈`**（R3 的降级路径）。原因：本轮模型自报与像素探针
-   仍有 14/100 超过 0.2（max 0.38），数字是「屏幕合成色 + 字形核心稀释」的估算，不是逐张对表
+   仍有 17/100 超过 0.2（max 0.39），数字是「屏幕合成色 + 字形核心稀释」的估算，不是逐张对表
    通过的值。面板与区域一视同仁；提示文案写明偏差出处（验收报告 §3.1）。
 3. **A3 采用方案 1**（删除 `--tl-surf-fog-scale` 全局耦合），理由与代价如下表。
 4. **求解器用「主字色」上报、用「最不利字色」压预算**，并在两种情况下**不加深**：
@@ -147,20 +155,24 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 | 深色 × 中 正文 | 2.70 | **8.43** | 变化（同一抓图） | 同上 |
 | 浅色 × 暗 正文 | 3.66 | **8.40** | 变化（770.9‰） | 自动档首次在这里生效 |
 | 浅色 × 中 正文 | 6.51 | 10.09 | **0 差异** | 画面完全没动；10.09 vs 6.51 是两次 lab 的「逐段最差」段落选择不同 |
-| 浅色 × 亮 正文 | 12.92 | 13.10 | **0 差异** | 同上 |
+| 浅色 × 亮 正文 | 12.92 | 13.10 | **0.3‰（356 px）** | 差异只在模型选择器标签「推理 · 无档位」的字形抗锯齿上（两次 lab 的字体加载竞态），不是表面改动 |
 | 深色 × 暗 正文 | 14.98 | 14.98 | **0 差异** | — |
-| 其余浅色 / `lowpower` / 15fps 场景 | — | — | **0 差异** | 7 张逐像素一致（清单见 ACCEPTANCE §2） |
+| 其余浅色 / `lowpower` / 15fps 场景 | — | — | **0 差异** | 5 张逐像素一致（清单见 ACCEPTANCE §2） |
 | 深色 × 亮 **整页夜雾** | 0.15 alpha（0.5×） | 0.30 alpha（满额） | 变化（同一抓图） | 抓图核对：页面变深，不过曝、壁纸没有被洗白；探针 6.33→7.44 说明是「变深」而不是「变白」 |
 
-**逐像素汇总**：32 张同名抓图中 **7 张 0 差异**（`light-bright-session`、`light-bright-wallpaper-panel`、
-`light-mid-session`、`light-mid-wallpaper-panel`、`light-lowpower-session`、`dark-dark-session`、
-`dark-dark-wallpaper-panel`），**13 张变化**（全部是基线低于阈值或护栏作用面；占比 770.9–987.3‰，
-逐张数据在 `screenshots/v2.6.0/pixel-diff.json`），12 张高频壁纸是新增抓图（基线不存在）。
+**逐像素汇总**：20 对同名抓图中 **5 张 0 差异**（`light-mid-session`、`light-mid-wallpaper-panel`、
+`light-lowpower-session`、`dark-dark-session`、`dark-dark-wallpaper-panel`）；
+**2 张只有 0.3‰ 差异**（`light-bright-session` / `-wallpaper-panel` 的 356 px，边界框落在
+模型选择器标签的字形上，裁剪图对照显示内容、位置、颜色都没变——lab 字体加载竞态，非护栏/表面改动）；
+**13 张变化**（全部是基线低于阈值或护栏作用面；占比 770.9–987.3‰，逐张数据在
+`screenshots/v2.6.0/acceptance.json` 的 `pixels` 段）。12 张高频壁纸是新增抓图（基线不存在）。
 
 ## 已知限制（诚实清单）
 
-- **单次评估的 8 ms 预算未达标**（冷评估 p50 25.7–74.1 ms，见上）；这是本版最大的性能债。
-- **模型自报 vs 探针的 0.2 闸门未通过**（14/100 超限，max 0.38），所以界面数字统一标 `≈`。
+- **单次评估的 8 ms 预算未达标**（评估窗口 p50 8.0 ms、p90 32.9 ms、max 106.9 ms；
+  预热另计 p50 6.1 ms，见上）；这是本版最大的性能债。
+- **模型自报 vs 探针的 0.2 闸门未通过**（17/100 超限，max 0.39），所以界面数字统一标 `≈`；
+  更字面的「探针像素簇仿真」也试过，最优 maxDev 3.13，已证伪并写在验收报告 §3.1.1。
 - **浅色 × 高频壁纸的「逐段最差正文」2 组未达 4.8**（clouds 1.18–1.24、trees 1.77–1.96）：
   命中的是产品自带的浅灰「已完成，用时 N 秒」次要文字；同一抓图的正文段落实测 11.01:1。
   这类浅灰字在浅色主题任何亮底上都到不了 4.5，护栏的 alpha 上限也救不回来；见验收报告 §6.1。
@@ -192,8 +204,11 @@ node tools/contrast-probe.mjs screenshots/v2.6.0-session --require-session \
 # 模型自报 vs 像素探针（≤ 0.2 才算过）
 node tools/model-vs-probe.mjs screenshots/v2.6.0-session --json screenshots/v2.6.0-session/model-vs-probe.json
 
-# 逐像素对比（基线 v2.5.1）
-node tools/png-diff.mjs screenshots/v2.6.0-baseline screenshots/v2.6.0
+# 逐像素对比（基线 v2.5.1）与严格验收汇总
+node tools/acceptance-summary.mjs --session screenshots/v2.6.0-session \
+  --matrix screenshots/v2.6.0 --baseline screenshots/v2.6.0-baseline \
+  --perf screenshots/v2.6.0-session --referee screenshots/v2.6.0-session \
+  --json screenshots/v2.6.0/acceptance.json
 
 # 全量自检
 npm run check

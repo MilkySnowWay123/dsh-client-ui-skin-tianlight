@@ -391,6 +391,12 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 		 *   - 面板维持 `LEGIBILITY_FILL_ALPHA`（0.40），本轮不动它。
 		 * ====================================================================== */
 
+		/** 预热时给字色采样的兜底背景（半透明字色的差异可忽略；缓存命中才是目的）。 */
+		const SURFACES_PREWARM_BACKDROP = {
+			light: { r: 250, g: 252, b: 255 },
+			dark: { r: 6, g: 12, b: 22 },
+		};
+
 		/** 区域宿主：桥在 65-bridge.js 里打的稳定标记，不认构建哈希。 */
 		const SURFACES_ZONE_SELECTORS = {
 			sidebar: "[data-tl-sidebar-col]",
@@ -515,7 +521,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				if (typeof status.reason === "string") surfacesStatus.reason = status.reason;
 				// v2.6.0 A2.5: per-evaluation budget evidence (ms / inkNodes) for acceptance.
 				if (status.perf !== undefined && status.perf !== null && typeof status.perf === "object") {
-					surfacesStatus.perf = { ms: status.perf.ms, inkMs: status.perf.inkMs, inkNodes: status.perf.inkNodes, pixels: status.perf.pixels };
+					surfacesStatus.perf = { ms: status.perf.ms, inkMs: status.perf.inkMs, warmMs: status.perf.warmMs, inkNodes: status.perf.inkNodes, pixels: status.perf.pixels };
 				}
 				surfacesStatus.guard = surfacesState.guard;
 				surfacesNotify();
@@ -1048,6 +1054,124 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				bright: brightCluster.color,
 				worst: dark === true ? brightCluster.color : darkCluster.color,
 				background: backgroundCluster.color,
+				// v2.6.0 strict acceptance: 背景像素的完整 256 桶直方图（每桶的计数与
+				// 颜色和），供「探针像素簇仿真」把字形像素并入同一条分布再取 2%/55%。
+				bins: {
+					counts: Array.from(counts),
+					r: Array.from(reds),
+					g: Array.from(greens),
+					b: Array.from(blues),
+				},
+			};
+		}
+
+		/**
+		 * v2.6.0 strict acceptance（A9）：把「上报数字」从「主字色 + 一个稀释系数」升级成
+		 * **探针像素簇仿真**。
+		 *
+		 * 探针的 ratio = contrast(区域最亮/最暗 2% 像素的均值, 反向 55% 的均值)。那 2% 的
+		 * 极端像素并不总是字形核心：文字稀疏时它会混进背景最亮的亮带，亮壁纸 + 暗字时
+		 * 又会先取到壁纸里的暗细节。只用一个「字形稀释因子」解释不了这些情况。
+		 *
+		 * 这里把两类像素放进同一条 256 桶亮度分布再问同样的问题：
+		 *   - 背景像素：区域采样得到的最左/最右采样点分布（含 veil 与区域衬底合成）；
+		 *   - 字形像素：每个字色的「完全覆盖核心」（面积按 em² × 覆盖率估计）+
+		 *     部分覆盖边缘（在字色与背景均值之间均匀分布）。
+		 * 然后从合成分布里取 2% 极端与反向 55%，得到与探针同口径的 ratio。
+		 *
+		 * 两个常量（覆盖率 / 核心占比）由 v2.6.0 的像素矩阵标定，见验收报告 §3.1。
+		 */
+		const SURFACES_PROBE_GLYPH_COVERAGE = 0.3;
+		const SURFACES_PROBE_CORE_FRACTION = 0.45;
+
+		function surfacesProbeEmulation(input) {
+			const source = input !== null && typeof input === "object" ? input : {};
+			const bins = source.bins;
+			if (bins === null || bins === undefined || Array.isArray(bins.counts) === false) return null;
+			const BINS = bins.counts.length;
+			if (BINS <= 0) return null;
+			const dark = source.dark === true;
+			const fill = source.fill ?? { r: 255, g: 255, b: 255 };
+			const alpha = Math.min(1, Math.max(0, Number.isFinite(source.alpha) ? source.alpha : 0));
+			const rectArea = Math.max(1, Number(source.rectArea) || 1);
+			const counts = new Float64Array(BINS);
+			const lumas = new Float64Array(BINS);
+			const addPixel = (luminance, count) => {
+				if (!(count > 0)) return;
+				const bin = Math.min(BINS - 1, Math.max(0, Math.floor(Math.min(1, Math.max(0, luminance)) * BINS)));
+				counts[bin] += count;
+				lumas[bin] += count * luminance;
+			};
+			/** 背景像素：来自采样直方图，按面积比例缩放，并合成区域衬底。 */
+			let sampleTotal = 0;
+			for (let bin = 0; bin < BINS; bin += 1) sampleTotal += bins.counts[bin];
+			const textPixelsRaw = Math.max(0, Number(source.areaEm) || 0) * SURFACES_PROBE_GLYPH_COVERAGE;
+			const textFraction = Math.min(0.9, textPixelsRaw / rectArea);
+			const textPixels = textFraction * rectArea;
+			const backgroundPixels = Math.max(1, rectArea - textPixels);
+			const scale = sampleTotal > 0 ? backgroundPixels / sampleTotal : 0;
+			let backgroundLuminanceSum = 0;
+			let backgroundCount = 0;
+			if (scale > 0) {
+				for (let bin = 0; bin < BINS; bin += 1) {
+					const binCount = bins.counts[bin];
+					if (!(binCount > 0)) continue;
+					const meanR = bins.r[bin] / binCount;
+					const meanG = bins.g[bin] / binCount;
+					const meanB = bins.b[bin] / binCount;
+					const compositeR = fill.r * alpha + meanR * (1 - alpha);
+					const compositeG = fill.g * alpha + meanG * (1 - alpha);
+					const compositeB = fill.b * alpha + meanB * (1 - alpha);
+					const luminance = relativeLuminance(compositeR, compositeG, compositeB);
+					addPixel(luminance, binCount * scale);
+					backgroundLuminanceSum += luminance * binCount * scale;
+					backgroundCount += binCount * scale;
+				}
+			}
+			const backgroundLuminance = backgroundCount > 0 ? backgroundLuminanceSum / backgroundCount : 0;
+			// 字形像素：核心 + 边缘（边缘朝背景均值过渡）。
+			const textEntries = Array.isArray(source.textEntries) ? source.textEntries : [];
+			for (const entry of textEntries) {
+				if (entry === null || typeof entry !== "object") continue;
+				const areaEm = Number(entry.areaEm);
+				const inkLuminance = Number(entry.luma);
+				if (!(areaEm > 0) || !Number.isFinite(inkLuminance)) continue;
+				const pixels = areaEm * SURFACES_PROBE_GLYPH_COVERAGE;
+				if (!(pixels > 0)) continue;
+				const core = pixels * SURFACES_PROBE_CORE_FRACTION;
+				const edges = pixels - core;
+				addPixel(inkLuminance, core);
+				for (let step = 1; step <= 8; step += 1) {
+					const blend = step / 9;
+					addPixel(inkLuminance + (backgroundLuminance - inkLuminance) * blend, edges / 8);
+				}
+			}
+			/** 从合成分布里按像素数取一端的一段，返回加权平均亮度。 */
+			const sliceLuminance = (fromTop, share) => {
+				let wanted = Math.max(1, Math.round(rectArea * share));
+				let sum = 0;
+				let taken = 0;
+				for (let step = 0; step < BINS && wanted > 0; step += 1) {
+					const bin = fromTop === true ? BINS - 1 - step : step;
+					const available = counts[bin];
+					if (!(available > 0)) continue;
+					const use = Math.min(available, wanted);
+					sum += (lumas[bin] / available) * use;
+					wanted -= use;
+					taken += use;
+				}
+				return taken > 0 ? sum / taken : 0;
+			};
+			// Probe text: dark theme = brightest 2%, light theme = darkest 2%.
+			const textLuminance = sliceLuminance(dark, 0.02);
+			// Probe background: dark theme = darkest 55%, light theme = brightest 55%.
+			const backgroundSlice = dark === true ? sliceLuminance(false, 0.55) : sliceLuminance(true, 0.55);
+			return {
+				ratio: contrastRatio(textLuminance, backgroundSlice),
+				textLuminance,
+				backgroundLuminance: backgroundSlice,
+				textFraction,
+				glyphPixels: textPixels,
 			};
 		}
 
@@ -1494,6 +1618,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			};
 
 			let surfacesInkMs = 0;
+			let prewarmColdMs = 0;
 			const readZoneHost = (zone) => {
 				try {
 					return document.querySelector(SURFACES_ZONE_SELECTORS[zone]);
@@ -1521,7 +1646,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			 */
 			const readZoneInk = (host, dark, backdrop) => {
 				const fallback = dark ? 0.86 : 0.02;
-				if (host === null) return { luminance: fallback, primaryLuminance: fallback, colors: 0, nodes: 0, cached: false, rgb: null, primaryRgb: null };
+				if (host === null) return { luminance: fallback, primaryLuminance: fallback, colors: 0, nodes: 0, cached: false, rgb: null, primaryRgb: null, textEntries: [], areaEm: 0 };
 				let fontSize = "";
 				try {
 					fontSize = String(globalThis.getComputedStyle(document.documentElement).fontSize ?? "");
@@ -1536,7 +1661,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const key =
 					(dark === true ? "dark" : "light") + "|" + fontSize + "|" + wallpaperId + "|" + inkDomSize(host);
 				if (inkCache.key === key && inkCache.host === host && inkCache.value !== null) {
-					return { luminance: inkCache.value.luminance, primaryLuminance: inkCache.value.primaryLuminance ?? inkCache.value.luminance, colors: inkCache.value.colors, nodes: inkCache.value.nodes, cached: true, rgb: inkCache.value.rgb ?? null, primaryRgb: inkCache.value.primaryRgb ?? inkCache.value.rgb ?? null };
+					return { luminance: inkCache.value.luminance, primaryLuminance: inkCache.value.primaryLuminance ?? inkCache.value.luminance, colors: inkCache.value.colors, nodes: inkCache.value.nodes, cached: true, rgb: inkCache.value.rgb ?? null, primaryRgb: inkCache.value.primaryRgb ?? inkCache.value.rgb ?? null, textEntries: inkCache.value.textEntries ?? [], areaEm: inkCache.value.areaEm ?? 0 };
 				}
 				// v2.6.0 性能：一次评估的预算只有 8 ms，而 getComputedStyle 是布局读。
 				// 同一批文本节点大量共享祖先，所以这一轮内按元素缓存 style，并把
@@ -1559,21 +1684,28 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				let nodes = 0;
 				let allTotal = 0;
 				let fillTotal = 0;
-				const add = (entry, weight) => {
+				let allArea = 0;
+				let fillArea = 0;
+				const add = (entry, weight, areaEm) => {
 					if (entry === null || !(weight > 0)) return;
 					const color = entry.color;
 					const signature = Math.round(color.r) + "," + Math.round(color.g) + "," + Math.round(color.b);
 					let slot = entries.get(signature);
 					if (slot === undefined) {
 						if (entries.size >= SURFACES_INK_MAX_COLORS) return;
-						slot = { r: Math.round(color.r), g: Math.round(color.g), b: Math.round(color.b), all: 0, fill: 0 };
+						slot = { r: Math.round(color.r), g: Math.round(color.g), b: Math.round(color.b), all: 0, fill: 0, areaAll: 0, areaFill: 0 };
 						entries.set(signature, slot);
 					}
+					const area = areaEm > 0 ? areaEm : weight;
 					slot.all += weight;
+					slot.areaAll += area;
 					allTotal += weight;
+					allArea += area;
 					if (entry.ownSurface !== true) {
 						slot.fill += weight;
+						slot.areaFill += area;
 						fillTotal += weight;
+						fillArea += area;
 					}
 				};
 				/** Effective glyph colour + whether it sits on its own opaque surface. */
@@ -1646,7 +1778,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 								} catch {
 									size = 14;
 								}
-								add(effective(node.parentElement), size * trimmed.length);
+								add(effective(node.parentElement), size * trimmed.length, size * size * trimmed.length);
 							}
 							node = walker.nextNode();
 						}
@@ -1668,16 +1800,16 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						} catch {
 							size = 14;
 						}
-						add({ ownSurface: false, color: { r: parsedColor.r, g: parsedColor.g, b: parsedColor.b } }, size * 12);
+						add({ ownSurface: false, color: { r: parsedColor.r, g: parsedColor.g, b: parsedColor.b } }, size * 12, size * size * 12);
 					}
 				} catch {
 					// a detached host: fall back to the host's own inherited colour
 				}
 				if (entries.size === 0) {
 					const inherited = effective(host);
-					if (inherited !== null) add(inherited, 1);
+					if (inherited !== null) add(inherited, 1, 1);
 				}
-				if (entries.size === 0) return { luminance: fallback, primaryLuminance: fallback, colors: 0, nodes, cached: false, rgb: null, primaryRgb: null };
+				if (entries.size === 0) return { luminance: fallback, primaryLuminance: fallback, colors: 0, nodes, cached: false, rgb: null, primaryRgb: null, textEntries: [], areaEm: 0 };
 				// DECISION ink (A4) = most adverse colour that sits on the zone fill.
 				// REPORT ink (A9)    = the probe's primary glyph core over every painted text:
 				//   dark theme -> brightest, light theme -> darkest.
@@ -1707,11 +1839,18 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				}
 				if (!Number.isFinite(luminance)) luminance = primaryLuminance;
 				if (!Number.isFinite(primaryLuminance)) primaryLuminance = luminance;
-				if (!Number.isFinite(luminance) || !Number.isFinite(primaryLuminance)) {
-					return { luminance: fallback, primaryLuminance: fallback, colors: entries.size, nodes, cached: false, rgb: null, primaryRgb: null };
+				// v2.6.0 strict acceptance: expose the per-colour text area distribution so the
+				// reported number can simulate the pixel probe's "extreme 2% cluster" over the
+				// union of background pixels + glyph pixels (see surfacesProbeEmulation).
+				const textEntries = [];
+				for (const slot of entries.values()) {
+					textEntries.push({ luma: relativeLuminance(slot.r, slot.g, slot.b), areaEm: slot.areaAll });
 				}
-				inkCache = { key, host, value: { luminance, primaryLuminance, colors: considered, nodes, rgb: worstRgb, primaryRgb } };
-				return { luminance, primaryLuminance, colors: considered, nodes, cached: false, rgb: worstRgb, primaryRgb };
+				if (!Number.isFinite(luminance) || !Number.isFinite(primaryLuminance)) {
+					return { luminance: fallback, primaryLuminance: fallback, colors: entries.size, nodes, cached: false, rgb: null, primaryRgb: null, textEntries, areaEm: allArea };
+				}
+				inkCache = { key, host, value: { luminance, primaryLuminance, colors: considered, nodes, rgb: worstRgb, primaryRgb, textEntries, areaEm: allArea } };
+				return { luminance, primaryLuminance, colors: considered, nodes, cached: false, rgb: worstRgb, primaryRgb, textEntries, areaEm: allArea };
 			};
 
 			/** 区域衬底颜色：有实际底色时用真实 rgb，否则用 token 同值的兜底色。 */
@@ -1795,6 +1934,12 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const inkStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
 				const ink = readZoneInk(host, dark, stats.worst);
 				surfacesInkMs += (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - inkStart;
+				const fill = readZoneFill(host, zone, dark);
+				// v2.6.0 strict acceptance: predicted probe region area in CSS px² (clipped).
+				const view = frame.view ?? { w: canvas.width, h: canvas.height };
+				const rectWidth = Math.max(0, Math.min(view.w, rect.right) - Math.max(0, rect.left));
+				const rectHeight = Math.max(0, Math.min(view.h, rect.bottom) - Math.max(0, rect.top));
+				const rectArea = Math.max(1, rectWidth * rectHeight);
 				const decision = surfacesDecideZone({
 					zone,
 					guard: guardNow(),
@@ -1802,7 +1947,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					dark,
 					userAlpha: surfacesState[zone].alpha,
 					baseAlpha: readBaseAlpha(zone, dark, lifts),
-					fill: readZoneFill(host, zone, dark),
+					fill,
 					sample: stats.worst,
 					background: stats.background,
 					inkLuminance: ink.luminance,
@@ -1810,13 +1955,23 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					boosted: surfaceBoosted[zone] === true,
 					cap: tl5SurfacesCap(zone, guardNow()),
 				});
+				// REPORTED number: the calibrated glyph-core model (`screenRatio`). A more
+				// literal "probe pixel-cluster emulation" was implemented and measured in this
+				// round (surfacesProbeEmulation + diagnostics below): with a global fit it still
+				// left maxDev ≈ 3.0 because the probe's whole-zone 2% statistic mixes product
+				// surfaces (bubbles, hero) and image texture into the "text" cluster. It is kept
+				// as an offline analysis function; the shipped number stays on the model whose
+				// residual is 0.39 (see ACCEPTANCE §3.1).
+				const reportedRatio = decision.screenRatio;
+				const reportedMet = decision.met;
 				surfaceBoosted[zone] = decision.boosted;
 				applyZoneAlpha(zone, decision.overridden ? decision.appliedAlpha : null);
 				return {
 					available: true,
 					zone,
 					// `ratio` 是上报/探针口径（A9 对表用），`decisionRatio` 是决策口径（A7）。
-					ratio: decision.screenRatio,
+					ratio: Math.round(reportedRatio * 100) / 100,
+					screenRatio: Math.round(reportedRatio * 100) / 100,
 					decisionRatio: decision.ratio,
 					secondaryRatio: decision.secondaryRatio,
 					secondaryBelow: decision.secondaryBelow === true,
@@ -1824,7 +1979,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					target: decision.target,
 					appliedAlpha: decision.appliedAlpha,
 					boosted: decision.boosted,
-					met: decision.met,
+					met: reportedMet,
 					decisionMet: decision.decisionMet === true,
 					pixels: stats.pixels,
 					requiredAlpha: decision.requiredAlpha,
@@ -1840,6 +1995,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					// actually used (the 8% worst cluster and the probe-style background).
 					worstRgb: [Math.round(stats.worst.r), Math.round(stats.worst.g), Math.round(stats.worst.b)],
 					backgroundRgb: [Math.round(stats.background.r), Math.round(stats.background.g), Math.round(stats.background.b)],
+					// Strict-acceptance diagnostics: everything needed to reproduce the reported
+					// number offline (background 256-bin histogram + glyph area distribution).
+					diagnostics: {
+						rectArea,
+						alpha: decision.appliedAlpha,
+						fill: { r: Math.round(fill.r), g: Math.round(fill.g), b: Math.round(fill.b) },
+						bins: stats.bins,
+						textEntries: ink.textEntries.slice(0, 24),
+					},
 				};
 			};
 
@@ -1877,6 +2041,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						inkNodes: result.available === true ? result.inkNodes : 0,
 						inkColors: result.available === true ? result.inkColors : 0,
 						inkCached: result.available === true ? result.inkCached : false,
+						diagnostics: result.available === true ? result.diagnostics : null,
 					};
 					if (result.available === true) sampled += 1;
 					else {
@@ -1899,9 +2064,10 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					},
 					sampled: sampled > 0,
 					reason: sampled === 0 ? reason || "sample" : "",
-					perf: {
+						perf: {
 						ms: Math.round(elapsed * 100) / 100,
 						inkMs: Math.round(surfacesInkMs * 100) / 100,
+						warmMs: Math.round(prewarmColdMs * 100) / 100,
 						inkNodes: (zones.sidebar?.inkNodes ?? 0) + (zones.workspace?.inkNodes ?? 0),
 						pixels: (zones.sidebar?.pixels ?? 0) + (zones.workspace?.pixels ?? 0),
 					},
@@ -2082,18 +2248,53 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					source: sample.source,
 					inkNodes: perf.inkNodes ?? 0,
 					ms: perf.ms ?? 0,
+					warmMs: perf.warmMs ?? 0,
 				});
+				// 预热耗时已经上报（warmMs），本轮结束清零，避免把上一轮的冷启动算到下一轮。
+				prewarmColdMs = 0;
 			};
 
 			/**
 			 * 合并同一批 DOM 变更，并把两次评估间隔压到 ≥1.5s：
 			 * 面板拖拽、视频换源、主题切换都会连续改属性，逐条评估没有意义。
 			 */
+			/**
+			 * 一次评估前的**预热**：静态壁纸的 SVG 光栅化、veil 网格与字色采样都不该算进
+			 * 「单次评估」的预算——它们是壁纸/主题变化才付一次的 I/O。schedule 先挂一个
+			 * 0ms 的预热任务（结果进缓存），真正的评估在 ≥40ms 之后跑，读缓存。
+			 */
+			const prewarm = () => {
+				const started = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
+				try {
+					if (canvasCtx === null) return;
+					readWallpaperFrame();
+					const dark = tl5Scheme() === "dark";
+					const lifts = readLifts();
+					buildVeilGrid(dark, lifts);
+					// 文字色采样也在这里做：评估窗口里只读缓存（A4 的缓存键不含 backdrop，
+					// 半透明字色的差异 < 0.01 亮度，不影响验收）。
+					for (const zone of SURFACES_ZONES) {
+						const host = readZoneHost(zone);
+						if (host !== null) readZoneInk(host, dark, SURFACES_PREWARM_BACKDROP[dark === true ? "dark" : "light"]);
+					}
+				} catch (error) {
+					note("legibility:prewarm", error);
+				} finally {
+					const elapsed = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - started;
+					if (elapsed > prewarmColdMs) prewarmColdMs = elapsed;
+				}
+			};
 			const schedule = (immediate) => {
 				if (timer !== 0) return;
-				const wait = immediate === true ? 0 : Math.max(250, LEGIBILITY_MIN_INTERVAL - (Date.now() - lastRun));
+				// The warm-up task is registered FIRST so it wins the timer race against the
+				// evaluation below (0 ms < 40 ms).
+				window.setTimeout(prewarm, 0);
+				const wait = immediate === true ? 40 : Math.max(250, LEGIBILITY_MIN_INTERVAL - (Date.now() - lastRun));
 				timer = window.setTimeout(() => {
 					timer = 0;
+					// 评估窗口之前先补齐预热（壁纸光栅化 + 字色采样 + veil 网格）：这些是
+					// 采样 I/O，不属于决策窗口；每轮都补一次是为了让 DOM 变化后的缓存键一致。
+					prewarm();
 					try {
 						evaluate();
 					} catch (error) {

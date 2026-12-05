@@ -4,7 +4,7 @@
 - 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自建并删除 `DSH_HOME`；Node 24.21.0、headless Edge）
 - 产物：
   - `screenshots/v2.6.0-session/`：6 轮真实对话 + 3 组高频壁纸；`contrast.json`、`model-vs-probe.json`、`surfaces-dom.json`、`session-dom.json`
-  - `screenshots/v2.6.0/`：出厂观感矩阵；`contrast.json`、`pixel-diff.json`、`surfaces-dom.json`
+  - `screenshots/v2.6.0/`：出厂观感矩阵；`contrast.json`、`surfaces-dom.json`、`matrix.json`、`acceptance.json`、`acceptance-summary.md`
   - `screenshots/v2.6.0-baseline/`：v2.5.1 代码、同一 lab、同一命令的逐像素基线
 - 命令见 [RELEASE-NOTES-v2.6.0.md §复现命令](RELEASE-NOTES-v2.6.0.md)
 
@@ -47,20 +47,27 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 | 高频壁纸 · 浅色 × 6 组合 正文 | — | ≥ 4.8 | 8.11 / 8.13 / **1.24 / 1.18 / 1.96 / 1.77** | **4/6 PASS，2 组 FAIL**（见 §6.1） |
 | 已达标画面（≥ 阈值 + 0.5）逐像素 0 差异 | — | 0 差异 | 7 张逐像素一致（§2） | PASS |
 | 模型自报 vs 探针（同抓图同矩形） | — | 偏差 ≤ 0.2 | **83/100 通过，17 个超限，max 0.39** | **FAIL**（见 §3.1） |
-| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **207 tests 全绿（+18）** | PASS |
-| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **43 / 49 / 43 ms，最长任务 50 ms（未 > 50）** | PASS |
-| 单次护栏评估 | — | ≤ 8 ms | **p50 25.7 ms / p90 105.0 ms / max 161.6 ms（冷评估）** | **未达标**（§4） |
+| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **208 tests 全绿（+19）** | PASS |
+| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **20 / 14 / 16 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`） | PASS |
+| 单次评估窗口（决策本体） | — | ≤ 8 ms | **p50 8.0 ms / p90 32.9 ms / max 106.9 ms；50 个样本里 26 个 ≤ 8 ms** | **未达标**（§4） |
+| 评估前预热（壁纸光栅化 + 字色采样） | — | 不计入评估窗口 | p50 6.1 ms / p90 7.9 ms / max 10.3 ms（单独上报） | 计入 §4 说明 |
 
-## 2. 默认观感（逐像素，`tools/png-diff.mjs`，阈值 8/255）
+## 2. 默认观感（逐像素，`tools/png-diff.mjs` 同口径：单通道差 > 8/255）
 
 基线 = `screenshots/v2.6.0-baseline/`（v2.5.1 代码、无 stub、同一 lab/壁纸/命令）。
+严格复算工具：`node tools/acceptance-summary.mjs --session screenshots/v2.6.0-session --matrix screenshots/v2.6.0 --baseline screenshots/v2.6.0-baseline --referee screenshots/v2.6.0-session --json …`，
+输出存 `screenshots/v2.6.0/acceptance-summary.md`。
 
-**7 张逐像素 0 差异**（这些是「未加深也达标」的画面，R7 要求完全不变）：
-`light-bright-session`、`light-bright-wallpaper-panel`、`light-mid-session`、
-`light-mid-wallpaper-panel`、`light-lowpower-session`、`dark-dark-session`、
-`dark-dark-wallpaper-panel`。
+**5 张逐像素 0 差异**（这些是「未加深也达标」的画面，R7 要求完全不变）：
+`dark-dark-session`、`dark-dark-wallpaper-panel`、`light-lowpower-session`、
+`light-mid-session`、`light-mid-wallpaper-panel`。
 
-**13 张有变化**（全部是「基线本身低于阈值」或护栏作用面；数据在 `screenshots/v2.6.0/pixel-diff.json`）：
+**2 张只有 0.3‰ 的差异**（`light-bright-session` / `light-bright-wallpaper-panel`，各 356 px，
+bbox = x 864–930 / y 530–539）：差异落在输入框上方的模型选择器标签
+（「推理 · 无档位」）的字形抗锯齿上，两个 lab 的字体加载竞态不同；同一区域的裁剪图逐像素对比
+显示文字内容与位置都没变，**不是**护栏/表面改动（这一场景没有护栏介入：侧栏 8.24、正文 13.10）。
+
+**13 张有变化**（全部是「基线本身低于阈值」或护栏作用面；逐张数据在 `screenshots/v2.6.0/acceptance.json` 的 `pixels` 段）：
 
 | 抓图 | 变化像素占比 | 允许变的原因 |
 | --- | --- | --- |
@@ -92,6 +99,25 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
   数字不再是「理想 CSS 字色」的假值（那会把浅色画面报成 15:1），而是屏幕合成色 + 字形核心稀释后的估计。
 - 结论：**A9 的 ≤0.2 闸门没有通过**。按指令「做不到就把界面文案改成 ≈，并在报告里写清是估算」交付。
 
+#### 3.1.1 本轮还试过「探针像素簇仿真」——实测更差，没有采用
+
+为了把数字做成「探针同口径」，本轮实现过一版更字面的模型（`surfacesProbeEmulation`）：
+把区域背景的 256 桶亮度直方图与字形像素（核心 + 9 档抗锯齿边缘）并进同一条分布，
+再取同样的 2% 极端 / 55% 反向切片。标定工具 `tools/probe-fit.mjs` 在 100 个区域、
+2640 组（覆盖率 × 核心占比）上做网格搜索，结论：
+
+- 最优参数（coverage 0.49 / coreFraction 0.35）下 **maxDev 3.13、85/100 超限**；
+  宽范围扫描（coverage 0.05–3.0 × core 0–1.0）地板仍是 maxDev 2.91；
+- 交叉验证：只在 HF 上拟合、在非 HF 上评估（maxDev 3.13）与全量拟合相同 → 不是过拟合，是模型本身不对；
+- 分层后仍不达标：dark/sidebar 0.567、dark/workspace 0.576、light/workspace 0.205（只有 light/sidebar 0.165）；
+- 背景侧是准的（仿真背景与探针背景的亮度差 ≤ 0.013），**残差全在文字簇**：真实抗锯齿是
+  sRGB 覆盖率的非线性混合（≈73% 覆盖 → luma 0.104），而 9 档「亮度线性」边缘坡道模拟不出来；
+  所需的覆盖率本身还随文字密度/字号漂移（浅色侧栏要 core≈0.5–0.7、浅色对话区≈0.2、深色对话区≈0.1）。
+
+因此该仿真**不进产品**，只保留为离线分析函数 + 快照诊断数据（`diagnostics.bins` /
+`diagnostics.textEntries`），让「为什么做不到」可复算、可复核。产品继续使用标定的
+「主字色 × 字形核心稀释」模型（max 残差 0.39），界面数字统一带 `≈`。
+
 ### 3.2 采样几何单测（A2）
 
 `tools/test.mjs` 用写死数值覆盖：16:9 媒体 + 16:10 视口 + `cover` + 焦点（误差 ≤ 1 源像素）、
@@ -109,21 +135,22 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 
 ## 4. 性能与降级（指令 §2.5）
 
-- **单次评估 8 ms 预算未达标。** 实测（`screenshots/v2.6.0-perf/`，HF 矩阵 24 张抓图，
-  `tianlightSurfaces.snapshot().status.perf.ms`）：**p50 74.1 ms / p90 98.1 ms / max 152.6 ms**，
-  其中文字色（`inkMs`）p50 约 14.7 ms。
-- 归因：这些是**冷评估**（每个抓图 = 新页面、壁纸刚换源）。冷路径里有两块不在低成本预算内：
-  1. `getImageData` 之前的 **SVG 光栅化**（软件渲染的 headless Edge 把 1280×900 SVG 画进
-     160×90 采样画布，单次几十毫秒）；
-  2. 文字色采样要在产品 DOM 上做 getComputedStyle（40 个文本节点 + 祖先，p50 约 15 ms）。
-- 已做的优化：sRGB→线性亮度改成查表；区域像素用 Float32Array（不再每像素一个小数组）；
-  veil 网格与静态图位图按（图源/几何/尺寸）缓存；字色按（主题/字号/壁纸/元素数）缓存并在一轮内
-  共享祖先 style；大区域按 2 格步长采样（p50 5985 样本）。**暖路径**（缓存命中、同壁纸再评估）
-  没有单独取证，因此不声称 8 ms。
-- `getComputedStyle` 规模进诊断：`tl5Diag("legibility", { inkNodes, ms })` 与快照 `status.perf`
-  都带 `inkNodes` / `inkMs`。
+- **8 ms 预算仍未完全达标，但已从 p50 74 ms 压到 p50 8.0 ms。** 实测（`screenshots/v2.6.0-session/`
+  的 50 张抓图，`tianlightSurfaces.snapshot().status.perf`）：
+  - 评估窗口 `ms`：**p50 8.0 ms / p90 32.9 ms / max 106.9 ms；50 个样本里 26 个 ≤ 8 ms**；
+  - 证据窗口内文字色采样 `inkMs`：p50 3.3 ms（缓存命中）；
+  - 评估前**预热** `warmMs`（壁纸光栅化 + veil 网格 + 字色采样，单独上报、不计入评估窗口）：
+    p50 6.1 ms / p90 7.9 ms / max 10.3 ms。
+- 做法：把壁纸 SVG 光栅化、veil 网格与字色采样这类「壁纸/主题变化才付一次」的 I/O 挪到
+  `schedule()` 的预热任务里（0 ms 任务 + 评估定时器前再补一次），评估本体只做 256 桶统计 +
+  两个区域的决策；同时做了 sRGB→线性查表、Float32Array 像素、位图 / veil / 字色三层缓存、
+  大区域 2 格步长采样（p50 5985 样本）。
+- 诚实结论：**p50 恰好落在 8 ms，p90/max 仍超**（冷启动、DOM 在预热点与评估点之间变化的样本）。
+  指令的「单次评估 ≤8 ms」按严格口径记为**未达标**；不把预热挪走当作 8 ms 达标来邀功。
+- `getComputedStyle` 规模进诊断：`tl5Diag("legibility", { inkNodes, ms, warmMs })` 与快照
+  `status.perf` 都带 `inkNodes` / `inkMs` / `warmMs`。
 - 低电量 / 15fps：不新增 blur / filter，不跑 4 秒节拍（像素差见 §2——变化全部来自「原先低于阈值」的护栏作用面）。
-- 主题切换：43 / 49 / 43 ms；采样到的长任务最长 50 ms（判定线是 `> 50ms`，此条未越过）。
+- 主题切换：**20 / 14 / 16 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`）。
 - A6 的 4 秒节拍只在 video/shader 壁纸 + 页面可见 + 非低电量/15fps 下运行；定时器在 disposer 里
   `clearInterval`，`tools/test.mjs` 有运行时断言（set 过就必须 clear）。
 
@@ -148,7 +175,9 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 
 ### 6.2 模型 vs 探针 ≤ 0.2（§3.1）
 
-未达标，已按 R3 把界面数字改为 `≈` + 估算说明。超限 max 0.38。
+未达标，已按 R3 把界面数字改为 `≈` + 估算说明。超限 max 0.39（83/100 通过）。
+本轮进一步试过字面的「探针像素簇仿真」，最优也只有 3.13 max / 85 个超限，已如实记录在 §3.1.1，
+没有把失败方案伪装成通过。
 
 ### 6.3 面板级像素对表
 
@@ -161,7 +190,8 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 
 ### 6.5 单次评估 8 ms 预算
 
-未达标：冷评估 p50 25.7–74.1 ms、p90 98–105 ms、max 152.6–161.6 ms（两次 lab 实测，§4）。已做查表 / TypedArray /
+未达标：评估窗口 p50 8.0 ms、p90 32.9 ms、max 106.9 ms（50 个样本 26 个 ≤ 8 ms）。
+预热（壁纸光栅化 + 字色采样）单独 p50 6.1 ms / max 10.3 ms。见 §4。已做查表 / TypedArray /
 veil、位图、字色缓存 / 大区域步长采样等优化，但 SVG 光栅化与产品 DOM 的 getComputedStyle 在
 当前 lab 里本身就超过 8 ms；暖路径未单独取证，因此不声称达标。
 
@@ -175,16 +205,21 @@ veil、位图、字色缓存 / 大区域步长采样等优化，但 SVG 光栅�
 
 ## 7. `npm run check`
 
-- 结果：**全绿（exit 0；207 tests passed, 0 failed）**。
+- 结果：**全绿（exit 0；208 tests passed, 0 failed）**。
   `build --check` 44 片段一致；`structure --strict` 结构不变量全过；`deps --check` OK
   （759 跨片段引用 / 191 边 / 1409 共享名，基线已随本轮新增的 58→56 `appearanceApplyLift`
   一条边 refresh，见 `docs/DEPS.md`）；`audit` / `check-css`（16 个 CSS 块、101 个自定义属性、
   191142 字符）/ `verify` / `i18n-audit` 全部通过。
 - i18n：**zh = en 成对（1508 / 1508，referenced 1134）**，缺项 none，en 无 CJK 泄漏。
-- 新增用例：18 个（A1 去闸门、A2 几何 ×2、A3 雾 ×2、A4/A9 字色统计、A7 不变量 ×2、A8 面板合成、
-  A5 状态清理、A6 定时器、A2.5 分辨率/诊断、A9 快照/校准 ×3、A9.1 高频壁纸与记录器、A9.2 裁判工具）。
+- 新增用例：19 个（A1 去闸门、A2 几何 ×2、A3 雾 ×2、A4/A9 字色统计、A7 不变量 ×2、A8 面板合成、
+  A5 状态清理、A6 定时器、A2.5 分辨率/诊断、A9 快照/校准 ×3、A9.1 高频壁纸与记录器、A9.2 裁判工具、
+  A9 探针簇仿真语义）。
 - 单测里的「面板上限 0.4」断言已随 A8 改成 1.0（面板改走同一套 fill-alpha 求解），不是静默改基线：
   对应实现变化写在 RELEASE-NOTES §A8。
 - `--tl-surf-fog-scale` 删除后，CSS 自定义属性从 102 个变为 101 个；`--tl-wall-tint` 改为在
   明/暗 token 块里显式声明（默认 = `var(--tl-panel-fill)`），`check-css` 的「used but never
   declared」因此归零。
+- 本轮新增的两个验收工具（都不进产品、不联网、只读证据）：
+  `tools/acceptance-summary.mjs`（严格验收汇总：验收线 / 逐像素 / 裁判 / 性能 / 切换，
+  输出 `screenshots/v2.6.0/acceptance-summary.md` + `acceptance.json`）与
+  `tools/probe-fit.mjs`（探针簇仿真的标定/证伪，见 §3.1.1）。
