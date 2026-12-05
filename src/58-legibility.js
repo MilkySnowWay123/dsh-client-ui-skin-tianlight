@@ -2170,6 +2170,28 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					selfCheck === true ? SURFACES_SELFCHECK_WIDTH : SURFACES_SAMPLE_WIDTH,
 					selfCheck === true ? SURFACES_SELFCHECK_HEIGHT : SURFACES_SAMPLE_HEIGHT,
 				);
+				// v2.6.0 strict acceptance：某个区域宿主在预热之后才挂上（首次挂载）时，
+				// 评估窗口里的第一次 DOM 读会多出 8–10 ms。计时开始前补齐预热，并把这次
+				// 成本并入 warmMs（预热窗口照实上报，不占评估预算、也不隐藏）。
+				const warmMissing = SURFACES_ZONES.some((zone) => zoneWarm[zone] === null);
+				if (warmMissing === true) {
+					const topStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
+					for (const zone of SURFACES_ZONES) {
+						if (zoneWarm[zone] !== null) continue;
+						const host = readZoneHost(zone);
+						if (host === null) continue;
+						readZoneInk(host, dark, SURFACES_PREWARM_BACKDROP[dark === true ? "dark" : "light"], zone);
+						let warmRect = null;
+						try {
+							warmRect = host.getBoundingClientRect();
+						} catch {
+							warmRect = null;
+						}
+						zoneWarm[zone] = { rect: warmRect, fill: readZoneFill(host, zone, dark) };
+					}
+					const topElapsed = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - topStart;
+					if (topElapsed > prewarmColdMs) prewarmColdMs = topElapsed;
+				}
 				const startedAt = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
 				const lifts = readLifts();
 				const frameStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();

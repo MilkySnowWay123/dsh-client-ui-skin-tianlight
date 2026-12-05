@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "D:\\DeepSeek Harness(2)\\github-upload\\screenshots\\v2.6.0-matrix-new",
+  "generatedFrom": "D:\\DeepSeek Harness(2)\\github-upload\\screenshots\\v2.6.0-matrix-final3",
   "contract": "tianlight-model-vs-probe v1",
   "shots": [
     {
@@ -2230,11 +2230,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 0.8,
-            "inkMs": 0,
-            "frameMs": 0,
-            "zoneMs": 0.5,
-            "warmMs": 0.6,
+            "ms": 3.5,
+            "inkMs": 0.1,
+            "frameMs": 0.1,
+            "zoneMs": 1.6,
+            "warmMs": 2.6,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -6697,11 +6697,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 0.8,
-            "inkMs": 0,
+            "ms": 2.2,
+            "inkMs": 0.2,
             "frameMs": 0,
-            "zoneMs": 0.3,
-            "warmMs": 0.4,
+            "zoneMs": 1.4,
+            "warmMs": 0.9,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -11164,11 +11164,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 0.9,
+            "ms": 1.4,
             "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 0.6,
-            "warmMs": 0.4,
+            "frameMs": 0,
+            "zoneMs": 1,
+            "warmMs": 0.7,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -15631,11 +15631,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 1,
-            "inkMs": 0.1,
-            "frameMs": 0,
-            "zoneMs": 0.8,
-            "warmMs": 2.4,
+            "ms": 5.3,
+            "inkMs": 0.4,
+            "frameMs": 0.1,
+            "zoneMs": 4.9,
+            "warmMs": 5.3,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -20098,11 +20098,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.6,
+            "ms": 0.7,
             "inkMs": 0,
-            "frameMs": 0,
-            "zoneMs": 1.7,
-            "warmMs": 1,
+            "frameMs": 0.1,
+            "zoneMs": 0.5,
+            "warmMs": 0.8,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -24565,11 +24565,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.3,
-            "inkMs": 0,
-            "frameMs": 0.3,
-            "zoneMs": 2.1,
-            "warmMs": 3.6,
+            "ms": 5.8,
+            "inkMs": 0.2,
+            "frameMs": 0,
+            "zoneMs": 3.5,
+            "warmMs": 5.1,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -29032,11 +29032,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 0.7,
+            "ms": 1.1,
             "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 0.4,
-            "warmMs": 0.7,
+            "frameMs": 0,
+            "zoneMs": 0.9,
+            "warmMs": 0.8,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -33499,11 +33499,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.7,
-            "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 1.5,
-            "warmMs": 5.4,
+            "ms": 3.7,
+            "inkMs": 0.2,
+            "frameMs": 0,
+            "zoneMs": 2.4,
+            "warmMs": 6,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -37966,11 +37966,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 0.6,
-            "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 0.4,
-            "warmMs": 0.3,
+            "ms": 1.5,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 0.7,
+            "warmMs": 0.5,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -42433,10 +42433,10 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.5,
-            "inkMs": 0.1,
-            "frameMs": 0,
-            "zoneMs": 1.3,
+            "ms": 4.6,
+            "inkMs": 0.3,
+            "frameMs": 0.1,
+            "zoneMs": 3.1,
             "warmMs": 5.5,
             "inkNodes": 23,
             "pixels": 5985
@@ -46900,11 +46900,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.1,
-            "inkMs": 0.2,
+            "ms": 1.3,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 2.2,
-            "warmMs": 3.3,
+            "zoneMs": 1,
+            "warmMs": 4.7,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -51367,11 +51367,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.4,
-            "inkMs": 0.1,
+            "ms": 2,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 1.6,
-            "warmMs": 0.4,
+            "zoneMs": 0.6,
+            "warmMs": 0.5,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -55834,11 +55834,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.2,
+            "ms": 5.9,
             "inkMs": 0.1,
-            "frameMs": 0,
-            "zoneMs": 3.7,
-            "warmMs": 2.9,
+            "frameMs": 0.2,
+            "zoneMs": 2.7,
+            "warmMs": 5.9,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -60301,11 +60301,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 0.5,
-            "inkMs": 0.1,
+            "ms": 1.1,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 0.4,
-            "warmMs": 0.5,
+            "zoneMs": 0.6,
+            "warmMs": 1.1,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -64768,11 +64768,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.8,
-            "inkMs": 0.3,
-            "frameMs": 0.2,
-            "zoneMs": 3,
-            "warmMs": 2.9,
+            "ms": 3.5,
+            "inkMs": 0.2,
+            "frameMs": 0.1,
+            "zoneMs": 2,
+            "warmMs": 2.1,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -69235,11 +69235,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 1.2,
+            "ms": 2.2,
             "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 0.7,
-            "warmMs": 0.5,
+            "zoneMs": 1.3,
+            "warmMs": 1.4,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -73702,11 +73702,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.1,
+            "ms": 2.2,
             "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 1.6,
-            "warmMs": 5.9,
+            "frameMs": 0,
+            "zoneMs": 1.5,
+            "warmMs": 4.5,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -78169,11 +78169,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 1.4,
-            "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 1.3,
-            "warmMs": 3.9,
+            "ms": 1.9,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.8,
+            "warmMs": 2.7,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -82636,11 +82636,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.6,
-            "inkMs": 0,
-            "frameMs": 0,
-            "zoneMs": 1.6,
-            "warmMs": 4.4,
+            "ms": 2.4,
+            "inkMs": 0.1,
+            "frameMs": 0.1,
+            "zoneMs": 1.5,
+            "warmMs": 4.8,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -87103,11 +87103,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.7,
-            "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 1.7,
-            "warmMs": 3.3,
+            "ms": 4.3,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 2.9,
+            "warmMs": 3.9,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -91570,11 +91570,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.4,
+            "ms": 4.4,
             "inkMs": 0.1,
             "frameMs": 0.1,
-            "zoneMs": 2,
-            "warmMs": 2.4,
+            "zoneMs": 3.1,
+            "warmMs": 2.9,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -96037,11 +96037,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.4,
+            "ms": 4.9,
             "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 1.4,
-            "warmMs": 4.5,
+            "zoneMs": 3.7,
+            "warmMs": 4.9,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -100504,11 +100504,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.7,
-            "inkMs": 0,
-            "frameMs": 0.1,
-            "zoneMs": 1.6,
-            "warmMs": 8.8,
+            "ms": 4.6,
+            "inkMs": 0.1,
+            "frameMs": 0.3,
+            "zoneMs": 2.3,
+            "warmMs": 5.8,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -104971,11 +104971,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.2,
-            "inkMs": 0,
-            "frameMs": 0,
-            "zoneMs": 2.3,
-            "warmMs": 1.3,
+            "ms": 1.4,
+            "inkMs": 0.1,
+            "frameMs": 0.1,
+            "zoneMs": 1.1,
+            "warmMs": 4,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -109438,11 +109438,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.2,
+            "ms": 5,
             "inkMs": 0.1,
-            "frameMs": 0.1,
-            "zoneMs": 1.5,
-            "warmMs": 6.4,
+            "frameMs": 0.2,
+            "zoneMs": 3.1,
+            "warmMs": 6.1,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -113905,11 +113905,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.4,
-            "inkMs": 0.1,
-            "frameMs": 0.1,
-            "zoneMs": 1.9,
-            "warmMs": 2.3,
+            "ms": 2,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.2,
+            "warmMs": 3.2,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -118372,11 +118372,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.3,
+            "ms": 2.5,
             "inkMs": 0.1,
-            "frameMs": 0,
-            "zoneMs": 1.4,
-            "warmMs": 3.1,
+            "frameMs": 0.1,
+            "zoneMs": 1.5,
+            "warmMs": 4.2,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -122839,11 +122839,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.4,
+            "ms": 2.7,
             "inkMs": 0,
-            "frameMs": 0,
-            "zoneMs": 1.3,
-            "warmMs": 5.8,
+            "frameMs": 0.1,
+            "zoneMs": 1.6,
+            "warmMs": 4.7,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -127306,11 +127306,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.7,
-            "inkMs": 0.1,
+            "ms": 2.5,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 1.8,
-            "warmMs": 4,
+            "zoneMs": 1.4,
+            "warmMs": 4.3,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -131773,11 +131773,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.9,
-            "inkMs": 0.3,
-            "frameMs": 0,
-            "zoneMs": 2.9,
-            "warmMs": 1,
+            "ms": 1.4,
+            "inkMs": 0.1,
+            "frameMs": 0.1,
+            "zoneMs": 1,
+            "warmMs": 0.7,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -136240,11 +136240,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 1.4,
+            "ms": 0.7,
             "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 1,
-            "warmMs": 1.1,
+            "zoneMs": 0.6,
+            "warmMs": 0.5,
             "inkNodes": 23,
             "pixels": 5985
           }
@@ -140707,11 +140707,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.5,
+            "ms": 3,
             "inkMs": 0.1,
-            "frameMs": 0.1,
+            "frameMs": 0,
             "zoneMs": 1.9,
-            "warmMs": 5,
+            "warmMs": 3.9,
             "inkNodes": 23,
             "pixels": 5985
           }
