@@ -18,10 +18,10 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | 指标 | 数值 |
 | --- | --- |
 | 片段数 | 44 |
-| 共享顶层名字 | 1388（声明点 1388） |
-| 跨片段引用（去重） | 758 |
-| 跨片段引用（出现次数） | 3825 |
-| 依赖边 | 190 |
+| 共享顶层名字 | 1409（声明点 1409） |
+| 跨片段引用（去重） | 759 |
+| 跨片段引用（出现次数） | 3830 |
+| 依赖边 | 191 |
 
 ## 2. 片段表
 
@@ -54,9 +54,9 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `48-pet-agent.js` | pet agent | 38 | 440 | `44b-pet-state` (3) | `76-role-hub` (1), `99-apply` (1) |
 | `50-rheostat.js` | reasoning rheostat | 2 | 314 | `10-constants` (2), `13-i18n` (3) | `99-apply` (1) |
 | `55-lowpower.js` | low power | 4 | 164 | `10-constants` (1), `13-i18n` (2), `30-wallpaper` (2), `60-zones` (1) | `30b-wallpaper-scene` (1), `32-effects` (1), `44d-pet-mind` (1), `59-splash` (1), `70b-wallpaper-sidebar-panel` (2), `99-apply` (1) |
-| `56-appearance.js` | appearance | 59 | 645 | `11-platform` (11), `12-schema` (10), `13-i18n` (2), `30-wallpaper` (3), `35-context` (1), `59-splash` (1), `95-a11y` (1) | `30b-wallpaper-scene` (1), `76b-role-hub-install` (4), `99-apply` (1) |
+| `56-appearance.js` | appearance | 59 | 645 | `11-platform` (11), `12-schema` (10), `13-i18n` (2), `30-wallpaper` (3), `35-context` (1), `59-splash` (1), `95-a11y` (1) | `30b-wallpaper-scene` (1), `58-legibility` (1), `76b-role-hub-install` (4), `99-apply` (1) |
 | `57-glass.js` | glass opacity | 37 | 281 | `10-constants` (3) | `35-context` (1), `44b-pet-state` (1), `70b-wallpaper-sidebar-panel` (2), `76-role-hub` (1), `99-apply` (3) |
-| `58-legibility.js` | legibility | 41 | 827 | `10-constants` (13), `11-platform` (5), `12-schema` (3), `13-i18n` (2), `30-wallpaper` (1) | `70b-wallpaper-sidebar-panel` (3), `90-font` (3), `99-apply` (1) |
+| `58-legibility.js` | legibility | 62 | 1326 | `10-constants` (13), `11-platform` (5), `12-schema` (3), `13-i18n` (2), `30-wallpaper` (1), `56-appearance` (1) | `70b-wallpaper-sidebar-panel` (3), `90-font` (3), `99-apply` (1) |
 | `59-splash.js` | splash | 42 | 389 | `10-constants` (2), `11-platform` (1), `13-i18n` (1), `55-lowpower` (1), `59d-splash-film-install` (1) | `56-appearance` (1), `76b-role-hub-install` (6), `99-apply` (2) |
 | `59b-splash-film.js` | splash | 3 | 0 | — | `59d-splash-film-install` (3) |
 | `59c-splash-film-runtime.js` | splash | 1 | 648 | `10-constants` (1) | `59d-splash-film-install` (1) |
@@ -554,14 +554,15 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `57-glass.js` | `note` | `10-constants.js` | 6 |
 | `57-glass.js` | `readRenderTier` | `10-constants.js` | 2 |
 | `57-glass.js` | `renderTierController` | `10-constants.js` | 1 |
+| `58-legibility.js` | `appearanceApplyLift` | `56-appearance.js` | 2 |
 | `58-legibility.js` | `normalizeSurfacesValue` | `12-schema.js` | 2 |
-| `58-legibility.js` | `note` | `10-constants.js` | 12 |
+| `58-legibility.js` | `note` | `10-constants.js` | 13 |
 | `58-legibility.js` | `React` | `10-constants.js` | 36 |
 | `58-legibility.js` | `registerTl5Css` | `11-platform.js` | 2 |
 | `58-legibility.js` | `registerTl5PanelSection` | `11-platform.js` | 1 |
 | `58-legibility.js` | `registerTl5Strings` | `13-i18n.js` | 1 |
 | `58-legibility.js` | `SURFACES_CEILING` | `10-constants.js` | 1 |
-| `58-legibility.js` | `SURFACES_CLUSTER_RATIO` | `10-constants.js` | 1 |
+| `58-legibility.js` | `SURFACES_CLUSTER_RATIO` | `10-constants.js` | 2 |
 | `58-legibility.js` | `SURFACES_GUARDS` | `10-constants.js` | 3 |
 | `58-legibility.js` | `SURFACES_KEY` | `10-constants.js` | 2 |
 | `58-legibility.js` | `SURFACES_SELF_CHECK_MARGIN` | `10-constants.js` | 1 |
@@ -575,9 +576,9 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `58-legibility.js` | `tl5SurfacesCap` | `10-constants.js` | 4 |
 | `58-legibility.js` | `tl5SurfacesDefaults` | `10-constants.js` | 2 |
 | `58-legibility.js` | `tl5SurfacesEffectiveGuard` | `10-constants.js` | 3 |
-| `58-legibility.js` | `tl5SurfacesTarget` | `10-constants.js` | 5 |
+| `58-legibility.js` | `tl5SurfacesTarget` | `10-constants.js` | 4 |
 | `58-legibility.js` | `useTl5I18n` | `13-i18n.js` | 1 |
-| `58-legibility.js` | `wallpaperController` | `30-wallpaper.js` | 1 |
+| `58-legibility.js` | `wallpaperController` | `30-wallpaper.js` | 3 |
 | `59-splash.js` | `BODY_ATTR` | `10-constants.js` | 2 |
 | `59-splash.js` | `installSplashFilm` | `59d-splash-film-install.js` | 2 |
 | `59-splash.js` | `lowPowerController` | `55-lowpower.js` | 3 |
@@ -944,11 +945,12 @@ node tools/deps.mjs --check  # 只检查（npm run check 里的那一步）
 | `56-appearance.js` | `59-splash.js` | 1 | 2 |
 | `56-appearance.js` | `95-a11y.js` | 1 | 2 |
 | `57-glass.js` | `10-constants.js` | 3 | 9 |
-| `58-legibility.js` | `10-constants.js` | 13 | 78 |
+| `58-legibility.js` | `10-constants.js` | 13 | 79 |
 | `58-legibility.js` | `11-platform.js` | 5 | 9 |
 | `58-legibility.js` | `12-schema.js` | 3 | 5 |
 | `58-legibility.js` | `13-i18n.js` | 2 | 2 |
-| `58-legibility.js` | `30-wallpaper.js` | 1 | 1 |
+| `58-legibility.js` | `30-wallpaper.js` | 1 | 3 |
+| `58-legibility.js` | `56-appearance.js` | 1 | 2 |
 | `59-splash.js` | `10-constants.js` | 2 | 10 |
 | `59-splash.js` | `11-platform.js` | 1 | 12 |
 | `59-splash.js` | `13-i18n.js` | 1 | 2 |

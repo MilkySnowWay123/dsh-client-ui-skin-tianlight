@@ -4,12 +4,12 @@
   "note": "Reviewed cross-fragment top-level references. Regenerate deliberately with `node tools/deps.mjs`; `npm run check` fails on any reference missing here.",
   "totals": {
     "fragments": 44,
-    "declarations": 1388,
-    "declarationSites": 1388,
-    "references": 758,
-    "referenceOccurrences": 3825,
-    "edges": 190,
-    "unused": 4
+    "declarations": 1409,
+    "declarationSites": 1409,
+    "references": 759,
+    "referenceOccurrences": 3830,
+    "edges": 191,
+    "unused": 7
   },
   "references": [
     {
@@ -2882,6 +2882,12 @@
     },
     {
       "from": "58-legibility.js",
+      "name": "appearanceApplyLift",
+      "declaredIn": "56-appearance.js",
+      "count": 2
+    },
+    {
+      "from": "58-legibility.js",
       "name": "normalizeSurfacesValue",
       "declaredIn": "12-schema.js",
       "count": 2
@@ -2890,7 +2896,7 @@
       "from": "58-legibility.js",
       "name": "note",
       "declaredIn": "10-constants.js",
-      "count": 12
+      "count": 13
     },
     {
       "from": "58-legibility.js",
@@ -2926,7 +2932,7 @@
       "from": "58-legibility.js",
       "name": "SURFACES_CLUSTER_RATIO",
       "declaredIn": "10-constants.js",
-      "count": 1
+      "count": 2
     },
     {
       "from": "58-legibility.js",
@@ -3010,7 +3016,7 @@
       "from": "58-legibility.js",
       "name": "tl5SurfacesTarget",
       "declaredIn": "10-constants.js",
-      "count": 5
+      "count": 4
     },
     {
       "from": "58-legibility.js",
@@ -3022,7 +3028,7 @@
       "from": "58-legibility.js",
       "name": "wallpaperController",
       "declaredIn": "30-wallpaper.js",
-      "count": 1
+      "count": 3
     },
     {
       "from": "59-splash.js",

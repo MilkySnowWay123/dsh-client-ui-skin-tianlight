@@ -1,0 +1,152 @@
+{
+ "rows": [
+  {
+   "name": "dark-15fps-session.png",
+   "status": "changed",
+   "permille": 986
+  },
+  {
+   "name": "dark-bright-session.png",
+   "status": "changed",
+   "permille": 970.8
+  },
+  {
+   "name": "dark-bright-wallpaper-panel.png",
+   "status": "changed",
+   "permille": 970.8
+  },
+  {
+   "name": "dark-dark-session.png",
+   "status": "identical",
+   "permille": 0
+  },
+  {
+   "name": "dark-dark-wallpaper-panel.png",
+   "status": "identical",
+   "permille": 0
+  },
+  {
+   "name": "dark-hf-clouds-169-session.png",
+   "status": "new"
+  },
+  {
+   "name": "dark-hf-clouds-43-session.png",
+   "status": "new"
+  },
+  {
+   "name": "dark-hf-horizon-169-session.png",
+   "status": "new"
+  },
+  {
+   "name": "dark-hf-horizon-43-session.png",
+   "status": "new"
+  },
+  {
+   "name": "dark-hf-trees-169-session.png",
+   "status": "new"
+  },
+  {
+   "name": "dark-hf-trees-43-session.png",
+   "status": "new"
+  },
+  {
+   "name": "dark-hub-appearance.png",
+   "status": "changed",
+   "permille": 986.2
+  },
+  {
+   "name": "dark-lowpower-session.png",
+   "status": "changed",
+   "permille": 986
+  },
+  {
+   "name": "dark-mid-session.png",
+   "status": "changed",
+   "permille": 986
+  },
+  {
+   "name": "dark-mid-wallpaper-panel.png",
+   "status": "changed",
+   "permille": 987.3
+  },
+  {
+   "name": "dark-settings-appearance.png",
+   "status": "changed",
+   "permille": 986.1
+  },
+  {
+   "name": "dark-surfaces-panel-follow.png",
+   "status": "changed",
+   "permille": 987.3
+  },
+  {
+   "name": "dark-surfaces-panel-manual.png",
+   "status": "changed",
+   "permille": 983.7
+  },
+  {
+   "name": "dark-surfaces-panel-restored.png",
+   "status": "changed",
+   "permille": 987.3
+  },
+  {
+   "name": "light-bright-session.png",
+   "status": "identical",
+   "permille": 0
+  },
+  {
+   "name": "light-bright-wallpaper-panel.png",
+   "status": "identical",
+   "permille": 0
+  },
+  {
+   "name": "light-dark-session.png",
+   "status": "changed",
+   "permille": 770.9
+  },
+  {
+   "name": "light-dark-wallpaper-panel.png",
+   "status": "changed",
+   "permille": 771
+  },
+  {
+   "name": "light-hf-clouds-169-session.png",
+   "status": "new"
+  },
+  {
+   "name": "light-hf-clouds-43-session.png",
+   "status": "new"
+  },
+  {
+   "name": "light-hf-horizon-169-session.png",
+   "status": "new"
+  },
+  {
+   "name": "light-hf-horizon-43-session.png",
+   "status": "new"
+  },
+  {
+   "name": "light-hf-trees-169-session.png",
+   "status": "new"
+  },
+  {
+   "name": "light-hf-trees-43-session.png",
+   "status": "new"
+  },
+  {
+   "name": "light-lowpower-session.png",
+   "status": "identical",
+   "permille": 0
+  },
+  {
+   "name": "light-mid-session.png",
+   "status": "identical",
+   "permille": 0
+  },
+  {
+   "name": "light-mid-wallpaper-panel.png",
+   "status": "identical",
+   "permille": 0
+  }
+ ]
+}

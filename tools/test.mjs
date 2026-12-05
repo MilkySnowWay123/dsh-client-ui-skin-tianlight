@@ -3529,6 +3529,10 @@ await testAsync('S2 client: legibility uses the original fill (hysteresis) and l
   // S2c NIT1: a no-op MutationObserver removes the `legibility:observer` ReferenceError
   // noise and lets the test cover the observer install/disconnect branch for real.
   const observerCalls = { created: 0, observed: 0, disconnected: 0 }
+  // v2.6.0 A6: the 4 s wallpaper poll is a real interval; a module that forgets to clear
+  // it keeps sampling forever after the skin is disabled. Count set/clear so the test
+  // proves the disposer (not just the source text) cleans it up.
+  const intervalCalls = { set: 0, clear: 0 }
   globalThis.MutationObserver = class {
     constructor(callback) {
       this.callback = callback
@@ -3581,8 +3585,13 @@ await testAsync('S2 client: legibility uses the original fill (hysteresis) and l
     dispatchEvent: () => true,
     setTimeout: (fn, ms) => setTimeout(fn, ms),
     clearTimeout: (id) => clearTimeout(id),
-    setInterval: () => 1,
-    clearInterval() {},
+    setInterval: () => {
+      intervalCalls.set += 1
+      return intervalCalls.set
+    },
+    clearInterval: () => {
+      intervalCalls.clear += 1
+    },
     innerWidth: 1000,
     innerHeight: 700,
     location: { protocol: 'http:', hash: '' },
@@ -3789,6 +3798,10 @@ await testAsync('S2 client: legibility uses the original fill (hysteresis) and l
     assert.ok(observerCalls.observed >= 1, 'legibility observer observed the body')
     disposeLegibility()
     assert.ok(observerCalls.disconnected >= 1, 'legibility observer disconnected on dispose')
+    // v2.6.0 A6: the 4 s wallpaper resample interval must be cleared by the disposer,
+    // not left running against a disposed module (the v2.5.0 pet-timer assertion style).
+    assert.ok(intervalCalls.set >= 1, 'the 4 s wallpaper poll is installed')
+    assert.ok(intervalCalls.clear >= 1, 'the 4 s wallpaper poll is cleared on dispose (no timer leak)')
   } finally {
     try {
       if (typeof audioProbe === 'object' && audioProbe !== null) audioProbe.restore()
@@ -5314,6 +5327,13 @@ const surfacesProbe = await (async () => {
       '\t\t\ttl5SurfacesCap, tl5SurfacesTarget, tl5SurfacesEffectiveGuard,',
       '\t\t\tsurfacesDecideZone, surfacesSolveAlpha, surfacesZoneRatio, surfacesCompositeColor,',
       '\t\t\tsurfacesClusterStats, readTl5RecipeObject,',
+      // v2.6.0 measurement chain (A2/A3/A4/A7/A9)
+      '\t\t\twallpaperSourceRect, surfacesVeilOverlay, surfacesStackOverlay,',
+      '\t\t\tsurfacesCompositePixel, surfacesScreenStats, roundSurfacesAlpha,',
+      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio,',
+      '\t\t\tSURFACES_SOLVE_MARGIN, SURFACES_SAMPLE_WIDTH, SURFACES_SAMPLE_HEIGHT,',
+      '\t\t\tSURFACES_SELFCHECK_WIDTH, SURFACES_LIFT_POLL_MS, SURFACES_LIFT_DELTA,',
+      '\t\t\tSURFACES_INK_MAX_COLORS, SURFACES_PANEL_ALPHA_CAP,',
       '\t\t};',
     ].join('\n'),
   )
@@ -5370,7 +5390,7 @@ test('v2.4.0 surfaces: caps, targets and the effective guard follow the document
   assert.equal(surfacesProbe.tl5SurfacesCap('workspace', 'auto'), 0.58)
   assert.equal(surfacesProbe.tl5SurfacesCap('sidebar', 'strong'), 0.7)
   assert.equal(surfacesProbe.tl5SurfacesCap('workspace', 'strong'), 0.66)
-  assert.equal(surfacesProbe.tl5SurfacesCap('panel', 'auto'), 0.4, 'the panel keeps LEGIBILITY_FILL_ALPHA')
+  assert.equal(surfacesProbe.tl5SurfacesCap('panel', 'auto'), 1, 'v2.6.0: the panel fill-alpha solve may go opaque')
   assert.ok(surfacesProbe.tl5SurfacesCap('sidebar', 'strong') <= 0.72, 'never above the absolute ceiling')
   assert.equal(surfacesProbe.tl5SurfacesTarget('auto', 4.5), 4.5)
   assert.equal(surfacesProbe.tl5SurfacesTarget('strong', 4.5), 6)
@@ -5465,6 +5485,367 @@ test('v2.4.0 surfaces: the decision table covers auto/strong/off, hysteresis and
   // the cap wins over a very low floor.
   const capped = decide({ baseAlpha: 0, threshold: 7, guard: 'strong' })
   assert.ok(capped.appliedAlpha <= 0.7)
+})
+
+// ---- v2.6.0: readability floor (A1-A9) ------------------------------------
+// The v2.6.0 acceptance turns the model's own numbers into a gate, so the pure
+// measurement chain (geometry, veil, ink statistics, solver) is covered here.
+
+test('v2.6.0 A2: wallpaperSourceRect maps a cover crop with the focal point to source pixels', () => {
+  const rect = surfacesProbe.wallpaperSourceRect({
+    mediaW: 1600,
+    mediaH: 900,
+    view: { w: 1280, h: 900 },
+    fit: 'cover',
+    focalX: 38,
+    focalY: 50,
+    crop: { w: 1, h: 1, x: 0, y: 0 },
+  })
+  assert.ok(rect !== null, 'a 16:9 cover image in a 16:10 viewport is valid')
+  // scale = 1 (height-fit), so the visible window is 1280x900 source pixels; focal 38%
+  // moves the window 121.6 px into the image (all values must be within 1 source px).
+  assert.ok(Math.abs(rect.x - 121.6) <= 1, 'focal 38% offsets the window: ' + rect.x)
+  assert.ok(Math.abs(rect.y - 0) <= 1)
+  assert.ok(Math.abs(rect.w - 1280) <= 1)
+  assert.ok(Math.abs(rect.h - 900) <= 1)
+  assert.ok(rect.x >= 0 && rect.x + rect.w <= 1600, 'the source rect stays inside the media')
+})
+
+test('v2.6.0 A2: wallpaperSourceRect handles crop windows, contain letterbox and fill', () => {
+  // crop window = 50% at (25%, 25%): the element box is 2560x1800, cover scale 2.
+  const cropped = surfacesProbe.wallpaperSourceRect({
+    mediaW: 1600,
+    mediaH: 900,
+    view: { w: 1280, h: 900 },
+    fit: 'cover',
+    focalX: 50,
+    focalY: 50,
+    crop: { w: 0.5, h: 0.5, x: 0.25, y: 0.25 },
+  })
+  assert.ok(cropped !== null)
+  assert.ok(Math.abs(cropped.x - 480) <= 1, 'crop window x: ' + cropped.x)
+  assert.ok(Math.abs(cropped.y - 225) <= 1, 'crop window y: ' + cropped.y)
+  assert.ok(Math.abs(cropped.w - 640) <= 1 && Math.abs(cropped.h - 450) <= 1)
+  // contain cannot fill a wider viewport: the letterbox is not wallpaper -> null.
+  assert.equal(
+    surfacesProbe.wallpaperSourceRect({ mediaW: 1200, mediaH: 900, view: { w: 1280, h: 900 }, fit: 'contain', focalX: 50, focalY: 50 }),
+    null,
+  )
+  const contained = surfacesProbe.wallpaperSourceRect({ mediaW: 1200, mediaH: 900, view: { w: 1200, h: 900 }, fit: 'contain', focalX: 50, focalY: 50 })
+  assert.ok(contained !== null && Math.abs(contained.w - 1200) <= 1, 'contain with no letterbox is sampled')
+  const filled = surfacesProbe.wallpaperSourceRect({ mediaW: 800, mediaH: 600, view: { w: 1600, h: 600 }, fit: 'fill', focalX: 50, focalY: 50 })
+  assert.ok(filled !== null && Math.abs(filled.w - 800) <= 1 && Math.abs(filled.h - 600) <= 1, 'fill maps per axis')
+  // 1920x1080 video in 1280x900: cover scale 0.8333 -> 1536x1080 source window.
+  const video = surfacesProbe.wallpaperSourceRect({ mediaW: 1920, mediaH: 1080, view: { w: 1280, h: 900 }, fit: 'cover', focalX: 50, focalY: 50 })
+  assert.ok(video !== null && Math.abs(video.w - 1536) <= 1 && Math.abs(video.h - 1080) <= 1)
+  assert.equal(surfacesProbe.wallpaperSourceRect({ mediaW: 0, mediaH: 900, view: { w: 1280, h: 900 } }), null, 'invalid input never invents a rect')
+  assert.equal(surfacesProbe.wallpaperSourceRect(null), null)
+})
+
+test('v2.6.0 A3: the veil is evaluated per position and matches the two CSS layers', () => {
+  const centre = surfacesProbe.surfacesVeilOverlay(0.5, 0.52, false, 0, 0)
+  assert.ok(centre.a > 0.1 && centre.a < 0.17, 'centre effective alpha = radial over linear: ' + centre.a.toFixed(3))
+  const rail = surfacesProbe.surfacesVeilOverlay(0.09, 0.5, false, 0, 0)
+  assert.ok(rail.a < centre.a, 'the left-edge 晨雾 is weaker than the centre (A3.1)')
+  const dense = surfacesProbe.surfacesVeilOverlay(0.5, 0.52, false, 1, 0)
+  assert.ok(dense.a > centre.a + 0.2, 'day-lift 1 raises 晨雾')
+  const night = surfacesProbe.surfacesVeilOverlay(0.5, 0.1, true, 0, 1)
+  assert.ok(night.a > 0.3 && night.a < 0.34, 'night veil 0.30 + the blue band: ' + night.a.toFixed(3))
+  const top = surfacesProbe.surfacesVeilOverlay(0.5, 0, true, 0, 1)
+  assert.ok(top.a > night.a, 'the blue band is strongest at the very top')
+  const noNight = surfacesProbe.surfacesVeilOverlay(0.5, 1, true, 0, 0)
+  assert.ok(Math.abs(noNight.a - 0.3) < 0.005, 'bottom edge: the shipped gradient only, no night veil')
+  assert.equal(surfacesProbe.surfacesVeilOverlay.length, 5, 'the model has no fog-scale input (A3 option 1)')
+})
+
+test('v2.6.0 A3: compositing the veil is identity at alpha 0 and monotone in the base', () => {
+  const base = { r: 100, g: 120, b: 140 }
+  assert.deepEqual(surfacesProbe.surfacesCompositePixel(base, { r: 0, g: 0, b: 0, a: 0 }), base, 'alpha 0 is the identity')
+  const black = surfacesProbe.surfacesCompositePixel({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255, a: 0.3 })
+  const white = surfacesProbe.surfacesCompositePixel({ r: 255, g: 255, b: 255 }, { r: 255, g: 255, b: 255, a: 0.3 })
+  assert.ok(black.r < white.r, 'a darker base stays darker under the same veil')
+  assert.ok(Math.abs(black.r - 76.5) < 0.6, '0.3 white over black is 76.5: ' + black.r.toFixed(2))
+  // two layers stack top-over-bottom into one effective overlay.
+  const stacked = surfacesProbe.surfacesStackOverlay({ r: 0, g: 0, b: 0, a: 0.5 }, { r: 255, g: 255, b: 255, a: 0.5 })
+  assert.ok(Math.abs(stacked.a - 0.75) < 1e-9, 'top over bottom: 0.5 + 0.5*(1-0.5) = 0.75')
+  assert.ok(Math.abs(stacked.r - 85) < 1, 'the effective colour is premultiplied: ' + stacked.r.toFixed(2))
+})
+
+test('v2.6.0 A4/A9: region stats split the decision cluster from the probe background', () => {
+  const pixels = []
+  for (let index = 0; index < 92; index += 1) pixels.push([20, 20, 20])
+  for (let index = 0; index < 8; index += 1) pixels.push([240, 240, 240])
+  const dark = surfacesProbe.surfacesScreenStats(pixels, true)
+  assert.equal(dark.pixels, 100)
+  assert.ok(Math.abs(dark.worst.r - 240) < 1, 'dark theme: the brightest 8% is the risk')
+  assert.ok(Math.abs(dark.background.r - 20) < 1, 'dark theme background is the dark 55%')
+  const light = surfacesProbe.surfacesScreenStats(pixels, false)
+  assert.ok(Math.abs(light.worst.r - 20) < 1, 'light theme: the darkest 8% is the risk')
+  assert.ok(light.background.r > 40 && light.background.r < 70, 'light background = the bright 55% (8 bright + 47 dark): ' + light.background.r.toFixed(1))
+  assert.equal(surfacesProbe.surfacesScreenStats([], true), null, 'an empty sample is invalid, not a fake PASS')
+  assert.equal(surfacesProbe.surfacesClusterStats([]), null)
+})
+
+test('v2.6.0 A1: auto is no longer gated by theme or night-lift', () => {
+  const light = surfacesProbe.surfacesDecideZone({
+    zone: 'workspace',
+    guard: 'auto',
+    threshold: 4.5,
+    dark: false,
+    userAlpha: null,
+    baseAlpha: 0,
+    fill: { r: 250, g: 252, b: 255 },
+    sample: { r: 40, g: 40, b: 40 },
+    background: { r: 40, g: 40, b: 40 },
+    inkLuminance: 0.03,
+    boosted: false,
+    cap: 0.58,
+  })
+  assert.equal(light.boosted, true, 'old gate: auto never participated in the light theme; now it does')
+  assert.equal(light.target, 4.5, 'R1: the auto target is still the user threshold')
+  assert.equal(light.solveTarget, 5, 'the solver adds the 0.5 safety margin')
+  const dark = surfacesProbe.surfacesDecideZone({
+    zone: 'workspace',
+    guard: 'auto',
+    threshold: 4.5,
+    dark: true,
+    userAlpha: null,
+    baseAlpha: 0,
+    fill: { r: 6, g: 12, b: 22 },
+    sample: { r: 150, g: 150, b: 150 },
+    background: { r: 150, g: 150, b: 150 },
+    inkLuminance: 0.86,
+    boosted: false,
+    cap: 0.58,
+  })
+  assert.equal(dark.boosted, true, 'old gate: dark theme needed night-lift >= 0.999; mid wallpapers now participate')
+  const strong = surfacesProbe.surfacesDecideZone({
+    zone: 'sidebar',
+    guard: 'strong',
+    threshold: 4.5,
+    dark: false,
+    userAlpha: null,
+    baseAlpha: 0,
+    fill: { r: 250, g: 252, b: 255 },
+    sample: { r: 40, g: 40, b: 40 },
+    background: { r: 40, g: 40, b: 40 },
+    inkLuminance: 0.03,
+    boosted: false,
+    cap: 0.7,
+  })
+  assert.equal(strong.target, 6, 'R1: strong keeps its own target (threshold + 1.5)')
+  assert.equal(strong.solveTarget, 6.5, 'strong uses the same margin on top of its target')
+})
+
+test('v2.6.0 A7: the solve lands in [target, target + 1.0] — margin, never overshoot', () => {
+  const samples = [30, 60, 90, 120, 150, 180, 210, 240].map((value) => ({ r: value, g: value, b: value }))
+  const fills = { light: { r: 250, g: 252, b: 255 }, dark: { r: 9, g: 16, b: 28 } }
+  const inks = { light: 0.03, dark: 0.86 }
+  let checked = 0
+  for (const guard of ['auto', 'strong']) {
+    for (const theme of ['light', 'dark']) {
+      const dark = theme === 'dark'
+      for (const zone of ['sidebar', 'workspace']) {
+        const cap = surfacesProbe.tl5SurfacesCap(zone, guard)
+        for (const sample of samples) {
+          // shipped light rail formula; dark zones start transparent
+          const baseAlpha = dark ? 0 : 0.8
+          const decision = surfacesProbe.surfacesDecideZone({
+            zone,
+            guard,
+            threshold: 4.5,
+            dark,
+            userAlpha: null,
+            baseAlpha,
+            fill: fills[theme],
+            sample,
+            background: sample,
+            inkLuminance: inks[theme],
+            boosted: false,
+            cap,
+          })
+          if (decision.boosted !== true) continue
+          checked += 1
+          const atCap = decision.appliedAlpha >= decision.cap - 1e-6
+          const inBand = decision.ratio >= decision.target - 1e-6 && decision.ratio <= decision.target + 1 + 1e-6
+          const exception = atCap === true && decision.decisionMet === false
+          assert.ok(
+            inBand === true || exception === true,
+            guard + '/' + zone + '/' + theme + ' sample ' + sample.r + ': ratio ' + decision.ratio + ' target ' + decision.target + ' alpha ' + decision.appliedAlpha + ' cap ' + decision.cap,
+          )
+        }
+      }
+    }
+  }
+  assert.ok(checked >= 8, 'the grid actually exercised the solver (' + checked + ' boosts)')
+})
+
+test('v2.6.0 A7: an explicit user alpha is the documented exception, not an overshoot bug', () => {
+  const decision = surfacesProbe.surfacesDecideZone({
+    zone: 'sidebar',
+    guard: 'auto',
+    threshold: 4.5,
+    dark: false,
+    userAlpha: 0.6,
+    baseAlpha: 0.1,
+    fill: { r: 250, g: 252, b: 255 },
+    sample: { r: 180, g: 180, b: 180 },
+    background: { r: 180, g: 180, b: 180 },
+    inkLuminance: 0.03,
+    boosted: false,
+    cap: 0.62,
+  })
+  assert.equal(decision.overridden, true, 'a manual alpha is written')
+  assert.ok(decision.appliedAlpha >= 0.6, 'the manual value is never silently lowered')
+})
+
+test('v2.6.0 A9: the decision uses the adverse ink while the report uses the probe-comparable ink', () => {
+  const decision = surfacesProbe.surfacesDecideZone({
+    zone: 'sidebar',
+    guard: 'auto',
+    threshold: 4.5,
+    dark: false,
+    userAlpha: null,
+    baseAlpha: 0.8,
+    fill: { r: 250, g: 252, b: 255 },
+    sample: { r: 120, g: 120, b: 120 },
+    background: { r: 120, g: 120, b: 120 },
+    inkLuminance: 0.18,
+    displayInkLuminance: 0.02,
+    boosted: false,
+    cap: 0.62,
+  })
+  assert.ok(decision.ratio < decision.screenRatio, 'the adverse ink makes the conservative number lower')
+  assert.ok(Math.abs(decision.screenRatio - decision.ratio) > 1, 'the two numbers answer different questions and must not be conflated')
+})
+
+test('v2.6.0 A4/R7: no pixel budget is spent where the screen already passes and the cap cannot help', () => {
+  // The light rail's shipped formula (0.80 + 0.20 * day-lift at day-lift 1 = 1.0)
+  // already sits at/above the guard cap. Here the secondary (lightest) text is just
+  // under the threshold, but the primary/probe number is 12:1+: boosting cannot change
+  // a pixel except by adding a text shadow, which R7 forbids on a passing screen.
+  const decision = surfacesProbe.surfacesDecideZone({
+    zone: 'sidebar',
+    guard: 'auto',
+    threshold: 4.5,
+    dark: false,
+    userAlpha: null,
+    baseAlpha: 0.9,
+    fill: { r: 252, g: 253, b: 255 },
+    sample: { r: 90, g: 90, b: 90 },
+    background: { r: 150, g: 150, b: 150 },
+    inkLuminance: 0.18,
+    displayInkLuminance: 0.02,
+    boosted: false,
+    cap: 0.62,
+  })
+  assert.equal(decision.boosted, false, 'an unattainable boost is not faked')
+  assert.equal(decision.unreachable, true, 'the decision records that the cap cannot reach the target')
+  assert.equal(decision.met, true, 'the screen口径 number does pass')
+  assert.equal(decision.appliedAlpha, 0.9, 'no inline alpha replaced the formula value')
+  assert.equal(decision.overridden, false, 'nothing is written to the DOM')
+  assert.equal(decision.secondaryBelow, true, 'the secondary-text gap stays visible as a diagnostic')
+})
+
+test('v2.6.0 A9: the reported number predicts the probe glyph core, not the ideal CSS ink', () => {
+  const fill = { r: 252, g: 253, b: 255 }
+  const background = { r: 150, g: 150, b: 150 }
+  const ideal = surfacesProbe.surfacesZoneRatio(fill, background, 0.02, 0.9)
+  const predicted = surfacesProbe.surfacesGlyphRatio(fill, background, 0.02, 0.9, false, 'sidebar')
+  assert.ok(predicted < ideal, 'the probe measures antialiased glyph cores, so it is lower than the ideal ink ratio')
+  assert.ok(predicted > 1, 'the predicted value is still a real contrast ratio')
+  // Calibration anchors from the v2.6.0-session matrix (light-dark sidebar measured 6.50:1).
+  const lightDarkSidebar = surfacesProbe.surfacesGlyphRatio({ r: 252, g: 253, b: 255 }, { r: 0, g: 0, b: 0 }, 0.014, 1, false, 'sidebar')
+  assert.ok(Math.abs(lightDarkSidebar - 6.5) <= 0.1, 'light theme sidebar anchor: ' + lightDarkSidebar.toFixed(2))
+  // Calibration ranges: dark ≈0.54-0.72, light sidebar ≈0.90, light workspace grows with the background.
+  assert.ok(surfacesProbe.surfacesGlyphDilution(true, 'sidebar', 0.05) >= 0.54)
+  assert.ok(surfacesProbe.surfacesGlyphDilution(true, 'sidebar', 0.05) <= 0.72)
+  assert.equal(surfacesProbe.surfacesGlyphDilution(false, 'sidebar', 0.5), 0.902)
+  assert.ok(
+    surfacesProbe.surfacesGlyphDilution(false, 'workspace', 0.9) > surfacesProbe.surfacesGlyphDilution(false, 'workspace', 0.2),
+    'a brighter background means less relative antialias dilution',
+  )
+})
+
+test('v2.6.0 A9: the published snapshot mirrors zones/panel and carries the budget evidence', () => {
+  assert.match(CLIENT_SOURCE, /zones: status\.zones,/, 'the referee reads model.zones at the top level')
+  assert.match(CLIENT_SOURCE, /panel: status\.panel,/, 'the panel snapshot is mirrored too')
+  assert.match(CLIENT_SOURCE, /perf: \{[\s\S]{0,120}ms: Math\.round\(elapsed \* 100\) \/ 100/, 'per-evaluation ms is recorded (A2.5)')
+  assert.match(CLIENT_SOURCE, /inkNodes: \(zones\.sidebar\?\.inkNodes \?\? 0\)/, 'ink node count is recorded (A2.5)')
+  assert.match(CLIENT_SOURCE, /secondaryBelow:/, 'the secondary-text diagnostic reaches the snapshot')
+})
+
+test('v2.6.0 A8: the panel reports the composited contrast and the opaque fiction is gone', () => {
+  const fill = { r: 10, g: 18, b: 32 }
+  const sample = { r: 235, g: 235, b: 235 }
+  const ink = 0.86
+  const solved = surfacesProbe.surfacesSolveAlpha(fill, sample, ink, 5, 0.96, 1)
+  const composite = surfacesProbe.surfacesZoneRatio(fill, sample, ink, solved.alpha)
+  assert.ok(Math.abs(solved.ratio - composite) < 0.01, 'the reported ratio is the real composite')
+  const opaque = surfacesProbe.surfacesZoneRatio(fill, fill, ink, 1)
+  assert.ok(composite < opaque, 'the opaque assumption would have reported a much higher number (' + opaque.toFixed(1) + ' vs ' + composite.toFixed(1) + ')')
+  assert.ok(/\bboostFillFor\s*\(/.test(CLIENT_SOURCE) === false, 'the opaque tint helper is gone')
+  assert.ok(CLIENT_SOURCE.includes('--tl-panel-fill: var(--tl-legibility-solid)') === false, 'the reverse-bomb token override is gone')
+  assert.ok(CLIENT_SOURCE.includes('--tl-wall-tint: var(--tl-legibility-solid)') === false, 'the panel fill is not rewritten')
+  assert.match(CLIENT_SOURCE, /panelBoostFor\(sample, inkLuminance, panelTarget, colors\.fill\.a, dark\)/, 'the panel runs the shared fill-alpha solve')
+  assert.match(CLIENT_SOURCE, /const SURFACES_PANEL_ALPHA_CAP = 1;/, 'panel cap is its own definition')
+})
+
+test('v2.6.0 A5/A3: a missing host clears its zone, and the fog-budget coupling is gone', () => {
+  assert.match(
+    CLIENT_SOURCE,
+    /if \(host === null\) \{[\s\S]{0,400}?surfaceBoosted\[zone\] = false;[\s\S]{0,200}?applyZoneAlpha\(zone, null\);/,
+    'the host-missing branch clears the zone state (A5)',
+  )
+  assert.ok(!/setProperty\("--tl-surf-fog-scale"/.test(CLIENT_SOURCE), 'the guard no longer writes a global fog scale')
+  assert.ok(!/--tl-surf-fog-scale\s*:/.test(CLIENT_SOURCE), 'the CSS no longer declares the fog scale')
+  assert.ok(CLIENT_SOURCE.includes('surfacesFogSample') === false, 'the centre-strength fog model is gone')
+  assert.match(CLIENT_SOURCE, /surfacesVeilOverlay\(/, 'the positional veil model drives the sampler')
+})
+
+test('v2.6.0 A6: the wallpaper poll is 4 s, gated and disposed with the module', () => {
+  assert.match(CLIENT_SOURCE, /const SURFACES_LIFT_POLL_MS = 4000;/)
+  assert.match(CLIENT_SOURCE, /window\.setInterval\(liftTick, SURFACES_LIFT_POLL_MS\)/)
+  assert.match(CLIENT_SOURCE, /if \(document\.hidden === true\) return;/, 'hidden pages do not resample')
+  assert.match(CLIENT_SOURCE, /data-tl-lowpower[\s\S]{0,80}data-tl-render-tier/, 'low power / 15 fps skip the cadence')
+  assert.match(CLIENT_SOURCE, /window\.clearInterval\(liftPoll\)/, 'the disposer clears the interval')
+  assert.match(CLIENT_SOURCE, /SURFACES_LIFT_DELTA = 0\.03/)
+  assert.match(CLIENT_SOURCE, /typeof appearanceApplyLift === "function"/, 'lift is recomputed through the appearance sampler')
+})
+
+test('v2.6.0 A2.5: sampling resolution and the diagnostics budget line are in the product', () => {
+  assert.match(CLIENT_SOURCE, /const SURFACES_SAMPLE_WIDTH = 160;/)
+  assert.match(CLIENT_SOURCE, /const SURFACES_SAMPLE_HEIGHT = 90;/)
+  assert.match(CLIENT_SOURCE, /const SURFACES_SELFCHECK_WIDTH = 320;/)
+  assert.match(CLIENT_SOURCE, /canvas\.width = SURFACES_SAMPLE_WIDTH;/)
+  assert.match(CLIENT_SOURCE, /inkNodes,/)
+  assert.match(CLIENT_SOURCE, /ms: Math\.round\(elapsed \* 100\) \/ 100/)
+  assert.ok(CLIENT_SOURCE.includes('canvas.width = 64;') === false, 'the 64x36 sampling layer is gone')
+  assert.match(CLIENT_SOURCE, /inkCache = \{ key, host, value:/, 'ink sampling is cached by (theme, font-size, wallpaper id)')
+})
+
+test('v2.6.0 A9.1: the lab ships three high-frequency wallpapers at 16:9 and 4:3 plus the model recorder', () => {
+  const smoke = readFileSync(new URL('../tools/smoke-dsh.mjs', import.meta.url), 'utf8')
+  for (const family of ['hf-clouds', 'hf-horizon', 'hf-trees']) {
+    assert.ok(smoke.includes(family), 'high-frequency wallpaper family present: ' + family)
+  }
+  assert.ok(smoke.includes('1600') && smoke.includes('1200'), '16:9 and 4:3 sources')
+  assert.ok(smoke.includes('surfaces-dom.json'), 'the model snapshot + zone-rect recorder is wired')
+  assert.ok(smoke.includes('matrix-scope'), 'the fast hf lab scope exists')
+})
+
+await testAsync('v2.6.0 A9.2: the model-vs-probe referee compares on the same rect and fails closed', async () => {
+  const referee = await import('../tools/model-vs-probe.mjs')
+  assert.equal(typeof referee.compareRegion, 'function', 'the referee exports a pure comparison')
+  assert.deepEqual(referee.compareRegion({ modelRatio: 5, probeRatio: 5, tolerance: 0.2 }), { deviation: 0, pass: true })
+  assert.equal(referee.compareRegion({ modelRatio: 5.4, probeRatio: 5, tolerance: 0.2 }).pass, false, 'a 0.4 deviation fails the gate')
+  assert.deepEqual(
+    referee.rectToAbsolute({ x: 0.02, y: 0.1, w: 0.16, h: 0.2 }, { w: 1280, h: 900 }),
+    { x: 25.6, y: 90, w: 204.8, h: 180 },
+    'normalized rects map to the same pixels the model sampled',
+  )
+  assert.equal(referee.rectToAbsolute({ x: -1, y: 0, w: 0.1, h: 0.1 }, { w: 1000, h: 1000 }), null, 'an off-viewport rect is invalid')
+  assert.equal(existsSync(new URL('../tools/model-vs-probe.mjs', import.meta.url)), true)
 })
 
 test('v2.4.0 presets: recipe v3 accepts an optional surfaces section and still reads v1/v2', () => {

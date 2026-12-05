@@ -27,7 +27,7 @@
 		 * must equal `package.json` `version`; tools/test.mjs fails the chain when the
 		 * two drift (the 2.1.0-2.1.3 builds printed a stale "2.0.4").
 		 */
-		const TL_BUILD_VERSION = "2.5.1";
+		const TL_BUILD_VERSION = "2.6.0";
 
 		/**
 		 * Host identity last reported by `_engines`: `build` is the host's
@@ -159,10 +159,14 @@
 		/** 可单独调厚度的区域；面板（壁纸/排版浮层）沿用 LEGIBILITY_FILL_ALPHA。 */
 		const SURFACES_ZONES = ["sidebar", "workspace"];
 		/**
-		 * 每区域硬上限（§3.3）：侧栏 ≤ 0.62、工作区 ≤ 0.58；面板维持 0.40
-		 * （`LEGIBILITY_FILL_ALPHA`，它防的是“玻璃变塑料”，本轮不动它）。
+		 * 每区域硬上限（§3.3）：侧栏 ≤ 0.62、工作区 ≤ 0.58，面板 ≤ 1.0。
+		 *
+		 * v2.6.0：面板不再用 `LEGIBILITY_FILL_ALPHA`（0.40）当上限 —— 那个数字是
+		 * 「着色 tint」的透明度，却被当成面板填充写进 `--tl-panel-fill`，把 0.74-0.96
+		 * 的面板填充压到 0.40，方向是反的。现在面板和区域一样做 fill-alpha 求解：
+		 * 地板是面板自己的填充 alpha，上限是「不透明」，求解目标仍是阈值。
 		 */
-		const SURFACES_CAPS = { sidebar: 0.62, workspace: 0.58, panel: 0.4 };
+		const SURFACES_CAPS = { sidebar: 0.62, workspace: 0.58, panel: 1 };
 		/** `strong` 模式每区域 +0.08，绝对天花板 0.72。 */
 		const SURFACES_STRONG_BONUS = 0.08;
 		const SURFACES_CEILING = 0.72;

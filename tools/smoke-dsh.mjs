@@ -30,6 +30,7 @@ import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { HF_WALLPAPERS, hfWallpaperSvg } from './fixtures/hf-wallpapers.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = dirname(HERE)
@@ -57,6 +58,13 @@ const dshArg = option('--dsh', process.env.DSH_PKGS_ROOT ?? null)
 const chromeArg = option('--chrome', null)
 const portArg = option('--port', null)
 const matrixDir = option('--matrix', null)
+// v2.6.0 acceptance §A9.1: matrix scope. `hf` captures ONLY the six high-frequency
+// wallpapers (clouds / horizon / backlit trees, each 16:9 + 4:3) for both schemes, and
+// skips the v2.3.0 smooth-gradient wallpapers plus the transition extras: this is the
+// fast iteration loop for the §A9 legibility work. `full` (the default) keeps the v2.3.0
+// matrix exactly as it was and appends the high-frequency block after it.
+const matrixScope = option('--matrix-scope', 'full')
+if (['full', 'hf'].includes(matrixScope) === false) fail('--matrix-scope takes full|hf')
 // v2.5.0 acceptance: the companion switch (panel section + pet menu) gets its OWN run and
 // its OWN directory. Keeping it out of captureMatrix leaves the appearance pixel baselines
 // (screenshots/v2.4.0 and earlier) directly comparable.
@@ -531,6 +539,28 @@ function ensureMatrixWallpapers(assetsDir) {
 }
 
 /**
+ * v2.6.0 §A9.1: write the three high-frequency wallpaper families into the installed
+ * skin's assets/ dir, exactly like the v2.3.0 wallpapers above:
+ *   - clouds  (`hf-clouds-169` / `hf-clouds-43`): light gaps inside mid-tone cloud masses;
+ *   - horizon (`hf-horizon-169` / `hf-horizon-43`): a narrow bright band over a dark,
+ *     finely textured foreground;
+ *   - trees   (`hf-trees-169` / `hf-trees-43`): backlit silhouettes with fine branches.
+ * Each family is generated at 16:9 (1600x900) and 4:3 (1200x900). They are NOT smooth
+ * gradients: hundreds of small shapes per file, so a guard that only samples averages
+ * fails on them. `tools/fixtures/hf-wallpapers.mjs` generates them deterministically
+ * (same bytes every run, no encoder, no network).
+ */
+function ensureHfWallpapers(assetsDir) {
+  const paths = {}
+  for (const entry of HF_WALLPAPERS) {
+    const name = entry.id + '.svg'
+    writeFileSync(join(assetsDir, name), hfWallpaperSvg(entry), 'utf8')
+    paths[entry.id] = '/skin-tianlight/' + name
+  }
+  return paths
+}
+
+/**
  * Close the first-run / preview modals so the interface (and the composer) is usable.
  *
  * The product's preview notice ignored a synthetic `.click()`, so this clicks by REAL
@@ -585,6 +615,8 @@ async function captureMatrix(cdp, dir) {
   if (profileName === undefined) throw new Error('installed skin assets not found under ' + profiles)
   const assetsDir = join(profiles, profileName, 'node_modules', SKIN_PACKAGE, 'assets')
   const wallpapers = ensureMatrixWallpapers(assetsDir)
+  // v2.6.0 §A9.1: the high-frequency families, written next to the smooth ones above.
+  const hfWallpapers = ensureHfWallpapers(assetsDir)
 
   const shots = []
   /** Per-shot real region rectangles for the 6-turn conversation (contrast probe input). */
@@ -592,6 +624,21 @@ async function captureMatrix(cdp, dir) {
   const writeSessionDom = () => {
     if (sessionFactsAll.length === 0) return
     writeFileSync(join(dir, 'session-dom.json'), JSON.stringify({ generatedFrom: dir, shots: sessionFactsAll }, null, 2) + '\n', 'utf8')
+  }
+  /**
+   * v2.6.0 §A9.2: the pixel probe can say "this region is hard to read"; only the skin can
+   * say WHY (which zone ratio / guard depth it computed). Every matrix shot records the
+   * model snapshot and the normalized surface rectangles into a SEPARATE file, so the
+   * dom.json / session-dom.json formats stay untouched. Written after each shot as well as
+   * at the end: a late failure keeps the earlier referee data.
+   */
+  const surfacesFactsAll = []
+  const writeSurfacesDom = () => {
+    writeFileSync(
+      join(dir, 'surfaces-dom.json'),
+      JSON.stringify({ generatedFrom: dir, contract: 'tianlight-model-vs-probe v1', shots: surfacesFactsAll }, null, 2) + '\n',
+      'utf8',
+    )
   }
   const setStored = async (entries) => {
     const script =
@@ -601,6 +648,111 @@ async function captureMatrix(cdp, dir) {
         .join('') +
       'return true; })()'
     await cdp.eval(script, 10_000)
+  }
+  /**
+   * v2.6.0: one wallpaper + scheme + transition write, shared by the v2.3.0 matrix and the
+   * high-frequency matrix. The storage entries are identical to the original inline block.
+   */
+  const applyWallpaperScene = async (scheme, mode, url) => {
+    await setStored({
+      'tianlight.splash.style': 'off',
+      'tianlight.wallpaper': JSON.stringify({ kind: 'image', url }),
+      'tianlight.appearance': JSON.stringify({
+        v: 1,
+        mode,
+        sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
+        transition: 'off',
+        wallpapers: { light: null, dark: null },
+      }),
+    })
+  }
+  /**
+   * v2.6.0 §A9.2: the skin's own model + normalized surfaces rectangles for one shot.
+   * A pre-2.6.0 build exposes no `globalThis.tianlightSurfaces`: record model=null and the
+   * DOM rects anyway. A failed page eval logs a [NOTE] and skips this shot, never the
+   * matrix. The rects are clamped to the viewport, because a scrolled/transitioning element
+   * can report a partial box.
+   */
+  const recordSurfacesSnapshot = async (name, surfaceDiag) => {
+    let facts = null
+    try {
+      facts = await cdp.eval(
+        '(() => {' +
+          'const clamp = (value) => Math.max(0, Math.min(1, value));' +
+          'const toRect = (node) => {' +
+          'if (node === null) return null;' +
+          'const r = node.getBoundingClientRect();' +
+          'if (r.width < 8 || r.height < 8) return null;' +
+          'const x0 = clamp(r.left / innerWidth); const y0 = clamp(r.top / innerHeight);' +
+          'const x1 = clamp(r.right / innerWidth); const y1 = clamp(r.bottom / innerHeight);' +
+          'if (x1 <= x0 || y1 <= y0) return null;' +
+          'return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };' +
+          '};' +
+          'const panelRect = (() => {' +
+          'const node = document.querySelector("[data-tl-wall]");' +
+          'if (node === null) return null;' +
+          'const r = node.getBoundingClientRect();' +
+          // Only an OPEN panel is a surface; a closed host keeps a 0x0 box.
+          'return r.width > 80 && r.height > 80 ? toRect(node) : null;' +
+          '})();' +
+          'let model = null;' +
+          'try {' +
+          'const api = globalThis.tianlightSurfaces;' +
+          'if (api !== null && api !== undefined && typeof api.snapshot === "function") model = JSON.parse(JSON.stringify(api.snapshot()));' +
+          '} catch (error) { model = null; }' +
+          'return {' +
+          'scheme: document.body !== null && document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light",' +
+          'viewport: { w: innerWidth, h: innerHeight },' +
+          'model,' +
+          'rects: {' +
+          'sidebar: toRect(document.querySelector("[data-tl-sidebar-col]")),' +
+          'workspace: toRect(document.querySelector("[data-tl-conversation]")),' +
+          'panel: panelRect,' +
+          '},' +
+          '};' +
+          '})()',
+        10_000,
+      )
+    } catch (error) {
+      console.log('  [NOTE] surfaces-dom eval failed for ' + name + ': ' + (error instanceof Error ? error.message : String(error)))
+      return
+    }
+    if (facts === null || typeof facts !== 'object') {
+      console.log('  [NOTE] surfaces-dom eval returned no facts for ' + name)
+      return
+    }
+    const viewport = facts.viewport ?? {}
+    const rects = facts.rects ?? {}
+    const entry = {
+      shot: name,
+      scheme: facts.scheme === 'dark' ? 'dark' : 'light',
+      viewport: { w: Number(viewport.w) || 1280, h: Number(viewport.h) || 900 },
+      model: facts.model ?? null,
+      rects: { sidebar: rects.sidebar ?? null, workspace: rects.workspace ?? null, panel: rects.panel ?? null },
+      surfaces: {
+        guard: typeof surfaceDiag.guard === 'string' ? surfaceDiag.guard : null,
+        boost: typeof surfaceDiag.boost === 'string' ? surfaceDiag.boost : null,
+        fog: typeof surfaceDiag.fog === 'string' ? surfaceDiag.fog : null,
+        sidebarVar: typeof surfaceDiag.sidebarVar === 'string' ? surfaceDiag.sidebarVar : '',
+        workspaceVar: typeof surfaceDiag.workspaceVar === 'string' ? surfaceDiag.workspaceVar : '',
+      },
+    }
+    surfacesFactsAll.push(entry)
+    console.log(
+      '  [SNAPSHOT] ' +
+        name +
+        ' model=' +
+        (entry.model === null ? 'null' : 'ok') +
+        ' scheme=' +
+        entry.scheme +
+        ' sidebar=' +
+        JSON.stringify(entry.rects.sidebar) +
+        ' workspace=' +
+        JSON.stringify(entry.rects.workspace) +
+        ' panel=' +
+        JSON.stringify(entry.rects.panel),
+    )
+    writeSurfacesDom()
   }
   const shoot = async (name) => {
     // The product's preview notice mounts on its own schedule; a shot taken between its
@@ -650,6 +802,8 @@ async function captureMatrix(cdp, dir) {
     )
     const path = join(dir, name + '.png')
     await cdp.screenshot(path)
+    // v2.6.0 §A9.2: after the pixels, record the skin's own numbers for the referee.
+    await recordSurfacesSnapshot(name, surfaceDiag)
     shots.push({ name, path: relative(ROOT, path), surfaces: surfaceDiag })
     console.log('  [SHOT] ' + name)
   }
@@ -728,65 +882,171 @@ async function captureMatrix(cdp, dir) {
   // Shot FIRST, on a freshly loaded page: the wallpaper panel opens reliably right after
   // a load, and after a dozen matrix reloads it stopped mounting in this lab (the handle
   // click landed but `[data-tl-wall]` stayed 0x0). Order is part of the evidence.
-  try {
-    await setStored({
-      'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers.mid }),
-      'tianlight.splash.style': 'off',
-      'tianlight.appearance': JSON.stringify({
-        v: 1,
-        mode: 'dark',
-        sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
-        transition: 'off',
-        wallpapers: { light: null, dark: null },
-      }),
-    })
-    await reloadAndSettle('dark')
-    const clicked = await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle === null) return false; handle.click(); return true; })()')
-    await sleep(900)
-    const panel = await cdp.eval(
-      '(() => {' +
-        'const host = document.querySelector("[data-tl-wall]");' +
-        'if (host === null) return { open: false, reason: "no panel host" };' +
-        'const r = host.getBoundingClientRect();' +
-        'return { open: r.width > 80 && r.height > 80, size: [Math.round(r.width), Math.round(r.height)], detail: host.hasAttribute("data-tl-open") };' +
-        '})()',
-      5_000,
-    )
-    if (clicked === true && panel !== null && panel.open === true) {
-      await cdp.eval('(() => { const group = document.querySelector(\'[data-tl-group="legibility"]\'); if (group !== null) group.open = true; return true; })()')
-      await sleep(600)
-      await shoot('dark-surfaces-panel-follow')
-      // manual state: an explicit depth per zone makes the restore-follow button appear
-      await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: 0.5 }, workspace: { alpha: 0.34 } }); return true; } catch (error) { return String(error); } })()')
-      await sleep(800)
-      await shoot('dark-surfaces-panel-manual')
-      await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: null }, workspace: { alpha: null } }); return true; } catch (error) { return String(error); } })()')
-      await sleep(400)
-      await shoot('dark-surfaces-panel-restored')
-      await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()')
-      await sleep(500)
-    } else {
-      console.log('  [NOTE] wallpaper panel did not open for the surface shots: ' + JSON.stringify(panel))
-    }
-  } catch (error) {
-    console.log('  [NOTE] surface panel capture skipped: ' + (error instanceof Error ? error.message : String(error)))
-  }
-  for (const [scheme, mode] of [
-    ['light', 'light'],
-    ['dark', 'dark'],
-  ]) {
-    for (const entry of MATRIX_WALLPAPERS) {
+  // v2.6.0: `--matrix-scope hf` skips this prelude (it would delay the high-frequency loop).
+  if (matrixScope === 'full') {
+    try {
       await setStored({
+        'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers.mid }),
         'tianlight.splash.style': 'off',
-        'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers[entry.luma] }),
         'tianlight.appearance': JSON.stringify({
           v: 1,
-          mode,
+          mode: 'dark',
           sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
           transition: 'off',
           wallpapers: { light: null, dark: null },
         }),
       })
+      await reloadAndSettle('dark')
+      const clicked = await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle === null) return false; handle.click(); return true; })()')
+      await sleep(900)
+      const panel = await cdp.eval(
+        '(() => {' +
+          'const host = document.querySelector("[data-tl-wall]");' +
+          'if (host === null) return { open: false, reason: "no panel host" };' +
+          'const r = host.getBoundingClientRect();' +
+          'return { open: r.width > 80 && r.height > 80, size: [Math.round(r.width), Math.round(r.height)], detail: host.hasAttribute("data-tl-open") };' +
+          '})()',
+        5_000,
+      )
+      if (clicked === true && panel !== null && panel.open === true) {
+        await cdp.eval('(() => { const group = document.querySelector(\'[data-tl-group="legibility"]\'); if (group !== null) group.open = true; return true; })()')
+        await sleep(600)
+        await shoot('dark-surfaces-panel-follow')
+        // manual state: an explicit depth per zone makes the restore-follow button appear
+        await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: 0.5 }, workspace: { alpha: 0.34 } }); return true; } catch (error) { return String(error); } })()')
+        await sleep(800)
+        await shoot('dark-surfaces-panel-manual')
+        await cdp.eval('(() => { try { globalThis.tianlightSurfaces.apply({ sidebar: { alpha: null }, workspace: { alpha: null } }); return true; } catch (error) { return String(error); } })()')
+        await sleep(400)
+        await shoot('dark-surfaces-panel-restored')
+        await cdp.eval('(() => { const handle = document.querySelector("[data-tl-wall-handle]"); if (handle !== null) handle.click(); return true; })()')
+        await sleep(500)
+      } else {
+        console.log('  [NOTE] wallpaper panel did not open for the surface shots: ' + JSON.stringify(panel))
+      }
+    } catch (error) {
+      console.log('  [NOTE] surface panel capture skipped: ' + (error instanceof Error ? error.message : String(error)))
+    }
+  }
+  /**
+   * v2.4.0 §5.1: open the seeded / stub-model session, record its REAL region rectangles
+   * for the contrast probe (`session-dom.json`), then take the 6-turn shot. v2.6.0 reuses
+   * the same path for the high-frequency wallpapers; `shotName` is the only per-combination
+   * input, so the v2.3.0 shots keep byte-identical names and logic.
+   */
+  const captureSixTurns = async (shotName) => {
+    if (seedTurns !== null || (stubModel && turnCount > 0)) {
+      const openedSession = await cdp.eval(
+        '(() => {' +
+          // Prefer a row whose text mentions the seeded conversation, then any row that
+          // looks like a session entry (the product reuses several class families).
+          'const rows = [...document.querySelectorAll(\'[data-slot^="sidebar.session.row"], [class*="sessionRow"], [class*="session_row"], [class*="sessionRow"], a[href*="session"], button[data-session-id]\')];' +
+          'const preferred = rows.find((node) => /侧栏|对话区|Surface depth/i.test(String(node.textContent ?? "")));' +
+          'const target = preferred ?? rows.find((node) => String(node.textContent ?? "").trim().length > 0) ?? null;' +
+          'if (target === null) return false;' +
+          'target.click();' +
+          'return true;' +
+          '})()',
+      )
+      if (openedSession === true) {
+        const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 12_000)
+        if (transcript.ok !== true) console.log('  [NOTE] session opened but no [data-tl-bubble] was stamped')
+        await sleep(900)
+        // Record the REAL region rectangles while the transcript is on screen: the
+        // contrast probe must measure bubbles where they are, not where a fixed
+        // percentage guesses. Written next to the shots as session-dom.json.
+        try {
+          const sessionFacts = await cdp.eval(
+            '(() => {' +
+              'const toRect = (node) => {' +
+              'if (node === null) return null;' +
+              'const r = node.getBoundingClientRect();' +
+              'if (r.width < 8 || r.height < 8) return null;' +
+              'return { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight };' +
+              '};' +
+              'const bubbles = [...document.querySelectorAll("[data-tl-bubble]")];' +
+              'const inView = (node) => {' +
+              'const r = node.getBoundingClientRect();' +
+              'if (r.width < 8 || r.height < 8) return false;' +
+              'if (getComputedStyle(node).visibility === "hidden") return false;' +
+              // The transcript scrolls: an older turn sits above the viewport and its rect
+              // would map to zero pixels. Only what is actually on screen counts.
+              'return r.bottom > 0 && r.top < innerHeight;' +
+              '};' +
+              // The assistant reply is plain body text (no bubble fill), so its region is
+              // the union of the visible paragraphs left of the column centre.
+              'const paragraphs = [...document.querySelectorAll("p")].filter((node) => {' +
+              'if (inView(node) === false || String(node.textContent ?? "").trim() === "") return false;' +
+              'const r = node.getBoundingClientRect();' +
+              // Assistant body text STARTS left of the column centre; the user bubble sits
+              // entirely right of it. Comparing the centre would exclude a full-width
+              // paragraph, which is exactly how the first attempt lost the reply region.
+              'return r.left > 240 && r.left < innerWidth / 2;' +
+              '});' +
+              'const union = (nodes) => {' +
+              'if (nodes.length === 0) return null;' +
+              'let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;' +
+              'for (const node of nodes) {' +
+              'const r = node.getBoundingClientRect();' +
+              'left = Math.min(left, Math.max(0, r.left)); top = Math.min(top, Math.max(0, r.top));' +
+              'right = Math.max(right, Math.min(innerWidth, r.right)); bottom = Math.max(bottom, Math.min(innerHeight, r.bottom));' +
+              '}' +
+              'if (right <= left || bottom <= top) return null;' +
+              'return { x: left / innerWidth, y: top / innerHeight, w: (right - left) / innerWidth, h: (bottom - top) / innerHeight };' +
+              '};' +
+              'const byRole = (role) => {' +
+              'const visibleBubbles = bubbles.filter(inView);' +
+              // The most recent bubble is the bottom-most one.
+              'visibleBubbles.sort((left, right) => right.getBoundingClientRect().top - left.getBoundingClientRect().top);' +
+              'const match = visibleBubbles.find((node) => {' +
+              'if (String(node.textContent ?? "").trim() === "") return false;' +
+              'const box = node.getBoundingClientRect();' +
+              'if (box.width < 40 || box.height < 20) return false;' +
+              'return role === "user" ? box.left + box.width / 2 > innerWidth / 2 : box.left + box.width / 2 <= innerWidth / 2;' +
+              '});' +
+              'return match === undefined ? null : toRect(match);' +
+              '};' +
+              'const assistantText = union(paragraphs.slice(-6));' +
+              'return {' +
+              'shot: ' + JSON.stringify(shotName) + ',' +
+              'bubbles: bubbles.length,' +
+              'paragraphs: paragraphs.length,' +
+              'rects: {' +
+              'sidebar: toRect(document.querySelector("[data-tl-sidebar-col]")),' +
+              'conversation: toRect(document.querySelector("[data-tl-conversation]")),' +
+              'transcript: union(paragraphs.slice(-8)) ?? toRect(document.querySelector(\'[data-slot="conversation.chat.flow"], [data-chat-flow]\')),' +
+              'composer: toRect(document.querySelector("[data-tl-composer]")),' +
+              'userBubble: byRole("user"),' +
+              'assistantBubble: assistantText,' +
+              // Per-paragraph rectangles: the union includes the gaps between messages and
+              // dilutes the measurement, so the probe measures each line block and keeps
+              // the worst one.
+              'paragraphs: paragraphs.slice(-8).map(toRect).filter((rect) => rect !== null),' +
+              '},' +
+              '};' +
+              '})()',
+            10_000,
+          )
+          sessionFactsAll.push(sessionFacts)
+          console.log(
+            '  [SESSDOM] ' +
+              JSON.stringify({ shot: sessionFacts.shot, bubbles: sessionFacts.bubbles, paragraphs: sessionFacts.paragraphs, user: sessionFacts.rects.userBubble !== null, assistant: sessionFacts.rects.assistantBubble !== null }),
+          )
+        } catch (error) {
+          console.log('  [NOTE] session rects failed: ' + (error instanceof Error ? error.message : String(error)))
+        }
+        await shoot(shotName)
+      } else {
+        console.log('  [NOTE] no session row found for the 6-turn shot')
+      }
+    }
+  }
+  // v2.6.0: `--matrix-scope hf` iterates none of the v2.3.0 combinations; the
+  // high-frequency block below is then the only capture besides the 6-turn path.
+  const appearanceSchemes = matrixScope === 'full' ? [['light', 'light'], ['dark', 'dark']] : []
+  for (const [scheme, mode] of appearanceSchemes) {
+    for (const entry of MATRIX_WALLPAPERS) {
+      await applyWallpaperScene(scheme, mode, wallpapers[entry.luma])
       await reloadAndSettle(scheme)
       await shoot(scheme + '-' + entry.luma + '-session')
       // Wallpaper panel (Alt+W equivalent): click the edge handle.
@@ -800,111 +1060,7 @@ async function captureMatrix(cdp, dir) {
       // v2.4.0 §5.1: the real 6-turn conversation on this wallpaper (a seeded file or a
       // live stub-model conversation). Opened last so the new-session shots above stay
       // the shipped first-run screen.
-      if (seedTurns !== null || (stubModel && turnCount > 0)) {
-        const openedSession = await cdp.eval(
-          '(() => {' +
-            // Prefer a row whose text mentions the seeded conversation, then any row that
-            // looks like a session entry (the product reuses several class families).
-            'const rows = [...document.querySelectorAll(\'[data-slot^="sidebar.session.row"], [class*="sessionRow"], [class*="session_row"], [class*="sessionRow"], a[href*="session"], button[data-session-id]\')];' +
-            'const preferred = rows.find((node) => /侧栏|对话区|Surface depth/i.test(String(node.textContent ?? "")));' +
-            'const target = preferred ?? rows.find((node) => String(node.textContent ?? "").trim().length > 0) ?? null;' +
-            'if (target === null) return false;' +
-            'target.click();' +
-            'return true;' +
-            '})()',
-        )
-        if (openedSession === true) {
-          const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 12_000)
-          if (transcript.ok !== true) console.log('  [NOTE] session opened but no [data-tl-bubble] was stamped')
-          await sleep(900)
-          // Record the REAL region rectangles while the transcript is on screen: the
-          // contrast probe must measure bubbles where they are, not where a fixed
-          // percentage guesses. Written next to the shots as session-dom.json.
-          try {
-            const sessionFacts = await cdp.eval(
-              '(() => {' +
-                'const toRect = (node) => {' +
-                'if (node === null) return null;' +
-                'const r = node.getBoundingClientRect();' +
-                'if (r.width < 8 || r.height < 8) return null;' +
-                'return { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight };' +
-                '};' +
-                'const bubbles = [...document.querySelectorAll("[data-tl-bubble]")];' +
-                'const inView = (node) => {' +
-                'const r = node.getBoundingClientRect();' +
-                'if (r.width < 8 || r.height < 8) return false;' +
-                'if (getComputedStyle(node).visibility === "hidden") return false;' +
-                // The transcript scrolls: an older turn sits above the viewport and its rect
-                // would map to zero pixels. Only what is actually on screen counts.
-                'return r.bottom > 0 && r.top < innerHeight;' +
-                '};' +
-                // The assistant reply is plain body text (no bubble fill), so its region is
-                // the union of the visible paragraphs left of the column centre.
-                'const paragraphs = [...document.querySelectorAll("p")].filter((node) => {' +
-                'if (inView(node) === false || String(node.textContent ?? "").trim() === "") return false;' +
-                'const r = node.getBoundingClientRect();' +
-                // Assistant body text STARTS left of the column centre; the user bubble sits
-                // entirely right of it. Comparing the centre would exclude a full-width
-                // paragraph, which is exactly how the first attempt lost the reply region.
-                'return r.left > 240 && r.left < innerWidth / 2;' +
-                '});' +
-                'const union = (nodes) => {' +
-                'if (nodes.length === 0) return null;' +
-                'let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;' +
-                'for (const node of nodes) {' +
-                'const r = node.getBoundingClientRect();' +
-                'left = Math.min(left, Math.max(0, r.left)); top = Math.min(top, Math.max(0, r.top));' +
-                'right = Math.max(right, Math.min(innerWidth, r.right)); bottom = Math.max(bottom, Math.min(innerHeight, r.bottom));' +
-                '}' +
-                'if (right <= left || bottom <= top) return null;' +
-                'return { x: left / innerWidth, y: top / innerHeight, w: (right - left) / innerWidth, h: (bottom - top) / innerHeight };' +
-                '};' +
-                'const byRole = (role) => {' +
-                'const visibleBubbles = bubbles.filter(inView);' +
-                // The most recent bubble is the bottom-most one.
-                'visibleBubbles.sort((left, right) => right.getBoundingClientRect().top - left.getBoundingClientRect().top);' +
-                'const match = visibleBubbles.find((node) => {' +
-                'if (String(node.textContent ?? "").trim() === "") return false;' +
-                'const box = node.getBoundingClientRect();' +
-                'if (box.width < 40 || box.height < 20) return false;' +
-                'return role === "user" ? box.left + box.width / 2 > innerWidth / 2 : box.left + box.width / 2 <= innerWidth / 2;' +
-                '});' +
-                'return match === undefined ? null : toRect(match);' +
-                '};' +
-                'const assistantText = union(paragraphs.slice(-6));' +
-                'return {' +
-                'shot: ' + JSON.stringify(scheme + '-' + entry.luma + '-session-6turns') + ',' +
-                'bubbles: bubbles.length,' +
-                'paragraphs: paragraphs.length,' +
-                'rects: {' +
-                'sidebar: toRect(document.querySelector("[data-tl-sidebar-col]")),' +
-                'conversation: toRect(document.querySelector("[data-tl-conversation]")),' +
-                'transcript: union(paragraphs.slice(-8)) ?? toRect(document.querySelector(\'[data-slot="conversation.chat.flow"], [data-chat-flow]\')),' +
-                'composer: toRect(document.querySelector("[data-tl-composer]")),' +
-                'userBubble: byRole("user"),' +
-                'assistantBubble: assistantText,' +
-                // Per-paragraph rectangles: the union includes the gaps between messages and
-                // dilutes the measurement, so the probe measures each line block and keeps
-                // the worst one.
-                'paragraphs: paragraphs.slice(-8).map(toRect).filter((rect) => rect !== null),' +
-                '},' +
-                '};' +
-                '})()',
-              10_000,
-            )
-            sessionFactsAll.push(sessionFacts)
-            console.log(
-              '  [SESSDOM] ' +
-                JSON.stringify({ shot: sessionFacts.shot, bubbles: sessionFacts.bubbles, paragraphs: sessionFacts.paragraphs, user: sessionFacts.rects.userBubble !== null, assistant: sessionFacts.rects.assistantBubble !== null }),
-            )
-          } catch (error) {
-            console.log('  [NOTE] session rects failed: ' + (error instanceof Error ? error.message : String(error)))
-          }
-          await shoot(scheme + '-' + entry.luma + '-session-6turns')
-        } else {
-          console.log('  [NOTE] no session row found for the 6-turn shot')
-        }
-      }
+      await captureSixTurns(scheme + '-' + entry.luma + '-session-6turns')
     }
     // Low-power variant on the mid wallpaper: glass flattened, no live blur.
     await setStored({
@@ -915,10 +1071,31 @@ async function captureMatrix(cdp, dir) {
     await shoot(scheme + '-lowpower-session')
     await setStored({ 'tianlight.lowpower': 'off' })
   }
+  // ---- v2.6.0 acceptance §A9.1: high-frequency wallpapers --------------------
+  // Appended AFTER the v2.3.0 appearance matrix, so the old shot order and its pixel
+  // baselines are untouched. Three families x two aspects x two schemes, each with the
+  // new-session screen and (when a session exists) the real 6-turn transcript.
+  const hfShotStart = shots.length
+  for (const [scheme, mode] of [
+    ['light', 'light'],
+    ['dark', 'dark'],
+  ]) {
+    for (const entry of HF_WALLPAPERS) {
+      const base = scheme + '-' + entry.id
+      await applyWallpaperScene(scheme, mode, hfWallpapers[entry.id])
+      await reloadAndSettle(scheme)
+      await shoot(base + '-session')
+      await captureSixTurns(base + '-session-6turns')
+    }
+  }
+  console.log(
+    '  [HF] ' + (shots.length - hfShotStart) + ' high-frequency shot(s) from ' + HF_WALLPAPERS.length + ' wallpaper(s) x 2 scheme(s), scope=' + matrixScope,
+  )
   // One mid-transition frame of the circular reveal + acceptance #5 timing. A baseline
   // build without the appearance feature skips both. `--appearance-transition` replaces
   // the reveal for a lab whose headless browser cannot snapshot the page (see the option).
-  if (schemeAttrMode !== true) {
+  // v2.6.0: `--matrix-scope hf` skips the transition extras as well (fast iteration scope).
+  if (schemeAttrMode !== true && matrixScope === 'full') {
     const matrixTransition = appearanceTransition ?? 'reveal'
     await setStored({
       'tianlight.wallpaper': JSON.stringify({ kind: 'image', url: wallpapers.mid }),
@@ -1037,14 +1214,16 @@ async function captureMatrix(cdp, dir) {
     const switchTiming = switchTimings[0]
     writeFileSync(
       join(dir, 'matrix.json'),
-      JSON.stringify({ dshVersion, viewport: '1280x900', appearanceTransition: matrixTransition, shots, switchTiming, switchTimings }, null, 2) + '\n',
+      JSON.stringify({ dshVersion, viewport: '1280x900', matrixScope, appearanceTransition: matrixTransition, shots, switchTiming, switchTimings }, null, 2) + '\n',
       'utf8',
     )
     writeSessionDom()
+    writeSurfacesDom()
     return
   }
-  writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', shots }, null, 2) + '\n', 'utf8')
+  writeFileSync(join(dir, 'matrix.json'), JSON.stringify({ dshVersion, viewport: '1280x900', matrixScope, shots }, null, 2) + '\n', 'utf8')
   writeSessionDom()
+  writeSurfacesDom()
   console.log('smoke: matrix ' + shots.length + ' shot(s) -> ' + dir)
 }
 

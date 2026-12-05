@@ -76,7 +76,6 @@ body[data-dsh-tianlight] {
 	--tl-surf-workspace: 0;
 	--tl-surf-sidebar-fill: rgba(252, 253, 255, var(--tl-surf-sidebar));
 	--tl-surf-workspace-fill: rgba(250, 252, 255, var(--tl-surf-workspace));
-	--tl-surf-fog-scale: 1;
 	--tl-sidebar-fill: var(--tl-surf-sidebar-fill);
 	/* Role-hub scrim/panel/shadow (dark values below are the shipped v2.2.x ones). */
 	--tl-hub-mask: rgba(20, 40, 70, 0.10);
@@ -92,6 +91,7 @@ body[data-dsh-tianlight] {
 	   v2.2.0: slightly less opaque and less pure-white; live mode lowers it further
 	   because its own real backdrop blur carries the legibility. */
 	--tl-panel-fill: rgba(246, 249, 253, max(0.74, calc(0.80 * var(--tl-glass-m, 1))));
+	--tl-wall-tint: var(--tl-panel-fill);
 	/* v2.2.13: DSH's OWN pages and popovers. The product paints those surfaces with
 	   its own layer tokens (bg-layer-2 for the settings panel, bg-base for the
 	   plugin manager / automation pages, specific-menu for popovers, the card
@@ -206,6 +206,7 @@ body[data-dsh-tianlight][data-ds-dark-theme] {
 	--tl-glass-edge-mid: rgba(255, 255, 255, 0.10);
 	--tl-glass-edge-lo: rgba(255, 255, 255, 0.16);
 	--tl-panel-fill: rgba(10, 18, 32, max(0.96, calc(0.88 * var(--tl-glass-m, 1))));
+	--tl-wall-tint: var(--tl-panel-fill);
 	/* v2.2.13: smoked native-page surfaces for the dark theme (see the light block).
 	   0.68/0.72/0.74 at the default glass level: the wallpaper outline stays
 	   readable behind the surface, the text stays legible on top of it. */
@@ -238,7 +239,6 @@ body[data-dsh-tianlight][data-ds-dark-theme] {
 	--tl-surf-workspace: 0;
 	--tl-surf-sidebar-fill: rgba(9, 16, 28, var(--tl-surf-sidebar));
 	--tl-surf-workspace-fill: rgba(6, 12, 22, var(--tl-surf-workspace));
-	--tl-surf-fog-scale: 1;
 	--tl-sidebar-fill: var(--tl-surf-sidebar-fill);
 	--tl-hub-mask: rgba(6, 16, 28, 0.18);
 	--tl-hub-panel: rgba(12, 22, 38, 0.30);
@@ -395,11 +395,13 @@ body[data-dsh-tianlight][data-ds-dark-theme] [data-tl-scene] > [data-tl-veil] {
 	   layer is the symmetric guard for a very bright wallpaper and is invisible
 	   (alpha 0) until --tl-night-lift rises above 0.38 luma, so mid/dark wallpapers are
 	   pixel-identical to the v2.2.x baseline.
-	   v2.4.0: --tl-surf-fog-scale (default 1) is the total-fog budget. When a zone
-	   underlay is doing the legibility work the guard halves this full-page veil
-	   (0.5x) instead of washing the whole wallpaper out. */
+	   v2.6.0: the old --tl-surf-fog-scale "total fog budget" is GONE. It shifted this
+	   layer's alpha without telling the legibility model (which measured the full
+	   strength), so the model over-estimated the veil and under-deepened, while the
+	   top bar / composer / menus lost half their backing with nobody measuring them.
+	   The veil now always paints its full value and the model uses the same number. */
 	background:
-		linear-gradient(180deg, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0) * var(--tl-surf-fog-scale, 1))) 0%, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0) * var(--tl-surf-fog-scale, 1))) 100%),
+		linear-gradient(180deg, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0))) 0%, rgba(4, 10, 20, calc(0.30 * var(--tl-night-lift, 0))) 100%),
 		linear-gradient(180deg, rgba(120, 180, 240, 0.06) 0%, transparent 42%, rgba(2, 8, 18, 0.30) 100%);
 }
 /* v1.6.2: the fixed top-left "dawn burst" corner artwork was removed on user feedback
