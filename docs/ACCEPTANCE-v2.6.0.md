@@ -1,11 +1,14 @@
 # 天光 v2.6.0 验收报告（可读性下限 · 阶段 A）
 
 - 日期：2026-12-05
-- 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自建并删除 `DSH_HOME`；Node 24.21.0、headless Edge）
+- 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自建并删除 `DSH_HOME`；Node 24.21.0、headless Edge）；
+  交叉复核另用 **0.2.3-alpha.3**（§5）
 - 产物：
   - `screenshots/v2.6.0-session/`：6 轮真实对话 + 3 组高频壁纸；`contrast.json`、`model-vs-probe.json`、`surfaces-dom.json`、`session-dom.json`
   - `screenshots/v2.6.0/`：出厂观感矩阵；`contrast.json`、`surfaces-dom.json`、`matrix.json`、`acceptance.json`、`acceptance-summary.md`
   - `screenshots/v2.6.0-baseline/`：v2.5.1 代码、同一 lab、同一命令的逐像素基线
+  - `screenshots/v2.6.0-alpha3-session/`：alpha.3 交叉复核（同一矩阵/命令）
+  - `screenshots/v2.6.0-fit/`：探针簇仿真的证伪数据（§3.1.1）
 - 命令见 [RELEASE-NOTES-v2.6.0.md §复现命令](RELEASE-NOTES-v2.6.0.md)
 
 > 每个数字都来自截图像素（`tools/contrast-probe.mjs` / `tools/model-vs-probe.mjs` / `tools/png-diff.mjs`），
@@ -48,9 +51,9 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 | 已达标画面（≥ 阈值 + 0.5）逐像素 0 差异 | — | 0 差异 | 7 张逐像素一致（§2） | PASS |
 | 模型自报 vs 探针（同抓图同矩形） | — | 偏差 ≤ 0.2 | **83/100 通过，17 个超限，max 0.39** | **FAIL**（见 §3.1） |
 | `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **208 tests 全绿（+19）** | PASS |
-| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **20 / 14 / 16 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`） | PASS |
-| 单次评估窗口（决策本体） | — | ≤ 8 ms | **p50 8.0 ms / p90 32.9 ms / max 106.9 ms；50 个样本里 26 个 ≤ 8 ms** | **未达标**（§4） |
-| 评估前预热（壁纸光栅化 + 字色采样） | — | 不计入评估窗口 | p50 6.1 ms / p90 7.9 ms / max 10.3 ms（单独上报） | 计入 §4 说明 |
+| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **32 / 17 / 25 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`） | PASS |
+| 单次评估窗口（决策本体） | — | ≤ 8 ms | **p50 2.2 ms / p90 4.5 ms / max 16.8 ms；50 个样本 49 个 ≤ 8 ms** | **未达标（1/50 超）**（§4） |
+| 评估前预热（壁纸光栅化 + DOM 样式/布局 + 字色采样） | — | 不计入评估窗口 | p50 6.0 ms / p90 9.0 ms / max 12.3 ms（单独上报） | 计入 §4 说明 |
 
 ## 2. 默认观感（逐像素，`tools/png-diff.mjs` 同口径：单通道差 > 8/255）
 
@@ -58,14 +61,15 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 严格复算工具：`node tools/acceptance-summary.mjs --session screenshots/v2.6.0-session --matrix screenshots/v2.6.0 --baseline screenshots/v2.6.0-baseline --referee screenshots/v2.6.0-session --json …`，
 输出存 `screenshots/v2.6.0/acceptance-summary.md`。
 
-**5 张逐像素 0 差异**（这些是「未加深也达标」的画面，R7 要求完全不变）：
-`dark-dark-session`、`dark-dark-wallpaper-panel`、`light-lowpower-session`、
-`light-mid-session`、`light-mid-wallpaper-panel`。
+**7 张逐像素 0 差异**（这些是「未加深也达标」的画面，R7 要求完全不变）：
+`light-bright-session`、`light-bright-wallpaper-panel`、`light-mid-session`、
+`light-mid-wallpaper-panel`、`light-lowpower-session`、`dark-dark-session`、
+`dark-dark-wallpaper-panel`。
 
-**2 张只有 0.3‰ 的差异**（`light-bright-session` / `light-bright-wallpaper-panel`，各 356 px，
-bbox = x 864–930 / y 530–539）：差异落在输入框上方的模型选择器标签
-（「推理 · 无档位」）的字形抗锯齿上，两个 lab 的字体加载竞态不同；同一区域的裁剪图逐像素对比
-显示文字内容与位置都没变，**不是**护栏/表面改动（这一场景没有护栏介入：侧栏 8.24、正文 13.10）。
+> 复算方法说明：`acceptance-summary.mjs` 不调用 `png-diff.mjs`，而是用同一套
+> `decodePng` + 单通道 >8/255 阈值实现同样的比较；上一轮质控中出现过的
+> `light-bright` 356 px（0.3‰）差异（模型选择器标签字形、lab 字体加载竞态）在本轮
+> 重跑后归零，最终证据以本轮 7 张 0 差异为准。
 
 **13 张有变化**（全部是「基线本身低于阈值」或护栏作用面；逐张数据在 `screenshots/v2.6.0/acceptance.json` 的 `pixels` 段）：
 
@@ -135,31 +139,53 @@ bbox = x 864–930 / y 530–539）：差异落在输入框上方的模型选择
 
 ## 4. 性能与降级（指令 §2.5）
 
-- **8 ms 预算仍未完全达标，但已从 p50 74 ms 压到 p50 8.0 ms。** 实测（`screenshots/v2.6.0-session/`
+- **8 ms 预算：p50/p90 已达标，仍有 1/50 冷样本 16.8 ms。** 实测（`screenshots/v2.6.0-session/`
   的 50 张抓图，`tianlightSurfaces.snapshot().status.perf`）：
-  - 评估窗口 `ms`：**p50 8.0 ms / p90 32.9 ms / max 106.9 ms；50 个样本里 26 个 ≤ 8 ms**；
-  - 证据窗口内文字色采样 `inkMs`：p50 3.3 ms（缓存命中）；
-  - 评估前**预热** `warmMs`（壁纸光栅化 + veil 网格 + 字色采样，单独上报、不计入评估窗口）：
-    p50 6.1 ms / p90 7.9 ms / max 10.3 ms。
-- 做法：把壁纸 SVG 光栅化、veil 网格与字色采样这类「壁纸/主题变化才付一次」的 I/O 挪到
-  `schedule()` 的预热任务里（0 ms 任务 + 评估定时器前再补一次），评估本体只做 256 桶统计 +
-  两个区域的决策；同时做了 sRGB→线性查表、Float32Array 像素、位图 / veil / 字色三层缓存、
+  - 评估窗口 `ms`：**p50 2.2 ms / p90 4.5 ms / max 16.8 ms；50 个样本 49 个 ≤ 8 ms**；
+  - 窗口内文字色采样 `inkMs`：p50 0 ms（每区独立缓存命中）；`frameMs` p50 0 ms；
+  - 评估前**预热** `warmMs`（壁纸光栅化 + veil 网格 + 字色采样 + 一次 DOM 样式/布局读，
+    单独上报、不计入评估窗口）：p50 6.0 ms / p90 9.0 ms / max 12.3 ms。
+  - 唯一超限样本是 `light-dark-session`（16.8 ms，zoneMs 9.6）：首次挂载后第一次评估，
+    区域宿主的第一次 `getBoundingClientRect`/样式读没有落在预热点里。
+- 做法（两处关键修复）：
+  1. 「壁纸/主题变化才付一次」的 I/O 全部进 `schedule()` 的预热任务：壁纸 SVG 光栅化、veil 网格、
+     字色采样，以及**每个区域宿主的 `getBoundingClientRect` + 底色 `getComputedStyle`**
+     （产品 DOM 很大，首次强制样式重算/布局单次就是 20–50 ms——这正是上一版 p50 24 ms 的来源）；
+  2. **字色缓存按区域各存一份**：之前两个区域共用一个缓存，交替采样会互相挤掉，
+     评估窗口里总有一个区域要冷采样（p50 24 ms、max 47 ms 全是它）。
+- 其余优化保持不变：sRGB→线性查表、Float32Array 像素、位图 / veil / 字色多层缓存、
   大区域 2 格步长采样（p50 5985 样本）。
-- 诚实结论：**p50 恰好落在 8 ms，p90/max 仍超**（冷启动、DOM 在预热点与评估点之间变化的样本）。
-  指令的「单次评估 ≤8 ms」按严格口径记为**未达标**；不把预热挪走当作 8 ms 达标来邀功。
+- 诚实结论：严格口径「单次评估 ≤8 ms」按 1 个超限样本记为**未达标（49/50）**；
+  预热成本单独列出，不把它藏进评估窗口来邀功。
 - `getComputedStyle` 规模进诊断：`tl5Diag("legibility", { inkNodes, ms, warmMs })` 与快照
-  `status.perf` 都带 `inkNodes` / `inkMs` / `warmMs`。
+  `status.perf` 都带 `inkNodes` / `inkMs` / `frameMs` / `zoneMs` / `warmMs`。
 - 低电量 / 15fps：不新增 blur / filter，不跑 4 秒节拍（像素差见 §2——变化全部来自「原先低于阈值」的护栏作用面）。
-- 主题切换：**20 / 14 / 16 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`）。
+- 主题切换：**32 / 17 / 25 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`）。
 - A6 的 4 秒节拍只在 video/shader 壁纸 + 页面可见 + 非低电量/15fps 下运行；定时器在 disposer 里
   `clearInterval`，`tools/test.mjs` 有运行时断言（set 过就必须 clear）。
 
 ## 5. 0.2.3-alpha.3 交叉复核
 
-**未取证。** 原因：本停点的时间预算用于 0.2.2-rc.5 的完整矩阵 + 高频壁纸矩阵；alpha.3 的复跑需要
-另建 lab 并重跑两套矩阵（约 25 分钟）。历史证据：v2.4.0 的同一批命令在 rc.5 与 0.2.3-alpha.3 上
-差异 < 0.05（`screenshots/v2.4.0-alpha3-session/`），且 v2.6.0 的改动全在皮肤侧、不触碰宿主契约。
-未复核前不声称 alpha.3 已验证。
+**已取证**（`screenshots/v2.6.0-alpha3-session/`，alpha.3 的 6 轮真实对话 + 高频壁纸矩阵，
+同一 lab、同一皮肤包、同一命令）。与 rc.5 的对表（像素探针）：
+
+| 场景 | rc.5 | alpha.3 | 差值 |
+| --- | ---: | ---: | ---: |
+| 深色 × 亮 侧栏 | 7.44 | 7.50 | +0.06 |
+| 深色 × 中 侧栏 | 7.95 | 8.02 | +0.07 |
+| 深色 × 中 正文 | 8.43 | 8.39 | −0.04 |
+| 浅色 × 暗 正文 | 8.40 | 8.41 | +0.01 |
+| 浅色 × 中 正文 | 10.09 | 10.11 | +0.02 |
+| 浅色 × 亮 正文 | 13.10 | 13.10 | 0 |
+| 深色 × 暗 正文 | 14.98 | 14.97 | −0.01 |
+| 高频壁纸 深色 6 组 | 5.88–9.08 | 5.70–9.07 | ≤0.21 |
+| 高频壁纸 浅色 6 组 | 1.18–8.13 | 1.18–8.14 | ≤0.05 |
+
+- 结论：**两个宿主版本的行为在 ±0.21 内一致**（护栏判定、区域 alpha、'≈' 文案都相同）。
+- 同样的 lab 伪影仍在（alpha.3 的 `light-dark-session.png` hero/composer 两条固定矩形 FAIL，
+  与 rc.5 同因，见 §6.6）；真实验收区域无新增失败。
+- alpha.3 的主题切换：24 / 35 / 19 ms，长任务 0 条。
+- 逐像素基线仍以 rc.5 为准（alpha.3 抓图未与 v2.5.1 做像素 diff）。
 
 ## 6. 未取证 / 未达标项（写明缺什么）
 
@@ -186,14 +212,14 @@ bbox = x 864–930 / y 530–539）：差异落在输入框上方的模型选择
 
 ### 6.4 alpha.3 交叉复核
 
-见 §5。
+**已取证**，见 §5（`screenshots/v2.6.0-alpha3-session/`；与 rc.5 差值 ≤ 0.21）。
 
 ### 6.5 单次评估 8 ms 预算
 
-未达标：评估窗口 p50 8.0 ms、p90 32.9 ms、max 106.9 ms（50 个样本 26 个 ≤ 8 ms）。
-预热（壁纸光栅化 + 字色采样）单独 p50 6.1 ms / max 10.3 ms。见 §4。已做查表 / TypedArray /
-veil、位图、字色缓存 / 大区域步长采样等优化，但 SVG 光栅化与产品 DOM 的 getComputedStyle 在
-当前 lab 里本身就超过 8 ms；暖路径未单独取证，因此不声称达标。
+p50 2.2 ms、p90 4.5 ms、max 16.8 ms（50 个样本 49 个 ≤ 8 ms）→ 按严格口径仍记
+**未达标（1/50 超）**。预热（壁纸光栅化 + DOM 样式/布局 + 字色采样）单独 p50 6.0 ms /
+max 12.3 ms。见 §4。两处关键修复：DOM 样式/布局读进预热、字色缓存按区域分开
+（上一版 p50 24 ms、max 47 ms 的采样互挤问题）。
 
 ### 6.6 `contrast-probe` 的 2 条 FAIL（lab 伪影）
 

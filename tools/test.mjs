@@ -5866,7 +5866,8 @@ test('v2.6.0 A2.5: sampling resolution and the diagnostics budget line are in th
   assert.match(CLIENT_SOURCE, /inkNodes,/)
   assert.match(CLIENT_SOURCE, /ms: Math\.round\(elapsed \* 100\) \/ 100/)
   assert.ok(CLIENT_SOURCE.includes('canvas.width = 64;') === false, 'the 64x36 sampling layer is gone')
-  assert.match(CLIENT_SOURCE, /inkCache = \{ key, host, value:/, 'ink sampling is cached by (theme, font-size, wallpaper id)')
+  assert.match(CLIENT_SOURCE, /inkCaches = \{ sidebar: \{ key: "", host: null, value: null \}, workspace: \{ key: "", host: null, value: null \} \}/, 'each zone keeps its own ink cache, so the two zones do not evict each other')
+  assert.match(CLIENT_SOURCE, /cache\.key = key;\n\s*cache\.host = host;/, 'ink sampling is cached by (theme, font-size, wallpaper id, dom size)')
 })
 
 test('v2.6.0 A9.1: the lab ships three high-frequency wallpapers at 16:9 and 4:3 plus the model recorder', () => {

@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "D:\\DeepSeek Harness(2)\\github-upload\\screenshots\\v2.6.0-session-final2",
+  "generatedFrom": "D:\\DeepSeek Harness(2)\\github-upload\\screenshots\\v2.6.0-session-new",
   "contract": "tianlight-model-vs-probe v1",
   "shots": [
     {
@@ -62,7 +62,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -1156,7 +1156,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -2226,9 +2226,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.6,
-            "inkMs": 2.3,
-            "warmMs": 4.1,
+            "ms": 0.7,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 0.4,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -2273,7 +2275,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -3367,7 +3369,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -4519,7 +4521,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -5613,7 +5615,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -6683,9 +6685,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.2,
-            "inkMs": 3,
-            "warmMs": 3.3,
+            "ms": 0.7,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 0.5,
+            "warmMs": 0.5,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -6730,7 +6734,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -7824,7 +7828,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -8976,7 +8980,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -10070,7 +10074,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -11140,9 +11144,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.8,
-            "inkMs": 1.9,
-            "warmMs": 2.8,
+            "ms": 0.8,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.5,
+            "warmMs": 0.8,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -11187,7 +11193,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -12281,7 +12287,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -13433,7 +13439,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -14527,7 +14533,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -15597,9 +15603,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 42,
-            "inkMs": 4.4,
-            "warmMs": 9,
+            "ms": 3,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2,
+            "warmMs": 6.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -15644,7 +15652,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -16738,7 +16746,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -17890,7 +17898,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -18984,7 +18992,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -20054,9 +20062,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.8,
-            "inkMs": 2.1,
-            "warmMs": 3.2,
+            "ms": 1.8,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1,
+            "warmMs": 0.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -20101,7 +20111,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -21195,7 +21205,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -22347,7 +22357,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -23441,7 +23451,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -24511,9 +24521,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.8,
-            "inkMs": 2,
-            "warmMs": 3.9,
+            "ms": 1.1,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.9,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -24558,7 +24570,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -25652,7 +25664,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -26804,7 +26816,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8464,
@@ -27898,7 +27910,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -28968,9 +28980,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 8.2,
-            "inkMs": 2.7,
-            "warmMs": 7.9,
+            "ms": 2.8,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.9,
+            "warmMs": 6.2,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -29015,7 +29029,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8464,
@@ -30109,7 +30123,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -31261,7 +31275,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8464,
@@ -32355,7 +32369,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -33425,9 +33439,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3,
-            "inkMs": 2.1,
-            "warmMs": 4.7,
+            "ms": 0.6,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.4,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -33472,7 +33488,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8464,
@@ -34566,7 +34582,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -35718,7 +35734,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8464,
@@ -36812,7 +36828,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -37882,9 +37898,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.9,
-            "inkMs": 2,
-            "warmMs": 4.6,
+            "ms": 0.6,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.4,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -37929,7 +37947,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8464,
@@ -39023,7 +39041,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -40175,7 +40193,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -41269,7 +41287,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -42339,9 +42357,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.5,
-            "inkMs": 2.5,
-            "warmMs": 3.7,
+            "ms": 16.8,
+            "inkMs": 0.4,
+            "frameMs": 0.3,
+            "zoneMs": 9.6,
+            "warmMs": 12.3,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -42386,7 +42406,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -43480,7 +43500,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -44632,7 +44652,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -45726,7 +45746,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -46796,9 +46816,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.5,
-            "inkMs": 1.7,
-            "warmMs": 3.8,
+            "ms": 0.7,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.5,
+            "warmMs": 0.8,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -46843,7 +46865,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -47937,7 +47959,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -49089,7 +49111,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -50183,7 +50205,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -51253,9 +51275,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.3,
-            "inkMs": 3.9,
-            "warmMs": 4.6,
+            "ms": 1.8,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.8,
+            "warmMs": 1.2,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -51300,7 +51324,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -52394,7 +52418,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -53546,7 +53570,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8464,
@@ -54640,7 +54664,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -55710,9 +55734,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 8,
-            "inkMs": 2.5,
-            "warmMs": 5,
+            "ms": 5.2,
+            "inkMs": 0.2,
+            "frameMs": 0,
+            "zoneMs": 3.7,
+            "warmMs": 6.9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -55757,7 +55783,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8464,
@@ -56851,7 +56877,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -58003,7 +58029,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -59097,7 +59123,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -60167,9 +60193,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 106.9,
-            "inkMs": 12.6,
-            "warmMs": 7.6,
+            "ms": 4.9,
+            "inkMs": 0.2,
+            "frameMs": 0,
+            "zoneMs": 4.3,
+            "warmMs": 11.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -60214,7 +60242,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -61308,7 +61336,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -62460,7 +62488,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -63554,7 +63582,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -64624,9 +64652,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.9,
-            "inkMs": 2.8,
-            "warmMs": 7.7,
+            "ms": 1.4,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 0.3,
+            "warmMs": 0.5,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -64671,7 +64701,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -65765,7 +65795,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -66917,7 +66947,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -67967,7 +67997,7 @@
                   },
                   {
                     "luma": 0.31415407197614675,
-                    "areaEm": 2916
+                    "areaEm": 2816
                   }
                 ]
               }
@@ -68011,7 +68041,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -69081,9 +69111,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.2,
-            "inkMs": 2.7,
-            "warmMs": 7.6,
+            "ms": 0.7,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 0.5,
+            "warmMs": 0.5,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -69128,7 +69160,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -70178,7 +70210,7 @@
                 },
                 {
                   "luma": 0.31415407197614675,
-                  "areaEm": 2916
+                  "areaEm": 2816
                 }
               ]
             }
@@ -70222,7 +70254,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -71374,7 +71406,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -72468,7 +72500,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -73538,9 +73570,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 31.4,
-            "inkMs": 5,
-            "warmMs": 3.8,
+            "ms": 2.8,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.6,
+            "warmMs": 5.3,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -73585,7 +73619,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -74679,7 +74713,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -75831,7 +75865,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -76925,7 +76959,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -77995,9 +78029,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 6.6,
-            "inkMs": 4.1,
-            "warmMs": 5.1,
+            "ms": 1.2,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.7,
+            "warmMs": 0.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -78042,7 +78078,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -79136,7 +79172,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -80288,7 +80324,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -81382,7 +81418,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -82452,9 +82488,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.3,
-            "inkMs": 2.3,
-            "warmMs": 6.2,
+            "ms": 0.6,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.4,
+            "warmMs": 0.9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -82499,7 +82537,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -83593,7 +83631,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -84745,7 +84783,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0,
@@ -85839,7 +85877,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0,
@@ -86909,9 +86947,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.3,
-            "inkMs": 2.5,
-            "warmMs": 3.1,
+            "ms": 2.1,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.2,
+            "warmMs": 7.2,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -86956,7 +86996,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0,
@@ -88050,7 +88090,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0,
@@ -89202,7 +89242,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0,
@@ -90296,7 +90336,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0,
@@ -91366,9 +91406,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 3.5,
-            "inkMs": 2.6,
-            "warmMs": 4.3,
+            "ms": 0.5,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 0.3,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -91413,7 +91455,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0,
@@ -92507,7 +92549,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0,
@@ -93659,7 +93701,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0,
@@ -94753,7 +94795,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0,
@@ -95823,9 +95865,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.8,
-            "inkMs": 1.9,
-            "warmMs": 4,
+            "ms": 0.7,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.5,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -95870,7 +95914,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0,
@@ -96964,7 +97008,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0,
@@ -98116,7 +98160,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -99210,7 +99254,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -100280,9 +100324,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 31.1,
-            "inkMs": 4.3,
-            "warmMs": 4.5,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 7.2,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -100327,7 +100373,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -101421,7 +101467,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -102573,7 +102619,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8506,
@@ -103667,7 +103713,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -104737,9 +104783,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 27,
-            "inkMs": 3.3,
-            "warmMs": 7.8,
+            "ms": 3.9,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.3,
+            "warmMs": 9.6,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -104784,7 +104832,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8506,
@@ -105878,7 +105926,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -107030,7 +107078,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8506,
@@ -108124,7 +108172,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -109194,9 +109242,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 27,
-            "inkMs": 3.3,
-            "warmMs": 7.8,
+            "ms": 3.9,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.3,
+            "warmMs": 9.6,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -109241,7 +109291,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8506,
@@ -110335,7 +110385,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -111487,7 +111537,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8428,
@@ -112581,7 +112631,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -113651,9 +113701,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 6.8,
-            "inkMs": 2.4,
-            "warmMs": 7.6,
+            "ms": 2.2,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.3,
+            "warmMs": 9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -113698,7 +113750,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8428,
@@ -114792,7 +114844,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -115944,7 +115996,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8428,
@@ -117038,7 +117090,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -118108,9 +118160,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 6.8,
-            "inkMs": 2.4,
-            "warmMs": 7.6,
+            "ms": 2.2,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.3,
+            "warmMs": 9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -118155,7 +118209,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8428,
@@ -119249,7 +119303,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -120401,7 +120455,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -121495,7 +121549,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -122565,9 +122619,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.3,
-            "inkMs": 2.3,
-            "warmMs": 7.3,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.4,
+            "warmMs": 3.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -122612,7 +122668,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -123706,7 +123762,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -124858,7 +124914,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -125952,7 +126008,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -127022,9 +127078,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.3,
-            "inkMs": 2.3,
-            "warmMs": 7.3,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.4,
+            "warmMs": 3.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -127069,7 +127127,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -128163,7 +128221,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -129315,7 +129373,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -130409,7 +130467,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -131479,9 +131537,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.2,
-            "inkMs": 2.8,
-            "warmMs": 6.6,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.4,
+            "warmMs": 6.9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -131526,7 +131586,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -132620,7 +132680,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -133772,7 +133832,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 1,
@@ -134866,7 +134926,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -135936,9 +135996,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 5.2,
-            "inkMs": 2.8,
-            "warmMs": 6.6,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.4,
+            "warmMs": 6.9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -135983,7 +136045,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 1,
@@ -137077,7 +137139,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -138229,7 +138291,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -139323,7 +139385,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -140393,9 +140455,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 24,
-            "inkMs": 3.3,
-            "warmMs": 7.7,
+            "ms": 2.1,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 7.8,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -140440,7 +140504,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -141534,7 +141598,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -142686,7 +142750,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -143780,7 +143844,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -144850,9 +144914,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 24,
-            "inkMs": 3.3,
-            "warmMs": 7.7,
+            "ms": 2.1,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 7.8,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -144897,7 +144963,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -145991,7 +146057,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -147143,7 +147209,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -148237,7 +148303,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -149307,9 +149373,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 24.7,
-            "inkMs": 3.4,
-            "warmMs": 5.5,
+            "ms": 2.2,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.4,
+            "warmMs": 5.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -149354,7 +149422,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -150448,7 +150516,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -151600,7 +151668,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.8,
@@ -152694,7 +152762,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -153764,9 +153832,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 24.7,
-            "inkMs": 3.4,
-            "warmMs": 5.5,
+            "ms": 2.2,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.4,
+            "warmMs": 5.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -153811,7 +153881,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.8,
@@ -154905,7 +154975,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -156057,7 +156127,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -157151,7 +157221,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -158221,9 +158291,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 63.8,
-            "inkMs": 5.5,
-            "warmMs": 6.1,
+            "ms": 1.1,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1,
+            "warmMs": 6,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -158268,7 +158340,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -159362,7 +159434,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -160514,7 +160586,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -161608,7 +161680,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -162678,9 +162750,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 63.8,
-            "inkMs": 5.5,
-            "warmMs": 6.1,
+            "ms": 1.1,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1,
+            "warmMs": 6,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -162725,7 +162799,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -163819,7 +163893,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -164971,7 +165045,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -166065,7 +166139,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -167135,9 +167209,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 29.8,
-            "inkMs": 6.5,
-            "warmMs": 5.5,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.2,
+            "warmMs": 5.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -167182,7 +167258,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -168276,7 +168352,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -169428,7 +169504,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -170522,7 +170598,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -171592,9 +171668,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 29.8,
-            "inkMs": 6.5,
-            "warmMs": 5.5,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 1.2,
+            "warmMs": 5.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -171639,7 +171717,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -172733,7 +172811,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -173885,7 +173963,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -174979,7 +175057,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -176049,9 +176127,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 30.5,
-            "inkMs": 4.3,
-            "warmMs": 4.3,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 7.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -176096,7 +176176,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -177190,7 +177270,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -178342,7 +178422,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -179436,7 +179516,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -180506,9 +180586,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 30.5,
-            "inkMs": 4.3,
-            "warmMs": 4.3,
+            "ms": 2.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 7.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -180553,7 +180635,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -181647,7 +181729,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -182799,7 +182881,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -183893,7 +183975,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -184963,9 +185045,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 29.9,
-            "inkMs": 3.7,
-            "warmMs": 7.7,
+            "ms": 2.3,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.2,
+            "warmMs": 6.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -185010,7 +185094,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -186104,7 +186188,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -187256,7 +187340,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -188350,7 +188434,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -189420,9 +189504,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 29.9,
-            "inkMs": 3.7,
-            "warmMs": 7.7,
+            "ms": 2.3,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.2,
+            "warmMs": 6.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -189467,7 +189553,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -190561,7 +190647,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -191713,7 +191799,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -192807,7 +192893,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -193877,9 +193963,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 26.3,
-            "inkMs": 3.8,
-            "warmMs": 7.7,
+            "ms": 4.5,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 3.3,
+            "warmMs": 8.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -193924,7 +194012,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -195018,7 +195106,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -196170,7 +196258,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -197264,7 +197352,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -198334,9 +198422,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 26.3,
-            "inkMs": 3.8,
-            "warmMs": 7.7,
+            "ms": 4.5,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 3.3,
+            "warmMs": 8.7,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -198381,7 +198471,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -199475,7 +199565,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -200627,7 +200717,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -201721,7 +201811,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -202791,9 +202881,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 27,
-            "inkMs": 3.5,
-            "warmMs": 10.3,
+            "ms": 2.3,
+            "inkMs": 0.2,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 8.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -202838,7 +202930,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -203932,7 +204024,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -205084,7 +205176,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -206178,7 +206270,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -207248,9 +207340,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 27,
-            "inkMs": 3.5,
-            "warmMs": 10.3,
+            "ms": 2.3,
+            "inkMs": 0.2,
+            "frameMs": 0,
+            "zoneMs": 1.3,
+            "warmMs": 8.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -207295,7 +207389,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -208389,7 +208483,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -209541,7 +209635,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -210635,7 +210729,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -211705,9 +211799,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 4.1,
-            "inkMs": 2.5,
-            "warmMs": 5.3,
+            "ms": 1.5,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 1.1,
+            "warmMs": 0.5,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -211752,7 +211848,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -212846,7 +212942,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -213998,7 +214094,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -215092,7 +215188,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -216162,9 +216258,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 2.6,
-            "inkMs": 1.7,
-            "warmMs": 4.1,
+            "ms": 0.6,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 0.5,
+            "warmMs": 0.4,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -216209,7 +216307,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -217303,7 +217401,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
@@ -218455,7 +218553,7 @@
               ],
               "inkNodes": 15,
               "inkColors": 2,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 252000,
                 "alpha": 0.62,
@@ -219549,7 +219647,7 @@
               ],
               "inkNodes": 40,
               "inkColors": 3,
-              "inkCached": false,
+              "inkCached": true,
               "diagnostics": {
                 "rectArea": 900000,
                 "alpha": 0.58,
@@ -220619,9 +220717,11 @@
           },
           "selfCheck": null,
           "perf": {
-            "ms": 32.9,
-            "inkMs": 4.1,
-            "warmMs": 8.5,
+            "ms": 4.6,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 1.5,
+            "warmMs": 3.9,
             "inkNodes": 55,
             "pixels": 5985
           }
@@ -220666,7 +220766,7 @@
             ],
             "inkNodes": 15,
             "inkColors": 2,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 252000,
               "alpha": 0.62,
@@ -221760,7 +221860,7 @@
             ],
             "inkNodes": 40,
             "inkColors": 3,
-            "inkCached": false,
+            "inkCached": true,
             "diagnostics": {
               "rectArea": 900000,
               "alpha": 0.58,
