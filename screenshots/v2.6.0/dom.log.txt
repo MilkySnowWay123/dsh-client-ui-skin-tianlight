@@ -1,7 +1,7 @@
 {
   "dshVersion": "0.2.2-rc.5",
   "chrome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-  "stamp": "2026-12-06T00-28-05-419Z",
+  "stamp": "2026-12-06T01-22-20-494Z",
   "facts": {
     "slots": {
       "sidebar": 1,
@@ -123,8 +123,8 @@
       "themeInjected": 0,
       "themeError": "prop: cannot get property \"theme\" without inject",
       "setThemeCalls": 0,
-      "luma": 0.134,
-      "dayLift": 0.894,
+      "luma": 0.138,
+      "dayLift": 0.882,
       "nightLift": 0
     },
     "legibility": {

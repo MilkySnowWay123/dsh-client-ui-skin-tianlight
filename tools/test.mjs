@@ -5433,6 +5433,12 @@ test('v2.4.0 surfaces: the guard raises alpha toward the fill colour, never past
   assert.equal(surfacesProbe.surfacesClusterStats([]), null, 'an empty sample is invalid, not a fake PASS')
 })
 
+test('v2.6.0 B: the component guard ships DISABLED until its ink estimate is calibrated', () => {
+  assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_GUARD_ENABLED = false;/, 'the shipped default is off')
+  assert.match(CLIENT_SOURCE, /SURFACES_COMPONENT_GUARD_ENABLED !== true \|\| globalThis.__tlComponentGuardOff === true/, 'the evaluation honours the switch')
+  assert.ok(CLIENT_SOURCE.includes('阶段 B') && CLIENT_SOURCE.includes('不加设置键'), 'the switch and why it is off are documented in the code')
+})
+
 test('v2.6.0 B: the glass solver handles translucent ink and never fakes met', () => {
   const fill = { r: 250, g: 252, b: 255 }
   const backdrop = { r: 30, g: 38, b: 48 }

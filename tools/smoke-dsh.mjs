@@ -866,6 +866,14 @@ async function captureMatrix(cdp, dir) {
         }
       }
     }
+    // v2.6.0: wait for webfonts before any shot. The model-picker label ("推理 · 无档位")
+    // renders with a fallback font until document.fonts is loaded, which used to show up as
+    // a ~356 px glyph-antialiasing difference between otherwise identical runs.
+    try {
+      await cdp.waitFor('document.fonts === undefined || document.fonts.status === "loaded"', 5_000)
+    } catch {
+      // older hosts without FontFaceSet: the shots are still valid
+    }
     // The wallpaper scene needs a decoded frame; the veil/fog transition is 900 ms.
     await sleep(1_400)
     await dismissProductModalsInMatrix()
