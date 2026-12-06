@@ -293,7 +293,7 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
   `tools/probe-resample-proof.mjs`（同一张图只改采样分辨率，证明 0.2 绝对偏差低于
   采样噪声下界，见 §3.1.2；证据 `screenshots/v2.6.0-session/resample-proof.json`）。
 
-## 8. 阶段 B：玻璃组件（输入框 / 菜单 / 气泡 / 模型胶囊）——按决策区间闸门开启，菜单参与求解
+## 8. 阶段 B：玻璃组件（输入框 / 菜单 / 气泡 / 模型胶囊）——按决策区间闸门开启，输入框 + 菜单参与求解
 
 ### 8.0 结论（先看这里）
 
@@ -302,15 +302,19 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 - 本轮按 A+B 完成标定并**开启**：`SURFACES_COMPONENT_GUARD_ENABLED = true`；
   允许求解的组件由 `SURFACES_COMPONENT_READY` 逐个登记 —— 最终为
   `{ composer: true, model: false, bubble: false, menu: true }`：菜单通过决策区间闸门
-  （n=18，max 0.16 / 中位 0.14，0 假触发 0 漏触发）；输入框有一例 0.56 超线，
-  但用户 2026-12-06 明确指示「开启」，故一并参与求解（实测 8 个触发样本全部 unreachable，0 应用）。
+  （n=18，max 0.16 / 中位 0.14，0 假触发 0 漏触发）；输入框在 **B4** 修掉 backdrop-filter
+  邻域后也过闸门（n=15，max **0.17** / 中位 **0.07**，0 假触发 0 漏触发；B3 时是 0.56），
+  按用户 2026-12-06 的指示参与求解（实测 8 个触发样本仍全部 unreachable，0 应用）。
 - 其余两类**不参与求解**，原因逐条可查（§8.4）：气泡没有决策区间样本（矩阵最低 10.62:1）；
   模型胶囊的探针验收矩形是触发按钮（`display:contents` 标签无盒子）而样本是子标签矩形，口径不一致。
-- 开启后的实测：**组件像素 0 变化**（开/关 89 张全量矩阵逐像素，组件矩形内只有 19 px 噪声、
-  每矩形 ≤64 px 判噪）；出厂矩阵 32 张里 31 张 0 差异、1 张 338 px（会话列表的「刚刚/1 分钟」
+- 开启后的实测：**0 个求解写入**（全部 `applied:0`）；开/关 86 张全量矩阵逐像素，
+  组件矩形内只有 **57 px**（3 张 ×19 px，全部是 `applied:0` 输入框的**光标/抗锯齿噪声**，
+  工具按每矩形 ≤64 px 判噪）、矩形外 35633 px（实时时钟 / 「刚刚 N 分钟」等 UI 文案）；
+  出厂矩阵 32 张里 31 张 0 差异、1 张 338 px（会话列表的「刚刚/1 分钟」
   实时文案），阶段 A 的 **7 张 0 差异全部保持**。
-- 性能（开启时）：组件求解 p50 **0.8 ms**（p90 1.4 / max 3.2，81/86 ≤2 ms）；
-  评估窗口 p50 **3.6 ms**（p90 6.6 / max 11，84/86 ≤8 ms）。
+- 性能（开启时）：组件求解 p50 **1.3 ms**（p90 2.3 / max 4.2，70/86 ≤2 ms）；
+  评估窗口 p50 **4.6 ms**（p90 11.3 / max 15.5，65/86 ≤8 ms）——B4 的邻域高斯让组件 p50
+  从 0.8 ms 涨到 1.3 ms；p50 仍在 2 ms / 8 ms 线内，p90 与 ≤8 ms 占比记入已知限制。
 - 菜单在本矩阵里的结论是 **unreachable**：它唯一的低对比文字是产品值文字（浅色 3.40–3.44、
   深色 4.43–4.49），可见底色由产品的 `._material_` 子层决定，皮肤把玻璃做成不透明也救不了
   （求解器算出的最优 alpha 仍是 baseline，`applied:false`）。这条已如实列出。
@@ -324,8 +328,11 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 - 决策只看**基础填充**（与历史无关，避免 alpha 棘轮）；最差文字到不透明也救不了 → 记
   `unreachable` 且**不改像素**。
 - 缓存 + 预热：计算样式 / 文字样本 / 覆盖率直方图 / 矩形在预热里算，评估窗口只读缓存。
+- **B4 背景**：每条文字样本的壁纸采样先按 veil 合成，再按元素的 `backdrop-filter` 模糊半径
+  做可分离高斯（输入框的模糊画在 `::before` 上，深 14px / 浅 12px；模型胶囊在元素上；
+  气泡和 off 档菜单为 0），最后取与探针同口径的 **55% 背景簇**（不再用矩形均值）。
 - 不加设置键、不动 schema、不改产品文字色、不加 blur/filter；`SURFACES_COMPONENT_READY`
-  是唯一开关（本版 `{composer:false, model:false, bubble:false, menu:true}`）。
+  是唯一开关（本版 `{composer:true, model:false, bubble:false, menu:true}`）。
 
 ### 8.2 标定路线（B2，渲染像素合成 + 三层背景）
 
@@ -333,9 +340,10 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
    2× 超采样后盒式降采样得到 64 档覆盖率直方图；按探针同一套「深色取最亮 2% / 浅色取最暗 2%」
    与「反方向 55%」求对比度（`surfacesMaskStats`，纯函数，有单测）。
 2. **背景**：按每条文字样本**自己的矩形**采样壁纸（探针的 55% 背景簇就在这块矩形里量），
-   再逐层合成：区域面板（`--tl-surf-workspace-fill`，真实 effectiveAlpha）→ **组件外部的祖先
+   再逐层合成：**backdrop-filter 模糊邻域**（B4：320×180 网格按 σ 做可分离高斯）→ 区域面板
+   （`--tl-surf-workspace-fill`，真实 effectiveAlpha）→ **组件外部的祖先
    半透明层**（输入框卡片里的模型胶囊由此修正 45–58 级）→ 元素玻璃 → **产品材质子层**
-   （菜单的 `._material_` 兄弟层）→ 文字与元素之间的半透明层。
+   （菜单的 `._material_` 兄弟层）→ 文字与元素之间的半透明层；最后按探针的 55% 簇取背景色。
 3. 诊断：`tianlightSurfaces.componentDebug()`（只读、按需）导出每条样本的矩形 / 字体 / 字色 /
    层 / 原始壁纸采样 / 覆盖率直方图 / 估计值；lab 写 `component-debug.json`，
    `tools/component-calibrate.mjs` 逐条同矩形对表。
@@ -348,98 +356,131 @@ cd "D:\DeepSeek Harness(2)\github-upload"
 # 关：把 SURFACES_COMPONENT_GUARD_ENABLED 改回 false 后重跑，或直接加 --no-component-guard
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
   --appearance-transition off --skip-splash-film --stub-model --turns 6 `
-  --matrix screenshots/v2.6.0-boff --dom screenshots/v2.6.0-boff/dom.json
+  --matrix screenshots/v2.6.0-b4off --dom screenshots/v2.6.0-b4off/dom.json `
+  --no-component-guard
 
 # 开（本版默认）：同一条命令，输出到另一个目录
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
   --appearance-transition off --skip-splash-film --stub-model --turns 6 `
-  --matrix screenshots/v2.6.0-bon --dom screenshots/v2.6.0-bon/dom.json
+  --matrix screenshots/v2.6.0-b4on --dom screenshots/v2.6.0-b4on/dom.json
 
 # 一致度闸门（决策区间口径 + 触发一致性）
-node tools/component-calibrate.mjs screenshots/v2.6.0-boff `
-  --json screenshots/v2.6.0-boff/component-calibration.json
+node tools/component-calibrate.mjs screenshots/v2.6.0-b4off `
+  --json screenshots/v2.6.0-b4off/component-calibration.json
+
+# 组件探针（开/关都要：component-diff 读两边的 contrast.json）
+node tools/contrast-probe.mjs screenshots/v2.6.0-b4off --json screenshots/v2.6.0-b4off/contrast.json
+node tools/contrast-probe.mjs screenshots/v2.6.0-b4on --json screenshots/v2.6.0-b4on/contrast.json
 
 # 开/关逐像素：组件矩形内允许的变化 + 越界/过度加深/回归判据
-node tools/component-diff.mjs screenshots/v2.6.0-boff screenshots/v2.6.0-bon `
-  --json screenshots/v2.6.0-bon/component-diff.json
+node tools/component-diff.mjs screenshots/v2.6.0-b4off screenshots/v2.6.0-b4on `
+  --json screenshots/v2.6.0-b4on/component-diff.json
 ```
 
-证据：`screenshots/v2.6.0-bcal/`（**最终构建**的标定数据：`component-debug.json` + `component-calibration.json` + `components-dom/session-dom/matrix`；同一批抓图在菜单 unreachable 的开启态下采集，标定值不受影响。PNG 按上面命令复跑）、`screenshots/v2.6.0-bon/`（开/关像素证据：`component-diff.json` + `surfaces-dom.json` + 同一份标定 JSON；同矩形探针值见 calibration 的 `rows[].probe`）、`screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）、`screenshots/v2.6.0-bon-composer/`（输入框开启后的一轮：surfaces-dom + contrast + component-debug；composer 8 个触发样本全部 unreachable、applied:0）。
+证据：`screenshots/v2.6.0-b4off/`（B4 关态：`component-debug.json` + `component-calibration.json`
++ `contrast.json` + `surfaces-dom/components-dom/session-dom/matrix` + 86 张 PNG）、
+`screenshots/v2.6.0-b4on/`（B4 开态：同一批文件 + `component-diff.json`）、
+`screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）。PNG 可用上面命令复跑；
+标定值只取决于 `component-debug.json`，开/关两轮数值一致。
 
-### 8.4 一致度结果（开态 89 张矩阵，324 组同矩形对表）
+### 8.4 一致度结果（全量矩阵 86 张，324 组同矩形对表）
 
 ```
-decision band (probe < 6:1): 87 sample(s), max 0.56, median 0.03   [闸门]
-full range:                  max 2.76, median 0.15                 [仅记录]
+decision band (probe < 6:1): 87 sample(s), max 0.17, median 0.05   [闸门]
+full range:                  max 1.96, median 0.15                 [仅记录]
 ```
 
 | 组件 | 对表数 | 决策区间 n | 区间 max | 区间中位 | 假触发 | 漏触发 | 判定 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 菜单 menu | 72 | 18 | **0.16** | **0.14** | 0 | 0 | **PASS → 参与求解** |
-| 模型胶囊 model | 54 | 54 | **0.16** | **0.03** | 0 | 0 | PASS，但验收矩形口径不一致 → 不启用 |
-| 输入框 composer | 36 | 15 | **0.56** | **0.05** | 0 | 0 | 一例超线（深色占位，5.51:1 处差 0.56），但用户 2026-12-06 明确指示开启 → **参与求解**；实测 8 个触发样本全部 `unreachable` → **0 应用** |
-| 气泡 bubble | 162 | 0 | — | — | 0 | 0 | 无决策区间样本（最低 10.62:1）→ 不启用 |
+| 模型胶囊 model | 54 | 54 | **0.08** | **0.04** | 0 | 0 | PASS，但验收矩形口径不一致 → 不启用 |
+| 输入框 composer | 36 | 15 | **0.17** | **0.07** | 0 | 0 | **PASS → 参与求解**（用户 2026-12-06 指示；实测 8 个触发样本全部 `unreachable` → **0 应用**） |
+| 气泡 bubble | 162 | 0 | — | — | 0 | 0 | 无决策区间样本（最低 10.62:1）→ 不启用；全量 max 1.15→0.91 |
 
-- **B3 的三处改动**（本轮）：
+- **B3 的三处改动**（上一轮，保持）：
   1. 字形掩码回到 **1× 同尺寸渲染**（实测同一段文字的全覆盖像素数与屏幕一致：210 vs 210；
      2× 超采样会把字芯摊薄到 5，长文本被系统性低估 2–5）。
   2. 覆盖率尾部做**单参数 γ=0.75** 校正（0 与 1 两端不动）——canvas 的部分覆盖整体比屏幕稀
      （同款文字 2% 字芯均值覆盖率 0.795 vs 0.822），γ 由 324 组同矩形对表拟合。效果：
-     菜单区间中位 0.29→0.14、全量 max 3.21→2.76，假触发/漏触发始终 0。
+     菜单区间中位 0.29→0.14，假触发/漏触发始终 0。
   3. 空输入框的占位文字改为采**产品真实渲染的 DOM 节点** `[data-composer-placeholder]`
      （产品在 composer 里渲染 `<div aria-hidden data-composer-placeholder>`），
      字色直接读 computed color：浅色 `#5f7891`、深色 `#7f9bb8`，不再猜 `::before`。
      浅色占位估计 4.41/3.76/3.40 对探针 4.44/3.67/3.34。
-- **输入框为什么还是 0.56**：唯一超线样本是深色主题的占位文字（probe 5.51 / model 4.95），
-  偏差来自**深色雾的底色**（约 4 个 RGB 级），不是字色或字形——同一份掩码换成探针背景时
-  偏差 0.05。深色雾属于阶段 A 已冻结的测量链，本轮不动。
+- **B4 的两处改动**（本轮，阶段 B 的最后一个 bug）：
+  1. **backdrop-filter 邻域**：输入框的玻璃模糊画在 `[data-tl-composer]::before` 上
+     （lab 实测 glass depth=`off`，computed `blur(14px) saturate(1.25)` 深色 / `blur(12px)` 浅色；
+     模型胶囊是元素自己的 `blur(14px) saturate(1.2)`）。旧模型采文字矩形正下方的壁纸，
+     探针量到的是**模糊后的邻域**。B4 读元素 / `::before` 的 computed `backdrop-filter` blur 半径，
+     把 320×180 采样网格按 σ 做可分离高斯，再取中央 55% 背景簇；气泡与 off 档菜单 blur=0，
+     退化为同一矩形的簇统计。
+  2. **55% 背景簇**：旧模型用矩形均值，探针 `regionStats` 的 background 是深色最暗 55% /
+     浅色最亮 55%。换成同口径后，高频壁纸（clouds/trees）的深色占位不再被亮带拉高，
+     气泡的 4–6 级偏差也同源修复（全量 max 1.15→0.91）。
+- **输入框 0.56 的收口（B4）**：唯一超线样本 `dark-hf-trees-169` 深色占位（探针 5.51）从
+  model 4.95 / `backdropRgb [60,52,40]` / `bgRgb [44,42,41]` 变为 model 5.34 /
+  wallpaper 簇 `[107,85,54]` / `backdrop [48,43,36]` / `bg [36,37,38]`，同矩形探针
+  `bg [32.68,34.18,36.93]`；偏差 **0.56 → 0.17**。手算核对：`0.58×[6,12,22] + 0.42×[135,106,66]
+  = [60,52,40]`——旧的 backdrop 正是**面板合成之后**的值，`surfacesCompositeColor()` 与
+  `underlay {fill:[6,12,22], alpha:0.58}` 从头到尾都生效；缺的是 blur 邻域，不是面板。
+  这也解释了上一轮「在 buildZoneUnderlay 里读 `--tl-surf-workspace` 实绘 alpha 零效果」：
+  alpha 本来就是 0.58，改读它不会补上一个没有建模的 blur。
+- **深色输入框正文（composer-typed，full-range）**：全量 max 2.76→1.96，剩余偏差主要来自
+  字形掩码（同一条样本 model textRgb `[201,209,219]` vs 探针 `[213.9,222.25,233.16]`），
+  背景已对齐到 2–5 级；这些样本探针 ≥7.46:1，不在决策区间，不触发也不改像素。
 - **浅色占位文字结构性不可达（可证明）**：占位字色 `#5f7891` 的相对亮度 0.179，
   即使把玻璃做成**纯白不透明**，对比度上限也只有 **4.58:1 < 4.8**。不改产品文字色（R2 禁止）
   就永远到不了验收线。深色占位 `#7f9bb8` 的纯白上限为 3.0，同理不可达。
 
-### 8.5 开启后的像素与触发证据（开/关同命令，89 张）
+### 8.5 开启后的像素与触发证据（开/关同命令，86 张）
 
 | 项 | 结果 |
 | --- | --- |
-| 开/关逐像素 | 开启输入框后：86 张里有组件的抓图中 **composer `applied:0`**（8 个触发样本全部 `unreachable`），**没有任何 inline 写入** → 与上一轮「组件矩形内 0 px」的开/关证据一致（上一轮 `component-diff`：0 inside / 183278 outside = 实时时钟等 UI 噪声）→ **PASS** |
+| 开/关逐像素 | `component-diff`：**PASS**，35690 changed px = **57 inside** + 35633 outside。57 px = 3 张 ×19 px，全部落在 `applied:0` 的输入框（光标/抗锯齿），工具按每矩形 ≤64 px 判噪；outside 是实时时钟 / 「刚刚 N 分钟」等 UI 文案。**没有任何 inline 写入**（ON 轮 `applied:0`，8 个触发样本全部 `unreachable`） |
 | 菜单状态（`surfaces-dom.json`） | `available:true / applied:0 / alpha=baseAlpha / unreachable:true`（浅 0.784、深 0.96 未改写） |
 | 出厂矩阵（no-stub，32 张） | 31 张 **0 差异**；`dark-bright-session` / `dark-bright-wallpaper-panel` 338 px（会话列表相对时间） |
 | 阶段 A 的 7 张 0 差异 | **全部保持 0 差异** |
-| 组件文字（同矩形探针） | 气泡 10.62–16.71 全部 ≥4.8；输入框 36 个样本里 12 个低于 4.8（3.34–4.70，空态占位）、菜单 18/72 低于 4.8（3.40–4.49，产品值文字）→ 均列为不可达（§8.6）；模型胶囊的**子标签**「High」样本 2.87–4.90（39/54 <4.8），但验收矩形是触发按钮（≥6.28）——两者不是同一块，所以胶囊不启用 |
+| 组件文字（同矩形探针） | 输入框 54 个样本里 9 个低于 4.8（3.67–4.70，空态占位）、菜单 18/18 低于 4.8（3.40–4.49，产品值文字）→ 均列为不可达（§8.6）；气泡 0/36（10.62–16.68）、模型胶囊 0/54（6.28–10.02）达线；模型胶囊的**子标签**「High」样本仍是 2.87–4.90，但验收矩形是触发按钮（≥6.28）——两者不是同一块，所以胶囊不启用 |
 
 ### 8.6 不可达 / 未建模清单（诚实清单）
 
 1. **浅色输入框空态占位（3.67–4.70）**：字色 `#5f7891`，纯白玻璃的上限是 **4.58**，
    结构性不可达；皮肤能做的是把玻璃加深到接近上限，但求解目标 5.0 永远够不到，
    求解器如实记 `unreachable` 且**不改像素**。深色占位（`#7f9bb8`，上限 3.0）同理。
+   B4 后模型与探针已一致（区间 max 0.17），8 个触发样本（浅色 bright/mid/dark）全部
+   `unreachable` → 0 应用。
 2. **菜单值文字（浅 3.40–3.44、深 4.43–4.49）**：可见底色由产品 `._material_` 子层
    （浅 0.70 / 深 0.64）决定，皮肤把外层玻璃提到 1.0 背景只动 1–2 级，到不了 5.0。
-3. **输入框正文（长文本）**：全量 max 从 4.88 降到 2.76（1×+γ 的收益），但高对比样本仍偏保守；
-   决策区间（<6:1）里只有一例 0.56，来自深色雾底色。
-4. **模型胶囊**：可采样的子标签「High」在探针里是 2.87–4.90（39/54 低于 4.8），而验收矩形是触发按钮（`[data-tl-model-label]` 是 `display:contents`、无盒子，探针退到按钮，≥6.28）。两者不是同一块：按子标签加深会改变验收要保护的按钮像素 → 仍不启用。
-5. **气泡**：矩阵内恒 ≥10.62:1，没有决策区间样本。
+3. **输入框正文（长文本）**：全量 max 2.76→**1.96**（B3 的 1×+γ 收益 + B4 背景对齐），
+   剩余偏差集中在深色 typed 样本的**字形掩码**（model textRgb 比探针暗 ~12 级），
+   背景已对齐到 2–5 级；这些样本探针 ≥7.46:1，不在决策区间，不触发。
+4. **模型胶囊**：可采样的子标签「High」在探针里是 2.87–4.90（39/54 低于 4.8），而验收矩形是触发按钮（`[data-tl-model-label]` 是 `display:contents`、无盒子，探针退到按钮，≥6.28）。两者不是同一块：按子标签加深会改变验收要保护的按钮像素 → 仍不启用。B4 后子标签一致度区间 max 0.08。
+5. **气泡**：矩阵内恒 ≥10.62:1，没有决策区间样本；B4 的 55% 簇让全量 max 1.15→0.91，仍不启用。
+6. **玻璃深度未标定**：本矩阵跑的是 shipped 默认 `glass depth=off`（输入框 blur 14/12px）。
+   `soft/frosted/real` 的 live 路径是 `blur(18px/22px)` + saturate/brightness/contrast；模型会读
+   实时 computed blur，但**没有矩阵证据**证明这几个档位的一致度 → 记为未标定，不声称通过。
 
 ### 8.7 阶段 B 验收表（按用户口径填数）
 
 | 项 | 门槛 | 结果 |
 | --- | --- | --- |
-| 组件字色估计一致度（决策区间） | max ≤0.5、中位 ≤0.2、0 假触发/漏触发 | 菜单 **PASS**（0.16/0.14）、模型 PASS（0.16/0.03）；输入框 0.56/0.05（一例超线，**用户授权开启**）；气泡无样本 → 整体仍未全过，开启集合 = `{composer, menu}` |
+| 组件字色估计一致度（决策区间） | max ≤0.5、中位 ≤0.2、0 假触发/漏触发 | 菜单 **PASS**（0.16/0.14）、模型 PASS（0.08/0.04）、输入框 **PASS**（**0.17/0.07**，B4 后）；气泡无决策区间样本 → 三个可测组件全部过闸门，开启集合 = `{composer, menu}`，`bubble/model` 仍 false |
 | 组件文字（探针 worst text rect） | ≥4.8 | 菜单 3.40–4.49（18/18）、输入框占位 3.67–4.70（9/54）**不可达**；模型、气泡、输入框正文全部 ≥4.8 |
-| 无过度加深 | 探针 ≥4.8 的元素像素不变 | **PASS**：开/关组件矩形内 **0 px**，菜单 `applied:0` |
+| 无过度加深 | 探针 ≥4.8 的元素像素不变 | **PASS**：`applied:0`，开/关组件矩形内 57 px 全是 `applied:0` 输入框的光标/抗锯齿噪声（3×19，≤64 px/矩形判噪），0 过度加深 |
 | 已达标画面 | 阶段 A 的 7 张 0 差异 | **PASS**（7/7 保持） |
-| 性能（开启时） | 组件 p50 ≤2 ms、评估 ≤8 ms | **PASS**：组件 p50 0.8 / p90 1.2（85/86 ≤2）；评估 p50 3.8 / p90 4.7（85/86 ≤8） |
-| `npm run check` | 全绿、新增用例 ≥3 | 全绿（214 tests；新增 3 条 B2 用例 + γ 端点用例 + 组件白名单断言） |
+| 性能（开启时） | 组件 p50 ≤2 ms、评估 ≤8 ms | **PASS（p50）**：组件 p50 **1.3** / p90 2.3 / max 4.2（70/86 ≤2）；评估 p50 **4.6** / p90 11.3 / max 15.5（65/86 ≤8）。B4 邻域高斯让 p50 从 0.8 涨到 1.3 ms；p90 与 ≤8 ms 占比比 B3 差，记入已知限制 |
+| `npm run check` | 全绿、新增用例 ≥3 | 全绿（**217 tests**；B4 新增 blur 解析 / 邻域簇 / 接线 3 条） |
 | 文档 | §8 / RELEASE-NOTES / CHANGELOG 同步 | 已同步 |
 
 ### 8.8 下一步（下一轮）
 
-- **深色雾（veil）的底色**：输入框唯一的 0.56 超线、以及深色占位的 ~0.4 系统偏差都来自它。
-  它属于阶段 A 冻结的测量链；要动必须先证明不改区域验收数字（阶段 A 的 7 张 0 差异 + A 表），
-  所以留给下一次单独一轮。
-- 只要深色雾修好，输入框就能过闸门；但注意它的占位文字上限 4.58，开启后也只是
-  「把玻璃加深到接近上限」，不会出现「达标」假象。
+- **B4 已收口输入框**：0.56 的根因不是深色雾 / 面板合成，而是输入框 `::before` 的
+  backdrop-filter 邻域。composer 已过闸门（0.17/0.07），阶段 A 的雾与区域测量链**一行未动**。
+- **玻璃深度 soft/frosted/real 未标定**：本矩阵只覆盖 shipped 默认 `off`（深 14 / 浅 12px）；
+  live 路径的 18/22px + lens/saturate 需要单独一轮。模型会读实时 computed blur，但没有
+  一致度证据 → 记为未标定，不写进「通过」。
 - 模型胶囊：把采样矩形改成触发按钮整块即可过闸门（当前样本是子标签，口径不一致）。
-- 气泡：只有出现真实低对比样本时才需要重新评估。
+- 气泡：只有出现真实低对比样本时才需要重新评估（当前全量 max 0.91、最低 10.62:1）。
 
 ### 8.9 A 收尾复核（最终构建，2026-12-06）
 
@@ -457,11 +498,14 @@ B3 改的是组件估计（掩码 / γ / 占位采样），不动区域测量链
 **结论**：B3 不改变默认观感，阶段 A 的验收结论（含 7 张 0 差异）在最终构建上成立。
 证据：`screenshots/v2.6.0-a-final/`（32 张抓图 + `diff-summary.json`）。
 
-### 8.10 深色雾/背景诊断（2026-12-06，部分完成）
+B4（仅背景模型的邻域模糊 / 55% 簇）同样不写任何组件像素（开/关 diff 的 57 px 全是
+`applied:0` 光标噪声），也不动阶段 A 的测量链；因此上面的 A 收尾结论对 B4 构建继续成立。
+
+### 8.10 背景诊断与 B4 修复（2026-12-06，已收口）
 
 为定位输入框那一个 0.56 超线，`tools/component-calibrate.mjs` 现在同时记录探针实测的
 `probeBg` / `probeText`，并用「反解填充」把每条样本的**应有背景**算出来，与模型采样值对比
-（只取无材质层的 composer / bubble 样本，252 条）：
+（只取无材质层的 composer / bubble 样本，252 条）。**下表是 B3 诊断快照**（保留作对照）：
 
 | 组 | n | 采样 − 应有（RGB 均值） | 平均绝对差 | p90 | max |
 | --- | ---: | --- | ---: | ---: | ---: |
@@ -470,15 +514,49 @@ B3 改的是组件估计（掩码 / γ / 占位采样），不动区域测量链
 | bubble 浅色 | 81 | +4.1 / +4.9 / +3.5 | 5.1 | 10.3 | 10.4 |
 | bubble 深色 | 81 | +4.6 / +5.4 / +6.0 | 6.3 | 9.8 | 12.1 |
 
-**结论（与本轮预测不同，值得记录）**：偏差不是「深色雾颜色错」，而是**深色主题下输入框的
-壁纸采样点取到了亮带**。最差样本 `dark-hf-trees-169` 的输入框：模型采到的壁纸原值是
-`[242,185,103]`（亮橙色晚霞），而同一张截图里输入框身后实际是深棕色地面（探针背景反解
-出的应有值约 `[36,35,33]`）；把 0.373 的深色玻璃叠在 `[242,185,103]` 上，自然会把背景算亮
-17–24 级。气泡（矩形更高、更靠近画面中部）的同类偏差只有 4–6 级。
+**B3 诊断的结论（保留）**：偏差不是「深色雾颜色错」，而是**深色主题下输入框的壁纸采样
+取到了亮带**（trees-169 的亮橙晚霞），而输入框身后实际是暗地面——把 0.373 的深色玻璃
+叠在亮带上会把背景算亮 17–24 级；气泡的同类偏差只有 4–6 级。
 
-- 面板本身不是原因：`--tl-surf-workspace` 默认 0，开启时由护栏写到 0.58；用 0.58 与 0.9 分别
-  反算，0.9 才能对上探针——但那意味着「面板被画成 0.9」，与 CSS 变量不符，故排除。
-- 下一步：核对 `readZonePixels` 在**输入框矩形**（y≈0.87、宽 706 px）上的采样映射——
-  重点是 `frame.view` / `sourceRect` 与截图坐标是否同源，以及输入框 `::before` 的
-  backdrop-filter 是否让屏幕实际取到的是**模糊后的邻域**（而不是该矩形下的壁画素）。
-  修好后重跑 324 组对表，输入框那 0.56 应能落到 ≤0.5；本轮不猜改。
+**B4 根因（已验证，收口）**：亮带只是表象，真正的缺口是**输入框的 backdrop-filter 邻域**。
+
+1. 面板合成一直是生效的。`dark-hf-trees-169-session-6turns` 的 solver 状态
+   `underlay {fill:[6,12,22], alpha:0.58}`、`backdropRgb [60,52,40]`；手算
+   `0.58×[6,12,22] + 0.42×[135,106,66] = [60,52,40]`——[135,106,66] 正是 veil 后的壁纸
+   （raw `[242,185,103]` × 夜雾 0.448）。也就是说 `surfacesCompositeColor()` 与
+   `buildZoneUnderlay()` 都没有失效；上一轮「读 `--tl-surf-workspace` 实绘 alpha 零效果」
+   是必然的，因为 alpha 本来就是 0.58。
+2. `[data-tl-composer]::before` 的 computed `backdrop-filter` 是
+   `blur(14px) saturate(1.25)`（深色；浅色 12px；lab 断言 glass depth=off）——探针在
+   文字矩形里量到的是**模糊后的邻域**。trees-169 的暗地面就在输入框下沿 ~3px（图内
+   y≈0.90），14px 高斯把暗地面拉进 55% 暗簇，于是同一条样本的探针背景只有
+   `[32.68,34.18,36.93]`，而模型采的是矩形正下方的亮带 → 预测 `[44,42,41]`。
+3. 复算（同一张截图、同一矩形、同一 320×180 网格）：按 σ=14px 做可分离高斯再取 55% 簇，
+   预测背景 `[32.6,33.8,36.5]` vs 探针 `[32.7,34.2,36.9]`（≤0.4 级）；不做模糊是
+   `[41.3,40.0,39.8]`。B4 实测：model 5.34 / probe 5.51（偏差 0.56→**0.17**）。
+4. 气泡的 4–6 级偏差是**同一次采样的统计口径**（均值 vs 探针 55% 簇），不是模糊
+   （气泡没有 backdrop-filter）；换成 55% 簇后全量 max 1.15→0.91。
+
+**修复范围（只改 B 侧）**：`componentBackdropBlur()` 读元素 + `::before` 的 computed
+`backdrop-filter` 的 blur 半径（`surfacesBackdropBlurPx`，多个 blur 取最大、上限 48px）；
+`componentWallpaperAt()` 先按 veil 合成 320×180 网格，再按 σ 做可分离高斯、取中央 55% 簇；
+`surfacesBlurredBackgroundCluster()` 是纯函数（有单测）。阶段 A 的 `readZonePixels` /
+`surfacesScreenStats` / `evaluateZone` **一行未改**。
+
+**复核证据**（`screenshots/v2.6.0-b4off` / `b4on`，86 张全量矩阵）：
+
+| 项 | B3 | B4 |
+| --- | --- | --- |
+| composer 决策区间 max / 中位 | 0.56 / 0.05 | **0.17 / 0.07** |
+| composer 全量 max | 2.76 | **1.96** |
+| 模型胶囊 max / 中位 | 0.16 / 0.03 | **0.08 / 0.04** |
+| 菜单 max / 中位 | 0.16 / 0.14 | 0.16 / 0.14 |
+| 气泡全量 max | 1.15 | **0.91** |
+| 开启后求解写入 | 0（8 个 unreachable） | **0（8 个 unreachable）** |
+| 开/关组件矩形内像素 | 0–19 px 噪声 | **57 px 噪声（3×19，applied:0）** |
+| 组件 / 评估 p50 | 0.8 / 3.6 ms | **1.3 / 4.6 ms** |
+
+- **诚实清单**：`component-calibrate` 的整体 `passed` 仍是 **false**，唯一原因是气泡没有
+  决策区间样本（band n=0，工具按设计判 FAIL）——气泡未启用，这不是 B4 的回归。
+  可测的三个组件（composer/menu/model）全部 PASS，0 假触发 / 0 漏触发。
+- **未标定**：玻璃深度 soft/frosted/real 的 live blur（18/22px）不在本矩阵内，见 §8.6 第 6 条。
