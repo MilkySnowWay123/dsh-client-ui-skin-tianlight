@@ -1,0 +1,1150 @@
+{
+  "offDir": "screenshots/v2.6.0-c1off",
+  "onDir": "screenshots/v2.6.0-c1on",
+  "threshold": 8,
+  "changedPixels": 175820,
+  "insideComponentRects": 38,
+  "outsideComponentRects": 175782,
+  "shots": [
+    {
+      "shot": "dark-15fps-session",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 1962,
+      "outside": 1962,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 1962,
+      "outside": 1962,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "status": "changed",
+      "changed": 1962,
+      "outside": 1962,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-bright-session",
+      "status": "changed",
+      "changed": 1962,
+      "outside": 1962,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-bright-wallpaper-panel",
+      "status": "changed",
+      "changed": 1962,
+      "outside": 1962,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2161,
+      "outside": 2161,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2161,
+      "outside": 2161,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "status": "changed",
+      "changed": 2161,
+      "outside": 2161,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-dark-session",
+      "status": "changed",
+      "changed": 2190,
+      "outside": 2190,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-dark-wallpaper-panel",
+      "status": "changed",
+      "changed": 2190,
+      "outside": 2190,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 1940,
+      "outside": 1940,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 1940,
+      "outside": 1940,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "status": "changed",
+      "changed": 1940,
+      "outside": 1940,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session",
+      "status": "changed",
+      "changed": 1959,
+      "outside": 1940,
+      "components": [
+        {
+          "key": "composer",
+          "pixels": 19,
+          "applied": 0,
+          "unreachable": false,
+          "probeBefore": null,
+          "probeAfter": null,
+          "note": "noise (caret / antialias)"
+        }
+      ],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 1948,
+      "outside": 1948,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 1948,
+      "outside": 1948,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "status": "changed",
+      "changed": 1948,
+      "outside": 1948,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session",
+      "status": "changed",
+      "changed": 1948,
+      "outside": 1948,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "status": "changed",
+      "changed": 2173,
+      "outside": 2173,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "status": "changed",
+      "changed": 2192,
+      "outside": 2173,
+      "components": [
+        {
+          "key": "composer",
+          "pixels": 19,
+          "applied": 0,
+          "unreachable": false,
+          "probeBefore": null,
+          "probeAfter": null,
+          "note": "noise (caret / antialias)"
+        }
+      ],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session",
+      "status": "changed",
+      "changed": 2180,
+      "outside": 2180,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-hub-appearance",
+      "status": "changed",
+      "changed": 2018,
+      "outside": 2018,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 91,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-lowpower-session",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-mid-session",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-mid-wallpaper-panel",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-settings-appearance",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-surfaces-panel-follow",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-surfaces-panel-manual",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "dark-surfaces-panel-restored",
+      "status": "changed",
+      "changed": 1967,
+      "outside": 1967,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2112,
+      "outside": 2112,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2112,
+      "outside": 2112,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "status": "changed",
+      "changed": 2112,
+      "outside": 2112,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-bright-session",
+      "status": "changed",
+      "changed": 2112,
+      "outside": 2112,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-bright-wallpaper-panel",
+      "status": "changed",
+      "changed": 2112,
+      "outside": 2112,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-dark-session",
+      "status": "changed",
+      "changed": 2262,
+      "outside": 2262,
+      "components": [],
+      "outsideBox": {
+        "x0": 213,
+        "y0": 307,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-dark-wallpaper-panel",
+      "status": "changed",
+      "changed": 2262,
+      "outside": 2262,
+      "components": [],
+      "outsideBox": {
+        "x0": 213,
+        "y0": 307,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2101,
+      "outside": 2101,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2101,
+      "outside": 2101,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "status": "changed",
+      "changed": 2101,
+      "outside": 2101,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session",
+      "status": "changed",
+      "changed": 2101,
+      "outside": 2101,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2060,
+      "outside": 2060,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2060,
+      "outside": 2060,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "status": "changed",
+      "changed": 2060,
+      "outside": 2060,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session",
+      "status": "changed",
+      "changed": 2060,
+      "outside": 2060,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session",
+      "status": "changed",
+      "changed": 2022,
+      "outside": 2022,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2020,
+      "outside": 2020,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2020,
+      "outside": 2020,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "status": "changed",
+      "changed": 2020,
+      "outside": 2020,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session",
+      "status": "changed",
+      "changed": 2020,
+      "outside": 2020,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 1857,
+      "outside": 1857,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 1857,
+      "outside": 1857,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "status": "changed",
+      "changed": 1857,
+      "outside": 1857,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session",
+      "status": "changed",
+      "changed": 1857,
+      "outside": 1857,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 1856,
+      "outside": 1856,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 1856,
+      "outside": 1856,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "status": "changed",
+      "changed": 1856,
+      "outside": 1856,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session",
+      "status": "changed",
+      "changed": 1856,
+      "outside": 1856,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-lowpower-session",
+      "status": "changed",
+      "changed": 2044,
+      "outside": 2044,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 2044,
+      "outside": 2044,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 2044,
+      "outside": 2044,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "status": "changed",
+      "changed": 2044,
+      "outside": 2044,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-mid-session",
+      "status": "changed",
+      "changed": 2044,
+      "outside": 2044,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    },
+    {
+      "shot": "light-mid-wallpaper-panel",
+      "status": "changed",
+      "changed": 2044,
+      "outside": 2044,
+      "components": [],
+      "outsideBox": {
+        "x0": 584,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 891
+      }
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

@@ -1,0 +1,631 @@
+{
+  "dshVersion": "0.2.2-rc.5",
+  "viewport": "1280x900",
+  "matrixScope": "hf",
+  "shots": [
+    {
+      "name": "light-hf-clouds-169-session",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-169-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.253)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.443)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-169-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.253)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.443)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-169-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.253)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.443)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-169-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.253)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.443)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-43-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.214)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.435)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-43-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.214)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.435)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-43-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.214)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.435)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-clouds-43-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 0.214)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.435)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-169-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-169-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-169-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-169-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-43-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-43-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-43-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-horizon-43-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "workspace",
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.59)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-169-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-169-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-169-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-169-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-43-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-43-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-43-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\light-hf-trees-43-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.8",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(250, 252, 255, 0.392)",
+        "conversationBg": "rgba(250, 252, 255, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-169-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-169-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-169-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-169-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-43-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-43-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-43-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-clouds-43-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-169-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-169-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-169-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-169-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-43-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-43-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-43-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-horizon-43-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-169-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-169-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-169-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-169-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-43-session.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session-6turns",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-43-session-6turns.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session-6turns-composer-typed",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-43-session-6turns-composer-typed.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session-6turns-menu-open",
+      "path": "screenshots\\v2.6.0-c1live\\dark-hf-trees-43-session-6turns-menu-open.png",
+      "surfaces": {
+        "guard": "auto",
+        "boost": "sidebar workspace",
+        "sidebarVar": "0.62",
+        "workspaceVar": "0.58",
+        "fog": "",
+        "sidebarBg": "rgba(12, 18, 28, 0.196)",
+        "conversationBg": "rgba(6, 12, 22, 0.58)"
+      }
+    }
+  ]
+}
