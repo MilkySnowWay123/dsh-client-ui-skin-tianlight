@@ -1,0 +1,187 @@
+{
+  "baseline": "screenshots/v2.6.0 (phase A factory matrix)",
+  "candidate": "screenshots/v2.6.0-a-final (final build)",
+  "threshold": 8,
+  "rows": [
+    {
+      "shot": "dark-15fps-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-bright-session",
+      "changed": 338,
+      "box": [
+        864,
+        530,
+        930,
+        539
+      ]
+    },
+    {
+      "shot": "dark-bright-wallpaper-panel",
+      "changed": 338,
+      "box": [
+        864,
+        530,
+        930,
+        539
+      ]
+    },
+    {
+      "shot": "dark-dark-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-dark-wallpaper-panel",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hf-clouds-169-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hf-clouds-43-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hf-horizon-169-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hf-trees-169-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hf-trees-43-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-hub-appearance",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-lowpower-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-mid-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-mid-wallpaper-panel",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-settings-appearance",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-surfaces-panel-follow",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-surfaces-panel-manual",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "dark-surfaces-panel-restored",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-bright-session",
+      "changed": 356,
+      "box": [
+        864,
+        530,
+        930,
+        539
+      ]
+    },
+    {
+      "shot": "light-bright-wallpaper-panel",
+      "changed": 356,
+      "box": [
+        864,
+        530,
+        930,
+        539
+      ]
+    },
+    {
+      "shot": "light-dark-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-dark-wallpaper-panel",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-hf-clouds-169-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-hf-clouds-43-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-hf-horizon-169-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-hf-horizon-43-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-hf-trees-169-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-hf-trees-43-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-lowpower-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-mid-session",
+      "changed": 0,
+      "box": null
+    },
+    {
+      "shot": "light-mid-wallpaper-panel",
+      "changed": 0,
+      "box": null
+    }
+  ]
+}
