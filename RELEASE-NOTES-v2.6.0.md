@@ -124,8 +124,8 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 
 - **8 ms 预算：最终构建连续两轮完整 ON 矩阵 86/86 达标。** final7 `ms` p50 **1.8** /
   p90 4.8 / max **6.3**，final8 p50 **1.4** / p90 3.1 / max **3.9**；两轮各 86/86 ≤8 ms。
-  区域统计 `zoneMs` p50 0.2 / max 0.8，组件 `compMs` p50 0.4 / max 2.1；预热 `warmMs`
-  p50 12.5 / max 30.3（final7）、20.3（final8），单独上报。
+  区域统计 `zoneMs` p50 0.2 / max 1.2，组件 `compMs` p50 0.5 / max 2.0；预热 `warmMs`
+  p50 13.2 / max 34.0（final7）、8.2 / 38.6（final8），单独上报。
 - 本轮把评估窗口里两笔可预热的 I/O 移出：**区域像素采样 + 256 桶直方图**进预热
   （`zoneWarm.stats`）；**组件元素整块矩形的兜底采样**改为只在该组件文字样本缺 wallpaper 时执行
   （HF 壁纸上单这一项曾 3.8 ms）。诊断新增 `liftMs` / `panelMs` / `legibilityReportMs`，
@@ -218,7 +218,7 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   低于阈值、R7 允许且同向改善。2 张 `light-bright-*` 只差产品模型标签（356 px）。
   **订正**：B4 轮 `bon-factory` 的 composer 采样是 `noText`（覆盖缺口），「31/32 张 0 差异」
   不是最终构建的结论；阶段 A 的 7 张保护画面仍是 5 张严格 0 + 2 张仅标签。
-- **性能（最终构建）**：组件 `compMs` p50 **0.4** / p90 0.8 / max 2.1；评估窗口
+- **性能（最终构建）**：组件 `compMs` p50 **0.4–0.5** / p90 0.9–1.2 / max 2.0；评估窗口
   final7 p50 **1.8** / p90 4.8 / max **6.3**、final8 p50 1.4 / p90 3.1 / max **3.9**；
   **两轮都 86/86 ≤8 ms**。C1 的 85/86（p50 3.4 / max 8.9）是上一构建的数字，保留作对照。
 - **主题切换（C1 最终构建）**：六轮矩阵全部 **0 条 >50ms**——OFF 25/22/22、ON 24/33/17、
@@ -262,7 +262,7 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 
 - **单次评估的 8 ms 预算：最终构建已达标**（final7 p50 1.8 / p90 4.8 / max 6.3；final8
   p50 1.4 / p90 3.1 / max 3.9；两轮 86/86）。历史 A 批次 21/50 与 C1 85/86 不再作为当前结论；
-  预热仍单独计（p50 12.5 / max 30.3），没有藏进评估窗口。
+  预热仍单独计（final7 p50 13.2 / max 34.0、final8 p50 8.2 / max 38.6），没有藏进评估窗口。
 - **模型自报 vs 探针**：A9 表 **100/100、max 0.18**；full 86 **172/172、max 0.18**
   （final7/final8），界面仍保留 `≈` 作保守标注。`tools/probe-noise.mjs` 独立复测：半分辨率
   盒式漂 0.95–2.75（19/19 >0.2），native 相位/75% 子采样 ≤0.2，随机 50% 子采样 3/19 超 0.2。
