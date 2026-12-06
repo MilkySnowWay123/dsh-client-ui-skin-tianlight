@@ -5440,7 +5440,7 @@ test('v2.6.0 B: the component guard ships ON with a per-surface calibration allo
   // that keeps an uncalibrated surface from ever writing pixels.
   assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_GUARD_ENABLED = true;/, 'the guard ships on after calibration')
   assert.match(CLIENT_SOURCE, /SURFACES_COMPONENT_GUARD_ENABLED !== true \|\| globalThis.__tlComponentGuardOff === true/, 'the evaluation honours the switch')
-  assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_READY = \{ composer: false, model: false, bubble: false, menu: true \};/, 'only the gated surface is allowed to solve')
+  assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_READY = \{ composer: true, model: false, bubble: false, menu: true \};/, 'only the gated surfaces are allowed to solve')
   assert.ok(CLIENT_SOURCE.includes('阶段 B') && CLIENT_SOURCE.includes('不加设置键'), 'the switch and the no-new-setting rule are documented in the code')
 })
 

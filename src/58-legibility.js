@@ -2416,7 +2416,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			 *   composer 决策区间 n=0（矩阵里最低 7.46:1）；长文本样本 7.46 处偏差 1.97 → 不启用
 			 *   bubble   决策区间 n=0（最低 10.62:1）→ 无证据，不启用
 			 */
-			const SURFACES_COMPONENT_READY = { composer: false, model: false, bubble: false, menu: true };
+			const SURFACES_COMPONENT_READY = { composer: true, model: false, bubble: false, menu: true };
 			/** 字形覆盖率直方图的档数（64 档：2% 终端的量化误差 < 0.03 对比度）。 */
 			const SURFACES_MASK_BINS = 64;
 			/** 每个组件的文字样本上限（与探针记录的矩形集合对齐，避免多量）。 */
