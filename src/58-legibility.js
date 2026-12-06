@@ -444,6 +444,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				workspace: { available: false, ratio: 0, target: 0, appliedAlpha: 0, boosted: false, met: false, pixels: 0 },
 			},
 			panel: { ratio: 0, target: 0, boosted: false, met: false },
+			// v2.6.0 阶段 B：输入框 / 菜单 / 气泡 / 模型胶囊的玻璃填充状态。
+			components: null,
 			selfCheck: null,
 		};
 		const surfacesSubscribers = new Set();
@@ -479,6 +481,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					status,
 					zones: status.zones,
 					panel: status.panel,
+					components: status.components,
 				};
 			},
 			subscribe: (listener) => {
@@ -523,11 +526,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					}
 				}
 				if (status.panel !== undefined) Object.assign(surfacesStatus.panel, status.panel);
+				// v2.6.0 阶段 B：四个玻璃组件的求解状态（每类取最差元素）。
+				if (status.components !== undefined) {
+					surfacesStatus.components = status.components === null ? null : JSON.parse(JSON.stringify(status.components));
+				}
 				if (status.sampled !== undefined) surfacesStatus.sampled = status.sampled === true;
 				if (typeof status.reason === "string") surfacesStatus.reason = status.reason;
 				// v2.6.0 A2.5: per-evaluation budget evidence (ms / inkNodes) for acceptance.
 				if (status.perf !== undefined && status.perf !== null && typeof status.perf === "object") {
-					surfacesStatus.perf = { ms: status.perf.ms, inkMs: status.perf.inkMs, frameMs: status.perf.frameMs, zoneMs: status.perf.zoneMs, warmMs: status.perf.warmMs, inkNodes: status.perf.inkNodes, pixels: status.perf.pixels };
+					surfacesStatus.perf = { ms: status.perf.ms, inkMs: status.perf.inkMs, frameMs: status.perf.frameMs, zoneMs: status.perf.zoneMs, compMs: status.perf.compMs, compReadMs: status.perf.compReadMs, compSampleMs: status.perf.compSampleMs, compApplyMs: status.perf.compApplyMs, warmMs: status.perf.warmMs, inkNodes: status.perf.inkNodes, pixels: status.perf.pixels };
 				}
 				surfacesStatus.guard = surfacesState.guard;
 				surfacesNotify();
@@ -630,6 +637,38 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			for (let index = 0; index < 24; index += 1) {
 				const mid = (lo + hi) / 2;
 				if (at(mid) >= target) hi = mid;
+				else lo = mid;
+			}
+			return { alpha: roundSurfacesAlpha(hi), ratio: at(hi), met: true };
+		}
+
+		/**
+		 * v2.6.0 阶段 B：玻璃填充（composer / menu / bubble / model capsule）的求解。
+		 * 与 zones 的 surfacesSolveAlpha 同构，但字色允许半透明（输入框 placeholder 常见），
+		 * 所以每次评估都把字色按当前背景重新合成：
+		 *   bg(alpha) = fill×alpha + backdrop×(1-alpha)
+		 *   ink(alpha) = ink×a + bg(alpha)×(1-a)
+		 * 返回最小可达 alpha（>= floor）、该 alpha 下的真实比值与 met。
+		 */
+		function surfacesSolveGlassAlpha(fillRgb, backdropRgb, ink, target, floor, cap) {
+			const inkAlpha = Math.min(1, Math.max(0, Number.isFinite(ink.a) ? ink.a : 1));
+			const high = Math.min(1, Math.max(0, Number.isFinite(cap) ? cap : 1));
+			const low = Math.min(high, Math.max(0, Number.isFinite(floor) ? floor : 0));
+			const at = (alpha) => {
+				const background = surfacesCompositeColor(fillRgb, backdropRgb, alpha);
+				const backgroundLuminance = relativeLuminance(background.r, background.g, background.b);
+				const inkColor = surfacesCompositeColor({ r: ink.r, g: ink.g, b: ink.b }, background, inkAlpha);
+				const inkLuminance = relativeLuminance(inkColor.r, inkColor.g, inkColor.b);
+				return contrastRatio(inkLuminance, backgroundLuminance);
+			};
+			const clampedTarget = Number.isFinite(target) ? target : 0;
+			if (at(low) >= clampedTarget) return { alpha: roundSurfacesAlpha(low), ratio: at(low), met: true };
+			if (at(high) < clampedTarget) return { alpha: roundSurfacesAlpha(high), ratio: at(high), met: false };
+			let lo = low;
+			let hi = high;
+			for (let index = 0; index < 24; index += 1) {
+				const mid = (lo + hi) / 2;
+				if (at(mid) >= clampedTarget) hi = mid;
 				else lo = mid;
 			}
 			return { alpha: roundSurfacesAlpha(hi), ratio: at(hi), met: true };
@@ -1237,7 +1276,16 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			// 元素身份 —— 会话列卸载重挂时缓存必须失效，否则会拿上一页的字色算这一页。
 			// 每个区域一份字色缓存：两个区域交替采样时不能互相把对方的缓存挤掉
 			// （否则评估窗口里总有一个区域要冷采样，单次评估会多出 20–40ms）。
+			// 每个区域/组件一份字色缓存：交替采样时不能互相把对方的缓存挤掉。
 			const inkCaches = { sidebar: { key: "", host: null, value: null }, workspace: { key: "", host: null, value: null } };
+			const inkCacheFor = (key) => {
+				let cache = inkCaches[key];
+				if (cache === undefined) {
+					cache = { key: "", host: null, value: null };
+					inkCaches[key] = cache;
+				}
+				return cache;
+			};
 			const canvas = document.createElement("canvas");
 			// v2.6.0 A2.4: 160x90 —— 64x36 在 1440x900 下每格是 22x25 css px，而正文
 			// 只有 13-14px，分不清字缝里的云。自检（checkNow）用 320x180。
@@ -1659,7 +1707,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			 * 不遍历 DOM；再叠宿主元素身份，会话列重挂后不会拿上一页的字色。
 			 */
 			const readZoneInk = (host, dark, backdrop, zone) => {
-				const cache = inkCaches[zone] ?? inkCaches.sidebar;
+				const cache = inkCacheFor(zone);
 				const fallback = dark ? 0.86 : 0.02;
 				if (host === null) return { luminance: fallback, primaryLuminance: fallback, colors: 0, nodes: 0, cached: false, rgb: null, primaryRgb: null, textEntries: [], blocks: [], areaEm: 0 };
 				let fontSize = "";
@@ -2016,13 +2064,20 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const rectWidth = Math.max(0, Math.min(view.w, rect.right) - Math.max(0, rect.left));
 				const rectHeight = Math.max(0, Math.min(view.h, rect.bottom) - Math.max(0, rect.top));
 				const rectArea = Math.max(1, rectWidth * rectHeight);
+				const zoneRect = {
+					x: Math.round((Math.max(0, rect.left) / view.w) * 100000) / 100000,
+					y: Math.round((Math.max(0, rect.top) / view.h) * 100000) / 100000,
+					w: Math.round((rectWidth / view.w) * 100000) / 100000,
+					h: Math.round((rectHeight / view.h) * 100000) / 100000,
+				};
+				const inputBaseAlpha = readBaseAlpha(zone, dark, lifts);
 				const decision = surfacesDecideZone({
 					zone,
 					guard: guardNow(),
 					threshold: legibilityState.threshold,
 					dark,
 					userAlpha: surfacesState[zone].alpha,
-					baseAlpha: readBaseAlpha(zone, dark, lifts),
+					baseAlpha: inputBaseAlpha,
 					fill,
 					sample: stats.worst,
 					background: stats.background,
@@ -2097,6 +2152,9 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				return {
 					available: true,
 					zone,
+					rect: zoneRect,
+					fillRgb: [Math.round(fill.r), Math.round(fill.g), Math.round(fill.b)],
+					effectiveAlpha: decision.overridden === true ? decision.appliedAlpha : inputBaseAlpha,
 					// `ratio` 是上报/探针口径（A9 对表用），`decisionRatio` 是决策口径（A7）。
 					ratio: Math.round(reportedRatio * 100) / 100,
 					screenRatio: Math.round(reportedRatio * 100) / 100,
@@ -2137,6 +2195,354 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			};
 
 			/** 三处一起评：两个区域 + 面板（面板的决策在 evaluate() 里做完，这里只汇总）。 */
+			// ---------------------------------------------------------------------
+			// v2.6.0 阶段 B：输入框 / 菜单 / 气泡 / 模型胶囊。
+			// 这四类消费面原先只有固定玻璃填充（浅 0.52 / 深 0.38）。这里给每个可见元素
+			// 求一个「够读」的填充 alpha，并且只取 max(base, solved)：本来就不透明/已达标
+			// 的元素一个像素都不动（R7）。不加设置键、不加区域，节拍与 zone 共用一次评估。
+			// ---------------------------------------------------------------------
+			const COMPONENT_SURFACES = [
+				{ key: "composer", selector: "[data-tl-composer]", max: 1 },
+				{ key: "model", selector: "[data-tl-model]", max: 1 },
+				{ key: "bubble", selector: "[data-tl-bubble]", max: 6 },
+				{ key: "menu", selector: "[data-tl-menu]", max: 2 },
+			];
+			const componentOverrides = new Map();
+			const componentCaches = new WeakMap();
+			let componentMs = 0;
+			let componentReadMs = 0;
+			let componentSampleMs = 0;
+			let componentApplyMs = 0;
+
+			/**
+			 * 组件的「慢读」：计算背景色、是否有渐变、全部字色候选。
+			 * 按 (theme, font-size, wallpaper id, 元素内节点数) 缓存——和区域字色同一套
+			 * 失效条件；rect 不缓存（布局每轮都可能变），采样也不缓存。
+			 */
+			const readComponentState = (element, dark) => {
+				let fontSize = "";
+				try {
+					fontSize = String(globalThis.getComputedStyle(document.documentElement).fontSize ?? "");
+				} catch {
+					fontSize = "";
+				}
+				const scene = document.querySelector("[data-tl-scene]");
+				const wallpaperId =
+					(scene === null || scene === undefined ? "" : String(scene.dataset.tlFile ?? "")) +
+					"|" +
+					String(wallpaperController?.image?.currentSrc ?? wallpaperController?.image?.src ?? "");
+				const key =
+					(dark === true ? "dark" : "light") + "|" + fontSize + "|" + wallpaperId + "|" + inkDomSize(element) +
+					"|" + String(globalThis.innerWidth) + "x" + String(globalThis.innerHeight);
+				const cached = componentCaches.get(element);
+				if (cached !== undefined && cached.key === key) return cached.value;
+				let value = { fill: null, gradient: true, inks: [], rect: null };
+				try {
+					const rect = element.getBoundingClientRect();
+					const style = globalThis.getComputedStyle(element);
+					value = {
+						fill: parseCssColor(style.backgroundColor),
+						gradient: typeof style.backgroundImage === "string" && style.backgroundImage !== "none",
+						inks: readComponentInk(element, dark),
+						rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
+					};
+				} catch {
+					value = { fill: null, gradient: true, inks: [], rect: null };
+				}
+				componentCaches.set(element, { key, value });
+				return value;
+			};
+
+			/** 把某个元素还原成它原本的 inline background-color。 */
+			const restoreComponent = (element) => {
+				const original = componentOverrides.get(element);
+				if (original === undefined) return false;
+				try {
+					if (original === "") element.style.removeProperty("background-color");
+					else element.style.setProperty("background-color", original);
+				} catch {
+					// detached element
+				}
+				componentOverrides.delete(element);
+				return true;
+			};
+			const clearComponentOverrides = () => {
+				for (const element of [...componentOverrides.keys()]) restoreComponent(element);
+			};
+
+			/**
+			 * 组件内的全部字色候选（文本节点 cap 12 + placeholder cap 3，跳过自带不透明
+			 * 底色的徽标）。**不预设哪个是「主字色」**：玻璃后面可能是亮壁纸也可能是暗
+			 * 壁纸，同一个字色在两种背景下的「最差」方向相反，所以求解时对每个候选都
+			 * 求一遍，取最严的那个（见 evaluateComponents）。
+			 */
+			const readComponentInk = (element, dark) => {
+				const candidates = [];
+				const seen = new Set();
+				const consider = (parsedColor) => {
+					if (parsedColor === null || parsedColor === undefined || parsedColor.a <= 0.05) return;
+					const color = { r: parsedColor.r, g: parsedColor.g, b: parsedColor.b, a: parsedColor.a };
+					const signature = [Math.round(color.r), Math.round(color.g), Math.round(color.b), Math.round(color.a * 100)].join(",");
+					if (seen.has(signature) === true) return;
+					seen.add(signature);
+					if (candidates.length < 8) candidates.push(color);
+				};
+				try {
+					const documentRef = element.ownerDocument ?? document;
+					if (typeof documentRef.createTreeWalker === "function") {
+						const walker = documentRef.createTreeWalker(element, 4 /* SHOW_TEXT */, null);
+						let node = walker.nextNode();
+						let count = 0;
+						while (node !== null && count < 12) {
+							const text = String(node.nodeValue ?? "").trim();
+							if (text.length > 0 && node.parentElement !== null) {
+								count += 1;
+								try {
+									const style = globalThis.getComputedStyle(node.parentElement);
+									// Text sitting on its own opaque surface (a solid button/badge
+									// inside the composer) is measured against that surface by the
+									// product, not against the glass: it must not pull the solver.
+									const ownBackground = parseCssColor(style.backgroundColor);
+									let ownSurface = ownBackground !== null && ownBackground.a >= 0.5;
+									if (ownSurface === false) {
+										let cursor = node.parentElement.parentElement;
+										for (let depth = 0; depth < 6 && cursor !== null && cursor !== undefined && cursor !== element; depth += 1) {
+											try {
+												const bg = parseCssColor(globalThis.getComputedStyle(cursor).backgroundColor);
+												if (bg !== null && bg.a >= 0.5) {
+													ownSurface = true;
+													break;
+												}
+											} catch {
+												// unreadable ancestor: stop climbing
+											}
+											cursor = cursor.parentElement;
+										}
+									}
+									if (ownSurface === false) {
+										let raw = style.color;
+										const fillColor = style.getPropertyValue("-webkit-text-fill-color");
+										if (fillColor !== "") {
+											const parsedFill = parseCssColor(fillColor);
+											if (parsedFill !== null && parsedFill.a > 0.05) raw = fillColor;
+										}
+										consider(parseCssColor(raw));
+									}
+								} catch {
+									// unreadable text colour: skip
+								}
+							}
+							node = walker.nextNode();
+						}
+					}
+					for (const field of [...element.querySelectorAll("input, textarea")].slice(0, 3)) {
+						try {
+							consider(parseCssColor(globalThis.getComputedStyle(field, "::placeholder").color));
+						} catch {
+							// no placeholder support: skip
+						}
+					}
+				} catch {
+					// detached element
+				}
+				if (candidates.length === 0) {
+					try {
+						consider(parseCssColor(globalThis.getComputedStyle(element).color));
+					} catch {
+						// detached element
+					}
+				}
+				if (candidates.length === 0) {
+					candidates.push(dark === true
+						? { r: 230, g: 236, b: 245, a: 1 }
+						: { r: 20, g: 26, b: 34, a: 1 });
+				}
+				return candidates;
+			};
+
+			const findZoneForRect = (rectNormalized, zones) => {
+				const centerX = rectNormalized.x + rectNormalized.w / 2;
+				const centerY = rectNormalized.y + rectNormalized.h / 2;
+				for (const zone of SURFACES_ZONES) {
+					const box = zones[zone] === undefined || zones[zone] === null ? null : zones[zone].rect;
+					if (box === undefined || box === null) continue;
+					if (centerX >= box.x && centerX <= box.x + box.w && centerY >= box.y && centerY <= box.y + box.h) return zone;
+				}
+				return "workspace";
+			};
+
+			/**
+			 * 四个组件的填充求解。返回 { composer, model, bubble, menu }，每项是该类
+			 * 里「最差元素」的状态（ratio/afterRatio/target/alpha/applied/met/...）。
+			 * 只写 background-color（per element，inline !important），不动别的属性。
+			 */
+			const evaluateComponents = (frame, dark, lifts, veil, zones) => {
+				const started = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
+				if (globalThis.__tlComponentGuardOff === true) {
+					clearComponentOverrides();
+					componentMs = 0;
+					return null;
+				}
+				const view = frame === null ? { w: canvas.width, h: canvas.height } : frame.view ?? { w: canvas.width, h: canvas.height };
+				const target = tl5SurfacesTarget(guardNow(), legibilityState.threshold);
+				// 与 zones / panel 同一约定：求解目标 = threshold + SOLVE_MARGIN（默认 5.0）。
+				const solveTarget = target > 0 ? target + SURFACES_SOLVE_MARGIN : 0;
+				const zoneUnderlay = {};
+				for (const zone of SURFACES_ZONES) {
+					const entry = zones[zone] === undefined || zones[zone] === null ? null : zones[zone];
+					const fillRgb = entry !== null && Array.isArray(entry.fillRgb) ? entry.fillRgb : null;
+					zoneUnderlay[zone] = {
+						fill: fillRgb === null ? readZoneFill(readZoneHost(zone), zone, dark) : { r: fillRgb[0], g: fillRgb[1], b: fillRgb[2] },
+						alpha: entry !== null && Number.isFinite(entry.effectiveAlpha) ? entry.effectiveAlpha : readBaseAlpha(zone, dark, lifts),
+					};
+				}
+				const result = {};
+				componentReadMs = 0;
+				componentSampleMs = 0;
+				componentApplyMs = 0;
+				for (const surface of COMPONENT_SURFACES) {
+					let elements = [];
+					try {
+						elements = [...document.querySelectorAll(surface.selector)].slice(0, surface.max);
+					} catch {
+						elements = [];
+					}
+					let worst = null;
+					let appliedCount = 0;
+					let skipped = "";
+					for (const element of elements) {
+						let rect = null;
+						let state = null;
+						const readStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
+						try {
+							state = readComponentState(element, dark);
+						} catch {
+							continue;
+						}
+						rect = state === null ? null : state.rect;
+						componentReadMs += (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - readStart;
+						if (rect === null || state === null) continue;
+						const left = Math.max(0, rect.left);
+						const top = Math.max(0, rect.top);
+						const right = Math.min(view.w, rect.right);
+						const bottom = Math.min(view.h, rect.bottom);
+						if (right - left < 24 || bottom - top < 10) continue;
+						if (rect.bottom <= 0 || rect.top >= view.h) continue;
+						if (state.gradient === true) {
+							skipped = skipped || "gradient";
+							continue;
+						}
+						const fillColor = state.fill;
+						if (fillColor === null || fillColor.a <= 0.01) {
+							skipped = skipped || "noFill";
+							continue;
+						}
+						const sampleStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
+						const pixels = frame === null ? null : readZonePixels(frame, { left, top, right, bottom }, veil);
+						if (pixels === null) {
+							skipped = skipped || "noSample";
+							continue;
+						}
+						const stats = surfacesScreenStats(pixels, dark);
+						if (stats === null) {
+							skipped = skipped || "noSample";
+							continue;
+						}
+						componentSampleMs += (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - sampleStart;
+						const rectNormalized = { x: left / view.w, y: top / view.h, w: (right - left) / view.w, h: (bottom - top) / view.h };
+						const zone = findZoneForRect(rectNormalized, zones);
+						const underlay = zoneUnderlay[zone];
+						const backdrop = surfacesCompositeColor(underlay.fill, stats.mean, underlay.alpha);
+						const inkCandidates = state.inks.length > 0 ? state.inks : readComponentInk(element, dark);
+						const baseAlpha = fillColor.a;
+						const ratioAt = (ink, alpha) => surfacesSolveGlassAlpha(fillColor, backdrop, ink, 0, alpha, alpha).ratio;
+						let ratioBefore = Infinity;
+						let worstInk = null;
+						for (const ink of inkCandidates) {
+							const ratio = ratioAt(ink, baseAlpha);
+							if (ratio < ratioBefore) {
+								ratioBefore = ratio;
+								worstInk = ink;
+							}
+						}
+						// 对每个候选求「达到 solveTarget 的最小 alpha」；alpha 提高时半透明
+						// 字色的对比度**可能下降**（浅色玻璃越不透明越亮），所以不能二分，
+						// 直接扫一遍取最早达标的 alpha。
+						// 半透明 placeholder 在浅色玻璃上永远到不了 5:1（提高 alpha 只会让
+						// 玻璃更白）；这种情况记 unreachable，但**仍按可达候选**加深玻璃，
+						// 让真正打字用的不透明文字达标——不能因为一个装饰性灰字就放弃。
+						let required = baseAlpha;
+						let reachable = true;
+						for (const ink of inkCandidates) {
+							if (ratioAt(ink, baseAlpha) >= solveTarget) continue;
+							let solvedAlpha = null;
+							const steps = 60;
+							for (let step = 1; step <= steps; step += 1) {
+								const alpha = baseAlpha + ((1 - baseAlpha) * step) / steps;
+								if (ratioAt(ink, alpha) >= solveTarget) {
+									solvedAlpha = alpha;
+									break;
+								}
+							}
+							if (solvedAlpha === null) {
+								reachable = false;
+								continue;
+							}
+							if (solvedAlpha > required) required = solvedAlpha;
+						}
+						const appliedAlpha = Math.min(1, Math.round(required * 1000) / 1000);
+						let finalRatio = Infinity;
+						for (const ink of inkCandidates) finalRatio = Math.min(finalRatio, ratioAt(ink, appliedAlpha));
+						let applied = false;
+						const applyStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
+						if (appliedAlpha > baseAlpha + 0.004) {
+							if (componentOverrides.has(element) === false) {
+								try {
+									componentOverrides.set(element, element.style.getPropertyValue("background-color"));
+								} catch {
+									componentOverrides.set(element, "");
+								}
+							}
+							try {
+								element.style.setProperty(
+									"background-color",
+									"rgba(" + Math.round(fillColor.r) + ", " + Math.round(fillColor.g) + ", " + Math.round(fillColor.b) + ", " + appliedAlpha + ")",
+									"important",
+								);
+								applied = true;
+								appliedCount += 1;
+							} catch {
+								applied = false;
+							}
+						} else {
+							restoreComponent(element);
+						}
+						componentApplyMs += (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - applyStart;
+						const status = {
+							ratio: Math.round(ratioBefore * 100) / 100,
+							afterRatio: Math.round(finalRatio * 100) / 100,
+							target: solveTarget,
+							baseAlpha: Math.round(baseAlpha * 1000) / 1000,
+							alpha: Math.round(appliedAlpha * 1000) / 1000,
+							applied,
+							met: finalRatio >= solveTarget,
+							unreachable: reachable === false,
+							inkCount: inkCandidates.length,
+							zone,
+							pixels: stats.pixels,
+							rect: rectNormalized,
+							inkRgb: worstInk === null ? null : [Math.round(worstInk.r), Math.round(worstInk.g), Math.round(worstInk.b)],
+							backdropRgb: [Math.round(backdrop.r), Math.round(backdrop.g), Math.round(backdrop.b)],
+						};
+						if (worst === null || status.afterRatio < worst.afterRatio) worst = status;
+					}
+					if (worst === null) result[surface.key] = { available: false, reason: skipped || "none" };
+					else result[surface.key] = { available: true, applied: appliedCount, target, ...worst };
+				}
+				componentMs = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - started;
+				return result;
+			};
+
 			const evaluateSurfaces = (frame, dark, panel, selfCheck, lifts, startedAt) => {
 				const zones = {};
 				surfacesInkMs = 0;
@@ -2172,6 +2578,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						inkColors: result.available === true ? result.inkColors : 0,
 						inkCached: result.available === true ? result.inkCached : false,
 						diagnostics: result.available === true ? result.diagnostics : null,
+						fillRgb: result.available === true ? result.fillRgb ?? null : null,
+						effectiveAlpha: result.available === true ? result.effectiveAlpha ?? 0 : 0,
 						textBlock: result.available === true ? result.textBlock ?? null : null,
 					};
 					if (result.available === true) sampled += 1;
@@ -2181,6 +2589,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					}
 				}
 				zoneMs = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - zoneStart;
+				// v2.6.0 阶段 B：四个玻璃组件与 zone 共用同一次评估。
+				const components = frame === null || frame === undefined ? null : evaluateComponents(frame, dark, lifts, veil, zones);
 				syncSurfaceAttributes();
 				surfacesStatus.guard = guardNow();
 				const elapsed = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - startedAt;
@@ -2196,11 +2606,16 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					},
 					sampled: sampled > 0,
 					reason: sampled === 0 ? reason || "sample" : "",
+					components,
 						perf: {
 						ms: Math.round(elapsed * 100) / 100,
 						inkMs: Math.round(surfacesInkMs * 100) / 100,
 						frameMs: Math.round(frameMs * 100) / 100,
 						zoneMs: Math.round(zoneMs * 100) / 100,
+						compMs: Math.round(componentMs * 100) / 100,
+						compReadMs: Math.round(componentReadMs * 100) / 100,
+						compSampleMs: Math.round(componentSampleMs * 100) / 100,
+						compApplyMs: Math.round(componentApplyMs * 100) / 100,
 						warmMs: Math.round(prewarmColdMs * 100) / 100,
 						inkNodes: (zones.sidebar?.inkNodes ?? 0) + (zones.workspace?.inkNodes ?? 0),
 						pixels: (zones.sidebar?.pixels ?? 0) + (zones.workspace?.pixels ?? 0),
@@ -2214,6 +2629,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 							workspace: { ...zones.workspace },
 						},
 						panel: { ...surfacesStatus.panel },
+						components: surfacesStatus.components === null ? null : JSON.parse(JSON.stringify(surfacesStatus.components)),
 						reason: sampled === 0 ? reason || "sample" : "",
 					};
 					surfacesNotify();
@@ -2407,6 +2823,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					inkNodes: perf.inkNodes ?? 0,
 					ms: perf.ms ?? 0,
 					warmMs: perf.warmMs ?? 0,
+					compMs: perf.compMs ?? 0,
 				});
 				// 预热耗时已经上报（warmMs），本轮结束清零，避免把上一轮的冷启动算到下一轮。
 				prewarmColdMs = 0;
@@ -2448,6 +2865,23 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					}
 					// 面板的首次 getComputedStyle 也会触发整页样式重算，一并在预热里付掉。
 					readPanelColors(SURFACES_PREWARM_BACKDROP[dark === true ? "dark" : "light"], dark);
+					// v2.6.0 阶段 B：四个玻璃组件的 rect / 计算样式 / 字色也在这里预热。
+					for (const surface of COMPONENT_SURFACES) {
+						let elements = [];
+						try {
+							elements = [...document.querySelectorAll(surface.selector)].slice(0, surface.max);
+						} catch {
+							elements = [];
+						}
+						for (const element of elements) {
+							try {
+								element.getBoundingClientRect();
+								readComponentState(element, dark);
+							} catch {
+								// detached element: the evaluation will skip it too
+							}
+						}
+					}
 				} catch (error) {
 					note("legibility:prewarm", error);
 				} finally {
@@ -2485,7 +2919,9 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					// column. Without it the zone evaluates before React mounts the column and
 					// stays "unavailable" for the whole session (a childList-only change never
 					// reaches an attributeFilter observer).
-					attributeFilter: ["data-tl-open", "data-tl-media", "hidden", "data-tl-conversation", "data-tl-sidebar-col"],
+					// v2.6.0 阶段 B: the menu portal mounts/toggles without the zone attributes; watch
+					// its stamp and visibility so an open menu gets measured (and solved) too.
+					attributeFilter: ["data-tl-open", "data-tl-media", "hidden", "data-tl-conversation", "data-tl-sidebar-col", "data-tl-menu", "data-tl-model", "aria-hidden"],
 				});
 			} catch (error) {
 				observer = null;
@@ -2589,6 +3025,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					liftPoll = 0;
 				}
 				clearBoost();
+				// v2.6.0 阶段 B：模块被关掉时把四个组件上的 background-color 还原。
+				clearComponentOverrides();
 				// 模块被关掉时把区域护栏也退回公式值，不留一层没人管的底色。
 				clearSurfaceAttributes();
 				surfacesController.report({

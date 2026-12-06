@@ -90,6 +90,8 @@ if (appearanceTransition !== null && ['off', 'reveal', 'fade'].includes(appearan
 // into one JSON file, and optionally send ONE chat message first so the bubble hook can
 // be counted for real instead of being inferred from source.
 const domFile = option('--dom', null)
+// v2.6.0 阶段 B：--no-component-guard 关掉该轮的组件玻璃求解（「改动前」对比用）。
+const noComponentGuard = argv.includes('--no-component-guard')
 const sendText = option('--send', null)
 // v2.4.0 acceptance §5.1: seed a real 6-turn session so the contrast probe can measure
 // actual bubbles instead of falling back to the hero headline. The lab has no model, so
@@ -621,9 +623,14 @@ async function captureMatrix(cdp, dir) {
   const shots = []
   /** Per-shot real region rectangles for the 6-turn conversation (contrast probe input). */
   const sessionFactsAll = []
+  /** v2.6.0 阶段 B: component rectangles (composer / model / bubble / menu) for the glass probe. */
+  const componentsDomAll = []
   const writeSessionDom = () => {
     if (sessionFactsAll.length === 0) return
     writeFileSync(join(dir, 'session-dom.json'), JSON.stringify({ generatedFrom: dir, shots: sessionFactsAll }, null, 2) + '\n', 'utf8')
+    if (componentsDomAll.length > 0) {
+      writeFileSync(join(dir, 'components-dom.json'), JSON.stringify({ generatedFrom: dir, shots: componentsDomAll }, null, 2) + '\n', 'utf8')
+    }
   }
   /**
    * v2.6.0 §A9.2: the pixel probe can say "this region is hard to read"; only the skin can
@@ -866,6 +873,9 @@ async function captureMatrix(cdp, dir) {
     await sleep(600)
     await dismissProductModalsInMatrix()
     await sleep(300)
+    if (noComponentGuard === true) {
+      await cdp.eval('(() => { globalThis.__tlComponentGuardOff = true; try { globalThis.tianlightSurfaces?.refresh?.(); } catch (error) { /* ignore */ } return true; })()')
+    }
   }
 
   // Splash off so every shot is the real interface (the film would cover it).
@@ -1085,6 +1095,19 @@ async function captureMatrix(cdp, dir) {
               // dilutes the measurement, so the probe measures each line block and keeps
               // the worst one. `text` lets the acceptance report separate BODY paragraphs
               // from product status/meta lines ("已完成，用时 N 秒").
+              'model: toRect(document.querySelector("[data-tl-model]")),' +
+              'bubbles: bubbles.filter(inView).slice(0, 6).map(toRect).filter((rect) => rect !== null),' +
+              'menu: toRect(document.querySelector("[data-tl-menu]")),' +
+              // v2.6.0 阶段 B: text rects inside each component (the probe measures these,
+              // not the whole glass card — a card is mostly empty padding).
+              'composerText: (() => {' +
+              'const composer = document.querySelector("[data-tl-composer]");' +
+              'if (composer === null) return null;' +
+              'const field = composer.querySelector("textarea, input");' +
+              'return toRect(field) ?? toRect(composer);' +
+              '})(),' +
+              'modelText: toRect(document.querySelector("[data-tl-model-label]")) ?? toRect(document.querySelector("[data-tl-model]")),' +
+              'bubbleTexts: bubbles.filter(inView).slice(0, 6).flatMap((bubble) => [...bubble.querySelectorAll("p, li, span, div")].filter((node) => String(node.textContent ?? "").trim() !== "" && node.children.length === 0 && inView(node)).slice(0, 3).map(toRect)).filter((rect) => rect !== null),' +
               'paragraphs: paragraphs.slice(-8).map((node) => {' +
               'const rect = toRect(node);' +
               'if (rect === null) return null;' +
@@ -1106,6 +1129,124 @@ async function captureMatrix(cdp, dir) {
         // 矩形记录完再等一小会儿，确保截图与矩形处于同一个滚动位置。
         await sleep(180)
         await shoot(shotName)
+        // v2.6.0 阶段 B：往输入框里真打一行字再拍——探针要量的是「用户正在打的
+        // 不透明正文」，不是灰色的 placeholder 提示。
+        try {
+          const focused = await cdp.eval('(() => {' +
+            'const composer = document.querySelector("[data-tl-composer]");' +
+            'if (composer === null) return false;' +
+            'const field = composer.querySelector("textarea, input, [contenteditable=true]");' +
+            'if (field === null) return false;' +
+            'field.focus();' +
+            'return true;' +
+            '})()')
+          if (focused === true) {
+            await cdp.send('Input.insertText', { text: '读得清这一行字吗？' })
+            await sleep(500)
+            const typedFacts = await cdp.eval(
+              '(() => {' +
+                'const toRect = (node) => {' +
+                'if (node === null) return null;' +
+                'const r = node.getBoundingClientRect();' +
+                'if (r.width < 8 || r.height < 8) return null;' +
+                'return { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight };' +
+                '};' +
+                'const composer = document.querySelector("[data-tl-composer]");' +
+                'const field = composer === null ? null : composer.querySelector("textarea, input, [contenteditable=true]");' +
+                'const bubbles = [...document.querySelectorAll("[data-tl-bubble]")].filter((node) => node.getBoundingClientRect().width > 8);' +
+                'return {' +
+                'shot: ' + JSON.stringify(shotName + '-composer-typed') + ',' +
+                'rects: {' +
+                'composer: toRect(composer),' +
+                'composerText: toRect(field) ?? toRect(composer),' +
+                'model: toRect(document.querySelector("[data-tl-model]")),' +
+                'modelText: toRect(document.querySelector("[data-tl-model-label]")) ?? toRect(document.querySelector("[data-tl-model]")),' +
+                'bubbles: bubbles.slice(0, 6).map(toRect).filter((rect) => rect !== null),' +
+                '},' +
+                '};' +
+                '})()',
+              10_000,
+            )
+            if (typedFacts !== null && typedFacts.rects !== undefined && typedFacts.rects.composerText !== null) {
+              componentsDomAll.push(typedFacts)
+            }
+            await shoot(shotName + '-composer-typed')
+            await cdp.eval('(() => {' +
+              'const active = document.activeElement;' +
+              'if (active !== null && (active.tagName === "TEXTAREA" || active.tagName === "INPUT")) {' +
+              'active.value = "";' +
+              'active.dispatchEvent(new Event("input", { bubbles: true }));' +
+              '}' +
+              'return true;' +
+              '})()')
+            await sleep(300)
+          }
+        } catch (error) {
+          console.log('  [NOTE] composer typed capture failed: ' + (error instanceof Error ? error.message : String(error)))
+        }
+        // v2.6.0 阶段 B：再打开模型胶囊的菜单，记录组件矩形并拍一张带 menu 的图。
+        try {
+          const menuOpened = await cdp.eval('(() => {' +
+            'const node = document.querySelector("[data-tl-model]");' +
+            'if (node === null) return false;' +
+            'node.click();' +
+            'return true;' +
+            '})()')
+          if (menuOpened === true) {
+            // 节流评估最长 1.5 s：等它跑完再拍，截到的才是「菜单已被求解」的画面。
+            await sleep(2_200)
+            const componentFacts = await cdp.eval(
+              '(() => {' +
+                'const toRect = (node) => {' +
+                'if (node === null) return null;' +
+                'const r = node.getBoundingClientRect();' +
+                'if (r.width < 8 || r.height < 8) return null;' +
+                'return { x: r.left / innerWidth, y: r.top / innerHeight, w: r.width / innerWidth, h: r.height / innerHeight };' +
+                '};' +
+                'const inView = (node) => {' +
+                'const r = node.getBoundingClientRect();' +
+                'return r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight;' +
+                '};' +
+                'const bubbles = [...document.querySelectorAll("[data-tl-bubble]")].filter(inView);' +
+                'return {' +
+                'shot: ' + JSON.stringify(shotName + '-menu-open') + ',' +
+                'rects: {' +
+                'composer: toRect(document.querySelector("[data-tl-composer]")),' +
+                'model: toRect(document.querySelector("[data-tl-model]")),' +
+                'bubbles: bubbles.slice(0, 6).map(toRect).filter((rect) => rect !== null),' +
+                'menu: toRect(document.querySelector("[data-tl-menu]")),' +
+                'composerText: (() => {' +
+                'const composer = document.querySelector("[data-tl-composer]");' +
+                'if (composer === null) return null;' +
+                'const field = composer.querySelector("textarea, input");' +
+                'return toRect(field) ?? toRect(composer);' +
+                '})(),' +
+                'modelText: toRect(document.querySelector("[data-tl-model-label]")) ?? toRect(document.querySelector("[data-tl-model]")),' +
+                'bubbleTexts: bubbles.slice(0, 6).flatMap((bubble) => [...bubble.querySelectorAll("p, li, span, div")].filter((node) => String(node.textContent ?? "").trim() !== "" && node.children.length === 0 && inView(node)).slice(0, 3).map(toRect)).filter((rect) => rect !== null),' +
+                'menuTexts: (() => {' +
+                'const menu = document.querySelector("[data-tl-menu]");' +
+                'if (menu === null) return [];' +
+                'const items = [...menu.querySelectorAll("p, span, button, [role=menuitem], div")];' +
+                'return items.filter((node) => {' +
+                'if (String(node.textContent ?? "").trim() === "" || node.children.length > 0) return false;' +
+                'return inView(node);' +
+                '}).slice(0, 8).map(toRect).filter((rect) => rect !== null);' +
+                '})(),' +
+                '},' +
+                '};' +
+                '})()',
+              10_000,
+            )
+            if (componentFacts !== null && componentFacts.rects !== undefined && componentFacts.rects.menu !== null) {
+              componentsDomAll.push(componentFacts)
+            }
+            await shoot(shotName + '-menu-open')
+            await cdp.eval('(() => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); document.body.click(); return true; })()')
+            await sleep(450)
+          }
+        } catch (error) {
+          console.log('  [NOTE] component menu capture failed: ' + (error instanceof Error ? error.message : String(error)))
+        }
       } else {
         console.log('  [NOTE] no session row found for the 6-turn shot')
       }

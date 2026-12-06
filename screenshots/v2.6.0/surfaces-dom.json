@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "D:\\DeepSeek Harness(2)\\github-upload\\screenshots\\v2.6.0-matrix-final8",
+  "generatedFrom": "D:\\DeepSeek Harness(2)\\github-upload\\screenshots\\v2.6.0-final-matrix",
   "contract": "tianlight-model-vs-probe v1",
   "shots": [
     {
@@ -1116,6 +1116,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -2219,6 +2225,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -2230,13 +2242,87 @@
             "baseRatio": 3.52,
             "alpha": 0.369
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 13.6,
-            "inkMs": 0.2,
-            "frameMs": 0,
-            "zoneMs": 4,
-            "warmMs": 3.2,
+            "ms": 1.6,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 0.8,
+            "compMs": 0.4,
+            "compReadMs": 0,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 0.7,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -3335,6 +3421,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -4438,6 +4530,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -4448,6 +4546,76 @@
           "met": true,
           "baseRatio": 3.52,
           "alpha": 0.369
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -5587,6 +5755,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -6690,6 +6864,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -6701,13 +6881,87 @@
             "baseRatio": 3.52,
             "alpha": 0.369
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.6,
-            "inkMs": 0,
+            "ms": 1.3,
+            "inkMs": 0.1,
             "frameMs": 0,
-            "zoneMs": 2.7,
-            "warmMs": 1.1,
+            "zoneMs": 0.6,
+            "compMs": 0.3,
+            "compReadMs": 0,
+            "compSampleMs": 0.2,
+            "compApplyMs": 0,
+            "warmMs": 0.6,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -7806,6 +8060,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -8909,6 +9169,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -8919,6 +9185,76 @@
           "met": true,
           "baseRatio": 3.52,
           "alpha": 0.369
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -10058,6 +10394,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -11161,6 +11503,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -11172,13 +11520,87 @@
             "baseRatio": 3.52,
             "alpha": 0.369
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.5,
+            "ms": 2.6,
             "inkMs": 0,
-            "frameMs": 0,
-            "zoneMs": 1.9,
-            "warmMs": 1.1,
+            "frameMs": 0.1,
+            "zoneMs": 1.4,
+            "compMs": 0.6,
+            "compReadMs": 0,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 0.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -12277,6 +12699,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -13380,6 +13808,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -13390,6 +13824,76 @@
           "met": true,
           "baseRatio": 3.52,
           "alpha": 0.369
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -14529,6 +15033,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8,
               "textBlock": null
             },
             "workspace": {
@@ -15632,6 +16142,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -15643,13 +16159,87 @@
             "baseRatio": 13.7,
             "alpha": 0.098
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 1.28,
+              "afterRatio": 1.28,
+              "baseAlpha": 0.675,
+              "alpha": 0.675,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                237,
+                245,
+                252
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.18,
+              "afterRatio": 3.18,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                242,
+                246,
+                248
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 8.4,
-            "inkMs": 0.4,
+            "ms": 1.6,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 6.2,
-            "warmMs": 11,
+            "zoneMs": 0.6,
+            "compMs": 0.7,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0.1,
+            "warmMs": 6.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -16748,6 +17338,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8,
             "textBlock": null
           },
           "workspace": {
@@ -17851,6 +18447,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -17861,6 +18463,76 @@
           "met": true,
           "baseRatio": 13.7,
           "alpha": 0.098
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 1.28,
+            "afterRatio": 1.28,
+            "baseAlpha": 0.675,
+            "alpha": 0.675,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              237,
+              245,
+              252
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.18,
+            "afterRatio": 3.18,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              242,
+              246,
+              248
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -19000,6 +19672,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8,
               "textBlock": null
             },
             "workspace": {
@@ -20103,6 +20781,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -20114,13 +20798,87 @@
             "baseRatio": 13.7,
             "alpha": 0.098
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 1.28,
+              "afterRatio": 1.28,
+              "baseAlpha": 0.675,
+              "alpha": 0.675,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                237,
+                245,
+                252
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.18,
+              "afterRatio": 3.18,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                242,
+                246,
+                248
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 3.6,
+            "ms": 1.5,
             "inkMs": 0.1,
-            "frameMs": 0.1,
-            "zoneMs": 2.1,
-            "warmMs": 2,
+            "frameMs": 0,
+            "zoneMs": 0.7,
+            "compMs": 0.5,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 0.5,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -21219,6 +21977,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8,
             "textBlock": null
           },
           "workspace": {
@@ -22322,6 +23086,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -22332,6 +23102,76 @@
           "met": true,
           "baseRatio": 13.7,
           "alpha": 0.098
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 1.28,
+            "afterRatio": 1.28,
+            "baseAlpha": 0.675,
+            "alpha": 0.675,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              237,
+              245,
+              252
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.18,
+            "afterRatio": 3.18,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              242,
+              246,
+              248
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -23471,6 +24311,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8464,
               "textBlock": null
             },
             "workspace": {
@@ -24574,6 +25420,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -24585,13 +25437,87 @@
             "baseRatio": 12.83,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.31,
+              "afterRatio": 3.31,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                165,
+                188,
+                209
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.6,
+              "afterRatio": 5.6,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                157,
+                181,
+                203
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 20.7,
-            "inkMs": 0.7,
-            "frameMs": 0.2,
-            "zoneMs": 15.4,
-            "warmMs": 12.8,
+            "ms": 5.5,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.4,
+            "compMs": 1,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 8.3,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -25690,6 +26616,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8464,
             "textBlock": null
           },
           "workspace": {
@@ -26793,6 +27725,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -26803,6 +27741,76 @@
           "met": true,
           "baseRatio": 12.83,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.31,
+            "afterRatio": 3.31,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              165,
+              188,
+              209
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.6,
+            "afterRatio": 5.6,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              157,
+              181,
+              203
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -27942,6 +28950,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8464,
               "textBlock": null
             },
             "workspace": {
@@ -29045,6 +30059,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -29056,13 +30076,87 @@
             "baseRatio": 6.36,
             "alpha": 0.098
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.31,
+              "afterRatio": 3.31,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                165,
+                188,
+                209
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.6,
+              "afterRatio": 5.6,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                157,
+                181,
+                203
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.7,
-            "inkMs": 0.1,
+            "ms": 1.5,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 2.5,
-            "warmMs": 1.2,
+            "zoneMs": 0.7,
+            "compMs": 0.3,
+            "compReadMs": 0,
+            "compSampleMs": 0.2,
+            "compApplyMs": 0,
+            "warmMs": 0.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -30161,6 +31255,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8464,
             "textBlock": null
           },
           "workspace": {
@@ -31264,6 +32364,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -31274,6 +32380,76 @@
           "met": true,
           "baseRatio": 6.36,
           "alpha": 0.098
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.31,
+            "afterRatio": 3.31,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              165,
+              188,
+              209
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.6,
+            "afterRatio": 5.6,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              157,
+              181,
+              203
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -32413,6 +33589,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 1,
               "textBlock": null
             },
             "workspace": {
@@ -33516,6 +34698,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.332,
               "textBlock": null
             }
           },
@@ -33527,13 +34715,87 @@
             "baseRatio": 9.82,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.16,
+              "afterRatio": 3.16,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                170,
+                176,
+                185
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.25,
+              "afterRatio": 5.25,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                159,
+                165,
+                176
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 10.4,
-            "inkMs": 0.3,
-            "frameMs": 0.2,
-            "zoneMs": 6.9,
-            "warmMs": 9.8,
+            "ms": 4.6,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.1,
+            "compMs": 0.8,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 7.7,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -34632,6 +35894,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 1,
             "textBlock": null
           },
           "workspace": {
@@ -35735,6 +37003,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.332,
             "textBlock": null
           }
         },
@@ -35745,6 +37019,76 @@
           "met": true,
           "baseRatio": 9.82,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.16,
+            "afterRatio": 3.16,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              170,
+              176,
+              185
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.25,
+            "afterRatio": 5.25,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              159,
+              165,
+              176
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -36884,6 +38228,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 1,
               "textBlock": null
             },
             "workspace": {
@@ -37987,6 +39337,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.332,
               "textBlock": null
             }
           },
@@ -37998,13 +39354,87 @@
             "baseRatio": 1.22,
             "alpha": 0.521
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.16,
+              "afterRatio": 3.16,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                170,
+                176,
+                185
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.25,
+              "afterRatio": 5.25,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                159,
+                165,
+                176
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.1,
-            "inkMs": 0.1,
+            "ms": 1.7,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 2.7,
-            "warmMs": 1.5,
+            "zoneMs": 0.7,
+            "compMs": 0.2,
+            "compReadMs": 0,
+            "compSampleMs": 0.2,
+            "compApplyMs": 0,
+            "warmMs": 0.8,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -39103,6 +40533,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 1,
             "textBlock": null
           },
           "workspace": {
@@ -40206,6 +41642,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.332,
             "textBlock": null
           }
         },
@@ -40216,6 +41658,76 @@
           "met": true,
           "baseRatio": 1.22,
           "alpha": 0.521
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.16,
+            "afterRatio": 3.16,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              170,
+              176,
+              185
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.25,
+            "afterRatio": 5.25,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              159,
+              165,
+              176
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -41355,6 +42867,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8464,
               "textBlock": null
             },
             "workspace": {
@@ -42458,6 +43976,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -42469,13 +43993,87 @@
             "baseRatio": 12.83,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.31,
+              "afterRatio": 3.31,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                165,
+                188,
+                209
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.6,
+              "afterRatio": 5.6,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                157,
+                181,
+                203
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 16.8,
-            "inkMs": 0.5,
-            "frameMs": 0.1,
-            "zoneMs": 11.1,
-            "warmMs": 11.5,
+            "ms": 5.7,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.5,
+            "compMs": 0.6,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 5.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -43574,6 +45172,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8464,
             "textBlock": null
           },
           "workspace": {
@@ -44677,6 +46281,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -44687,6 +46297,76 @@
           "met": true,
           "baseRatio": 12.83,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.31,
+            "afterRatio": 3.31,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              165,
+              188,
+              209
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.6,
+            "afterRatio": 5.6,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              157,
+              181,
+              203
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -45826,6 +47506,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -46929,6 +48615,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -46940,13 +48632,87 @@
             "baseRatio": 1.65,
             "alpha": 0.604
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.05,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.676,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                68,
+                75,
+                84
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 1.35,
+              "afterRatio": 1.35,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                69,
+                74,
+                82
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 6.8,
-            "inkMs": 0.7,
+            "ms": 3,
+            "inkMs": 0,
             "frameMs": 0.1,
-            "zoneMs": 5.6,
-            "warmMs": 6.6,
+            "zoneMs": 1.1,
+            "compMs": 0.4,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 4.1,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -48045,6 +49811,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -49148,6 +50920,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -49158,6 +50936,76 @@
           "met": true,
           "baseRatio": 1.65,
           "alpha": 0.604
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.05,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.676,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              68,
+              75,
+              84
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 1.35,
+            "afterRatio": 1.35,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              69,
+              74,
+              82
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -50297,6 +52145,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -51400,6 +53254,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -51411,13 +53271,87 @@
             "baseRatio": 1.65,
             "alpha": 0.604
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.05,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.676,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                68,
+                75,
+                84
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 1.35,
+              "afterRatio": 1.35,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                69,
+                74,
+                82
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 3.7,
+            "ms": 5.4,
             "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 2.1,
-            "warmMs": 1.6,
+            "zoneMs": 3.5,
+            "compMs": 0.5,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 0.8,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -52516,6 +54450,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -53619,6 +55559,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -53629,6 +55575,76 @@
           "met": true,
           "baseRatio": 1.65,
           "alpha": 0.604
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.05,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.676,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              68,
+              75,
+              84
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 1.35,
+            "afterRatio": 1.35,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              69,
+              74,
+              82
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -54768,6 +56784,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -55871,6 +57893,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -55882,13 +57910,87 @@
             "baseRatio": 15.97,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 11.8,
-            "inkMs": 0.3,
-            "frameMs": 0.2,
-            "zoneMs": 7.8,
-            "warmMs": 10.7,
+            "ms": 6.8,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.2,
+            "compMs": 2.7,
+            "compReadMs": 0.1,
+            "compSampleMs": 1.4,
+            "compApplyMs": 0.1,
+            "warmMs": 4.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -56987,6 +59089,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -58090,6 +60198,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -58100,6 +60214,76 @@
           "met": true,
           "baseRatio": 15.97,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -59239,6 +61423,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -60342,6 +62532,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -60353,13 +62549,87 @@
             "baseRatio": 3.52,
             "alpha": 0.369
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.5,
-            "inkMs": 0.1,
+            "ms": 1.1,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 2.1,
-            "warmMs": 2.1,
+            "zoneMs": 0.5,
+            "compMs": 0.3,
+            "compReadMs": 0,
+            "compSampleMs": 0.2,
+            "compApplyMs": 0,
+            "warmMs": 0.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -61458,6 +63728,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -62561,6 +64837,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -62571,6 +64853,76 @@
           "met": true,
           "baseRatio": 3.52,
           "alpha": 0.369
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -63710,6 +66062,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             },
             "workspace": {
@@ -64813,6 +67171,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -64824,13 +67188,87 @@
             "baseRatio": 16.7,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.83,
+              "afterRatio": 5.83,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                19,
+                31,
+                52
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 9.3,
+              "afterRatio": 9.3,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                18,
+                29,
+                49
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 15.4,
-            "inkMs": 0.5,
-            "frameMs": 0.1,
-            "zoneMs": 9.8,
-            "warmMs": 8.5,
+            "ms": 4.6,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 2.2,
+            "compMs": 0.5,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 3.8,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -65929,6 +68367,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           },
           "workspace": {
@@ -67032,6 +69476,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -67042,6 +69492,76 @@
           "met": true,
           "baseRatio": 16.7,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.83,
+            "afterRatio": 5.83,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              19,
+              31,
+              52
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 9.3,
+            "afterRatio": 9.3,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              18,
+              29,
+              49
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -68181,6 +70701,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             },
             "workspace": {
@@ -69284,6 +71810,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0,
               "textBlock": null
             }
           },
@@ -69295,13 +71827,87 @@
             "baseRatio": 14.84,
             "alpha": 0.235
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.83,
+              "afterRatio": 5.83,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                19,
+                31,
+                52
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 9.3,
+              "afterRatio": 9.3,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                18,
+                29,
+                49
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 3.4,
-            "inkMs": 0.1,
+            "ms": 1.3,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 2.2,
-            "warmMs": 1.3,
+            "zoneMs": 0.7,
+            "compMs": 0.3,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 0.6,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -70400,6 +73006,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           },
           "workspace": {
@@ -71503,6 +74115,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0,
             "textBlock": null
           }
         },
@@ -71513,6 +74131,76 @@
           "met": true,
           "baseRatio": 14.84,
           "alpha": 0.235
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.83,
+            "afterRatio": 5.83,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              19,
+              31,
+              52
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 9.3,
+            "afterRatio": 9.3,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              18,
+              29,
+              49
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -72652,6 +75340,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -73755,6 +76449,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -73766,13 +76466,87 @@
             "baseRatio": 15.97,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 13,
-            "inkMs": 0.1,
+            "ms": 4.6,
+            "inkMs": 0,
             "frameMs": 0.1,
-            "zoneMs": 8.1,
-            "warmMs": 10.3,
+            "zoneMs": 2.2,
+            "compMs": 0.6,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 7.2,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -74871,6 +77645,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -75974,6 +78754,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -75984,6 +78770,76 @@
           "met": true,
           "baseRatio": 15.97,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -77123,6 +79979,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8506,
               "textBlock": null
             },
             "workspace": {
@@ -78226,6 +81088,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.208,
               "textBlock": null
             }
           },
@@ -78237,13 +81105,87 @@
             "baseRatio": 6.37,
             "alpha": 0.098
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 1.1,
+              "afterRatio": 1.1,
+              "baseAlpha": 0.643,
+              "alpha": 0.643,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                180,
+                199,
+                214
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 2.22,
+              "afterRatio": 2.22,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                182,
+                202,
+                219
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.6,
+            "ms": 6.7,
             "inkMs": 0.1,
-            "frameMs": 0.1,
+            "frameMs": 0,
             "zoneMs": 3.4,
-            "warmMs": 18,
+            "compMs": 1.7,
+            "compReadMs": 0,
+            "compSampleMs": 1,
+            "compApplyMs": 0,
+            "warmMs": 6.2,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -79342,6 +82284,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8506,
             "textBlock": null
           },
           "workspace": {
@@ -80445,6 +83393,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.208,
             "textBlock": null
           }
         },
@@ -80455,6 +83409,76 @@
           "met": true,
           "baseRatio": 6.37,
           "alpha": 0.098
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 1.1,
+            "afterRatio": 1.1,
+            "baseAlpha": 0.643,
+            "alpha": 0.643,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              180,
+              199,
+              214
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 2.22,
+            "afterRatio": 2.22,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              182,
+              202,
+              219
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -81594,6 +84618,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8428,
               "textBlock": null
             },
             "workspace": {
@@ -82697,6 +85727,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.151,
               "textBlock": null
             }
           },
@@ -82708,13 +85744,87 @@
             "baseRatio": 12.81,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.42,
+              "afterRatio": 3.42,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                174,
+                195,
+                210
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.01,
+              "afterRatio": 6.01,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                178,
+                196,
+                209
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 14.3,
-            "inkMs": 0.3,
-            "frameMs": 0.2,
-            "zoneMs": 8.7,
-            "warmMs": 21.6,
+            "ms": 7.2,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 4.5,
+            "compMs": 0.7,
+            "compReadMs": 0,
+            "compSampleMs": 0.5,
+            "compApplyMs": 0,
+            "warmMs": 8.9,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -83813,6 +86923,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8428,
             "textBlock": null
           },
           "workspace": {
@@ -84916,6 +88032,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.151,
             "textBlock": null
           }
         },
@@ -84926,6 +88048,76 @@
           "met": true,
           "baseRatio": 12.81,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.42,
+            "afterRatio": 3.42,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              174,
+              195,
+              210
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.01,
+            "afterRatio": 6.01,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              178,
+              196,
+              209
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -86065,6 +89257,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 1,
               "textBlock": null
             },
             "workspace": {
@@ -87168,6 +90366,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.368,
               "textBlock": null
             }
           },
@@ -87179,13 +90383,87 @@
             "baseRatio": 9.82,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.62,
+              "afterRatio": 3.62,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                206,
+                204,
+                198
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.32,
+              "afterRatio": 5.32,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                164,
+                168,
+                173
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 7.7,
-            "inkMs": 0.2,
-            "frameMs": 0,
-            "zoneMs": 4.6,
-            "warmMs": 11.5,
+            "ms": 5.2,
+            "inkMs": 0,
+            "frameMs": 0.1,
+            "zoneMs": 2.3,
+            "compMs": 0.8,
+            "compReadMs": 0,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 7.7,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -88284,6 +91562,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 1,
             "textBlock": null
           },
           "workspace": {
@@ -89387,6 +92671,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.368,
             "textBlock": null
           }
         },
@@ -89397,6 +92687,76 @@
           "met": true,
           "baseRatio": 9.82,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.62,
+            "afterRatio": 3.62,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              206,
+              204,
+              198
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.32,
+            "afterRatio": 5.32,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              164,
+              168,
+              173
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -90536,6 +93896,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 1,
               "textBlock": null
             },
             "workspace": {
@@ -91639,6 +95005,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.366,
               "textBlock": null
             }
           },
@@ -91650,13 +95022,87 @@
             "baseRatio": 9.85,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 3.64,
+              "afterRatio": 3.64,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                208,
+                206,
+                199
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.32,
+              "afterRatio": 5.32,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                164,
+                168,
+                173
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 15.6,
-            "inkMs": 0.2,
+            "ms": 6.1,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 10.8,
-            "warmMs": 12.4,
+            "zoneMs": 2.5,
+            "compMs": 1.8,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.9,
+            "compApplyMs": 0,
+            "warmMs": 3.9,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -92755,6 +96201,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 1,
             "textBlock": null
           },
           "workspace": {
@@ -93858,6 +97310,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.366,
             "textBlock": null
           }
         },
@@ -93868,6 +97326,76 @@
           "met": true,
           "baseRatio": 9.85,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 3.64,
+            "afterRatio": 3.64,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              208,
+              206,
+              199
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.32,
+            "afterRatio": 5.32,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              164,
+              168,
+              173
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -95007,6 +98535,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8,
               "textBlock": null
             },
             "workspace": {
@@ -96110,6 +99644,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.516,
               "textBlock": null
             }
           },
@@ -96121,13 +99661,87 @@
             "baseRatio": 13.71,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 4.17,
+              "afterRatio": 4.17,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                248,
+                235,
+                209
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 7.27,
+              "afterRatio": 7.27,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                249,
+                235,
+                206
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 10.9,
-            "inkMs": 0.1,
-            "frameMs": 0.2,
-            "zoneMs": 7.1,
-            "warmMs": 13.3,
+            "ms": 6.1,
+            "inkMs": 0.2,
+            "frameMs": 0.1,
+            "zoneMs": 2.8,
+            "compMs": 1.4,
+            "compReadMs": 0.2,
+            "compSampleMs": 0.5,
+            "compApplyMs": 0,
+            "warmMs": 7,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -97226,6 +100840,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8,
             "textBlock": null
           },
           "workspace": {
@@ -98329,6 +101949,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.516,
             "textBlock": null
           }
         },
@@ -98339,6 +101965,76 @@
           "met": true,
           "baseRatio": 13.71,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 4.17,
+            "afterRatio": 4.17,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              248,
+              235,
+              209
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 7.27,
+            "afterRatio": 7.27,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              249,
+              235,
+              206
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -99478,6 +103174,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                252,
+                253,
+                255
+              ],
+              "effectiveAlpha": 0.8,
               "textBlock": null
             },
             "workspace": {
@@ -100581,6 +104283,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                250,
+                252,
+                255
+              ],
+              "effectiveAlpha": 0.505,
               "textBlock": null
             }
           },
@@ -100592,13 +104300,87 @@
             "baseRatio": 13.81,
             "alpha": 0.784
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 4.12,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                95,
+                120,
+                145
+              ],
+              "backdropRgb": [
+                245,
+                233,
+                207
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 7.2,
+              "afterRatio": 7.2,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                54,
+                83,
+                111
+              ],
+              "backdropRgb": [
+                247,
+                232,
+                203
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 11.8,
-            "inkMs": 0.4,
-            "frameMs": 0.1,
-            "zoneMs": 7.8,
-            "warmMs": 12.3,
+            "ms": 4.7,
+            "inkMs": 0.1,
+            "frameMs": 0,
+            "zoneMs": 2.3,
+            "compMs": 0.6,
+            "compReadMs": 0,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 7.6,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -101697,6 +105479,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              252,
+              253,
+              255
+            ],
+            "effectiveAlpha": 0.8,
             "textBlock": null
           },
           "workspace": {
@@ -102800,6 +106588,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              250,
+              252,
+              255
+            ],
+            "effectiveAlpha": 0.505,
             "textBlock": null
           }
         },
@@ -102810,6 +106604,76 @@
           "met": true,
           "baseRatio": 13.81,
           "alpha": 0.784
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 4.12,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              95,
+              120,
+              145
+            ],
+            "backdropRgb": [
+              245,
+              233,
+              207
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 7.2,
+            "afterRatio": 7.2,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              54,
+              83,
+              111
+            ],
+            "backdropRgb": [
+              247,
+              232,
+              203
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -103949,6 +107813,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -105052,6 +108922,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -105063,13 +108939,87 @@
             "baseRatio": 3.51,
             "alpha": 0.369
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.2,
+              "afterRatio": 5,
+              "baseAlpha": 0.373,
+              "alpha": 0.645,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                57,
+                72,
+                87
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 1.36,
+              "afterRatio": 1.36,
+              "baseAlpha": 0.51,
+              "alpha": 0.51,
+              "met": false,
+              "unreachable": true,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                89
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 5.5,
-            "inkMs": 0.2,
-            "frameMs": 0.1,
-            "zoneMs": 3.8,
-            "warmMs": 7.9,
+            "ms": 1.8,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 0.9,
+            "compMs": 0.4,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 2.6,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -106168,6 +110118,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -107271,6 +111227,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -107281,6 +111243,76 @@
           "met": true,
           "baseRatio": 3.51,
           "alpha": 0.369
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.2,
+            "afterRatio": 5,
+            "baseAlpha": 0.373,
+            "alpha": 0.645,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              57,
+              72,
+              87
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 1.36,
+            "afterRatio": 1.36,
+            "baseAlpha": 0.51,
+            "alpha": 0.51,
+            "met": false,
+            "unreachable": true,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              89
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -108420,6 +112452,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -109523,6 +113561,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -109534,13 +113578,87 @@
             "baseRatio": 15.97,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.19,
+              "afterRatio": 5.03,
+              "baseAlpha": 0.373,
+              "alpha": 0.655,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                57,
+                72,
+                87
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.54,
+              "afterRatio": 6.54,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                60,
+                73,
+                86
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 11.7,
-            "inkMs": 0.2,
-            "frameMs": 0.3,
-            "zoneMs": 8,
-            "warmMs": 13.9,
+            "ms": 4.2,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2.1,
+            "compMs": 0.7,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0,
+            "warmMs": 11.5,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -110639,6 +114757,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -111742,6 +115866,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -111752,6 +115882,76 @@
           "met": true,
           "baseRatio": 15.97,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.19,
+            "afterRatio": 5.03,
+            "baseAlpha": 0.373,
+            "alpha": 0.655,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              57,
+              72,
+              87
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.54,
+            "afterRatio": 6.54,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              60,
+              73,
+              86
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -112891,6 +117091,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -113994,6 +118200,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -114005,13 +118217,87 @@
             "baseRatio": 16.7,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.09,
+              "afterRatio": 5.09,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                50,
+                50,
+                45
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 10.03,
+              "afterRatio": 10.03,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                11,
+                17,
+                26
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 12,
-            "inkMs": 0.7,
+            "ms": 4.6,
+            "inkMs": 0.1,
             "frameMs": 0.1,
-            "zoneMs": 7.7,
-            "warmMs": 10,
+            "zoneMs": 2,
+            "compMs": 0.9,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.6,
+            "compApplyMs": 0,
+            "warmMs": 5.1,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -115110,6 +119396,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -116213,6 +120505,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -116223,6 +120521,76 @@
           "met": true,
           "baseRatio": 16.7,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.09,
+            "afterRatio": 5.09,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              50,
+              50,
+              45
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 10.03,
+            "afterRatio": 10.03,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              11,
+              17,
+              26
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -117362,6 +121730,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -118465,6 +122839,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -118476,13 +122856,87 @@
             "baseRatio": 16.7,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 5.01,
+              "afterRatio": 5.01,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                52,
+                52,
+                47
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 10.03,
+              "afterRatio": 10.03,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                11,
+                17,
+                26
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 16.3,
-            "inkMs": 0.2,
-            "frameMs": 0.3,
-            "zoneMs": 10.5,
-            "warmMs": 12.7,
+            "ms": 7.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 3.7,
+            "compMs": 0.8,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.4,
+            "compApplyMs": 0.1,
+            "warmMs": 5.9,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -119581,6 +124035,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -120684,6 +125144,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -120694,6 +125160,76 @@
           "met": true,
           "baseRatio": 16.7,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 5.01,
+            "afterRatio": 5.01,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              52,
+              52,
+              47
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 10.03,
+            "afterRatio": 10.03,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              11,
+              17,
+              26
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -121833,6 +126369,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -122936,6 +127478,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -122947,13 +127495,87 @@
             "baseRatio": 15.79,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.28,
+              "afterRatio": 5,
+              "baseAlpha": 0.373,
+              "alpha": 0.624,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                73,
+                69,
+                57
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.81,
+              "afterRatio": 6.81,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                73,
+                67,
+                55
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 15.5,
-            "inkMs": 0.3,
-            "frameMs": 0.2,
-            "zoneMs": 9.2,
-            "warmMs": 14.7,
+            "ms": 6.4,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 3,
+            "compMs": 1.4,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.7,
+            "compApplyMs": 0.1,
+            "warmMs": 8.2,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -124052,6 +128674,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -125155,6 +129783,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -125165,6 +129799,76 @@
           "met": true,
           "baseRatio": 15.79,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.28,
+            "afterRatio": 5,
+            "baseAlpha": 0.373,
+            "alpha": 0.624,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              73,
+              69,
+              57
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.81,
+            "afterRatio": 6.81,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              73,
+              67,
+              55
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -126304,6 +131008,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -127407,6 +132117,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -127418,13 +132134,87 @@
             "baseRatio": 15.77,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.27,
+              "afterRatio": 5.03,
+              "baseAlpha": 0.373,
+              "alpha": 0.634,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                74,
+                69,
+                57
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.78,
+              "afterRatio": 6.78,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                74,
+                68,
+                55
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 15.8,
-            "inkMs": 0.3,
+            "ms": 9.6,
+            "inkMs": 0.1,
             "frameMs": 0.1,
-            "zoneMs": 9.1,
-            "warmMs": 14.4,
+            "zoneMs": 4.3,
+            "compMs": 2.8,
+            "compReadMs": 0.2,
+            "compSampleMs": 1.6,
+            "compApplyMs": 0.2,
+            "warmMs": 9.7,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -128523,6 +133313,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -129626,6 +134422,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -129636,6 +134438,76 @@
           "met": true,
           "baseRatio": 15.77,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.27,
+            "afterRatio": 5.03,
+            "baseAlpha": 0.373,
+            "alpha": 0.634,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              74,
+              69,
+              57
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.78,
+            "afterRatio": 6.78,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              74,
+              68,
+              55
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -130775,6 +135647,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -131878,6 +136756,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -131889,13 +136773,87 @@
             "baseRatio": 15.97,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 3.6,
-            "inkMs": 0.2,
+            "ms": 1.5,
+            "inkMs": 0,
             "frameMs": 0,
-            "zoneMs": 1.8,
-            "warmMs": 1.4,
+            "zoneMs": 0.6,
+            "compMs": 0.4,
+            "compReadMs": 0.1,
+            "compSampleMs": 0.2,
+            "compApplyMs": 0,
+            "warmMs": 0.6,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -132994,6 +137952,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -134097,6 +139061,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -134107,6 +139077,76 @@
           "met": true,
           "baseRatio": 15.97,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -135246,6 +140286,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -136349,6 +141395,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -136360,13 +141412,87 @@
             "baseRatio": 15.97,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 4.2,
-            "inkMs": 0.1,
-            "frameMs": 0.1,
-            "zoneMs": 2.2,
-            "warmMs": 3.2,
+            "ms": 5.5,
+            "inkMs": 0,
+            "frameMs": 0,
+            "zoneMs": 2,
+            "compMs": 0.5,
+            "compReadMs": 0,
+            "compSampleMs": 0.3,
+            "compApplyMs": 0,
+            "warmMs": 0.9,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -137465,6 +142591,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -138568,6 +143700,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -138578,6 +143716,76 @@
           "met": true,
           "baseRatio": 15.97,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {
@@ -139717,6 +144925,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                9,
+                16,
+                28
+              ],
+              "effectiveAlpha": 0.62,
               "textBlock": null
             },
             "workspace": {
@@ -140820,6 +146034,12 @@
                   }
                 ]
               },
+              "fillRgb": [
+                6,
+                12,
+                22
+              ],
+              "effectiveAlpha": 0.58,
               "textBlock": null
             }
           },
@@ -140831,13 +146051,87 @@
             "baseRatio": 15.97,
             "alpha": 0.96
           },
+          "components": {
+            "composer": {
+              "available": true,
+              "applied": true,
+              "target": 5,
+              "ratio": 4.12,
+              "afterRatio": 5.02,
+              "baseAlpha": 0.373,
+              "alpha": 0.666,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 3,
+              "zone": "workspace",
+              "pixels": 4094,
+              "rect": {
+                "x": 0.3265625,
+                "y": 0.4911111111111111,
+                "w": 0.55625,
+                "h": 0.1288888888888889
+              },
+              "inkRgb": [
+                127,
+                155,
+                184
+              ],
+              "backdropRgb": [
+                59,
+                74,
+                90
+              ]
+            },
+            "model": {
+              "available": true,
+              "applied": false,
+              "target": 5,
+              "ratio": 6.68,
+              "afterRatio": 6.68,
+              "baseAlpha": 0.373,
+              "alpha": 0.373,
+              "met": true,
+              "unreachable": false,
+              "inkCount": 1,
+              "zone": "workspace",
+              "pixels": 135,
+              "rect": {
+                "x": 0.7463623046875,
+                "y": 0.5788888888888889,
+                "w": 0.0841064453125,
+                "h": 0.028888888888888888
+              },
+              "inkRgb": [
+                169,
+                194,
+                220
+              ],
+              "backdropRgb": [
+                56,
+                71,
+                87
+              ]
+            },
+            "bubble": {
+              "available": false,
+              "reason": "none"
+            },
+            "menu": {
+              "available": false,
+              "reason": "none"
+            }
+          },
           "selfCheck": null,
           "perf": {
-            "ms": 11.4,
-            "inkMs": 0.4,
-            "frameMs": 0.2,
-            "zoneMs": 6.8,
-            "warmMs": 8.8,
+            "ms": 5.6,
+            "inkMs": 0.2,
+            "frameMs": 0.1,
+            "zoneMs": 2,
+            "compMs": 0.6,
+            "compReadMs": 0,
+            "compSampleMs": 0.2,
+            "compApplyMs": 0,
+            "warmMs": 4.4,
             "inkNodes": 23,
             "pixels": 14400
           }
@@ -141936,6 +147230,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              9,
+              16,
+              28
+            ],
+            "effectiveAlpha": 0.62,
             "textBlock": null
           },
           "workspace": {
@@ -143039,6 +148339,12 @@
                 }
               ]
             },
+            "fillRgb": [
+              6,
+              12,
+              22
+            ],
+            "effectiveAlpha": 0.58,
             "textBlock": null
           }
         },
@@ -143049,6 +148355,76 @@
           "met": true,
           "baseRatio": 15.97,
           "alpha": 0.96
+        },
+        "components": {
+          "composer": {
+            "available": true,
+            "applied": true,
+            "target": 5,
+            "ratio": 4.12,
+            "afterRatio": 5.02,
+            "baseAlpha": 0.373,
+            "alpha": 0.666,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 3,
+            "zone": "workspace",
+            "pixels": 4094,
+            "rect": {
+              "x": 0.3265625,
+              "y": 0.4911111111111111,
+              "w": 0.55625,
+              "h": 0.1288888888888889
+            },
+            "inkRgb": [
+              127,
+              155,
+              184
+            ],
+            "backdropRgb": [
+              59,
+              74,
+              90
+            ]
+          },
+          "model": {
+            "available": true,
+            "applied": false,
+            "target": 5,
+            "ratio": 6.68,
+            "afterRatio": 6.68,
+            "baseAlpha": 0.373,
+            "alpha": 0.373,
+            "met": true,
+            "unreachable": false,
+            "inkCount": 1,
+            "zone": "workspace",
+            "pixels": 135,
+            "rect": {
+              "x": 0.7463623046875,
+              "y": 0.5788888888888889,
+              "w": 0.0841064453125,
+              "h": 0.028888888888888888
+            },
+            "inkRgb": [
+              169,
+              194,
+              220
+            ],
+            "backdropRgb": [
+              56,
+              71,
+              87
+            ]
+          },
+          "bubble": {
+            "available": false,
+            "reason": "none"
+          },
+          "menu": {
+            "available": false,
+            "reason": "none"
+          }
         }
       },
       "rects": {

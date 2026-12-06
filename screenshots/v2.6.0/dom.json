@@ -1,7 +1,7 @@
 {
   "dshVersion": "0.2.2-rc.5",
   "chrome": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-  "stamp": "2026-12-05T11-07-45-289Z",
+  "stamp": "2026-12-06T00-28-05-419Z",
   "facts": {
     "slots": {
       "sidebar": 1,
@@ -23,16 +23,16 @@
       "settings": 0
     },
     "tokens": {
-      "--dsw-alias-bg-base": "rgba(252, 253, 255, 0)",
-      "--dsw-alias-bg-layer-1": "rgba(255, 255, 255, 0)",
-      "--dsw-alias-bg-layer-2": "rgba(243, 248, 255, max(0.70, calc(0.70 * 0.98)))",
-      "--dsw-alias-bg-overlay": "rgba(249, 252, 255, max(0.76, calc(0.76 * 0.98)))",
-      "--dsw-specific-sidebar-fill": "rgba(250, 252, 255, 0)",
-      "--dsw-alias-border-l1": "rgba(28, 62, 104, 0.08)",
-      "--dsw-alias-border-l2": "rgba(28, 62, 104, 0.14)",
-      "--dsw-alias-brand-primary": "#2c6fd1",
-      "--dsw-alias-label-primary": "#0d2136",
-      "--dsw-alias-label-secondary": "#36536f"
+      "--dsw-alias-bg-base": "rgba(10, 18, 32, 0)",
+      "--dsw-alias-bg-layer-1": "rgba(16, 27, 45, 0)",
+      "--dsw-alias-bg-layer-2": "rgba(8, 15, 26, max(0.62, calc(0.68 * 0.98)))",
+      "--dsw-alias-bg-overlay": "rgba(12, 21, 35, max(0.66, calc(0.72 * 0.98)))",
+      "--dsw-specific-sidebar-fill": "rgba(10, 18, 32, 0)",
+      "--dsw-alias-border-l1": "rgba(126, 178, 232, 0.06)",
+      "--dsw-alias-border-l2": "rgba(142, 194, 246, 0.12)",
+      "--dsw-alias-brand-primary": "#7fb6ff",
+      "--dsw-alias-label-primary": "#eaf3ff",
+      "--dsw-alias-label-secondary": "#a9c2dc"
     },
     "tokenCount": 10,
     "composer": {
@@ -123,32 +123,26 @@
       "themeInjected": 0,
       "themeError": "prop: cannot get property \"theme\" without inject",
       "setThemeCalls": 0,
-      "luma": 0.13,
-      "dayLift": 0.908,
+      "luma": 0.134,
+      "dayLift": 0.894,
       "nightLift": 0
     },
     "legibility": {
       "guard": "auto",
       "sidebar": {
-        "ratio": 6.26,
+        "ratio": 0,
         "boosted": false
       },
       "workspace": {
-        "ratio": 3.21,
-        "boosted": true
+        "ratio": 0,
+        "boosted": false
       },
-      "ratio": 5,
-      "boosted": true,
+      "ratio": 0,
+      "boosted": false,
       "threshold": 4.5,
-      "sampled": false,
-      "afterRatio": 5,
-      "baseRatio": 2.41,
-      "source": "video",
-      "inkNodes": 23,
-      "ms": 159.2,
-      "warmMs": 289.6
+      "sampled": false
     },
-    "theme": "light",
+    "theme": "dark",
     "modelArea": {
       "text": "请选择模型",
       "html": "<div class=\"_7KE1Ra_root\"><button type=\"button\" class=\"_7KE1Ra_trigger\" aria-label=\"请选择模型\" aria-haspopup=\"menu\" aria-expanded=\"false\" title=\"请选择模型\" aria-busy=\"false\" data-tl-model=\"\" style=\"--dsh-model-anchor: --dsh-model-r10;\"><svg width=\"16\" height=\"16\" class=\"_7KE1Ra_triggerIcon\" data-icon=\"dsw-icon-data-outline-reg",

@@ -5330,7 +5330,7 @@ const surfacesProbe = await (async () => {
       // v2.6.0 measurement chain (A2/A3/A4/A7/A9)
       '\t\t\twallpaperSourceRect, surfacesVeilOverlay, surfacesStackOverlay,',
       '\t\t\tsurfacesCompositePixel, surfacesScreenStats, roundSurfacesAlpha,',
-      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation,',
+      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation, surfacesSolveGlassAlpha,',
       '\t\t\tSURFACES_PROBE_GLYPH_COVERAGE, SURFACES_PROBE_CORE_FRACTION,',
       '\t\t\tSURFACES_SOLVE_MARGIN, SURFACES_SAMPLE_WIDTH, SURFACES_SAMPLE_HEIGHT,',
       '\t\t\tSURFACES_SELFCHECK_WIDTH, SURFACES_LIFT_POLL_MS, SURFACES_LIFT_DELTA,',
@@ -5431,6 +5431,26 @@ test('v2.4.0 surfaces: the guard raises alpha toward the fill colour, never past
   assert.equal(impossible.met, false, 'an impossible target reports met:false instead of faking it')
   assert.equal(impossible.alpha, 0.62, 'and it stops at the hard cap')
   assert.equal(surfacesProbe.surfacesClusterStats([]), null, 'an empty sample is invalid, not a fake PASS')
+})
+
+test('v2.6.0 B: the glass solver handles translucent ink and never fakes met', () => {
+  const fill = { r: 250, g: 252, b: 255 }
+  const backdrop = { r: 30, g: 38, b: 48 }
+  const ink = { r: 24, g: 30, b: 40, a: 1 }
+  const solved = surfacesProbe.surfacesSolveGlassAlpha(fill, backdrop, ink, 5, 0.3, 1)
+  assert.equal(solved.met, true, 'a reachable target is solved')
+  assert.ok(solved.alpha > 0.3, 'the floor alpha was not enough')
+  assert.ok(solved.ratio >= 5, 'the solved alpha reaches the target: ' + solved.ratio)
+  const lower = surfacesProbe.surfacesSolveGlassAlpha(fill, backdrop, ink, 5, solved.alpha - 0.02, solved.alpha - 0.02)
+  assert.ok(lower.ratio < 5, 'the solved alpha is the minimum: ' + lower.ratio)
+  const flat = { r: 128, g: 128, b: 128 }
+  const impossible = surfacesProbe.surfacesSolveGlassAlpha(flat, flat, { r: 128, g: 128, b: 128, a: 1 }, 5, 0.38, 1)
+  assert.equal(impossible.met, false, 'a flat backdrop cannot reach the target')
+  assert.equal(impossible.alpha, 1, 'and it reports the cap instead of pretending')
+  // A translucent grey placeholder can never reach 5:1 on a light fill: the SOLVER must say so
+  // instead of pretending a higher alpha fixed it (darkening a light fill lightens the text).
+  const translucent = surfacesProbe.surfacesSolveGlassAlpha(fill, backdrop, { r: 24, g: 30, b: 40, a: 0.62 }, 5, 0.52, 1)
+  assert.equal(translucent.met, false, 'translucent ink over a light fill is reported unreachable, not faked')
 })
 
 test('v2.4.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {

@@ -304,9 +304,9 @@
           "section": "pixels",
           "name": "dark-15fps-session.png",
           "status": "changed",
-          "differing": 1135839,
+          "differing": 1136109,
           "total": 1152000,
-          "permille": 986,
+          "permille": 986.2,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -315,10 +315,10 @@
           "section": "pixels",
           "name": "dark-bright-session.png",
           "status": "changed",
-          "differing": 1118331,
+          "differing": 1127759,
           "total": 1152000,
-          "permille": 970.8,
-          "maxDelta": 16,
+          "permille": 979,
+          "maxDelta": 26,
           "reason": null,
           "note": null
         },
@@ -326,10 +326,10 @@
           "section": "pixels",
           "name": "dark-bright-wallpaper-panel.png",
           "status": "changed",
-          "differing": 1118341,
+          "differing": 1127775,
           "total": 1152000,
-          "permille": 970.8,
-          "maxDelta": 16,
+          "permille": 979,
+          "maxDelta": 26,
           "reason": null,
           "note": null
         },
@@ -359,9 +359,9 @@
           "section": "pixels",
           "name": "dark-hub-appearance.png",
           "status": "changed",
-          "differing": 1136050,
+          "differing": 1136311,
           "total": 1152000,
-          "permille": 986.2,
+          "permille": 986.4,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -370,9 +370,9 @@
           "section": "pixels",
           "name": "dark-lowpower-session.png",
           "status": "changed",
-          "differing": 1135847,
+          "differing": 1136105,
           "total": 1152000,
-          "permille": 986,
+          "permille": 986.2,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -381,9 +381,9 @@
           "section": "pixels",
           "name": "dark-mid-session.png",
           "status": "changed",
-          "differing": 1135847,
+          "differing": 1136105,
           "total": 1152000,
-          "permille": 986,
+          "permille": 986.2,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -392,9 +392,9 @@
           "section": "pixels",
           "name": "dark-mid-wallpaper-panel.png",
           "status": "changed",
-          "differing": 1137410,
+          "differing": 1137671,
           "total": 1152000,
-          "permille": 987.3,
+          "permille": 987.6,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -403,9 +403,9 @@
           "section": "pixels",
           "name": "dark-settings-appearance.png",
           "status": "changed",
-          "differing": 1136025,
+          "differing": 1136286,
           "total": 1152000,
-          "permille": 986.1,
+          "permille": 986.4,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -414,9 +414,9 @@
           "section": "pixels",
           "name": "dark-surfaces-panel-follow.png",
           "status": "changed",
-          "differing": 1137410,
+          "differing": 1137671,
           "total": 1152000,
-          "permille": 987.3,
+          "permille": 987.6,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -425,10 +425,10 @@
           "section": "pixels",
           "name": "dark-surfaces-panel-manual.png",
           "status": "changed",
-          "differing": 1133212,
+          "differing": 1134104,
           "total": 1152000,
-          "permille": 983.7,
-          "maxDelta": 42,
+          "permille": 984.5,
+          "maxDelta": 43,
           "reason": null,
           "note": null
         },
@@ -436,9 +436,9 @@
           "section": "pixels",
           "name": "dark-surfaces-panel-restored.png",
           "status": "changed",
-          "differing": 1137410,
+          "differing": 1137671,
           "total": 1152000,
-          "permille": 987.3,
+          "permille": 987.6,
           "maxDelta": 102,
           "reason": null,
           "note": null
@@ -1263,19 +1263,17 @@
         {
           "target": "light",
           "transition": "off",
-          "flipMs": 51,
-          "settledMs": 51,
-          "longTasks": [
-            55
-          ],
-          "maxLongTaskMs": 55,
-          "status": "fail"
+          "flipMs": 22,
+          "settledMs": 22,
+          "longTasks": null,
+          "maxLongTaskMs": 0,
+          "status": "pass"
         },
         {
           "target": "dark",
           "transition": "off",
-          "flipMs": 48,
-          "settledMs": 48,
+          "flipMs": 13,
+          "settledMs": 13,
           "longTasks": null,
           "maxLongTaskMs": 0,
           "status": "pass"
@@ -1283,8 +1281,8 @@
         {
           "target": "light",
           "transition": "off",
-          "flipMs": 46,
-          "settledMs": 46,
+          "flipMs": 14,
+          "settledMs": 14,
           "longTasks": null,
           "maxLongTaskMs": 0,
           "status": "pass"
@@ -1295,7 +1293,7 @@
         "settledMs": 700,
         "longTaskMs": 50
       },
-      "status": "fail",
+      "status": "pass",
       "rows": [
         {
           "section": "switch",
@@ -1304,18 +1302,16 @@
           "target": "light",
           "transition": "off",
           "value": {
-            "flipMs": 51,
-            "settledMs": 51,
-            "longTasks": [
-              55
-            ],
-            "maxLongTaskMs": 55
+            "flipMs": 22,
+            "settledMs": 22,
+            "longTasks": null,
+            "maxLongTaskMs": 0
           },
           "threshold": {
             "settledMs": 700,
             "longTaskMs": 50
           },
-          "status": "fail",
+          "status": "pass",
           "source": "matrix.json · switchTimings[0]",
           "reason": null
         },
@@ -1326,8 +1322,8 @@
           "target": "dark",
           "transition": "off",
           "value": {
-            "flipMs": 48,
-            "settledMs": 48,
+            "flipMs": 13,
+            "settledMs": 13,
             "longTasks": null,
             "maxLongTaskMs": 0
           },
@@ -1346,8 +1342,8 @@
           "target": "light",
           "transition": "off",
           "value": {
-            "flipMs": 46,
-            "settledMs": 46,
+            "flipMs": 14,
+            "settledMs": 14,
             "longTasks": null,
             "maxLongTaskMs": 0
           },
@@ -1591,9 +1587,9 @@
       "section": "pixels",
       "name": "dark-15fps-session.png",
       "status": "changed",
-      "differing": 1135839,
+      "differing": 1136109,
       "total": 1152000,
-      "permille": 986,
+      "permille": 986.2,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1602,10 +1598,10 @@
       "section": "pixels",
       "name": "dark-bright-session.png",
       "status": "changed",
-      "differing": 1118331,
+      "differing": 1127759,
       "total": 1152000,
-      "permille": 970.8,
-      "maxDelta": 16,
+      "permille": 979,
+      "maxDelta": 26,
       "reason": null,
       "note": null
     },
@@ -1613,10 +1609,10 @@
       "section": "pixels",
       "name": "dark-bright-wallpaper-panel.png",
       "status": "changed",
-      "differing": 1118341,
+      "differing": 1127775,
       "total": 1152000,
-      "permille": 970.8,
-      "maxDelta": 16,
+      "permille": 979,
+      "maxDelta": 26,
       "reason": null,
       "note": null
     },
@@ -1646,9 +1642,9 @@
       "section": "pixels",
       "name": "dark-hub-appearance.png",
       "status": "changed",
-      "differing": 1136050,
+      "differing": 1136311,
       "total": 1152000,
-      "permille": 986.2,
+      "permille": 986.4,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1657,9 +1653,9 @@
       "section": "pixels",
       "name": "dark-lowpower-session.png",
       "status": "changed",
-      "differing": 1135847,
+      "differing": 1136105,
       "total": 1152000,
-      "permille": 986,
+      "permille": 986.2,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1668,9 +1664,9 @@
       "section": "pixels",
       "name": "dark-mid-session.png",
       "status": "changed",
-      "differing": 1135847,
+      "differing": 1136105,
       "total": 1152000,
-      "permille": 986,
+      "permille": 986.2,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1679,9 +1675,9 @@
       "section": "pixels",
       "name": "dark-mid-wallpaper-panel.png",
       "status": "changed",
-      "differing": 1137410,
+      "differing": 1137671,
       "total": 1152000,
-      "permille": 987.3,
+      "permille": 987.6,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1690,9 +1686,9 @@
       "section": "pixels",
       "name": "dark-settings-appearance.png",
       "status": "changed",
-      "differing": 1136025,
+      "differing": 1136286,
       "total": 1152000,
-      "permille": 986.1,
+      "permille": 986.4,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1701,9 +1697,9 @@
       "section": "pixels",
       "name": "dark-surfaces-panel-follow.png",
       "status": "changed",
-      "differing": 1137410,
+      "differing": 1137671,
       "total": 1152000,
-      "permille": 987.3,
+      "permille": 987.6,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1712,10 +1708,10 @@
       "section": "pixels",
       "name": "dark-surfaces-panel-manual.png",
       "status": "changed",
-      "differing": 1133212,
+      "differing": 1134104,
       "total": 1152000,
-      "permille": 983.7,
-      "maxDelta": 42,
+      "permille": 984.5,
+      "maxDelta": 43,
       "reason": null,
       "note": null
     },
@@ -1723,9 +1719,9 @@
       "section": "pixels",
       "name": "dark-surfaces-panel-restored.png",
       "status": "changed",
-      "differing": 1137410,
+      "differing": 1137671,
       "total": 1152000,
-      "permille": 987.3,
+      "permille": 987.6,
       "maxDelta": 102,
       "reason": null,
       "note": null
@@ -1950,18 +1946,16 @@
       "target": "light",
       "transition": "off",
       "value": {
-        "flipMs": 51,
-        "settledMs": 51,
-        "longTasks": [
-          55
-        ],
-        "maxLongTaskMs": 55
+        "flipMs": 22,
+        "settledMs": 22,
+        "longTasks": null,
+        "maxLongTaskMs": 0
       },
       "threshold": {
         "settledMs": 700,
         "longTaskMs": 50
       },
-      "status": "fail",
+      "status": "pass",
       "source": "matrix.json · switchTimings[0]",
       "reason": null
     },
@@ -1972,8 +1966,8 @@
       "target": "dark",
       "transition": "off",
       "value": {
-        "flipMs": 48,
-        "settledMs": 48,
+        "flipMs": 13,
+        "settledMs": 13,
         "longTasks": null,
         "maxLongTaskMs": 0
       },
@@ -1992,8 +1986,8 @@
       "target": "light",
       "transition": "off",
       "value": {
-        "flipMs": 46,
-        "settledMs": 46,
+        "flipMs": 14,
+        "settledMs": 14,
         "longTasks": null,
         "maxLongTaskMs": 0
       },

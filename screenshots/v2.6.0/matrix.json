@@ -6,7 +6,7 @@
   "shots": [
     {
       "name": "dark-surfaces-panel-follow",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-surfaces-panel-follow.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-surfaces-panel-follow.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -19,7 +19,7 @@
     },
     {
       "name": "dark-surfaces-panel-manual",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-surfaces-panel-manual.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-surfaces-panel-manual.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -32,7 +32,7 @@
     },
     {
       "name": "dark-surfaces-panel-restored",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-surfaces-panel-restored.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-surfaces-panel-restored.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -45,7 +45,7 @@
     },
     {
       "name": "light-bright-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-bright-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-bright-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -58,7 +58,7 @@
     },
     {
       "name": "light-bright-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-bright-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-bright-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -71,7 +71,7 @@
     },
     {
       "name": "light-mid-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-mid-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-mid-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -84,7 +84,7 @@
     },
     {
       "name": "light-mid-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-mid-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-mid-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -97,7 +97,7 @@
     },
     {
       "name": "light-dark-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-dark-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-dark-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -110,7 +110,7 @@
     },
     {
       "name": "light-dark-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-dark-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-dark-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -123,7 +123,7 @@
     },
     {
       "name": "light-lowpower-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-lowpower-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-lowpower-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -136,7 +136,7 @@
     },
     {
       "name": "dark-bright-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-bright-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-bright-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -149,7 +149,7 @@
     },
     {
       "name": "dark-bright-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-bright-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-bright-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -162,7 +162,7 @@
     },
     {
       "name": "dark-mid-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-mid-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-mid-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -175,7 +175,7 @@
     },
     {
       "name": "dark-mid-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-mid-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-mid-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -188,7 +188,7 @@
     },
     {
       "name": "dark-dark-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-dark-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-dark-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -201,7 +201,7 @@
     },
     {
       "name": "dark-dark-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-dark-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-dark-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -214,7 +214,7 @@
     },
     {
       "name": "dark-lowpower-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-lowpower-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-lowpower-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -227,7 +227,7 @@
     },
     {
       "name": "light-hf-clouds-169-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-hf-clouds-169-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-hf-clouds-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -240,7 +240,7 @@
     },
     {
       "name": "light-hf-clouds-43-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-hf-clouds-43-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-hf-clouds-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -253,7 +253,7 @@
     },
     {
       "name": "light-hf-horizon-169-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-hf-horizon-169-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-hf-horizon-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -266,7 +266,7 @@
     },
     {
       "name": "light-hf-horizon-43-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-hf-horizon-43-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-hf-horizon-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -279,7 +279,7 @@
     },
     {
       "name": "light-hf-trees-169-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-hf-trees-169-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-hf-trees-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -292,7 +292,7 @@
     },
     {
       "name": "light-hf-trees-43-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\light-hf-trees-43-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\light-hf-trees-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -305,7 +305,7 @@
     },
     {
       "name": "dark-hf-clouds-169-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hf-clouds-169-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hf-clouds-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -318,7 +318,7 @@
     },
     {
       "name": "dark-hf-clouds-43-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hf-clouds-43-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hf-clouds-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -331,7 +331,7 @@
     },
     {
       "name": "dark-hf-horizon-169-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hf-horizon-169-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hf-horizon-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -344,7 +344,7 @@
     },
     {
       "name": "dark-hf-horizon-43-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hf-horizon-43-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hf-horizon-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -357,7 +357,7 @@
     },
     {
       "name": "dark-hf-trees-169-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hf-trees-169-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hf-trees-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -370,7 +370,7 @@
     },
     {
       "name": "dark-hf-trees-43-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hf-trees-43-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hf-trees-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -383,7 +383,7 @@
     },
     {
       "name": "dark-hub-appearance",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-hub-appearance.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-hub-appearance.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -396,7 +396,7 @@
     },
     {
       "name": "dark-settings-appearance",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-settings-appearance.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-settings-appearance.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -409,7 +409,7 @@
     },
     {
       "name": "dark-15fps-session",
-      "path": "screenshots\\v2.6.0-matrix-final8\\dark-15fps-session.png",
+      "path": "screenshots\\v2.6.0-final-matrix\\dark-15fps-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -424,31 +424,27 @@
   "switchTiming": {
     "transition": "off",
     "target": "light",
-    "flipMs": 51,
-    "settledMs": 51,
-    "longTasks": [
-      55
-    ],
-    "maxLongTaskMs": 55,
+    "flipMs": 22,
+    "settledMs": 22,
+    "longTasks": [],
+    "maxLongTaskMs": 0,
     "scheme": "light"
   },
   "switchTimings": [
     {
       "transition": "off",
       "target": "light",
-      "flipMs": 51,
-      "settledMs": 51,
-      "longTasks": [
-        55
-      ],
-      "maxLongTaskMs": 55,
+      "flipMs": 22,
+      "settledMs": 22,
+      "longTasks": [],
+      "maxLongTaskMs": 0,
       "scheme": "light"
     },
     {
       "transition": "off",
       "target": "dark",
-      "flipMs": 48,
-      "settledMs": 48,
+      "flipMs": 13,
+      "settledMs": 13,
       "longTasks": [],
       "maxLongTaskMs": 0,
       "scheme": "dark"
@@ -456,8 +452,8 @@
     {
       "transition": "off",
       "target": "light",
-      "flipMs": 46,
-      "settledMs": 46,
+      "flipMs": 14,
+      "settledMs": 14,
       "longTasks": [],
       "maxLongTaskMs": 0,
       "scheme": "light"

@@ -55,6 +55,15 @@ const domRects = (() => {
  * the session regions: the plain facts are captured on the new-session screen, where the
  * bubbles do not exist yet.
  */
+// v2.6.0 阶段 B: component rectangles (composer / model / bubbles / menu) recorded by the lab.
+const componentsDom = (() => {
+  try {
+    const parsed = JSON.parse(readFileSync(join(root, 'components-dom.json'), 'utf8'))
+    return Array.isArray(parsed?.shots) ? parsed.shots : null
+  } catch {
+    return null
+  }
+})()
 const sessionDom = (() => {
   try {
     const parsed = JSON.parse(readFileSync(join(root, 'session-dom.json'), 'utf8'))
@@ -252,6 +261,87 @@ for (const name of files) {
   if (scheme === 'light') {
     entry.sidebarTiles = tileSaturation(image, regionRect(image, rects.sidebar))
   }
+  // ---- v2.6.0 阶段 B: component glass (composer / model / bubbles / menu) ------
+  // The rects come from the lab's own DOM capture: composer / model / bubbles are in
+  // session-dom.json, and the menu-open shot adds components-dom.json.
+  const roundComponent = (stats) => Math.round(stats.contrast * 100) / 100
+  const componentEntry = {}
+  const componentFacts = componentsDom === null ? null : componentsDom.find((item) => item.shot === name.replace(/\.png$/, ''))
+  const componentSource = componentFacts?.rects ?? shotFacts?.rects ?? null
+  if (componentSource !== null) {
+    const measureTextSet = (key, rects) => {
+      let worst = null
+      for (const rect of rects) {
+        if (rect === null || rect === undefined) continue
+        try {
+          const stats = regionStats(image, regionRect(image, rect), scheme)
+          if (stats.pixels < 120) continue
+          if (worst === null || stats.contrast < worst.contrast) worst = stats
+        } catch {
+          // an unmeasurable text rect is skipped, never invented
+        }
+      }
+      if (worst !== null) {
+        componentEntry[key].textContrast = roundComponent(worst)
+        componentEntry[key].textPixels = worst.pixels
+        console.log('  text ' + key.padEnd(9) + ' contrast ' + worst.contrast.toFixed(2) + ':1  px ' + worst.pixels)
+      }
+    }
+    for (const key of ['composer', 'model', 'menu']) {
+      const rect = componentSource[key]
+      if (rect === null || rect === undefined) continue
+      try {
+        const stats = regionStats(image, regionRect(image, rect), scheme)
+        if (stats.pixels < 200) continue
+        componentEntry[key] = { contrast: roundComponent(stats), valid: true }
+        console.log('  component ' + key.padEnd(9) + ' contrast ' + stats.contrast.toFixed(2) + ':1  px ' + stats.pixels)
+      } catch {
+        componentEntry[key] = { valid: false }
+      }
+    }
+    if (componentEntry.composer !== undefined) {
+      measureTextSet('composer', [componentSource.composerText])
+    }
+    if (componentEntry.model !== undefined) {
+      measureTextSet('model', [componentSource.modelText])
+    }
+    if (componentEntry.menu !== undefined) {
+      measureTextSet('menu', Array.isArray(componentSource.menuTexts) ? componentSource.menuTexts : [])
+    }
+    const bubbleRects = Array.isArray(componentSource.bubbles) ? componentSource.bubbles : []
+    let worstBubble = null
+    for (const rect of bubbleRects) {
+      try {
+        const stats = regionStats(image, regionRect(image, rect), scheme)
+        if (worstBubble === null || stats.contrast < worstBubble.contrast) worstBubble = stats
+      } catch {
+        // an unmeasurable bubble is skipped, never invented
+      }
+    }
+    if (worstBubble !== null) {
+      componentEntry.bubble = { contrast: roundComponent(worstBubble), valid: true }
+      console.log('  component bubble    contrast ' + worstBubble.contrast.toFixed(2) + ':1  px ' + worstBubble.pixels)
+    }
+    if (componentEntry.bubble !== undefined) {
+      const bubbleTexts = Array.isArray(componentSource.bubbleTexts) ? componentSource.bubbleTexts : []
+      let worstText = null
+      for (const rect of bubbleTexts) {
+        try {
+          const stats = regionStats(image, regionRect(image, rect), scheme)
+          if (stats.pixels < 120) continue
+          if (worstText === null || stats.contrast < worstText.contrast) worstText = stats
+        } catch {
+          // skip
+        }
+      }
+      if (worstText !== null) {
+        componentEntry.bubble.textContrast = roundComponent(worstText)
+        componentEntry.bubble.textPixels = worstText.pixels
+        console.log('  text bubble     contrast ' + worstText.contrast.toFixed(2) + ':1  px ' + worstText.pixels)
+      }
+    }
+  }
+  entry.components = componentEntry
   report.shots.push(entry)
 
   console.log(name + ' (' + entry.size + ')')
