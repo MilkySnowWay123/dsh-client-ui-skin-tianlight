@@ -12,6 +12,12 @@
 //      reported as INVALID REGION and fails: that is exactly what a missing fixture
 //      looks like, and it must never score a contrast number.
 //   3. PIXEL COUNTS in the report, so a reviewer can see how much evidence a number has.
+//   4. CONVERSATION APPLICABILITY (v2.6.0 C): the fixed hero/composer rectangles are only
+//      measured on a screen the directory evidence proves is the NEW-SESSION screen. A
+//      restored conversation (session-dom/components-dom entry, a conversation shot name,
+//      dom.json facts with messages > 0, or a *-session shot in a 6-turn run) is measured
+//      only on its real recorded regions, so empty wallpaper can no longer report the
+//      false hero/composer FAIL of docs/ACCEPTANCE-v2.6.0.md §6.6.
 //
 //   node tools/contrast-probe.mjs <dir> [--json <file>] [--dom <file>] [--require-session]
 //
@@ -38,15 +44,20 @@ if (files.length === 0) {
   process.exit(1)
 }
 
-/** DOM-recorded rects (normalized to the viewport), when the run wrote them. */
-const domRects = (() => {
+/** DOM facts (`dom.json`), when the run wrote them. */
+const domFacts = (() => {
   try {
     const parsed = JSON.parse(readFileSync(domPath, 'utf8'))
-    const rects = parsed?.facts?.rects
-    return rects !== null && typeof rects === 'object' ? rects : null
+    const facts = parsed?.facts
+    return facts !== null && typeof facts === 'object' ? facts : null
   } catch {
     return null
   }
+})()
+/** DOM-recorded rects (normalized to the viewport), when the run wrote them. */
+const domRects = (() => {
+  const rects = domFacts?.rects
+  return rects !== null && typeof rects === 'object' ? rects : null
 })()
 
 /**
@@ -74,17 +85,32 @@ const sessionDom = (() => {
 })()
 
 /**
+ * v2.6.0 阶段 C: `dom.json` is captured once, before the matrix reloads. With a restored
+ * conversation open its facts show messages / userTurns / rawBubbles > 0, which means every
+ * screenshot in this directory shows a conversation, not the new-session screen. A
+ * directory that recorded a 6-turn session (session-dom.json exists) is such a run even if
+ * dom.json is missing: its non-6-turn screenshots are the restored conversation too
+ * (docs/ACCEPTANCE-v2.6.0.md §6.6).
+ */
+const domMessages = domFacts?.messages ?? null
+const domShowsConversation =
+  domMessages !== null &&
+  (Number(domMessages.rawBubbles) > 0 || Number(domMessages.userTurns) > 0 || Number(domMessages.flow) > 0)
+const dirRecordedSession = sessionDom !== null || domShowsConversation
+
+/**
  * Legacy fixed regions: `sidebar` is the nav-label band (not the whole column: empty
- * pixels would dilute the clusters); `hero` is the new-session headline block and is
- * only used when the run has no session; `composer` is the input card.
+ * pixels would dilute the clusters) and is measured on both screens; `hero` is the
+ * new-session headline block and `composer` is the new-session input card — both are
+ * measured only where the evidence says the screen is NOT a conversation (v2.6.0 C).
  */
 const FIXED_REGIONS = {
   sidebar: { x: 0.02, y: 0.10, w: 0.16, h: 0.20 },
   hero: { x: 0.46, y: 0.37, w: 0.22, h: 0.05 },
   composer: { x: 0.36, y: 0.55, w: 0.50, h: 0.06 },
 }
-/** Regions that only exist with a real conversation; `hero` is their fallback only
- *  when the probe is NOT asked to require a session. */
+/** Regions that only exist with a real conversation: recorded per shot in `session-dom.json`
+ *  and never replaced by the fixed `hero` rectangle (v2.6.0 C). */
 const SESSION_REGIONS = ['transcript', 'userBubble', 'assistantBubble']
 /** A region whose luma standard deviation is below this is a flat block, not text. */
 const FLAT_STDDEV = 0.01
@@ -171,14 +197,39 @@ for (const name of files) {
   const isSession = name.includes('-session')
   const parts = name.split('-')
   const luma = parts[1] ?? ''
-
-  // Which regions does this shot have? The fixed rectangles stay for the sidebar and
-  // the composer (they are the text bands a fixed camera has always measured, so the
-  // 2.47:1 baseline stays comparable); the session regions come from the DOM — the
-  // per-shot transcript recording first, then the general facts.
-  const rects = { ...FIXED_REGIONS }
   const shotFacts = sessionDom === null ? null : sessionDom.find((entry) => entry.shot === name.replace(/\.png$/, ''))
-  const sessionSource = shotFacts?.rects ?? domRects
+  const componentFacts = componentsDom === null ? null : componentsDom.find((item) => item.shot === name.replace(/\.png$/, ''))
+
+  // ---- v2.6.0 阶段 C: is this a CONVERSATION screen or the NEW-SESSION screen? -------------
+  // The fixed hero/composer rectangles only exist on the new-session screen. On a restored
+  // conversation the hero is gone and the transcript occupies that band, so measuring the
+  // fixed rectangles there reports wallpaper / placeholder against wallpaper
+  // (docs/ACCEPTANCE-v2.6.0.md §6.6). Any one of these proves a conversation:
+  //   - session-dom.json recorded this exact shot (the real 6-turn transcript, with rects), or
+  //   - components-dom.json recorded this exact shot (the component lab needs a conversation), or
+  //   - the name is a conversation-only variant (-6turns / -composer-typed / -menu-open), or
+  //   - dom.json facts were captured with messages / userTurns / rawBubbles > 0, i.e. the
+  //     whole directory is a restored-conversation matrix, or
+  //   - a plain *-session shot in a directory that recorded a 6-turn session: its non-6-turn
+  //     screenshots are the restored conversation as well.
+  // A *-session name on its own is NOT evidence: the new-session matrices name their
+  // first-run screens *-session too (their dom.json facts show zero messages), and those
+  // keep the hero/composer/bright-wallpaper checks unchanged.
+  const conversationEvidence = []
+  if (shotFacts !== null && shotFacts !== undefined) conversationEvidence.push('session-dom')
+  if (componentFacts !== null && componentFacts !== undefined) conversationEvidence.push('components-dom')
+  if (/-6turns|-composer-typed|-menu-open/.test(name) === true) conversationEvidence.push('shot-name')
+  if (domShowsConversation === true) conversationEvidence.push('dom-messages')
+  if (conversationEvidence.length === 0 && isSession === true && dirRecordedSession === true) conversationEvidence.push('restored-session')
+  const conversation = conversationEvidence.length > 0
+
+  // Which regions does this shot have? `sidebar` is the text band a fixed camera has always
+  // measured on either screen (the 2.47:1 baseline stays comparable). The fixed hero/composer
+  // rectangles are added ONLY on the new-session screen; a conversation screen keeps just the
+  // recorded regions — the transcript and bubbles where session-dom.json saw them. Falling
+  // back to the fixed rectangles on a conversation would invent a number for empty wallpaper.
+  const rects = conversation === true ? { sidebar: FIXED_REGIONS.sidebar } : { ...FIXED_REGIONS }
+  const sessionSource = shotFacts?.rects ?? (conversation === true ? null : domRects)
   if (sessionSource !== null && sessionSource !== undefined) {
     for (const key of SESSION_REGIONS) {
       if (sessionSource[key] !== null && sessionSource[key] !== undefined) rects[key] = sessionSource[key]
@@ -190,7 +241,7 @@ for (const name of files) {
   }
 
   const regions = {}
-  const entry = { name, size: image.width + 'x' + image.height, scheme, regions, invalid: [] }
+  const entry = { name, size: image.width + 'x' + image.height, scheme, conversation, conversationEvidence, regions, invalid: [] }
   for (const [key, rect] of Object.entries(rects)) {
     const absolute = regionRect(image, rect)
     const luma2 = lumaStats(image, absolute)
@@ -245,10 +296,12 @@ for (const name of files) {
     }
   }
 
-  // `hero` only describes a shot that has no conversation at all. With a real session it
-  // is dropped instead of standing in for the transcript (v1's quiet false PASS). The
-  // converse also holds: without a session the transcript column is just wallpaper, so a
-  // number there would be meaningless — mark it invalid instead of printing one.
+  // (v2.6.0 C) Applicability is decided from directory evidence above; this is the
+  // pixel-level fallback for a shot that evidence could not classify. A valid recorded
+  // bubble proves a conversation, so `hero` is dropped instead of standing in for the
+  // transcript (v1's quiet false PASS). The converse also holds: without a session the
+  // transcript column is just wallpaper, so a number there would be meaningless — mark it
+  // invalid instead of printing one.
   const hasSession = regions.userBubble?.valid === true || regions.assistantBubble?.valid === true
   if (hasSession === true && regions.hero !== undefined) {
     entry.invalid = entry.invalid.filter((key) => key !== 'hero')
@@ -266,7 +319,6 @@ for (const name of files) {
   // session-dom.json, and the menu-open shot adds components-dom.json.
   const roundComponent = (stats) => Math.round(stats.contrast * 100) / 100
   const componentEntry = {}
-  const componentFacts = componentsDom === null ? null : componentsDom.find((item) => item.shot === name.replace(/\.png$/, ''))
   const componentSource = componentFacts?.rects ?? shotFacts?.rects ?? null
   if (componentSource !== null) {
     const measureTextSet = (key, rects) => {
@@ -398,18 +450,22 @@ for (const name of files) {
     // `hero` and the composer placeholder only exist on the NEW-SESSION screen. With a
     // transcript on screen the hero is gone (its fixed rectangle would sample body text)
     // and the composer sits at the bottom, so measuring them here would report numbers
-    // for regions that are not the ones the thresholds describe.
-    if (requiresSession === false && regions.hero !== undefined) {
+    // for regions that are not the ones the thresholds describe. v2.6.0 C: applicability
+    // is decided by `conversation` (directory evidence), not by the old fixed-rectangle
+    // fallback, so a restored conversation never scores these two.
+    if (conversation === false && regions.hero !== undefined) {
       fail(name + ' hero headline contrast >= 3.0:1 (large text)', regions.hero.contrast >= 3.0, regions.hero.contrast.toFixed(2))
     }
-    if (requiresSession === false && regions.composer?.valid === true) {
+    if (conversation === false && regions.composer?.valid === true) {
       fail(name + ' composer placeholder contrast >= 3.0:1', regions.composer.contrast >= 3.0, regions.composer.contrast.toFixed(2))
     }
   }
   if (scheme === 'light' && isSession && entry.sidebarTiles !== undefined) {
     fail(name + ' light rail tiles mean saturation <= 0.35', entry.sidebarTiles.mean <= 0.35, entry.sidebarTiles.mean.toFixed(3))
   }
-  if (scheme === 'light' && luma === 'bright' && isSession && regions.hero !== undefined) {
+  // v2.6.0 C: the "wallpaper is bright enough" number is read from the hero rectangle, so it
+  // only exists on the new-session screen; a conversation screen measures its real regions.
+  if (scheme === 'light' && luma === 'bright' && isSession && conversation === false && regions.hero !== undefined) {
     fail(name + ' bright wallpaper is not washed out (median luma >= 0.55)', regions.hero.lumaMedian >= 0.55, regions.hero.lumaMedian.toFixed(3))
   }
 }

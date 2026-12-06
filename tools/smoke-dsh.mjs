@@ -582,8 +582,9 @@ async function dismissProductModals(cdp) {
   const locate = async () =>
     cdp.eval(
       '(() => {' +
-        'const wanted = ["\u7ee7\u7eed", "Continue", "\u5173\u95ed", "Close", "\u2715", "\u00d7"];' +
-        'const wantedLabel = /^(close|\u5173\u95ed)/i;' +
+        'const strong = ["\u5173\u95ed", "Close", "\u2715", "\u00d7"];' +
+        'const soft = ["\u7ee7\u7eed", "Continue", "\u6211\u77e5\u9053\u4e86", "\u77e5\u9053\u4e86", "\u5f00\u59cb\u4f7f\u7528", "Got it", "Dismiss"];' +
+        'const wantedLabel = /^(close|\u5173\u95ed|dismiss)/i;' +
         'const visible = (node) => {' +
         'const r = node.getBoundingClientRect();' +
         'const style = getComputedStyle(node);' +
@@ -594,9 +595,12 @@ async function dismissProductModals(cdp) {
         'for (const button of candidates) {' +
         'const text = String(button.textContent ?? "").trim();' +
         'const label = String(button.getAttribute("aria-label") ?? "").trim();' +
-        'if (wanted.includes(text) || wantedLabel.test(label)) {' +
+        'const inDialog = button.closest("[role=dialog]") !== null;' +
+        // Soft labels are first-run/preview dialogs; only accept them INSIDE a dialog so a
+        // chat message button named "继续"/"好的" can never be clicked by the dismiss pass.
+        'if (strong.includes(text) || wantedLabel.test(label) || (inDialog === true && soft.includes(text))) {' +
         'const r = button.getBoundingClientRect();' +
-        'return { found: true, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), dialogs: dialogs.length };' +
+        'return { found: true, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), dialogs: dialogs.length, inDialog: inDialog };' +
         '}' +
         '}' +
         'return { found: false, dialogs: dialogs.length };' +
@@ -841,6 +845,14 @@ async function captureMatrix(cdp, dir) {
     writeSurfacesDom()
   }
   const shoot = async (name) => {
+    // v2.6.0 A9 复测：阶段 B 的 `-composer-typed` 抓图会在产品草稿里留下那行字；若不在
+    // 每张非 typed 抓图前清掉，后续 session/workspace 抓图的文字 2% 簇会被这行字污染
+    // （实测 dark-mid 的探针文字簇 187→189，深色场景的对比度就漂 0.24）。清理是 lab 的
+    // 责任，不是产品像素：typed 抓图本身保留这行字，其它抓图一律回到空 composer。
+    if (name.endsWith('-composer-typed') === false) {
+      await clearComposerDraft()
+      await sleep(120)
+    }
     // The product's preview notice mounts on its own schedule; a shot taken between its
     // render and the dismiss pass shows the modal instead of the skin. Clear it again
     // right before every capture (v2.4.0: one run captured the notice on all 15 shots).
@@ -1215,8 +1227,10 @@ async function captureMatrix(cdp, dir) {
         }
         // v2.6.0 B2: an empty composer is the placeholder state the probe measures.
         await clearComposerDraft()
-        // 矩形记录完再等一小会儿，确保截图与矩形处于同一个滚动位置。
+        // 矩形记录完再等一小会儿，确保截图与矩形处于同一个滚动位置。打开会话行时
+        // 产品可能异步恢复草稿，所以清理要放在截图前紧挨着再做一次（shoot 里还会做）。
         await sleep(180)
+        await clearComposerDraft()
         await shoot(shotName)
         await captureComponentDebug(shotName)
         // v2.6.0 阶段 B：往输入框里真打一行字再拍——探针要量的是「用户正在打的
@@ -1262,14 +1276,11 @@ async function captureMatrix(cdp, dir) {
             }
             await shoot(shotName + '-composer-typed')
             await captureComponentDebug(shotName + '-composer-typed')
-            await cdp.eval('(() => {' +
-              'const active = document.activeElement;' +
-              'if (active !== null && (active.tagName === "TEXTAREA" || active.tagName === "INPUT")) {' +
-              'active.value = "";' +
-              'active.dispatchEvent(new Event("input", { bubbles: true }));' +
-              '}' +
-              'return true;' +
-              '})()')
+            // The product's composer is a Lexical contenteditable, so the old
+            // textarea/input value reset did nothing: the typed line stayed in the draft and
+            // contaminated the next screenshots' text cluster. Delete through the real
+            // editor and verify.
+            await clearComposerDraft()
             await sleep(300)
           }
         } catch (error) {
@@ -2387,7 +2398,15 @@ async function selectStubModel(cdp) {
   return { ok: picked !== 'no-model' && picked !== null, picked, current }
 }
 
-/** Send `count` scripted messages and wait for each reply to settle. */
+/** Send `count` scripted messages and wait for each reply to settle.
+ *
+ * v2.6.0 alpha.3: on a fresh 0.2.3-alpha.3 profile the FIRST turn can be intercepted by a
+ * product dialog that mounts between the pre-send dismiss pass and the keystrokes. The
+ * dialog owns focus, so the text never reaches the composer (`sent:false`, 5 bubbles
+ * instead of 6). The earlier code trusted one attempt; this one retries the SAME turn
+ * exactly once after dismissing the dialog again. It only retries when the message was
+ * not submitted (or could not be typed), so a real send is never duplicated.
+ */
 async function sendTurns(cdp, count) {
   const results = []
   for (let index = 0; index < count; index += 1) {
@@ -2396,8 +2415,30 @@ async function sendTurns(cdp, count) {
     await sleep(400)
     const text = TURN_TEXTS[index % TURN_TEXTS.length]
     const before = await cdp.eval('document.querySelectorAll("[data-tl-bubble]").length', 5_000)
-    const sent = await sendOneMessage(cdp, text)
-    const grew = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > ' + String(Number(before) || 0), 20_000)
+    const bubbleSelector = 'document.querySelectorAll("[data-tl-bubble]").length'
+    let sent = await sendOneMessage(cdp, text)
+    let grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(before) || 0), 20_000)
+    let retried = false
+    // A failed first send is a lab artifact, not a product/skin result: dismiss any
+    // late-mounting dialog, blur it, then try the same turn once more.
+    if (grew.ok !== true && (sent.ok !== true || sent.submitted !== true)) {
+      retried = true
+      console.log('  [RETRY] turn ' + (index + 1) + ' did not submit (' + JSON.stringify({ ok: sent.ok, submitted: sent.submitted, remaining: sent.remaining }) + '); dismissing dialogs and resending')
+      await dismissProductModals(cdp)
+      // A late dialog can also be closed by Escape; sending it is harmless when no dialog
+      // is open (the composer keeps its text, and sendOneMessage only re-types when empty).
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 })
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 })
+      await cdp.eval('(() => { const active = document.activeElement; if (active !== null && typeof active.blur === "function") active.blur(); return true; })()', 5_000)
+      await sleep(700)
+      sent = await sendOneMessage(cdp, text)
+      grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(before) || 0), 20_000)
+      // The bubble stamp can lag the submitted state; give a submitted turn more time
+      // instead of sending it twice.
+      if (grew.ok !== true && sent.ok === true && sent.submitted === true) {
+        grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(before) || 0), 10_000)
+      }
+    }
     // Let the reply finish streaming before the next turn.
     await sleep(1200)
     results.push({
@@ -2408,6 +2449,7 @@ async function sendTurns(cdp, count) {
       remaining: sent.remaining ?? null,
       viaButton: sent.viaButton ?? null,
       bubbles: grew.ok === true,
+      retried,
       focus: sent.typed?.focus ?? null,
     })
   }

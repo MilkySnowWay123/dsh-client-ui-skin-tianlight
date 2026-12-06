@@ -7,6 +7,7 @@
 // `<dir>/component-debug.json` (written by `tianlightSurfaces.componentDebug()`).
 //
 //   node tools/component-calibrate.mjs <screenshot-dir> [--json <file>]
+//        [--enabled composer,menu]
 //
 // GATE (v2.6.0 B2, user-authorised decision-band scope): a component may take part in
 // the solve only when, on the samples the guard could actually act on (probe contrast
@@ -15,21 +16,60 @@
 //   - no false trigger   (probe >= 4.8 but model < 4.5)
 //   - no missed trigger  (probe <  4.5 but model >= 4.5)
 // The full-range max (dominated by 10-17:1 samples that can never trigger) is recorded
-// as information only. Exit 0 only when every surface passes.
+// as information only.
+//
+// ENABLED SURFACES (product state): `--enabled composer,menu` names exactly the surfaces
+// the product ships solving for (`SURFACES_COMPONENT_READY`). Only an enabled surface can
+// fail the run or its false/missed-trigger checks. A disabled surface is still measured
+// and reported, but it is recorded as `not-enabled` (it has a decision band) or
+// `not-applicable` (no decision-band sample), never as PASS; its full-range max stays
+// information only. An enabled surface with no usable comparison or no decision-band
+// sample still FAILS. `component-debug.json` may also carry `"enabled": [...]`; the CLI
+// wins when both are given. Without either, the legacy default applies: all four
+// surfaces are judged, so a missing bubble band still makes the overall run FAIL and
+// nothing is hidden. MAX_DEVIATION, MAX_MEDIAN and the decision-band semantics are
+// unchanged.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { decodePng, regionStats } from './png-probe.mjs'
 
-const root = process.argv[2]
-if (root === undefined || root === '') {
-  console.error('usage: node tools/component-calibrate.mjs <screenshot-dir> [--json <file>]')
+const USAGE = 'usage: node tools/component-calibrate.mjs <screenshot-dir> [--json <file>] [--enabled composer,menu]'
+const SURFACES = ['composer', 'model', 'bubble', 'menu']
+const usageError = (message) => {
+  console.error('component-calibrate: ' + message)
+  console.error(USAGE)
   process.exit(2)
 }
-const option = (name, fallback = null) => {
-  const index = process.argv.indexOf(name)
-  return index >= 0 && process.argv[index + 1] !== undefined ? process.argv[index + 1] : fallback
+const parseEnabledList = (list, source) => {
+  if (list.length === 0) usageError(source + ' needs at least one surface name')
+  const unknown = list.filter((name) => typeof name !== 'string' || SURFACES.includes(name) === false)
+  if (unknown.length > 0) {
+    usageError('unknown surface in ' + source + ': ' + unknown.map((name) => String(name)).join(', ') + ' (known: ' + SURFACES.join(', ') + ')')
+  }
+  return SURFACES.filter((name) => list.includes(name))
 }
-const jsonPath = option('--json', null)
+const parseEnabledArgument = (value) => {
+  const names = value.split(',').map((name) => name.trim()).filter((name) => name !== '')
+  if (names.length === 0) usageError('--enabled needs at least one surface name (comma-separated)')
+  return parseEnabledList(names, '--enabled')
+}
+const parseOptions = (tokens) => {
+  const values = new Map()
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index]
+    if (token !== '--json' && token !== '--enabled') usageError('unknown argument ' + token)
+    const value = tokens[index + 1]
+    if (value === undefined || value === '' || value.startsWith('--')) usageError(token + ' needs a value')
+    values.set(token, value)
+    index += 1
+  }
+  return values
+}
+const root = process.argv[2]
+if (root === undefined || root === '' || root.startsWith('--')) usageError('missing screenshot directory')
+const options = parseOptions(process.argv.slice(3))
+const jsonPath = options.has('--json') ? options.get('--json') : null
+const commandLineEnabled = options.has('--enabled') ? parseEnabledArgument(options.get('--enabled')) : null
 const debugPath = join(root, 'component-debug.json')
 if (existsSync(debugPath) === false) {
   console.error('component-calibrate: no component-debug.json in ' + root)
@@ -41,8 +81,22 @@ if (shots.length === 0) {
   console.error('component-calibrate: component-debug.json holds no shots')
   process.exit(2)
 }
+// Product-enabled surfaces: the CLI wins, then the optional contract field in
+// component-debug.json, then the legacy "judge everything" default.
+let enabledSurfaces
+let enabledSource
+if (commandLineEnabled !== null) {
+  enabledSurfaces = commandLineEnabled
+  enabledSource = '--enabled'
+} else if (Array.isArray(calibration.enabled)) {
+  enabledSurfaces = parseEnabledList(calibration.enabled, 'component-debug.json enabled')
+  enabledSource = 'component-debug.json'
+} else {
+  enabledSurfaces = [...SURFACES]
+  enabledSource = 'legacy all surfaces'
+}
+const enabled = new Set(enabledSurfaces)
 
-const SURFACES = ['composer', 'model', 'bubble', 'menu']
 const MIN_PROBE_PIXELS = 120
 const MAX_DEVIATION = 0.5
 const MAX_MEDIAN = 0.2
@@ -139,6 +193,8 @@ for (const shot of shots) {
 //   - no false trigger   (probe >= 4.8 but model < 4.5  -> would darken a passing card)
 //   - no missed trigger  (probe <  4.5 but model >= 4.5 -> would leave a failing card)
 // The full-range max/min is recorded as information only.
+// Only a product-enabled surface is judged: a disabled surface records its numbers but
+// its status is not-enabled/not-applicable, and it can never be PASS.
 const DECISION_BAND = 6
 const TRIGGER = 4.5
 const PASS_LINE = 4.8
@@ -154,8 +210,31 @@ for (const surface of SURFACES) {
   const surfaceMissed = all.filter((row) => row.probe < TRIGGER && row.model >= TRIGGER)
   falseTriggers.push(...surfaceFalse.map((row) => ({ ...row, surface })))
   missedTriggers.push(...surfaceMissed.map((row) => ({ ...row, surface })))
-  if (band.length === 0) {
-    summary[surface] = { comparisons: all.length, band: 0, bandMax: null, bandMedian: null, fullMax: full.length === 0 ? null : round2(full[full.length - 1]), falseTriggers: surfaceFalse.length, missedTriggers: surfaceMissed.length, pass: false }
+  const surfaceEnabled = enabled.has(surface)
+  const applicable = band.length > 0
+  const entry = {
+    comparisons: all.length,
+    band: band.length,
+    bandMax: band.length === 0 ? null : round2(band[band.length - 1]),
+    bandMedian: band.length === 0 ? null : round2(band[Math.floor(band.length / 2)]),
+    fullMax: full.length === 0 ? null : round2(full[full.length - 1]),
+    falseTriggers: surfaceFalse.length,
+    missedTriggers: surfaceMissed.length,
+    enabled: surfaceEnabled,
+    applicable,
+  }
+  if (band.length > 0) {
+    entry.bandMean = round2(band.reduce((acc, value) => acc + value, 0) / band.length)
+  }
+  if (surfaceEnabled === false) {
+    // Measured and reported, never judged and never PASS. The product decides which
+    // surfaces are enabled; the tool only checks the ones it actually ships.
+    summary[surface] = { ...entry, status: applicable ? 'not-enabled' : 'not-applicable', pass: false }
+    continue
+  }
+  if (applicable === false) {
+    // An enabled surface with no decision-band sample cannot be cleared: FAIL.
+    summary[surface] = { ...entry, status: 'fail', pass: false }
     failed += 1
     continue
   }
@@ -163,23 +242,19 @@ for (const surface of SURFACES) {
   const bandMedian = band[Math.floor(band.length / 2)]
   const pass = bandMax <= MAX_DEVIATION && bandMedian <= MAX_MEDIAN && surfaceFalse.length === 0 && surfaceMissed.length === 0
   if (pass === false) failed += 1
-  summary[surface] = {
-    comparisons: all.length,
-    band: band.length,
-    bandMax: round2(bandMax),
-    bandMedian: round2(bandMedian),
-    fullMax: round2(full[full.length - 1]),
-    bandMean: round2(band.reduce((acc, value) => acc + value, 0) / band.length),
-    falseTriggers: surfaceFalse.length,
-    missedTriggers: surfaceMissed.length,
-    pass,
-  }
+  summary[surface] = { ...entry, status: pass === true ? 'pass' : 'fail', pass }
 }
 
 const all = rows.map((row) => row.deviation).sort((left, right) => left - right)
 const bandAll = rows.filter((row) => row.probe < DECISION_BAND).map((row) => row.deviation).sort((left, right) => left - right)
+const enabledFalseTriggers = falseTriggers.filter((row) => enabled.has(row.surface))
+const enabledMissedTriggers = missedTriggers.filter((row) => enabled.has(row.surface))
+const notEnabledSurfaces = SURFACES.filter((surface) => enabled.has(surface) === false)
 const report = {
   generatedFrom: root,
+  enabledSurfaces: [...enabledSurfaces],
+  enabledSource,
+  notEnabledSurfaces,
   gate: { decisionBand: DECISION_BAND, max: MAX_DEVIATION, median: MAX_MEDIAN, trigger: TRIGGER, passLine: PASS_LINE },
   total: rows.length,
   decisionBand: bandAll.length,
@@ -188,33 +263,35 @@ const report = {
   fullMax: all.length === 0 ? null : round2(all[all.length - 1]),
   fullMedian: all.length === 0 ? null : round2(all[Math.floor(all.length / 2)]),
   surfaces: summary,
-  passed: failed === 0 && falseTriggers.length === 0 && missedTriggers.length === 0,
+  passed: failed === 0 && enabledFalseTriggers.length === 0 && enabledMissedTriggers.length === 0,
   falseTriggers,
   missedTriggers,
-  failures: rows.filter((row) => row.probe < DECISION_BAND && row.deviation > MAX_DEVIATION).slice(0, 20),
+  // Band rows over the deviation ceiling on a JUDGED surface: detail for a failing run.
+  failures: rows.filter((row) => enabled.has(row.surface) && row.probe < DECISION_BAND && row.deviation > MAX_DEVIATION).slice(0, 20),
   rows,
   skipped,
 }
 
 console.log('component calibration: ' + rows.length + ' comparison(s) from ' + shots.length + ' shot(s)')
+console.log('  enabled surfaces: ' + enabledSurfaces.join(', ') + '  (source: ' + enabledSource + ')' + (notEnabledSurfaces.length === 0 ? '' : '; not enabled: ' + notEnabledSurfaces.join(', ')))
 console.log('  decision band (probe < ' + DECISION_BAND + ':1): ' + bandAll.length + ' sample(s), max ' + (report.bandMax === null ? '-' : report.bandMax.toFixed(2)) + ', median ' + (report.bandMedian === null ? '-' : report.bandMedian.toFixed(2)) + '  [gate]')
 console.log('  full range: max ' + (report.fullMax === null ? '-' : report.fullMax.toFixed(2)) + ', median ' + (report.fullMedian === null ? '-' : report.fullMedian.toFixed(2)) + '  [information only]')
 for (const surface of SURFACES) {
   const entry = summary[surface]
   const label = surface.padEnd(9)
-  if (entry.comparisons === 0) {
-    console.log('  [' + 'FAIL' + '] ' + label + ' no valid comparison')
-    continue
-  }
+  const badge = '[' + entry.status.toUpperCase().padEnd(14) + ']'
   console.log(
-    '  [' + (entry.pass === true ? 'PASS' : 'FAIL') + '] ' + label +
+    '  ' + badge + ' ' + label +
+      ' enabled=' + String(entry.enabled).padEnd(5) +
+      ' applicable=' + String(entry.applicable).padEnd(5) +
       ' n=' + String(entry.comparisons).padStart(3) +
       '  band n=' + String(entry.band).padStart(3) +
       '  band max ' + (entry.bandMax === null ? '-' : entry.bandMax.toFixed(2)) +
       '  median ' + (entry.bandMedian === null ? '-' : entry.bandMedian.toFixed(2)) +
       '  full max ' + (entry.fullMax === null ? '-' : entry.fullMax.toFixed(2)) +
       '  falseTriggers ' + entry.falseTriggers +
-      '  missedTriggers ' + entry.missedTriggers,
+      '  missedTriggers ' + entry.missedTriggers +
+      (entry.enabled === false ? '  [not judged]' : entry.comparisons === 0 ? '  [no valid comparison]' : ''),
   )
 }
 const worst = rows.filter((row) => row.probe < DECISION_BAND).sort((left, right) => right.deviation - left.deviation).slice(0, 8)
