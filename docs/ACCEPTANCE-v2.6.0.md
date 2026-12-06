@@ -363,7 +363,7 @@ node tools/component-diff.mjs screenshots/v2.6.0-boff screenshots/v2.6.0-bon `
   --json screenshots/v2.6.0-bon/component-diff.json
 ```
 
-证据：`screenshots/v2.6.0-bcal/`（关态标定：`component-debug.json` + `component-calibration.json` + `components-dom/session-dom/matrix`；PNG 按上面命令复跑）、`screenshots/v2.6.0-bon/`（开态：`component-diff.json` + `component-debug.json` + `components-dom/session-dom/matrix`；同矩形探针值见 calibration 的 `rows[].probe`）、`screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）。
+证据：`screenshots/v2.6.0-bcal/`（**最终构建**的标定数据：`component-debug.json` + `component-calibration.json` + `components-dom/session-dom/matrix`；同一批抓图在菜单 unreachable 的开启态下采集，标定值不受影响。PNG 按上面命令复跑）、`screenshots/v2.6.0-bon/`（开/关像素证据：`component-diff.json` + `surfaces-dom.json` + 同一份标定 JSON；同矩形探针值见 calibration 的 `rows[].probe`）、`screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）。
 
 ### 8.4 一致度结果（开态 89 张矩阵，324 组同矩形对表）
 
