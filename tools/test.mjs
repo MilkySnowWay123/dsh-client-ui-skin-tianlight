@@ -5434,10 +5434,14 @@ test('v2.4.0 surfaces: the guard raises alpha toward the fill colour, never past
   assert.equal(surfacesProbe.surfacesClusterStats([]), null, 'an empty sample is invalid, not a fake PASS')
 })
 
-test('v2.6.0 B: the component guard ships DISABLED until its ink estimate is calibrated', () => {
-  assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_GUARD_ENABLED = false;/, 'the shipped default is off')
+test('v2.6.0 B: the component guard ships ON with a per-surface calibration allowlist', () => {
+  // v2.6.0 B2 (user-authorised decision-band gate): the guard is on, but only the
+  // surfaces whose estimate passed the gate may take part. The allowlist is the switch
+  // that keeps an uncalibrated surface from ever writing pixels.
+  assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_GUARD_ENABLED = true;/, 'the guard ships on after calibration')
   assert.match(CLIENT_SOURCE, /SURFACES_COMPONENT_GUARD_ENABLED !== true \|\| globalThis.__tlComponentGuardOff === true/, 'the evaluation honours the switch')
-  assert.ok(CLIENT_SOURCE.includes('阶段 B') && CLIENT_SOURCE.includes('不加设置键'), 'the switch and why it is off are documented in the code')
+  assert.match(CLIENT_SOURCE, /const SURFACES_COMPONENT_READY = \{ composer: false, model: false, bubble: false, menu: true \};/, 'only the gated surface is allowed to solve')
+  assert.ok(CLIENT_SOURCE.includes('阶段 B') && CLIENT_SOURCE.includes('不加设置键'), 'the switch and the no-new-setting rule are documented in the code')
 })
 
 test('v2.6.0 B: the glass solver handles translucent ink and never fakes met', () => {

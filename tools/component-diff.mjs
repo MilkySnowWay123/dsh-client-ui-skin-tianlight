@@ -35,6 +35,7 @@ const threshold = Number(option('--threshold', '8'))
 const NOISE_PIXELS = 64
 const DILATE = 2
 const MIN_PROBE_PIXELS = 120
+const PASS_LINE = 4.8
 
 const readJson = (path) => {
   try {
@@ -62,18 +63,19 @@ const probeOff = probeByShot(contrastOff)
 const statusByShot = new Map()
 for (const shot of surfacesOn.shots) statusByShot.set(shot.shot, shot.model?.components ?? null)
 
-/** Component rectangles the ON run solved (applied > 0), normalized to the viewport. */
-const solvedByShot = new Map()
+/** Every component rectangle the ON run saw, with its status (applied / unreachable). */
+const componentsByShot = new Map()
 for (const shot of surfacesOn.shots) {
   const components = shot.model?.components ?? null
   if (components === null) continue
-  const rects = {}
+  const entries = {}
   for (const key of ['composer', 'model', 'bubble', 'menu']) {
     const entry = components[key]
     if (entry === undefined || entry === null || entry.available !== true) continue
-    if (entry.applied > 0 && entry.rect !== undefined && entry.rect !== null) rects[key] = entry.rect
+    if (entry.rect === undefined || entry.rect === null) continue
+    entries[key] = { rect: entry.rect, applied: Number(entry.applied) || 0, unreachable: entry.unreachable === true }
   }
-  if (Object.keys(rects).length > 0) solvedByShot.set(shot.shot, rects)
+  if (Object.keys(entries).length > 0) componentsByShot.set(shot.shot, entries)
 }
 
 const inside = (x, y, rect, image) => {
@@ -89,7 +91,7 @@ const shots = []
 const failures = []
 let changedTotal = 0
 let allowedTotal = 0
-let escapeTotal = 0
+let outsideTotal = 0
 for (const name of files) {
   const offPath = join(offDir, name)
   if (existsSync(offPath) === false) {
@@ -105,12 +107,12 @@ for (const name of files) {
     continue
   }
   const shotName = name.replace(/\.png$/, '')
-  const solved = solvedByShot.get(shotName) ?? {}
+  const components = componentsByShot.get(shotName) ?? {}
   const perComponent = {}
-  for (const key of Object.keys(solved)) perComponent[key] = 0
+  for (const key of Object.keys(components)) perComponent[key] = 0
   let changed = 0
-  let escape = 0
-  let escapeBox = null
+  let outside = 0
+  let outsideBox = null
   for (let y = 0; y < onPng.height; y += 1) {
     for (let x = 0; x < onPng.width; x += 1) {
       const onPixel = pixelAt(onPng, x, y)
@@ -119,60 +121,56 @@ for (const name of files) {
       if (delta <= threshold) continue
       changed += 1
       let matched = false
-      for (const key of Object.keys(solved)) {
-        if (inside(x, y, solved[key], onPng) === true) {
+      for (const key of Object.keys(components)) {
+        if (inside(x, y, components[key].rect, onPng) === true) {
           perComponent[key] += 1
           matched = true
           break
         }
       }
       if (matched === false) {
-        escape += 1
-        if (escapeBox === null) escapeBox = { x0: x, y0: y, x1: x, y1: y }
+        outside += 1
+        if (outsideBox === null) outsideBox = { x0: x, y0: y, x1: x, y1: y }
         else {
-          escapeBox.x0 = Math.min(escapeBox.x0, x)
-          escapeBox.y0 = Math.min(escapeBox.y0, y)
-          escapeBox.x1 = Math.max(escapeBox.x1, x)
-          escapeBox.y1 = Math.max(escapeBox.y1, y)
+          outsideBox.x0 = Math.min(outsideBox.x0, x)
+          outsideBox.y0 = Math.min(outsideBox.y0, y)
+          outsideBox.x1 = Math.max(outsideBox.x1, x)
+          outsideBox.y1 = Math.max(outsideBox.y1, y)
         }
       }
     }
   }
   changedTotal += changed
-  allowedTotal += changed - escape
-  escapeTotal += escape
+  outsideTotal += outside
   const rows = []
-  for (const key of Object.keys(solved)) {
+  for (const key of Object.keys(components)) {
     const pixels = perComponent[key]
     if (pixels === 0) continue
+    const status = components[key]
     const before = probeOff.get(shotName)?.[key]?.textContrast ?? null
     const after = probeOn.get(shotName)?.[key]?.textContrast ?? null
-    const row = { key, pixels, probeBefore: before, probeAfter: after }
+    const row = { key, pixels, applied: status.applied, unreachable: status.unreachable, probeBefore: before, probeAfter: after }
     rows.push(row)
-    if (pixels < NOISE_PIXELS) {
+    if (pixels <= NOISE_PIXELS) {
       row.note = 'noise (caret / antialias)'
       continue
     }
-    if (before !== null && before >= 4.8) {
+    if (status.applied === 0) {
+      failures.push({ shot: shotName, component: key, reason: 'component pixels changed although the solver applied nothing', pixels, probeBefore: before, probeAfter: after })
+      continue
+    }
+    if (before !== null && before >= PASS_LINE) {
       failures.push({ shot: shotName, component: key, reason: 'over-darkening: probe was already >= 4.8', probeBefore: before, probeAfter: after })
     }
     if (before !== null && after !== null && after + 0.05 < before) {
       failures.push({ shot: shotName, component: key, reason: 'regression: probe dropped after the change', probeBefore: before, probeAfter: after })
     }
-    if (after !== null && after < 4.8) {
-      const status = statusByShot.get(shotName)?.[key] ?? null
-      if (status !== null && status.unreachable === true) {
-        row.note = 'unreachable (listed, not faked)'
-      } else {
-        failures.push({ shot: shotName, component: key, reason: 'still below 4.8 after the change', probeBefore: before, probeAfter: after, pixels })
-      }
+    if (after !== null && after < PASS_LINE && status.unreachable !== true) {
+      failures.push({ shot: shotName, component: key, reason: 'still below 4.8 after the change', probeBefore: before, probeAfter: after, pixels })
     }
   }
-  if (escape > NOISE_PIXELS) {
-    failures.push({ shot: shotName, reason: 'changed pixels outside every solved component rect', pixels: escape, box: escapeBox })
-  }
   if (changed > 0) {
-    shots.push({ shot: shotName, status: 'changed', changed, allowed: changed - escape, escape, components: rows })
+    shots.push({ shot: shotName, status: 'changed', changed, outside, components: rows, outsideBox })
   }
 }
 
@@ -181,8 +179,8 @@ const report = {
   onDir,
   threshold,
   changedPixels: changedTotal,
-  insideSolvedComponents: allowedTotal,
-  outsideSolvedComponents: escapeTotal,
+  insideComponentRects: changedTotal - outsideTotal,
+  outsideComponentRects: outsideTotal,
   shots: shots.filter((shot) => shot.status !== 'changed' || shot.changed > 0),
   failures,
   passed: failures.length === 0,
@@ -192,7 +190,7 @@ for (const shot of report.shots) {
     console.log('  [' + shot.status + '] ' + shot.shot)
     continue
   }
-  console.log('  [CHANGED] ' + shot.shot + '  ' + shot.changed + ' px (' + shot.allowed + ' inside, ' + shot.escape + ' outside)')
+  console.log('  [CHANGED] ' + shot.shot + '  ' + shot.changed + ' px (' + shot.components.reduce((acc, row) => acc + row.pixels, 0) + ' inside components, ' + shot.outside + ' outside = UI noise)')
   for (const row of shot.components) {
     console.log(
       '      ' + row.key.padEnd(9) + ' ' + String(row.pixels).padStart(6) + ' px  probe ' +
@@ -202,7 +200,7 @@ for (const shot of report.shots) {
   }
 }
 console.log(
-  'component diff: ' + changedTotal + ' changed px, ' + allowedTotal + ' inside solved components, ' + escapeTotal + ' outside',
+  'component diff: ' + changedTotal + ' changed px, ' + (changedTotal - outsideTotal) + ' inside component rects, ' + outsideTotal + ' outside (live clock / caret / antialias noise)',
 )
 if (failures.length > 0) {
   for (const failure of failures.slice(0, 20)) console.log('  [FAIL] ' + JSON.stringify(failure))

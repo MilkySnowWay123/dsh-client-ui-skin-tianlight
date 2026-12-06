@@ -645,6 +645,45 @@ async function captureMatrix(cdp, dir) {
       )
     }
   }
+  /** v2.6.0 B2: clear a persisted composer draft so the placeholder state is measurable
+   *  and the typed shot inserts exactly one copy. Focus the VISIBLE contenteditable and
+   *  delete through real CDP key events: execCommand / value writes do not reach this
+   *  product's editor (its draft lives in the contenteditable, not in the mirror field). */
+  const clearComposerDraft = async () => {
+    try {
+      const focused = await cdp.eval(
+        '(() => {' +
+          'const composer = document.querySelector("[data-tl-composer]");' +
+          'if (composer === null) return null;' +
+          'const target = composer.querySelector("[contenteditable=true]") || composer.querySelector("textarea, input");' +
+          'if (target === null) return null;' +
+          'target.focus();' +
+          'return { tag: String(target.tagName || ""), text: String(target.textContent ?? target.value ?? "").slice(0, 40), editable: target.getAttribute("contenteditable") };' +
+          '})()',
+        5_000,
+      )
+      if (focused === null) return
+      if (String(focused.text ?? '') === '') return
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', modifiers: 2, key: 'a', code: 'KeyA', windowsVirtualKeyCode: 65 })
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', modifiers: 2, key: 'a', code: 'KeyA', windowsVirtualKeyCode: 65 })
+      await sleep(60)
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Backspace', code: 'Backspace', windowsVirtualKeyCode: 8 })
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Backspace', code: 'Backspace', windowsVirtualKeyCode: 8 })
+      await sleep(200)
+      const cleared = await cdp.eval(
+        '(() => {' +
+          'const composer = document.querySelector("[data-tl-composer]");' +
+          'if (composer === null) return "";' +
+          'const target = composer.querySelector("[contenteditable=true]") || composer.querySelector("textarea, input");' +
+          'return target === null ? "" : String(target.textContent ?? target.value ?? "").slice(0, 20);' +
+          '})()',
+        5_000,
+      )
+      if (String(cleared ?? '') !== '') console.log('  [NOTE] composer draft not cleared: ' + JSON.stringify(cleared))
+    } catch (error) {
+      console.log('  [NOTE] composer clear failed: ' + (error instanceof Error ? error.message : String(error)))
+    }
+  }
   const captureComponentDebug = async (label) => {
     try {
       const entries = await cdp.eval(
@@ -1166,6 +1205,8 @@ async function captureMatrix(cdp, dir) {
         } catch (error) {
           console.log('  [NOTE] session rects failed: ' + (error instanceof Error ? error.message : String(error)))
         }
+        // v2.6.0 B2: an empty composer is the placeholder state the probe measures.
+        await clearComposerDraft()
         // 矩形记录完再等一小会儿，确保截图与矩形处于同一个滚动位置。
         await sleep(180)
         await shoot(shotName)

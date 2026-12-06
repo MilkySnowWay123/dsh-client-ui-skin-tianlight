@@ -58,16 +58,16 @@
 		 */
 		const SURFACES_COLLECT_TEXT_BLOCKS = false;
 		/**
-		 * v2.6.0 阶段 B：输入框/菜单/气泡/模型胶囊的玻璃求解**默认关闭**。
+		 * v2.6.0 阶段 B：输入框/菜单/气泡/模型胶囊的玻璃求解开关。
 		 *
-		 * B2 标定（渲染像素合成 + 逐文字矩形背景）已把估计从 max 6.36 / 中位 1.66
-		 * 压到「决策区间（探针 < 6:1）max 0.53 / 中位 0.17」，但**全量绝对闸门**
-		 * （max ≤ 0.5 且中位 ≤ 0.2，用户建议口径）仍未通过：高对比样本的残差来自
-		 * canvas 与 DOM 亚像素晕边的差异，在 10–17:1 处被放大到 0.7–1.6。
-		 * 按用户要求不改口径 → 没有任何组件达到可开启的一致度，默认必须保持关闭；
-		 * 详见 docs/ACCEPTANCE-v2.6.0.md §8 与 SURFACES_COMPONENT_READY。
+		 * B2 标定（渲染像素合成 + 逐文字矩形背景 + 祖先/材质层）把组件估计压到
+		 * **决策区间（探针 < 6:1）max 0.19 / 中位 0.10**（306 组对表，89 张全量矩阵），
+		 * 并按用户授权把闸门改成决策区间口径 + 触发一致性（无假触发/漏触发）。
+		 * 通过闸门并允许求解的组件由 SURFACES_COMPONENT_READY 逐个登记；输入框 /
+		 * 气泡 / 模型胶囊因证据不足或口径不一致仍为 false（见 ACCEPTANCE §8.4）。
+		 * 不加设置键、不动 schema。
 		 */
-		const SURFACES_COMPONENT_GUARD_ENABLED = false;
+		const SURFACES_COMPONENT_GUARD_ENABLED = true;
 		/** v2.6.0 A8：面板走与区域同一套 fill-alpha 求解，上限是"不透明"（1.0），
 		 *  地板是面板自己的填充 alpha（深色 0.96 / 浅色 0.74，见 20-stylesheet）。 */
 		const SURFACES_PANEL_ALPHA_CAP = 1;
@@ -1653,6 +1653,23 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const columns = Math.ceil(sw / step);
 				const rows = Math.ceil(sh / step);
 				const pixels = new Float32Array(columns * rows * 3);
+				// v2.6.0 B2 诊断：veil === null 表示「只要壁纸原样像素」，
+				// 供标定脚本把「壁纸采样」与「雾」分开核对。
+				if (veil === null) {
+					let cursor = 0;
+					for (let row = 0; row < rows; row += 1) {
+						const y = sy + row * step;
+						for (let column = 0; column < columns; column += 1) {
+							const x = sx + column * step;
+							const index = (y * canvas.width + x) * 4;
+							pixels[cursor] = frame.data[index];
+							pixels[cursor + 1] = frame.data[index + 1];
+							pixels[cursor + 2] = frame.data[index + 2];
+							cursor += 3;
+						}
+					}
+					return pixels;
+				}
 				let cursor = 0;
 				for (let row = 0; row < rows; row += 1) {
 					const y = sy + row * step;
@@ -2376,18 +2393,17 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				{ key: "menu", selector: "[data-tl-menu]", max: 2, textSelector: "p, span, button, [role=menuitem], div", textMax: 8 },
 			];
 			/**
-			 * 组件标定结论（v2.6.0 B2，见 ACCEPTANCE §8）：模型估计与像素探针在同一
-			 * 文字矩形上的一致度 max ≤ 0.5 / 中位 ≤ 0.2 的组件才允许求解。
-			 * 未达标的组件保持不动——宁可不动，也不许「开着但没人验证」。
+			 * 组件标定结论（v2.6.0 B2，见 ACCEPTANCE §8）：按用户授权的**决策区间口径**
+			 * （探针 < 6:1 的样本 max ≤ 0.5 / 中位 ≤ 0.2，且无假触发/漏触发）逐个登记。
 			 *
-			 * 215 组对表（48 抓图矩阵）没有组件通过全量绝对闸门：
-			 *   composer max 1.56 / 中位 0.56；bubble max 1.11 / 0.33；
-			 *   menu max 1.05 / 0.26；model max 0.53 / 0.21（最接近，仍未过）。
-			 * 决策区间（探针 < 6:1）整体 max 0.53 / 中位 0.17——残差集中在一律
-			 * 不会触发求解的高对比样本上，但用户未授权把闸门改成相对/分区间口径，
-			 * 所以四个组件全部保持 false；默认观感与阶段 A 逐像素一致。
+			 * 2026-12-06 全量矩阵（89 张、306 组对表）结果：
+			 *   menu     决策区间 n=18  max 0.19  中位 0.16  → 允许求解
+			 *   model    决策区间 n=54  max 0.16  中位 0.10  → 通过，但探针验收矩形是触发按钮
+			 *            （display:contents 标签无盒子），与样本子矩形不一致，本轮不启用
+			 *   composer 决策区间 n=0（矩阵里最低 7.46:1）；长文本样本 7.46 处偏差 1.97 → 不启用
+			 *   bubble   决策区间 n=0（最低 10.62:1）→ 无证据，不启用
 			 */
-			const SURFACES_COMPONENT_READY = { composer: false, model: false, bubble: false, menu: false };
+			const SURFACES_COMPONENT_READY = { composer: false, model: false, bubble: false, menu: true };
 			/** 字形覆盖率直方图的档数（64 档：2% 终端的量化误差 < 0.03 对比度）。 */
 			const SURFACES_MASK_BINS = 64;
 			/** 每个组件的文字样本上限（与探针记录的矩形集合对齐，避免多量）。 */
@@ -2455,8 +2471,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				}
 				if (glyphContext === null) return null;
 				try {
-					glyphCanvas.width = boxW;
-					glyphCanvas.height = boxH;
+					// 2× 超采样再盒式降采样：1× canvas 的抗锯齿覆盖率只有 1/16 档
+					// （实测直方图尖峰在 0.75 / 0.875 / 0.9375），而 DOM 光栅化是解析覆盖率。
+					// 2× 渲染后取 2×2 均值，覆盖率档位细 4 倍，2% 字芯均值更接近屏幕。
+					const superSample = boxW * boxH * 4 <= 2000000 ? 2 : 1;
+					const canvasW = boxW * superSample;
+					const canvasH = boxH * superSample;
+					glyphCanvas.width = canvasW;
+					glyphCanvas.height = canvasH;
+					glyphContext.setTransform(superSample, 0, 0, superSample, 0, 0);
 					glyphContext.clearRect(0, 0, boxW, boxH);
 					glyphContext.font = font;
 					glyphContext.textBaseline = "top";
@@ -2475,11 +2498,19 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						}
 					}
 					if (line !== "" && row * lead < boxH) glyphContext.fillText(line, 0, row * lead);
-					const pixels = glyphContext.getImageData(0, 0, boxW, boxH).data;
+					const pixels = glyphContext.getImageData(0, 0, canvasW, canvasH).data;
 					const counts = new Float64Array(SURFACES_MASK_BINS + 1);
 					const total = boxW * boxH;
-					for (let index = 0; index < total; index += 1) {
-						counts[Math.round((pixels[index * 4 + 3] / 255) * SURFACES_MASK_BINS)] += 1;
+					for (let y = 0; y < boxH; y += 1) {
+						for (let x = 0; x < boxW; x += 1) {
+							let alpha = 0;
+							for (let dy = 0; dy < superSample; dy += 1) {
+								for (let dx = 0; dx < superSample; dx += 1) {
+									alpha += pixels[(((y * superSample + dy) * canvasW) + x * superSample + dx) * 4 + 3];
+								}
+							}
+							counts[Math.round((alpha / (255 * superSample * superSample)) * SURFACES_MASK_BINS)] += 1;
+						}
 					}
 					const value = { counts, width: boxW, height: boxH };
 					if (glyphMasks.size >= SURFACES_MASK_CACHE_MAX) {
@@ -2531,6 +2562,30 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				return layers.reverse();
 			};
 
+			/**
+			 * 组件元素**之上**（更外层）的半透明层：外 → 内。例如模型胶囊坐在输入框
+			 * 卡片（0.51 白玻璃）里，只算壁纸会把它的背景算暗 45–58 级。
+			 * 走到 `[data-tl-conversation]`（区域面板）就停——区域面板由 zoneUnderlay
+			 * 负责，重复合成会把背景算亮。
+			 */
+			const componentAncestorLayers = (element) => {
+				const layers = [];
+				let cursor = element.parentElement;
+				for (let depth = 0; depth < 6 && cursor !== null && cursor !== undefined; depth += 1) {
+					try {
+						if (typeof cursor.hasAttribute === "function" && cursor.hasAttribute("data-tl-conversation")) break;
+						const style = globalThis.getComputedStyle(cursor);
+						const background = parseCssColor(style.backgroundColor);
+						const opacity = Number(style.opacity);
+						const alpha = background === null ? 0 : background.a * (Number.isFinite(opacity) ? Math.min(1, Math.max(0, opacity)) : 1);
+						if (alpha > 0.01) layers.push({ fill: { r: background.r, g: background.g, b: background.b }, alpha });
+					} catch {
+						break;
+					}
+					cursor = cursor.parentElement;
+				}
+				return layers.reverse();
+			};
 			/** 文字是否坐在自己（或祖先）的不透明底上：那种文字不归玻璃 alpha 管。 */
 			const textOnOpaqueSurface = (node, element) => {
 				let cursor = node;
@@ -2667,6 +2722,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						ink: { r: ink.r, g: ink.g, b: ink.b, a: Math.min(1, Math.max(0, ink.a * opacity)) },
 						mask,
 						wallpaper: componentWallpaperAt(frame, veil, dark, { left, top, right, bottom }),
+						wallpaperRaw: withChain === true ? componentWallpaperAt(frame, null, dark, { left, top, right, bottom }) : null,
 						layers: componentMaterialLayers(element, node, { left, top, right, bottom }).concat(
 							componentTextLayers(node, element, settings.includeSelf === true),
 						),
@@ -2687,7 +2743,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						let text = "";
 						try {
 							rect = editable.getBoundingClientRect();
-							text = String(editable.textContent ?? "");
+							text = String(editable.textContent ?? "").trim();
 						} catch {
 							rect = null;
 							text = "";
@@ -2809,9 +2865,10 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						texts: readComponentTexts(element, surface, dark, view, frame, veil, false),
 						rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
 						inPanel,
+						ancestors: componentAncestorLayers(element),
 					};
 				} catch {
-					value = { fill: null, gradient: true, texts: [], rect: null, inPanel: false };
+					value = { fill: null, gradient: true, texts: [], rect: null, inPanel: false, ancestors: [] };
 				}
 				componentCaches.set(element, { key, value });
 				return value;
@@ -2934,9 +2991,10 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 							continue;
 						}
 						const sampleStart = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
-						// 组件背后的区域衬底：只有真的在对话面板里的组件才叠面板填充。
-						// 菜单是 portal，量的是它身后的壁纸（面板填充会把深色主题算暗）。
-						const underlay = state.inPanel === true ? zoneUnderlay.workspace : { fill: { r: 0, g: 0, b: 0 }, alpha: 0 };
+						// 组件背后的区域衬底：对话面板是整块画面上的真实一层，菜单虽然是
+						// portal（DOM 上不在面板里），视觉上同样压在面板与壁纸上——所以
+						// 一律先叠面板填充，再叠组件自己的祖先层。
+						const underlay = zoneUnderlay.workspace;
 						const elementPixels = frame === null ? null : readZonePixels(frame, { left, top, right, bottom }, veil);
 						const elementStats = elementPixels === null ? null : surfacesScreenStats(elementPixels, dark);
 						if (elementStats === null) {
@@ -2947,12 +3005,16 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						const prepared = [];
 						for (const sample of samples) {
 							const wallpaper = sample.wallpaper ?? elementStats.mean;
+							let backdrop = surfacesCompositeColor(underlay.fill, wallpaper, underlay.alpha);
+							// 组件外面还有半透明层（输入框卡片里的模型胶囊、面板里的气泡）：
+							// 外→内叠上去，否则玻璃后面的底色会算暗几十级。
+							for (const layer of state.ancestors ?? []) backdrop = surfacesCompositeColor(layer.fill, backdrop, layer.alpha);
 							prepared.push({
 								ink: sample.ink,
 								mask: sample.mask,
 								layers: sample.layers,
 								rect: sample.rect,
-								backdrop: surfacesCompositeColor(underlay.fill, wallpaper, underlay.alpha),
+								backdrop,
 							});
 						}
 						const rectNormalized = { x: left / view.w, y: top / view.h, w: (right - left) / view.w, h: (bottom - top) / view.h };
@@ -3086,12 +3148,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						} catch {
 							samples = [];
 						}
-						const underlay = inPanel === true ? zoneUnderlay.workspace : { fill: { r: 0, g: 0, b: 0 }, alpha: 0 };
+						const underlay = zoneUnderlay.workspace;
 						const pixels = readZonePixels(frame, { left, top, right, bottom }, veil);
 						const elementStats = pixels === null ? null : surfacesScreenStats(pixels, dark);
 						const prepared = [];
+						const ancestors = componentAncestorLayers(element);
 						for (const sample of samples) {
 							const wallpaper = sample.wallpaper ?? (elementStats === null ? { r: 0, g: 0, b: 0 } : elementStats.mean);
+							let backdrop = surfacesCompositeColor(underlay.fill, wallpaper, underlay.alpha);
+							for (const layer of ancestors) backdrop = surfacesCompositeColor(layer.fill, backdrop, layer.alpha);
 							prepared.push({
 								ink: sample.ink,
 								mask: sample.mask,
@@ -3101,7 +3166,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 								font: sample.font,
 								lineHeight: sample.lineHeight,
 								chain: sample.chain,
-								backdrop: surfacesCompositeColor(underlay.fill, wallpaper, underlay.alpha),
+								backdrop,
+								rawWallpaper: sample.wallpaperRaw ?? null,
 							});
 						}
 						const alpha = override !== undefined ? override.alpha : fill.a;
@@ -3127,12 +3193,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 								maskWidth: sample.mask.width,
 								maskHeight: sample.mask.height,
 								chain: sample.chain,
+								rawWallpaper: sample.rawWallpaper === null || sample.rawWallpaper === undefined ? null : [Math.round(sample.rawWallpaper.r), Math.round(sample.rawWallpaper.g), Math.round(sample.rawWallpaper.b)],
 							});
 						}
 						entries.push({
 							surface: surface.key,
 							dark,
 							inPanel,
+							underlay: [Math.round(underlay.fill.r), Math.round(underlay.fill.g), Math.round(underlay.fill.b), Math.round(underlay.alpha * 100) / 100],
+							ancestors: ancestors.map((layer) => [Math.round(layer.fill.r), Math.round(layer.fill.g), Math.round(layer.fill.b), Math.round(layer.alpha * 100) / 100]),
 							elementRect: { x: left / view.w, y: top / view.h, w: (right - left) / view.w, h: (bottom - top) / view.h },
 							fill: [Math.round(fill.r), Math.round(fill.g), Math.round(fill.b)],
 							fillAlpha: Math.round(alpha * 1000) / 1000,
