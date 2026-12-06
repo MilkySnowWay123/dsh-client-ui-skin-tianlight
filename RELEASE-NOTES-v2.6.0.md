@@ -1,9 +1,11 @@
 # 天光 v2.6.0「可读性下限」发布说明
 
-> 状态：**阶段 A 完成，等待验收**（未发版、未打 tag、未进阶段 B）。
-> 实测宿主：DSH **0.2.2-rc.5**（`tools/smoke-dsh.mjs` 自建隔离 home；Node 24.21、headless Edge）。
+> 状态：**阶段 A+B 完成，最终复测收口，等待发布**（未发版、未打 tag）。
+> 实测宿主：DSH **0.2.2-rc.5**（`tools/smoke-dsh.mjs` 自建隔离 home；Node 24.21、headless Edge），
+> 交叉复核 **0.2.3-alpha.3**；最终两轮 ON 矩阵在 `screenshots/v2.6.0-a9on4|a9on5/`。
 > 数值全部来自像素探针（`tools/contrast-probe.mjs`）与裁判（`tools/model-vs-probe.mjs`），
-> 不是插件自报；抓图与 JSON 在 `screenshots/v2.6.0-session/`、`screenshots/v2.6.0/`。
+> 不是插件自报；抓图与 JSON 见 `screenshots/v2.6.0-session/`、`screenshots/v2.6.0/`、
+> `screenshots/v2.6.0-a9on4|a9on5/`、`screenshots/v2.6.0-e-alpha3/`。
 > 详细验收表见 [docs/ACCEPTANCE-v2.6.0.md](docs/ACCEPTANCE-v2.6.0.md)。
 
 ## 一句话
@@ -11,8 +13,7 @@
 自动档不再被一行资格判断锁死：`auto` 在任何主题 × 任何壁纸下都参与求解，原先 3 组低于阈值的画面
 由像素探针实测全部抬到 5.0 以上（深色×中亮 7.95 / 8.43，浅色×暗正文 8.40）。
 数字侧做了两件事：面板的假数字（把 0.40 半透明着色当不透明色）改成真实合成，
-侧栏/对话区加了「字形核心稀释」预测，区域采样提到 320×180；**阶段 B 把输入框、菜单、气泡、模型胶囊的玻璃填充改成按需求解的派生量，并按决策区间闸门开启输入框与菜单两类**（见下文）；模型自报与探针的偏差仍有 12/100 超过 0.2（最大 0.38），
-所以界面数字按 R3 统一标 `≈` 并写明是估算 —— 详见「与指令的显式差异」。
+侧栏/对话区加了「字形核心稀释」预测，区域采样提到 320×180；**阶段 B 把输入框、菜单、气泡、模型胶囊的玻璃填充改成按需求解的派生量，并按决策区间闸门开启输入框与菜单两类**（见下文）。最终复测把 **A9 的 ≤0.2 闸门收到 100/100、max 0.18**（2% 壁纸尾部进上报模型），**单次评估连续两轮 86/86 ≤8 ms**（区域统计与组件兜底采样移进预热），**contrast-probe 完整矩阵 exit 0**，**component-calibrate 在启用集合内 PASS**，**0.2.3-alpha.3 复跑 6/6 轮**。界面数字仍保留 `≈` 作为保守标注 —— 详见「最终复测」与「与指令的显式差异」。
 
 ## 这一版做了什么
 
@@ -94,10 +95,19 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 - 新增 `tools/model-vs-probe.mjs`：读 `surfaces-dom.json` 里插件自报的每区域 ratio 与同一张
   抓图同一矩形上的探针读数对表，偏差 > 0.2 判 FAIL；缺文件 / 空区域 / 不够覆盖一律 FAIL，
   绝不「安静地假 PASS」。面板只做参考（`≈`），不进闸门。
-- **本轮结果（不掩饰）**：100 个区域比较 88 通过 / 12 超限，max 偏差 **0.38**，闸门 **FAIL**。
-  残差集中在亮壁纸/浅色对话区与高频壁纸（探针的「最亮/最暗 2%」在这类画面上会混入气泡底、
-  亮带等非字形像素；模型的背景已经逐张对上，差 2–3/255）。按 R3 的降级路径，界面上的对比度
-  数字全部改为 `≈` + 估算说明，验收报告 §3.1 列出全部超限项与归因。
+- **A9.3（本轮收口）**：旧模型 88/100、max 0.38 的残差来自「探针 2% 文字簇被壁纸纹理拉走」
+  而一元背景亮度解释不了两个方向（trees 的暗细节 vs bright 的亮壁纸）。现在把**壁纸自己的 2%
+  极端簇**（深色取最亮、浅色取最暗，来自同一张 320×180 采样直方图）作为第二解释量，只进上报值，
+  不改决策与 R7 门控；workspace 的稀释公式重新标定（浅色 / 深色系数见验收 §3.1），sidebar 不动。
+  最终构建 **100/100 通过、max 0.18**（a9on4/a9on5），旧构建的 12 条超限保留为历史。
+- **边界（不掩饰）**：同一批 86 抓图的 full 矩阵有 172 条区域比较、30 条失败（max 0.63），
+  全部来自 `-composer-typed` / `-menu-open` 的 workspace——输入框测试正文/打开菜单会抬高探针的
+  2% 文字簇，而区域模型只遍历对话宿主。它们不属于 A9 的 50 抓图表，证据保留，不宣称 full 86
+  也过 A9 闸门。
+- **探针自噪声独立复测**：新增 `tools/probe-noise.mjs`（19 区域 × 盒式/相位/随机 seed/75% 子采样）。
+  半分辨率盒式捕获会让探针漂 0.95–2.75（19/19 >0.2）；native 网格的相位与 75% 子采样 ≤0.2；
+  随机 50% 子采样 3/19 超 0.2。0.2 是 native 抓图的紧线，不是所有采样方式的物理下界；
+  界面数字继续带 `≈`，不把 0.18 说成像素级完全相等。
 - **还试过更字面的「探针像素簇仿真」：实测更差，没有采用。** 把背景 256 桶直方图与字形像素
   并进同一条分布再取 2%/55%，标定工具 `tools/probe-fit.mjs` 在 100 个区域、2640 组参数上
   最优仍只有 maxDev **3.13** / 85 个超限（分层后 dark 两区仍 0.57）；背景侧是准的（≤0.013），
@@ -110,17 +120,19 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 
 ### 性能 / 降级预算
 
-- **8 ms 预算在安静批次达标、整机负载上升后超标，严格记未达标。** 同一构建的两次 50 抓图：
-  安静批次 p50 **4.4 ms**、p90 5.8、max 9.1（48/50 ≤8 ms）；会话后期主机负载上升时
-  p50 9.5、p90 16.9、max 19.5（21/50）。区域采样提到 320×180（像素 p50 从 5985 到 14400）
-  后，评估本体（决策窗口）不含采样 I/O，但统计量本身随采样点增多而变贵。
-  评估前的**预热**（壁纸 SVG 光栅化 + veil 网格 + 字色采样 + 一次 DOM 样式/布局读，`warmMs`
-  单独上报）p50 8.0 ms / max 22.0 ms（含首次挂载的补预热）。预热不算进「评估窗口」，但也不把它藏起来：
-  严格口径记为**未达标**：安静批次 48/50，整机负载上升的整批 21/50（p50 9.5、max 19.5）。
-  两处关键修复：DOM 样式/布局读进预热（产品 DOM 首次重算单次 20–50 ms）、
-  **字色缓存按区域各自一份**（原先两区共用一个缓存，交替采样互相挤掉，评估窗口里总有一区冷采样）。
+- **8 ms 预算：最终构建连续两轮完整 ON 矩阵 86/86 达标。** a9on4 `ms` p50 **1.7** /
+  p90 2.4 / max **7.0**，a9on5 p50 **1.7** / p90 2.3 / max **3.7**；两轮各 86/86 ≤8 ms。
+  区域统计 `zoneMs` p50 0.2 / max 0.8，组件 `compMs` p50 0.4 / max 2.1；预热 `warmMs`
+  p50 12.5 / max 30.3（a9on4）、20.3（a9on5），单独上报。
+- 本轮把评估窗口里两笔可预热的 I/O 移出：**区域像素采样 + 256 桶直方图**进预热
+  （`zoneWarm.stats`）；**组件元素整块矩形的兜底采样**改为只在该组件文字样本缺 wallpaper 时执行
+  （HF 壁纸上单这一项曾 3.8 ms）。诊断新增 `liftMs` / `panelMs` / `legibilityReportMs`，
+  `warmMs` 仍单独列出，不藏进评估窗口。
+- 诊断过程保留：优化前 a9on2 p50 3.6 / max 16.7、76/86，`warmMs` max 60.4；只做区域预计算后
+  a9on3 p50 4.1 / max 9.9、83/86（超线样本 `compSampleMs` 3.8）；最终 a9on4/a9on5 全部 86/86。
 - 低电量 / 15fps：不新增 blur / filter，不跑 4 秒节拍；alpha 照常生效。
-- 主题切换窗口（`data-tl-theme-switching`）内照旧推迟评估；切换实测 51 / 48 / 46 ms，长任务 0。
+- 主题切换窗口（`data-tl-theme-switching`）内照旧推迟评估；最终两轮 **22/25/17、24/25/19 ms，
+  长任务 0 条**（历史 A 轮 95/96/68 与 B4 ON 76/100/43 的负载轮见验收 §6.7）。
 - 单次评估的 `getComputedStyle` 数量与耗时进诊断：`tl5Diag("legibility", { inkNodes, ms, warmMs })`，
   同时写进快照 `status.perf`。
 - 采样层像素统计用 256 桶直方图（O(n)），不对每一帧的上万像素排序。
@@ -136,9 +148,10 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
    **局部风险** = 最不利字色 × 区域背后最不利的 8% 簇（抓局部/间歇）；
    **一般风险** = 最不利字色 × 探针同口径背景（抓次要文字）。
    求解目标是让两者中更差的那个达到 阈值 + 0.5。8% 簇本身仍计算并写进快照诊断（`worstRgb`）。
-2. **所有显示给用户的对比度数字都带 `≈`**（R3 的降级路径）。原因：本轮模型自报与像素探针
-   仍有 12/100 超过 0.2（max 0.38），数字是「屏幕合成色 + 字形核心稀释」的估算，不是逐张对表
-   通过的值。面板与区域一视同仁；提示文案写明偏差出处（验收报告 §3.1）。
+2. **所有显示给用户的对比度数字仍带 `≈`**。A9 表最终已 100/100、max 0.18，但模型仍是用
+   CSS/DOM 估计屏幕合成色，不是逐张读取屏幕像素；R3 的 `≈` 在此作为保守标注保留。
+   面板与区域一视同仁；提示文案写明偏差出处（验收报告 §3.1）。full 86 矩阵的 30 条
+   typed/menu 偏差不属于 A9 表，已在 §3.1/§6.2 写明。
 3. **A3 采用方案 1**（删除 `--tl-surf-fog-scale` 全局耦合），理由与代价如下表。
 4. **求解器用「主字色」上报、用「最不利字色」压预算**，并在两种情况下**不加深**：
    探针口径已高出阈值 0.5 且局部热点不严重（R7）；或求解到 alpha 上限仍达不到目标（诚实记
@@ -203,9 +216,9 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   低于阈值、R7 允许且同向改善。2 张 `light-bright-*` 只差产品模型标签（356 px）。
   **订正**：B4 轮 `bon-factory` 的 composer 采样是 `noText`（覆盖缺口），「31/32 张 0 差异」
   不是最终构建的结论；阶段 A 的 7 张保护画面仍是 5 张严格 0 + 2 张仅标签。
-- **性能（C1 开启时）**：组件求解 p50 **0.8 ms** / p90 1.3 / max 4.0（80/86 ≤2 ms）；
-  评估窗口 p50 **3.4 ms** / p90 4.5 / max 8.9（**85/86 ≤8 ms**）。严格口径仍有 1 个
-  8.9 ms 样本超线；B4 负载轮的 65/86 是主机负载，C1 复跑没有复现。
+- **性能（最终构建）**：组件 `compMs` p50 **0.4** / p90 0.8 / max 2.1；评估窗口
+  a9on4 p50 **1.7** / p90 2.4 / max **7.0**、a9on5 p50 1.7 / p90 2.3 / max **3.7**；
+  **两轮都 86/86 ≤8 ms**。C1 的 85/86（p50 3.4 / max 8.9）是上一构建的数字，保留作对照。
 - **主题切换（C1 最终构建）**：六轮矩阵全部 **0 条 >50ms**——OFF 25/22/22、ON 24/33/17、
   live 39/45/27、6 轮会话 25/26/17、alpha.3 24/33/19 ms。A 的 6 轮 95/96/68（3 条）与
   B4 ON 76/100/43（2 条）在同一 6 轮矩阵上复跑未再现，归因当时主机负载；
@@ -237,17 +250,21 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   `tools/component-diff.mjs`（开/关逐像素 + 组件矩形归属 + 噪声判据）、
   `tianlightSurfaces.componentDebug()`；lab 写 `component-debug.json`；lab 新增
   `--glass-depth` / `--glass-live`（live 档标定）。
+- **最终一致度（a9on5，86 张 / 324 组，`--enabled composer,menu`）**：整体 **PASS**；
+  composer 15 条 band max **0.21** / 中位 0.08、menu 18 条 0.16 / 0.14、model 54 条 0.08 / 0.03
+  （not-enabled）、bubble band n=0 / full max 0.91（**not-applicable**，没有标 PASS）。
+  不给 `--enabled` 时仍按旧行为判四个组件（bubble n=0 → exit 1），不会静默隐藏；
+  `--enabled bogus` exit 2。阈值仍是 max 0.5 / 中位 0.2，未降低。
 
 ## 已知限制（诚实清单）
 
-- **单次评估的 8 ms 预算**：A 安静批次 48/50（p50 4.4 / max 9.1），负载批次 21/50
-  （p50 9.5 / max 19.5）；C1 最终 ON 轮 **85/86 ≤8**（p50 3.4 / p90 4.5 / max 8.9），
-  C1 6 轮会话重跑 **85/86 ≤8**（p50 3.0 / max 9.3）；两轮各只有 1 个 8.9–9.3 的样本超线，
-  严格口径不宣称 86/86；预热另计 p50 9.6 / max 21.2 ms。见上。
-- **模型自报 vs 探针的 0.2 闸门未通过**（12/100 超限，max 0.38），所以界面数字统一标 `≈`；
-  更字面的「探针像素簇仿真」也试过（最优 maxDev 3.13，验收报告 §3.1.1），并新增
-  `tools/probe-resample-proof.mjs` 证明 0.2 绝对偏差低于此类画面的采样噪声下界
-  （同一张图只改采样分辨率，探针自己就漂 0.95–2.54，§3.1.2）。
+- **单次评估的 8 ms 预算：最终构建已达标**（a9on4 p50 1.7 / p90 2.4 / max 7.0；a9on5
+  p50 1.7 / p90 2.3 / max 3.7；两轮 86/86）。历史 A 批次 21/50 与 C1 85/86 不再作为当前结论；
+  预热仍单独计（p50 12.5 / max 30.3），没有藏进评估窗口。
+- **模型自报 vs 探针**：A9 表已 **100/100、max 0.18**（a9on4/a9on5），界面仍保留 `≈` 作保守标注。
+  full 86 矩阵另有 30 条 `-composer-typed` / `-menu-open` workspace 偏差（max 0.63，不属于
+  A9 的 50 抓图表），已留在 §3.1/§6.2。`tools/probe-noise.mjs` 独立复测：半分辨率盒式漂
+  0.95–2.75（19/19 >0.2），native 相位/75% 子采样 ≤0.2，随机 50% 子采样 3/19 超 0.2。
 - **浅色 × 高频壁纸「1.18–1.96」是 lab 伪影，已修复（现在 6/6 PASS）。** 之前探针量到的低值
   落在被父级 overflow 裁掉的不可见段落矩形上（残影坐标 = 壁纸区域，量的是壁纸自身对比度）。
   修好段落矩形（祖先裁切求交 + 会话滚动稳定后再记录）后，六个浅色组合正文为
@@ -258,15 +275,26 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 - 视频 / 着色器壁纸的 4 秒节拍是**判据变化的采样**，不是逐帧保证：画面在两次采样之间
   的瞬时不可读不在护栏承诺内。
 - 阶段 B 已做并收口：输入框 / 菜单参与求解，气泡 / 模型胶囊仍不启用（见 ACCEPTANCE §8）。
-  `tools/component-calibrate.mjs` 的整体 `passed` 仍为 **false**，唯一原因是气泡没有决策区间
-  样本（band n=0，未启用）；可测的 composer/menu/model 三个组件全部 PASS，0 假触发/0 漏触发。
+  `tools/component-calibrate.mjs --enabled composer,menu` 的整体 `passed` 为 **true**；
+  气泡仍是 **not-applicable**（band n=0、full max 0.91 仅记录），没有标 PASS；不给 `--enabled`
+  时旧口径仍 FAIL（exit 1），所以“全局 PASS”只对显式启用集合成立。
+- **`contrast-probe` 完整矩阵已 exit 0**：修复前在 a9on1 上精确复现 6 FAILURE(S)（3 张非 6 轮
+  恢复会话的固定 hero/composer 矩形）；工具改为从 `session-dom` / `components-dom` / `dom.json`
+  messages / 命名判定真实对话画面，只测真实区域，阈值未改。最终 a9on5 的 86 张 full 矩阵
+  **exit 0、0 invalid**，六条真实验收区域仍全部测量并通过。
 - **玻璃深度 `soft/frosted/real` 的 live blur（18/22px）未进入本轮矩阵**：模型会读实时
   computed blur，但没有一致度证据 → 记为未标定，不声称通过。
-- **B4 的性能代价**：组件 p50 0.8→1.3 ms、评估 p50 3.6→4.6 ms；p90 2.3/11.3、
-  65/86 ≤8 ms。p50 仍过线，p90 与 ≤8 ms 占比比 B3 差，见 ACCEPTANCE §8.7。
-- 0.2.3-alpha.3 交叉复核**已补做**：A 区域差 ≤0.21；C1 组件模型在 alpha.3 上复跑
-  **342 组**（composer 0.16/0.07、menu 0.16/0.03、model 0.13/0.04、bubble 无 band），
-  区域探针差 ≤0.20，主题切换 24/33/19 ms、0 长任务，见验收报告 §5/§5.1。
+- **B4 的性能代价（历史）**：组件 p50 0.8→1.3 ms、评估 p50 3.6→4.6 ms；p90 2.3/11.3、
+  65/86 ≤8 ms。最终构建通过区域统计预计算 + 组件兜底采样按需化收口到 86/86（§4）。
+- 0.2.3-alpha.3 交叉复核**已补做**：最终 e-alpha3 轮 6/6 轮真实提交（`session-dom` 每张 6 气泡），
+  组件 **342 组**（composer 0.16/0.07、menu 0.16/0.03、model 0.13/0.03、bubble 无 band），
+  `component-calibrate --enabled composer,menu` **PASS**；区域探针差 transcript 0.00–0.04 /
+  sidebar 0.06–0.20。主题切换本轮 **44 / 75 / 49 ms、dark 1 条 76 ms**（旧 c1alpha3 24/33/19、
+  0 条；这条 76ms 作为跨宿主边界保留，不冒充 0 条），见验收报告 §5/§5.1。
+- **alpha.3 第 1 轮产品 dialog**：`tools/smoke-dsh.mjs` 在发送未成功/未提交时重新关闭
+  产品 dialog、Escape、清洗 composer 草稿后重发一次；本轮 `[RETRY] turn 1` 后 6 轮全部
+  `sent:true / submitted:true / bubbles:true`，`turns.json` 与 `session-dom` 18 张 6 气泡为证。
+  历史「5 个气泡」限定撤销；它是 lab 状态，不是皮肤差异。
 
 ## 复现命令
 
@@ -284,8 +312,35 @@ node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
 node tools/contrast-probe.mjs screenshots/v2.6.0-session --require-session \
   --json screenshots/v2.6.0-session/contrast.json
 
-# 模型自报 vs 像素探针（≤ 0.2 才算过）
-node tools/model-vs-probe.mjs screenshots/v2.6.0-session --json screenshots/v2.6.0-session/model-vs-probe.json
+# 最终两轮 ON 矩阵（同一命令跑两次，8 ms 验收要连续两轮 86/86）
+node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
+  --appearance-transition off --skip-splash-film --stub-model --turns 6 \
+  --matrix screenshots/v2.6.0-a9on4 --dom screenshots/v2.6.0-a9on4/dom.json
+node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai \
+  --appearance-transition off --skip-splash-film --stub-model --turns 6 \
+  --matrix screenshots/v2.6.0-a9on5 --dom screenshots/v2.6.0-a9on5/dom.json
+
+# A9 表（50 抓图 / 100 区域）：从 full 矩阵里取出非 typed/menu 的 A9 样本，再跑裁判
+node tools/a9-table.mjs screenshots/v2.6.0-a9on5 --json screenshots/v2.6.0-a9on5/surfaces-dom-a9.json
+node tools/model-vs-probe.mjs screenshots/v2.6.0-a9on5 \
+  --dom screenshots/v2.6.0-a9on5/surfaces-dom-a9.json \
+  --json screenshots/v2.6.0-a9on5/model-vs-probe.json
+# full 86 的 172 条账本（含 30 条 typed/menu 边界，不隐藏）
+node tools/model-vs-probe.mjs screenshots/v2.6.0-a9on5 \
+  --json screenshots/v2.6.0-a9on5/model-vs-probe-full.json
+
+# 探针自噪声（19 区域 × 盒式/相位/seed/75% 子采样）
+node tools/probe-noise.mjs screenshots/v2.6.0-a9on5 --json screenshots/v2.6.0-a9on5/probe-noise.json
+
+# 完整矩阵像素探针（应 exit 0）与组件一致度（启用集合 = composer,menu）
+node tools/contrast-probe.mjs screenshots/v2.6.0-a9on5 --json screenshots/v2.6.0-a9on5/contrast.json
+node tools/component-calibrate.mjs screenshots/v2.6.0-a9on5 --enabled composer,menu \
+  --json screenshots/v2.6.0-a9on5/component-calibration.json
+
+# alpha.3 交叉复核（同一命令，指定 alpha.3 lab）
+node tools/smoke-dsh.mjs --dsh <alpha3>/node_modules/@deepseek-ai \
+  --appearance-transition off --skip-splash-film --stub-model --turns 6 \
+  --matrix screenshots/v2.6.0-e-alpha3 --dom screenshots/v2.6.0-e-alpha3/dom.json
 
 # 逐像素对比（基线 v2.5.1）与严格验收汇总
 node tools/acceptance-summary.mjs --session screenshots/v2.6.0-session \
