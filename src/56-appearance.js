@@ -186,6 +186,10 @@
 		let appearanceThemeReady = false;
 		/** How many times Tianlight wrote the DSH preference (smoke/diagnostic counter). */
 		let appearanceSetThemeCalls = 0;
+		// v2.6.0 发布前：把主题切换的同步成本拆开（setTheme / 壁纸 / 持久化 / 通知），
+		// 用于判断 58–76 ms 的长任务是宿主 setTheme 还是皮肤自身的工作。
+		let appearanceLastSetThemeMs = 0;
+		let appearanceLastApply = null;
 		const appearanceSubscribers = new Set();
 
 		/** Canonical snapshot (a fresh object; callers may keep it). */
@@ -249,9 +253,11 @@
 			const value = target === "dark" ? "dark" : "light";
 			appearanceSelfWrite = { target: value, at: globalThis.performance?.now?.() ?? Date.now() };
 			try {
+				const setThemeStart = globalThis.performance?.now?.() ?? Date.now();
 				service.setTheme(value);
+				appearanceLastSetThemeMs = (globalThis.performance?.now?.() ?? Date.now()) - setThemeStart;
 				appearanceSetThemeCalls += 1;
-				tl5Diag("appearance", { setThemeCalls: appearanceSetThemeCalls, lastWrite: value });
+				tl5Diag("appearance", { setThemeCalls: appearanceSetThemeCalls, lastWrite: value, setThemeMs: Math.round(appearanceLastSetThemeMs * 100) / 100 });
 				return true;
 			} catch (error) {
 				note("appearance:set-theme", error);
@@ -505,6 +511,13 @@
 		 */
 		function appearanceApply(patch) {
 			if (appearanceState === null) return appearanceSnapshot();
+			const applyStart = globalThis.performance?.now?.() ?? Date.now();
+			const round = (value) => Math.round(value * 100) / 100;
+			let persistMs = 0;
+			let wallpaperMs = 0;
+			let switchMs = 0;
+			let notifyMs = 0;
+			appearanceLastSetThemeMs = 0;
 			const next = { ...appearanceState };
 			if (tl5IsPlainObject(patch)) {
 				if (typeof patch.mode === "string" && TL5_APPEARANCE_MODES.indexOf(patch.mode) >= 0) next.mode = patch.mode;
@@ -521,26 +534,50 @@
 			const modeChanged = normalized.mode !== appearanceState.mode;
 			const skyChanged = tl5Json(normalized.sky) !== tl5Json(appearanceState.sky);
 			appearanceState = normalized;
+			const persistStart = globalThis.performance?.now?.() ?? Date.now();
 			appearancePersist();
+			persistMs = (globalThis.performance?.now?.() ?? Date.now()) - persistStart;
 			if (normalized.mode === "sky") {
 				const scheme = appearanceSchemeNow(Date.now(), appearanceSunTimes(), normalized.sky);
 				if (modeChanged || skyChanged) {
+					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceApplyModeWallpaper(scheme);
-					if (scheme !== tl5Scheme()) appearanceSwitchScheme(scheme, null);
+					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
+					if (scheme !== tl5Scheme()) {
+						const switchStart = globalThis.performance?.now?.() ?? Date.now();
+						appearanceSwitchScheme(scheme, null);
+						switchMs += (globalThis.performance?.now?.() ?? Date.now()) - switchStart;
+					}
 				}
 				appearanceScheduleSky();
 			} else if (normalized.mode === "light" || normalized.mode === "dark") {
 				appearanceClearSkyTimer();
 				if (modeChanged || normalized.mode !== tl5Scheme()) {
+					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceApplyModeWallpaper(normalized.mode);
+					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
+					const switchStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceSwitchScheme(normalized.mode, null);
+					switchMs += (globalThis.performance?.now?.() ?? Date.now()) - switchStart;
 				}
 			} else {
 				// follow: Tianlight stops writing the preference (never calls setTheme here).
 				appearanceClearSkyTimer();
 			}
+			const notifyStart = globalThis.performance?.now?.() ?? Date.now();
 			appearanceNotify();
 			appearanceSyncToggle();
+			notifyMs = (globalThis.performance?.now?.() ?? Date.now()) - notifyStart;
+			appearanceLastApply = {
+				totalMs: round((globalThis.performance?.now?.() ?? Date.now()) - applyStart),
+				persistMs: round(persistMs),
+				wallpaperMs: round(wallpaperMs),
+				switchMs: round(switchMs),
+				setThemeMs: round(appearanceLastSetThemeMs),
+				notifyMs: round(notifyMs),
+				mode: normalized.mode,
+				at: Date.now(),
+			};
 			return appearanceSnapshot();
 		}
 		/** One click on the toggle: fixed light/dark from the CURRENT scheme. */
@@ -850,6 +887,8 @@
 			globalThis.tianlightAppearance = {
 				state: () => appearanceSnapshot(),
 				apply: (patch) => appearanceApply(patch),
+				// v2.6.0 发布前：最近一次 apply 的同步成本拆分（只读诊断）。
+				timing: () => (appearanceLastApply === null ? null : { ...appearanceLastApply }),
 				subscribe: (listener) => appearanceSubscribe(listener),
 				scheme: () => tl5Scheme(),
 				toggle: () => appearanceToggleScheme(null),

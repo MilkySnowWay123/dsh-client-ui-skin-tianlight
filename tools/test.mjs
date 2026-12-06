@@ -5330,7 +5330,7 @@ const surfacesProbe = await (async () => {
       // v2.6.0 measurement chain (A2/A3/A4/A7/A9)
       '\t\t\twallpaperSourceRect, surfacesVeilOverlay, surfacesStackOverlay,',
       '\t\t\tsurfacesCompositePixel, surfacesScreenStats, roundSurfacesAlpha,',
-      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation, surfacesSolveGlassAlpha,',
+      '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesOverlayTextLuminance, surfacesProbeEmulation, surfacesSolveGlassAlpha,',
       '\t\t\tsurfacesMaskStats, surfacesSolveComponentFill,',
       '\t\t\tsurfacesBackdropBlurPx, surfacesBlurredBackgroundCluster, SURFACES_BLUR_MAX_PX,',
       '\t\t\tsurfacesBackdropFilter, surfacesApplyColorFilter, surfacesFilterHasColor,',
@@ -6005,6 +6005,39 @@ test('v2.6.0 A9.3: the wallpaper 2% tail explains the light-trees vs light-brigh
     surfacesProbe.surfacesGlyphDilution(false, 'sidebar', 0.5),
     'sidebar calibration is unchanged by the workspace tail term',
   )
+})
+
+test('v2.6.0 A9.4: overlay text moves only the reported cluster, in the probe direction', () => {
+  // Light workspace: a typed composer line adds ~737 glyph pixels of pure dark ink.
+  const light = surfacesProbe.surfacesOverlayTextLuminance({
+    textLuminance: 0.165,
+    dark: false,
+    rectArea: 900000,
+    typed: { glyphPixels: 737, inkLuminance: 0.014 },
+  })
+  assert.ok(light.textLuminance < 0.165, 'light overlay text darkens the cluster')
+  assert.ok(light.applied.typed !== undefined, 'typed overlay is recorded')
+  // Dark workspace: the same typed line is bright and raises the brightest cluster.
+  const dark = surfacesProbe.surfacesOverlayTextLuminance({
+    textLuminance: 0.555,
+    dark: true,
+    rectArea: 900000,
+    typed: { glyphPixels: 737, inkLuminance: 0.888 },
+  })
+  assert.ok(dark.textLuminance > 0.555, 'dark overlay text brightens the cluster')
+  // No overlay: byte-identical input, empty applied.
+  const none = surfacesProbe.surfacesOverlayTextLuminance({ textLuminance: 0.13, dark: false, rectArea: 900000 })
+  assert.equal(none.textLuminance, 0.13)
+  assert.deepEqual(none.applied, {})
+  // An overlay that is not more extreme than the cluster must not move it.
+  const inert = surfacesProbe.surfacesOverlayTextLuminance({
+    textLuminance: 0.13,
+    dark: false,
+    rectArea: 900000,
+    menu: { glyphPixels: 1637, inkLuminance: 0.2 },
+  })
+  assert.equal(inert.textLuminance, 0.13)
+  assert.deepEqual(inert.applied, {})
 })
 
 test('v2.6.0 A9.3: the stats expose the same-side 2% wallpaper cluster used by the model', () => {

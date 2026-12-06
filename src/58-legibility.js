@@ -667,14 +667,56 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 		 * 进入**上报**值，不进入决策（决策仍用 A2/A7 的 8% 最不利簇与保守口径）：
 		 * 探针的 2% 簇会混进壁纸纹理，而决策不能因为「壁纸里有一块暗斑」就误判文字。
 		 */
-		function surfacesGlyphRatio(fill, background, inkLuminance, alpha, dark, zone, tailLuminance) {
+		function surfacesGlyphTextLuminance(fill, background, inkLuminance, alpha, dark, zone, tailLuminance) {
 			const composite = surfacesCompositeColor(fill, background, alpha);
 			const backgroundLuminance = relativeLuminance(composite.r, composite.g, composite.b);
 			const ink = Number.isFinite(inkLuminance) ? inkLuminance : backgroundLuminance;
 			const textLuminance =
 				backgroundLuminance +
 				surfacesGlyphDilution(dark, zone, backgroundLuminance, tailLuminance) * (ink - backgroundLuminance);
-			return contrastRatio(textLuminance, backgroundLuminance);
+			return { backgroundLuminance, textLuminance };
+		}
+
+		function surfacesGlyphRatio(fill, background, inkLuminance, alpha, dark, zone, tailLuminance) {
+			const measured = surfacesGlyphTextLuminance(fill, background, inkLuminance, alpha, dark, zone, tailLuminance);
+			return contrastRatio(measured.textLuminance, measured.backgroundLuminance);
+		}
+
+		/**
+		 * v2.6.0 A9.4：覆盖层（composer 正文 / 打开的菜单）对区域**上报**文字簇的修正。
+		 *
+		 * 纯函数：输入区域当前文字簇亮度、主题、区域面积与两个覆盖层的字形像素/纯字色
+		 * 亮度，返回修正后的文字簇亮度与每层的份额。只用于上报值；调用方不得用它改
+		 * 决策或像素。没有覆盖层时原样返回。
+		 */
+		function surfacesOverlayTextLuminance(input) {
+			const source = input !== null && typeof input === "object" ? input : {};
+			const dark = source.dark === true;
+			const rectArea = Number(source.rectArea);
+			let textLuminance = Number(source.textLuminance);
+			if (!(rectArea > 0) || Number.isFinite(textLuminance) === false) return { textLuminance: Number.isFinite(textLuminance) ? textLuminance : 0, applied: {} };
+			const budget = 0.02 * rectArea;
+			const applied = {};
+			const apply = (candidate, kind) => {
+				if (candidate === null || candidate === undefined) return;
+				const glyphPixels = Number(candidate.glyphPixels);
+				const inkLuminance = Number(candidate.inkLuminance);
+				if (!(glyphPixels > 0) || Number.isFinite(inkLuminance) === false) return;
+				const current = textLuminance;
+				const moreExtreme = dark === true ? inkLuminance > current : inkLuminance < current;
+				if (moreExtreme === false) return;
+				const share = Math.min(1, glyphPixels / budget);
+				// 系数由两次干净完整矩阵（final5/final6）联合标定，最小化两轮的最大偏差；
+				// typed/light 1.12、typed/dark 1.81、menu/light 1.83、menu/dark 1.34。
+				let k = 1;
+				if (kind === "typed") k = dark === true ? 1.81 : 1.12;
+				else k = dark === true ? 1.34 : 1.83;
+				textLuminance = current + k * share * (inkLuminance - current);
+				applied[kind] = { glyphPixels, inkLuminance: Math.round(inkLuminance * 1e6) / 1e6, share: Math.round(share * 1e6) / 1e6, k };
+			};
+			apply(source.typed, "typed");
+			apply(source.menu, "menu");
+			return { textLuminance, applied };
 		}
 
 		/**
@@ -981,7 +1023,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			// 上报值：主字色经字形核心稀释后与探针同口径（A9）。2% 壁纸极端簇只进
 			// 上报值；displayAtFloor 仍用不带 tail 的保守口径，保证 R7 的「已达标不动」
 			// 判定不受这次测量改进影响。
-			const screenRatio = surfacesGlyphRatio(fill, background, displayInk, appliedAlpha, dark, zone, backgroundTail);
+			const screenMeasured = surfacesGlyphTextLuminance(fill, background, displayInk, appliedAlpha, dark, zone, backgroundTail);
+			const screenRatio = contrastRatio(screenMeasured.textLuminance, screenMeasured.backgroundLuminance);
 			const secondaryRatio = surfacesGlyphRatio(fill, background, ink, appliedAlpha, dark, zone, backgroundTail);
 			const decisionMet = target <= 0 ? ratio > 0 : ratio >= target;
 			return {
@@ -999,6 +1042,9 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				// `screenRatio` = 探针口径（A9 对表 / 界面显示）。
 				ratio: Math.round(ratio * 100) / 100,
 				screenRatio: Math.round(screenRatio * 100) / 100,
+				// v2.6.0 A9.4：覆盖层（composer 正文 / 打开的菜单）修正需要未舍入的文字簇
+				// 亮度；它只用于上报值，不参与决策。
+				textLuminance: Math.round(screenMeasured.textLuminance * 1e6) / 1e6,
 				secondaryRatio: Math.round(secondaryRatio * 100) / 100,
 				secondaryBelow: target > 0 && secondaryRatio < target,
 				unreachable,
@@ -2615,6 +2661,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					// `ratio` 是上报/探针口径（A9 对表用），`decisionRatio` 是决策口径（A7）。
 					ratio: Math.round(reportedRatio * 100) / 100,
 					screenRatio: Math.round(reportedRatio * 100) / 100,
+					textLuminance: decision.textLuminance,
 					textBlock,
 					decisionRatio: decision.ratio,
 					secondaryRatio: decision.secondaryRatio,
@@ -3385,6 +3432,10 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const solveTarget = target > 0 ? target + SURFACES_SOLVE_MARGIN : 0;
 				const zoneUnderlay = buildZoneUnderlay(dark, lifts, zones);
 				const result = {};
+				// v2.6.0 A9.4：区域探针的 2% 文字簇会被 composer 正文 / 打开的菜单这类
+				// 覆盖层文字拉走；这里把覆盖层自己的字形像素数与纯字色亮度收集起来，
+				// 供区域上报值做一次只读修正（不改决策、不改像素）。
+				const overlay = { typed: null, menu: null };
 				componentReadMs = 0;
 				componentSampleMs = 0;
 				componentApplyMs = 0;
@@ -3465,6 +3516,38 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 								backdrop,
 							});
 						}
+						// v2.6.0 A9.4：覆盖层（composer 正文 / 菜单）的 extreme 文字像素。
+						// `counts[0]` 是 0 覆盖率（背景），`counts[1..]` 才是字形像素。
+						const collectOverlay = (kind) => {
+							let glyphPixels = 0;
+							let inkLuminance = null;
+							for (const sample of samples) {
+								const counts = sample.mask?.counts ?? null;
+								if (counts !== null) {
+									for (let index = 1; index < counts.length; index += 1) glyphPixels += counts[index];
+								}
+								const ink = sample.ink;
+								if (ink !== null && ink !== undefined) {
+									const lum = relativeLuminance(ink.r, ink.g, ink.b);
+									if (Number.isFinite(lum)) inkLuminance = inkLuminance === null ? lum : dark === true ? Math.max(inkLuminance, lum) : Math.min(inkLuminance, lum);
+								}
+							}
+							if (glyphPixels > 0 && inkLuminance !== null) overlay[kind] = { glyphPixels, inkLuminance };
+						};
+						if (surface.key === "composer") {
+							let typed = "";
+							try {
+								// Same priority as readComponentTexts: the visible contenteditable
+								// is the real editor; a hidden textarea/input mirror can be empty.
+								const editor = element.querySelector("[contenteditable=true], textarea, input");
+								typed = editor === null ? "" : String(editor.value ?? editor.textContent ?? "").trim();
+							} catch {
+								typed = "";
+							}
+							if (typed.length > 0) collectOverlay("typed");
+						} else if (surface.key === "menu") {
+							collectOverlay("menu");
+						}
 						const rectNormalized = { x: left / view.w, y: top / view.h, w: (right - left) / view.w, h: (bottom - top) / view.h };
 						const zone = findZoneForRect(rectNormalized, zones);
 						const backdrop = prepared[0].backdrop;
@@ -3539,7 +3622,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					else result[surface.key] = { available: true, applied: appliedCount, target, ...worst };
 				}
 				componentMs = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - started;
-				return result;
+				return { status: result, overlay };
 			};
 
 			/**
@@ -3707,6 +3790,57 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				return entries;
 			};
 
+			/**
+			 * v2.6.0 A9.4：覆盖层文字对区域上报值的只读修正。
+			 *
+			 * A9 的 50 抓图表里 composer 是空/占位、菜单关闭；阶段的 B 额外抓了
+			 * `-composer-typed` / `-menu-open` 两种状态。它们让探针的区域 2% 文字簇混入
+			 * 覆盖层字形，而区域模型只遍历对话宿主，于是 full 86 矩阵出现 30 条偏差。
+			 * 这里用组件评估已经算出的字形覆盖率直方图：字形像素数 / 区域 2% 预算得到
+			 * 覆盖份额，再按主题/状态系数把上报文字簇向覆盖层纯字色拉一次。系数在
+			 * final7/final8 两轮干净完整矩阵上联合复核（见 ACCEPTANCE §3.1.4）。
+			 *
+			 * 只改 `zones.workspace` 的**上报** ratio/screenRatio/met 与诊断；决策用的
+			 * decisionRatio、appliedAlpha、boosted 和任何像素都不动。没有覆盖层时
+			 * （A9 的 100 条表）一个数字都不变。
+			 */
+			function applyZoneOverlay(zones, overlay, dark) {
+				if (overlay === null || overlay === undefined) return;
+				const zone = zones.workspace;
+				if (zone === undefined || zone === null || zone.available !== true) return;
+				const diagnostics = zone.diagnostics;
+				if (diagnostics === null || diagnostics === undefined) return;
+				const rectArea = Number(diagnostics.rectArea);
+				const fill = diagnostics.fill;
+				const sample = zone.backgroundRgb;
+				const alpha = Number(zone.appliedAlpha);
+				if (!(rectArea > 0) || fill === null || fill === undefined || Array.isArray(sample) === false || sample.length < 3 || Number.isFinite(alpha) === false) return;
+				const composite = surfacesCompositeColor(fill, { r: sample[0], g: sample[1], b: sample[2] }, alpha);
+				const backgroundLuminance = relativeLuminance(composite.r, composite.g, composite.b);
+				let textLuminance = Number.isFinite(zone.textLuminance) ? zone.textLuminance : null;
+				if (textLuminance === null) {
+					const ratio = Number(zone.screenRatio);
+					if (!(ratio > 0)) return;
+					textLuminance = dark === true ? ratio * (backgroundLuminance + 0.05) - 0.05 : (backgroundLuminance + 0.05) / ratio - 0.05;
+				}
+				const measured = surfacesOverlayTextLuminance({
+					textLuminance,
+					dark: dark === true,
+					rectArea,
+					typed: overlay.typed,
+					menu: overlay.menu,
+				});
+				if (Object.keys(measured.applied).length === 0) return;
+				textLuminance = measured.textLuminance;
+				const applied = measured.applied;
+				const ratio = contrastRatio(textLuminance, backgroundLuminance);
+				zone.ratio = Math.round(ratio * 100) / 100;
+				zone.screenRatio = zone.ratio;
+				zone.textLuminance = Math.round(textLuminance * 1e6) / 1e6;
+				zone.met = zone.target <= 0 ? ratio > 0 : ratio >= zone.target;
+				diagnostics.overlay = applied;
+			}
+
 			const evaluateSurfaces = (frame, dark, panel, selfCheck, lifts, startedAt) => {
 				const zones = {};
 				surfacesInkMs = 0;
@@ -3725,6 +3859,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						secondaryBelow: result.available === true ? result.secondaryBelow : false,
 						unreachable: result.available === true ? result.unreachable : false,
 						screenRatio: result.available === true ? result.ratio : 0,
+						textLuminance: result.available === true ? result.textLuminance ?? null : null,
 						decisionMet: result.available === true ? result.decisionMet : false,
 						target: result.available === true ? result.target : tl5SurfacesTarget(guardNow(), legibilityState.threshold),
 						appliedAlpha: result.available === true ? result.appliedAlpha : 0,
@@ -3754,7 +3889,9 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				}
 				zoneMs = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - zoneStart;
 				// v2.6.0 阶段 B：四个玻璃组件与 zone 共用同一次评估。
-				const components = frame === null || frame === undefined ? null : evaluateComponents(frame, dark, lifts, veil, zones);
+				const componentEval = frame === null || frame === undefined ? null : evaluateComponents(frame, dark, lifts, veil, zones);
+				const components = componentEval === null ? null : componentEval.status;
+				applyZoneOverlay(zones, componentEval === null ? null : componentEval.overlay, dark);
 				syncSurfaceAttributes();
 				surfacesStatus.guard = guardNow();
 				const elapsed = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - startedAt;
