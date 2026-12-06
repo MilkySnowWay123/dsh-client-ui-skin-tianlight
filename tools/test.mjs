@@ -5333,6 +5333,7 @@ const surfacesProbe = await (async () => {
       '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation, surfacesSolveGlassAlpha,',
       '\t\t\tsurfacesMaskStats, surfacesSolveComponentFill,',
       '\t\t\tsurfacesBackdropBlurPx, surfacesBlurredBackgroundCluster, SURFACES_BLUR_MAX_PX,',
+      '\t\t\tsurfacesBackdropFilter, surfacesApplyColorFilter, surfacesFilterHasColor,',
       '\t\t\tSURFACES_PROBE_GLYPH_COVERAGE, SURFACES_PROBE_CORE_FRACTION,',
       '\t\t\tSURFACES_SOLVE_MARGIN, SURFACES_SAMPLE_WIDTH, SURFACES_SAMPLE_HEIGHT,',
       '\t\t\tSURFACES_SELFCHECK_WIDTH, SURFACES_LIFT_POLL_MS, SURFACES_LIFT_DELTA,',
@@ -5597,14 +5598,56 @@ test('v2.6.0 B4: the component background uses the blurred neighbour 55% cluster
   assert.equal(surfacesProbe.surfacesBlurredBackgroundCluster(grid, width, height, 2, 2, { x0: 10, y0: 10, x1: 10, y1: 10 }, true), null)
 })
 
-test('v2.6.0 B4: the composer path feeds the ::before blur radius into its backdrop sample', () => {
-  assert.match(CLIENT_SOURCE, /const backdropBlur = componentBackdropBlur\(element\);/)
+test('v2.6.0 C1: the live glass colour filters are parsed and applied in CSS order', () => {
+  const live = surfacesProbe.surfacesBackdropFilter('url("#tl-glass-lens-filter") blur(18px) saturate(1.6) brightness(0.92) contrast(1.04)')
+  assert.equal(live.blur, 18)
+  assert.equal(live.saturate, 1.6)
+  assert.equal(live.brightness, 0.92)
+  assert.equal(live.contrast, 1.04)
+  assert.equal(surfacesProbe.surfacesFilterHasColor(live), true)
+  const neutral = surfacesProbe.surfacesBackdropFilter('blur(14px)')
+  assert.deepEqual(neutral, { blur: 14, saturate: 1, brightness: 1, contrast: 1 })
+  assert.equal(surfacesProbe.surfacesFilterHasColor(neutral), false)
+  // Percentage factors are normalized to CSS factors.
+  const pct = surfacesProbe.surfacesBackdropFilter('brightness(92%) saturate(150%) contrast(50%)')
+  assert.equal(pct.brightness, 0.92)
+  assert.equal(pct.saturate, 1.5)
+  assert.equal(pct.contrast, 0.5)
+  // Saturate 0 is grayscale; brightness halves; contrast(2) pushes 63/255 to 0.
+  const grey = surfacesProbe.surfacesApplyColorFilter({ r: 255, g: 0, b: 0 }, { blur: 0, saturate: 0, brightness: 1, contrast: 1 })
+  assert.ok(Math.abs(grey.r - grey.g) < 1e-6 && Math.abs(grey.g - grey.b) < 1e-6, 'saturate(0) is grayscale')
+  const half = surfacesProbe.surfacesApplyColorFilter({ r: 200, g: 100, b: 50 }, { blur: 0, saturate: 1, brightness: 0.5, contrast: 1 })
+  assert.equal(half.r, 100)
+  assert.equal(half.g, 50)
+  const highContrast = surfacesProbe.surfacesApplyColorFilter({ r: 63, g: 63, b: 63 }, { blur: 0, saturate: 1, brightness: 1, contrast: 2 })
+  assert.ok(Math.abs(highContrast.r - 0) < 1e-6, 'contrast(2) pushes 0.247 to 0: ' + highContrast.r)
+  // The cluster path applies the filter too (red -> grayscale).
+  const width = 20
+  const height = 6
+  const red = new Float32Array(width * height * 3)
+  for (let index = 0; index < red.length; index += 3) {
+    red[index] = 255
+  }
+  const cluster = surfacesProbe.surfacesBlurredBackgroundCluster(red, width, height, 0, 0, { x0: 0, y0: 0, x1: width, y1: height }, true, {
+    blur: 0,
+    saturate: 0,
+    brightness: 1,
+    contrast: 1,
+  })
+  assert.ok(Math.abs(cluster.r - cluster.g) < 1e-6 && Math.abs(cluster.g - cluster.b) < 1e-6, 'the cluster honours saturate(0)')
+})
+
+test('v2.6.0 B4/C1: the composer path feeds the ::before filter into its backdrop sample', () => {
+  assert.match(CLIENT_SOURCE, /const backdropFilter = cachedFilter !== null && cachedFilter !== undefined \? cachedFilter : componentBackdropFilter\(element\);/)
   assert.match(CLIENT_SOURCE, /getComputedStyle\(element, "::before"\)/)
-  assert.match(CLIENT_SOURCE, /componentWallpaperAt\(frame, veil, dark, \{ left, top, right, bottom \}, backdropBlur\)/)
-  assert.match(CLIENT_SOURCE, /surfacesBackdropBlurPx\(before\.backdropFilter/)
-  // The shipped blur tokens the model has to honour (dark 14px / light 12px, live 22/18).
+  assert.match(CLIENT_SOURCE, /componentWallpaperAt\(frame, veil, dark, \{ left, top, right, bottom \}, backdropFilter\)/)
+  assert.match(CLIENT_SOURCE, /surfacesBackdropFilter\(style\.backdropFilter/)
+  assert.match(CLIENT_SOURCE, /surfacesApplyColorFilter\(/)
+  // The shipped blur tokens the model has to honour (off 12/14px, live 22/18px).
   assert.match(CLIENT_SOURCE, /--tl-glass-blur: 12px;/)
   assert.match(CLIENT_SOURCE, /--tl-glass-blur: 14px;/)
+  assert.match(CLIENT_SOURCE, /--tl-glass-blur-live: 22px;/)
+  assert.match(CLIENT_SOURCE, /--tl-glass-blur-live: 18px;/)
 })
 
 test('v2.4.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {

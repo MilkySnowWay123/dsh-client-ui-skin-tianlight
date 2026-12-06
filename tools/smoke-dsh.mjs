@@ -92,6 +92,14 @@ if (appearanceTransition !== null && ['off', 'reveal', 'fade'].includes(appearan
 const domFile = option('--dom', null)
 // v2.6.0 阶段 B：--no-component-guard 关掉该轮的组件玻璃求解（「改动前」对比用）。
 const noComponentGuard = argv.includes('--no-component-guard')
+// v2.6.0 C1 质量轮：显式跑一档玻璃深度 / 实时模糊，用于「live blur」组件的标定。
+// 默认不写 localStorage，保持 shipped 默认 off（与之前的矩阵逐像素可比）。
+const glassDepthArg = option('--glass-depth', null)
+if (glassDepthArg !== null && ['off', 'frosted', 'soft', 'real'].includes(glassDepthArg) === false) {
+  fail('--glass-depth takes off|frosted|soft|real')
+}
+const glassLiveArg = option('--glass-live', null)
+if (glassLiveArg !== null && ['on', 'off'].includes(glassLiveArg) === false) fail('--glass-live takes on|off')
 const sendText = option('--send', null)
 // v2.4.0 acceptance §5.1: seed a real 6-turn session so the contrast probe can measure
 // actual bubbles instead of falling back to the hero headline. The lab has no model, so
@@ -1338,6 +1346,15 @@ async function captureMatrix(cdp, dir) {
   }
   // v2.6.0: `--matrix-scope hf` iterates none of the v2.3.0 combinations; the
   // high-frequency block below is then the only capture besides the 6-turn path.
+  // v2.6.0 C1: an explicit glass-depth / live-blur run for the component calibration.
+  // Written before the first scene's reload; the keys persist across the whole matrix.
+  if (glassDepthArg !== null) {
+    await setStored({
+      'tianlight.glassDepth': glassDepthArg,
+      'tianlight.glassLive': glassLiveArg === 'on' ? '1' : '0',
+    })
+    console.log('  [GLASS] depth=' + glassDepthArg + ' live=' + (glassLiveArg === 'on' ? 'on' : 'off'))
+  }
   const appearanceSchemes = matrixScope === 'full' ? [['light', 'light'], ['dark', 'dark']] : []
   for (const [scheme, mode] of appearanceSchemes) {
     for (const entry of MATRIX_WALLPAPERS) {
