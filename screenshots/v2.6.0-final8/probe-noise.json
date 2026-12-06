@@ -1,0 +1,561 @@
+{
+  "contract": "tianlight-probe-noise v1",
+  "root": "screenshots/v2.6.0-final8",
+  "mode": "default",
+  "tolerance": 0.2,
+  "cases": 19,
+  "summary": {
+    "box50": {
+      "comparisons": 19,
+      "max": 2.748,
+      "median": 1.426,
+      "p90": 2.59,
+      "overTolerance": 19
+    },
+    "phase00": {
+      "comparisons": 19,
+      "max": 0.066,
+      "median": 0.01,
+      "p90": 0.063,
+      "overTolerance": 0
+    },
+    "phase01": {
+      "comparisons": 19,
+      "max": 0.093,
+      "median": 0.06,
+      "p90": 0.089,
+      "overTolerance": 0
+    },
+    "phase10": {
+      "comparisons": 19,
+      "max": 0.192,
+      "median": 0.042,
+      "p90": 0.094,
+      "overTolerance": 0
+    },
+    "phase11": {
+      "comparisons": 19,
+      "max": 0.131,
+      "median": 0.016,
+      "p90": 0.083,
+      "overTolerance": 0
+    },
+    "seed50a": {
+      "comparisons": 19,
+      "max": 0.187,
+      "median": 0.071,
+      "p90": 0.165,
+      "overTolerance": 0
+    },
+    "seed50b": {
+      "comparisons": 19,
+      "max": 0.278,
+      "median": 0.028,
+      "p90": 0.254,
+      "overTolerance": 3
+    },
+    "seed75": {
+      "comparisons": 19,
+      "max": 0.084,
+      "median": 0.045,
+      "p90": 0.069,
+      "overTolerance": 0
+    }
+  },
+  "rows": [
+    {
+      "shot": "dark-hf-horizon-169-session",
+      "region": "workspace",
+      "scheme": "dark",
+      "native": 11.276,
+      "variants": {
+        "box50": 8.686,
+        "phase00": 11.286,
+        "phase01": 11.23,
+        "phase10": 11.285,
+        "phase11": 11.292,
+        "seed50a": 11.156,
+        "seed50b": 11.248,
+        "seed75": 11.23
+      },
+      "deviations": {
+        "box50": 2.59,
+        "phase00": 0.01,
+        "phase01": 0.046,
+        "phase10": 0.009,
+        "phase11": 0.016,
+        "seed50a": 0.12,
+        "seed50b": 0.028,
+        "seed75": 0.046
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "region": "workspace",
+      "scheme": "dark",
+      "native": 11.26,
+      "variants": {
+        "box50": 8.684,
+        "phase00": 11.272,
+        "phase01": 11.214,
+        "phase10": 11.271,
+        "phase11": 11.264,
+        "seed50a": 11.14,
+        "seed50b": 11.232,
+        "seed75": 11.215
+      },
+      "deviations": {
+        "box50": 2.576,
+        "phase00": 0.012,
+        "phase01": 0.046,
+        "phase10": 0.011,
+        "phase11": 0.004,
+        "seed50a": 0.12,
+        "seed50b": 0.028,
+        "seed75": 0.045
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.92,
+      "variants": {
+        "box50": 3.607,
+        "phase00": 4.923,
+        "phase01": 4.866,
+        "phase10": 4.949,
+        "phase11": 4.939,
+        "seed50a": 4.905,
+        "seed50b": 4.885,
+        "seed75": 4.877
+      },
+      "deviations": {
+        "box50": 1.313,
+        "phase00": 0.003,
+        "phase01": 0.054,
+        "phase10": 0.029,
+        "phase11": 0.019,
+        "seed50a": 0.015,
+        "seed50b": 0.035,
+        "seed75": 0.043
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.887,
+      "variants": {
+        "box50": 3.573,
+        "phase00": 4.891,
+        "phase01": 4.837,
+        "phase10": 4.911,
+        "phase11": 4.907,
+        "seed50a": 4.868,
+        "seed50b": 4.856,
+        "seed75": 4.845
+      },
+      "deviations": {
+        "box50": 1.314,
+        "phase00": 0.004,
+        "phase01": 0.05,
+        "phase10": 0.024,
+        "phase11": 0.02,
+        "seed50a": 0.019,
+        "seed50b": 0.031,
+        "seed75": 0.042
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.857,
+      "variants": {
+        "box50": 3.572,
+        "phase00": 4.863,
+        "phase01": 4.79,
+        "phase10": 4.902,
+        "phase11": 4.871,
+        "seed50a": 4.851,
+        "seed50b": 4.825,
+        "seed75": 4.818
+      },
+      "deviations": {
+        "box50": 1.285,
+        "phase00": 0.006,
+        "phase01": 0.067,
+        "phase10": 0.045,
+        "phase11": 0.014,
+        "seed50a": 0.006,
+        "seed50b": 0.032,
+        "seed75": 0.039
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "region": "workspace",
+      "scheme": "dark",
+      "native": 11.18,
+      "variants": {
+        "box50": 8.631,
+        "phase00": 11.189,
+        "phase01": 11.111,
+        "phase10": 11.217,
+        "phase11": 11.192,
+        "seed50a": 11.069,
+        "seed50b": 11.156,
+        "seed75": 11.137
+      },
+      "deviations": {
+        "box50": 2.549,
+        "phase00": 0.009,
+        "phase01": 0.069,
+        "phase10": 0.037,
+        "phase11": 0.012,
+        "seed50a": 0.111,
+        "seed50b": 0.024,
+        "seed75": 0.043
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "region": "workspace",
+      "scheme": "dark",
+      "native": 11.168,
+      "variants": {
+        "box50": 8.629,
+        "phase00": 11.176,
+        "phase01": 11.096,
+        "phase10": 11.209,
+        "phase11": 11.17,
+        "seed50a": 11.058,
+        "seed50b": 11.145,
+        "seed75": 11.126
+      },
+      "deviations": {
+        "box50": 2.539,
+        "phase00": 0.008,
+        "phase01": 0.072,
+        "phase10": 0.041,
+        "phase11": 0.002,
+        "seed50a": 0.11,
+        "seed50b": 0.023,
+        "seed75": 0.042
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.831,
+      "variants": {
+        "box50": 3.544,
+        "phase00": 4.838,
+        "phase01": 4.766,
+        "phase10": 4.872,
+        "phase11": 4.847,
+        "seed50a": 4.822,
+        "seed50b": 4.802,
+        "seed75": 4.793
+      },
+      "deviations": {
+        "box50": 1.287,
+        "phase00": 0.007,
+        "phase01": 0.065,
+        "phase10": 0.041,
+        "phase11": 0.016,
+        "seed50a": 0.009,
+        "seed50b": 0.029,
+        "seed75": 0.038
+      }
+    },
+    {
+      "shot": "light-bright-session",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.64,
+      "variants": {
+        "box50": 3.389,
+        "phase00": 4.65,
+        "phase01": 4.547,
+        "phase10": 4.7,
+        "phase11": 4.662,
+        "seed50a": 4.625,
+        "seed50b": 4.618,
+        "seed75": 4.591
+      },
+      "deviations": {
+        "box50": 1.251,
+        "phase00": 0.01,
+        "phase01": 0.093,
+        "phase10": 0.06,
+        "phase11": 0.022,
+        "seed50a": 0.015,
+        "seed50b": 0.022,
+        "seed75": 0.049
+      }
+    },
+    {
+      "shot": "light-bright-wallpaper-panel",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.636,
+      "variants": {
+        "box50": 3.389,
+        "phase00": 4.65,
+        "phase01": 4.547,
+        "phase10": 4.691,
+        "phase11": 4.652,
+        "seed50a": 4.619,
+        "seed50b": 4.611,
+        "seed75": 4.587
+      },
+      "deviations": {
+        "box50": 1.247,
+        "phase00": 0.014,
+        "phase01": 0.089,
+        "phase10": 0.055,
+        "phase11": 0.016,
+        "seed50a": 0.017,
+        "seed50b": 0.025,
+        "seed75": 0.049
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.636,
+      "variants": {
+        "box50": 3.389,
+        "phase00": 4.65,
+        "phase01": 4.547,
+        "phase10": 4.691,
+        "phase11": 4.652,
+        "seed50a": 4.619,
+        "seed50b": 4.611,
+        "seed75": 4.587
+      },
+      "deviations": {
+        "box50": 1.247,
+        "phase00": 0.014,
+        "phase01": 0.089,
+        "phase10": 0.055,
+        "phase11": 0.016,
+        "seed50a": 0.017,
+        "seed50b": 0.025,
+        "seed75": 0.049
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session",
+      "region": "workspace",
+      "scheme": "dark",
+      "native": 7.523,
+      "variants": {
+        "box50": 5.904,
+        "phase00": 7.554,
+        "phase01": 7.486,
+        "phase10": 7.537,
+        "phase11": 7.512,
+        "seed50a": 7.452,
+        "seed50b": 7.51,
+        "seed75": 7.492
+      },
+      "deviations": {
+        "box50": 1.619,
+        "phase00": 0.031,
+        "phase01": 0.037,
+        "phase10": 0.014,
+        "phase11": 0.011,
+        "seed50a": 0.071,
+        "seed50b": 0.013,
+        "seed75": 0.031
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "region": "sidebar",
+      "scheme": "dark",
+      "native": 6.753,
+      "variants": {
+        "box50": 5.327,
+        "phase00": 6.739,
+        "phase01": 6.731,
+        "phase10": 6.847,
+        "phase11": 6.687,
+        "seed50a": 6.655,
+        "seed50b": 6.604,
+        "seed75": 6.708
+      },
+      "deviations": {
+        "box50": 1.426,
+        "phase00": 0.014,
+        "phase01": 0.022,
+        "phase10": 0.094,
+        "phase11": 0.066,
+        "seed50a": 0.098,
+        "seed50b": 0.149,
+        "seed75": 0.045
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 3.98,
+      "variants": {
+        "box50": 3.031,
+        "phase00": 3.988,
+        "phase01": 3.914,
+        "phase10": 4.021,
+        "phase11": 3.992,
+        "seed50a": 3.964,
+        "seed50b": 3.959,
+        "seed75": 3.94
+      },
+      "deviations": {
+        "box50": 0.949,
+        "phase00": 0.008,
+        "phase01": 0.066,
+        "phase10": 0.041,
+        "phase11": 0.012,
+        "seed50a": 0.016,
+        "seed50b": 0.021,
+        "seed75": 0.04
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "region": "sidebar",
+      "scheme": "light",
+      "native": 6.39,
+      "variants": {
+        "box50": 4.632,
+        "phase00": 6.324,
+        "phase01": 6.438,
+        "phase10": 6.473,
+        "phase11": 6.325,
+        "seed50a": 6.231,
+        "seed50b": 6.145,
+        "seed75": 6.321
+      },
+      "deviations": {
+        "box50": 1.758,
+        "phase00": 0.066,
+        "phase01": 0.048,
+        "phase10": 0.083,
+        "phase11": 0.065,
+        "seed50a": 0.159,
+        "seed50b": 0.245,
+        "seed75": 0.069
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "region": "sidebar",
+      "scheme": "dark",
+      "native": 10.682,
+      "variants": {
+        "box50": 7.934,
+        "phase00": 10.619,
+        "phase01": 10.622,
+        "phase10": 10.874,
+        "phase11": 10.599,
+        "seed50a": 10.495,
+        "seed50b": 10.404,
+        "seed75": 10.598
+      },
+      "deviations": {
+        "box50": 2.748,
+        "phase00": 0.063,
+        "phase01": 0.06,
+        "phase10": 0.192,
+        "phase11": 0.083,
+        "seed50a": 0.187,
+        "seed50b": 0.278,
+        "seed75": 0.084
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "region": "sidebar",
+      "scheme": "light",
+      "native": 6.475,
+      "variants": {
+        "box50": 4.585,
+        "phase00": 6.495,
+        "phase01": 6.504,
+        "phase10": 6.558,
+        "phase11": 6.344,
+        "seed50a": 6.31,
+        "seed50b": 6.221,
+        "seed75": 6.414
+      },
+      "deviations": {
+        "box50": 1.89,
+        "phase00": 0.02,
+        "phase01": 0.029,
+        "phase10": 0.083,
+        "phase11": 0.131,
+        "seed50a": 0.165,
+        "seed50b": 0.254,
+        "seed75": 0.061
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "region": "sidebar",
+      "scheme": "dark",
+      "native": 7.647,
+      "variants": {
+        "box50": 5.987,
+        "phase00": 7.622,
+        "phase01": 7.631,
+        "phase10": 7.738,
+        "phase11": 7.581,
+        "seed50a": 7.537,
+        "seed50b": 7.47,
+        "seed75": 7.598
+      },
+      "deviations": {
+        "box50": 1.66,
+        "phase00": 0.025,
+        "phase01": 0.016,
+        "phase10": 0.091,
+        "phase11": 0.066,
+        "seed50a": 0.11,
+        "seed50b": 0.177,
+        "seed75": 0.049
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "region": "workspace",
+      "scheme": "light",
+      "native": 4.219,
+      "variants": {
+        "box50": 3.238,
+        "phase00": 4.226,
+        "phase01": 4.152,
+        "phase10": 4.261,
+        "phase11": 4.235,
+        "seed50a": 4.205,
+        "seed50b": 4.201,
+        "seed75": 4.177
+      },
+      "deviations": {
+        "box50": 0.981,
+        "phase00": 0.007,
+        "phase01": 0.067,
+        "phase10": 0.042,
+        "phase11": 0.016,
+        "seed50a": 0.014,
+        "seed50b": 0.018,
+        "seed75": 0.042
+      }
+    }
+  ]
+}
