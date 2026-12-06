@@ -1,0 +1,227 @@
+{
+  "generatedFrom": "screenshots/v2.6.0-e-alpha3",
+  "contract": "tianlight-smoke-turns v1",
+  "turns": [
+    {
+      "turn": 1,
+      "text": "你好，帮我把侧栏和对话区的底色分开调",
+      "sent": true,
+      "submitted": true,
+      "remaining": 0,
+      "viaButton": false,
+      "bubbles": true,
+      "retried": true,
+      "focus": {
+        "focused": true,
+        "activeTag": "DIV",
+        "activeClass": "uV2eYG_input"
+      }
+    },
+    {
+      "turn": 2,
+      "text": "默认效果会把我现在的样子改掉吗？",
+      "sent": true,
+      "submitted": true,
+      "remaining": 0,
+      "viaButton": false,
+      "bubbles": true,
+      "retried": false,
+      "focus": {
+        "focused": true,
+        "activeTag": "DIV",
+        "activeClass": "uV2eYG_input"
+      }
+    },
+    {
+      "turn": 3,
+      "text": "Can I set an exact",
+      "sent": true,
+      "submitted": true,
+      "remaining": 0,
+      "viaButton": false,
+      "bubbles": true,
+      "retried": false,
+      "focus": {
+        "focused": true,
+        "activeTag": "DIV",
+        "activeClass": "uV2eYG_input"
+      }
+    },
+    {
+      "turn": 4,
+      "text": "「加强」和「关闭」有什么区别？",
+      "sent": true,
+      "submitted": true,
+      "remaining": 0,
+      "viaButton": false,
+      "bubbles": true,
+      "retried": false,
+      "focus": {
+        "focused": true,
+        "activeTag": "DIV",
+        "activeClass": "uV2eYG_input"
+      }
+    },
+    {
+      "turn": 5,
+      "text": "检查当前画面能给我什么？",
+      "sent": true,
+      "submitted": true,
+      "remaining": 0,
+      "viaButton": false,
+      "bubbles": true,
+      "retried": false,
+      "focus": {
+        "focused": true,
+        "activeTag": "DIV",
+        "activeClass": "uV2eYG_input"
+      }
+    },
+    {
+      "turn": 6,
+      "text": "Good. Keep the wal",
+      "sent": true,
+      "submitted": true,
+      "remaining": 0,
+      "viaButton": false,
+      "bubbles": true,
+      "retried": false,
+      "focus": {
+        "focused": true,
+        "activeTag": "DIV",
+        "activeClass": "uV2eYG_input"
+      }
+    }
+  ],
+  "sessdom": [
+    {
+      "shot": "light-bright-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "bubbles": 6,
+      "paragraphs": 3,
+      "user": true,
+      "assistant": true
+    }
+  ],
+  "retries": [
+    "[RETRY] turn 1 did not submit ({\"ok\":false}); dismissing dialogs and resending"
+  ]
+}
