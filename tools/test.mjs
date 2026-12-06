@@ -5332,6 +5332,7 @@ const surfacesProbe = await (async () => {
       '\t\t\tsurfacesCompositePixel, surfacesScreenStats, roundSurfacesAlpha,',
       '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation, surfacesSolveGlassAlpha,',
       '\t\t\tsurfacesMaskStats, surfacesSolveComponentFill,',
+      '\t\t\tsurfacesBackdropBlurPx, surfacesBlurredBackgroundCluster, SURFACES_BLUR_MAX_PX,',
       '\t\t\tSURFACES_PROBE_GLYPH_COVERAGE, SURFACES_PROBE_CORE_FRACTION,',
       '\t\t\tSURFACES_SOLVE_MARGIN, SURFACES_SAMPLE_WIDTH, SURFACES_SAMPLE_HEIGHT,',
       '\t\t\tSURFACES_SELFCHECK_WIDTH, SURFACES_LIFT_POLL_MS, SURFACES_LIFT_DELTA,',
@@ -5548,6 +5549,62 @@ test('v2.6.0 B2: the component solver only touches below-threshold glass and nev
   assert.equal(stuck.unreachable, true, 'a flat backdrop is reported unreachable')
   assert.equal(stuck.changed, false, 'an unreachable text is never "fixed" by darkening pixels')
   assert.equal(stuck.alpha, 0.38)
+})
+
+test('v2.6.0 B4: the component backdrop blur is read from the computed filter chain', () => {
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('none'), 0)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx(''), 0)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx(undefined), 0)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('blur(14px) saturate(1.25)'), 14)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('url(#tl-glass-lens-filter) blur(22px) saturate(1.6) brightness(1) contrast(1.04)'), 22)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('blur(3.5px)'), 3.5)
+  // Largest wins when a lens filter adds its own blur; a huge value is clamped.
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('blur(2px) blur(18px)'), 18)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('blur(999px)'), surfacesProbe.SURFACES_BLUR_MAX_PX)
+  assert.equal(surfacesProbe.surfacesBackdropBlurPx('brightness(1.2)'), 0)
+})
+
+test('v2.6.0 B4: the component background uses the blurred neighbour 55% cluster, not the local mean', () => {
+  // A hard vertical edge: left half dark, right half bright. The probe's 55% background
+  // over a rect hugging the edge sees the neighbour through the glass blur.
+  const width = 40
+  const height = 10
+  const grid = new Float32Array(width * height * 3)
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const value = x < width / 2 ? 20 : 220
+      const index = (y * width + x) * 3
+      grid[index] = value
+      grid[index + 1] = value
+      grid[index + 2] = value
+    }
+  }
+  const darkBox = { x0: 8, y0: 0, x1: 16, y1: height }
+  assert.ok(Math.abs(surfacesProbe.surfacesBlurredBackgroundCluster(grid, width, height, 0, 0, darkBox, true).r - 20) < 1e-6)
+  const blurred = surfacesProbe.surfacesBlurredBackgroundCluster(grid, width, height, 3, 3, darkBox, true)
+  assert.ok(blurred.r > 20, 'blur pulls the bright neighbour into the dark rect: ' + blurred.r)
+  assert.ok(blurred.r < 60, 'but the cluster is still on the dark side: ' + blurred.r)
+  // Light scheme takes the brightest 55%: a rect on the bright side is pulled down by the
+  // dark neighbour, but stays on the bright side.
+  const lightBox = { x0: 24, y0: 0, x1: 32, y1: height }
+  assert.ok(Math.abs(surfacesProbe.surfacesBlurredBackgroundCluster(grid, width, height, 0, 0, lightBox, false).r - 220) < 1e-6)
+  const lightBlurred = surfacesProbe.surfacesBlurredBackgroundCluster(grid, width, height, 3, 3, lightBox, false)
+  assert.ok(lightBlurred.r < 220 && lightBlurred.r > 150, 'bright-side cluster is pulled toward the edge: ' + lightBlurred.r)
+  // Uniform area: blur is a no-op.
+  const flat = new Float32Array(width * height * 3).fill(128)
+  assert.ok(Math.abs(surfacesProbe.surfacesBlurredBackgroundCluster(flat, width, height, 4, 4, darkBox, true).r - 128) < 0.5)
+  // An empty box never invents a colour.
+  assert.equal(surfacesProbe.surfacesBlurredBackgroundCluster(grid, width, height, 2, 2, { x0: 10, y0: 10, x1: 10, y1: 10 }, true), null)
+})
+
+test('v2.6.0 B4: the composer path feeds the ::before blur radius into its backdrop sample', () => {
+  assert.match(CLIENT_SOURCE, /const backdropBlur = componentBackdropBlur\(element\);/)
+  assert.match(CLIENT_SOURCE, /getComputedStyle\(element, "::before"\)/)
+  assert.match(CLIENT_SOURCE, /componentWallpaperAt\(frame, veil, dark, \{ left, top, right, bottom \}, backdropBlur\)/)
+  assert.match(CLIENT_SOURCE, /surfacesBackdropBlurPx\(before\.backdropFilter/)
+  // The shipped blur tokens the model has to honour (dark 14px / light 12px, live 22/18).
+  assert.match(CLIENT_SOURCE, /--tl-glass-blur: 12px;/)
+  assert.match(CLIENT_SOURCE, /--tl-glass-blur: 14px;/)
 })
 
 test('v2.4.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {

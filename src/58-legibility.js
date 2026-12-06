@@ -71,11 +71,12 @@
 		/**
 		 * v2.6.0 阶段 B：输入框/菜单/气泡/模型胶囊的玻璃求解开关。
 		 *
-		 * B2 标定（渲染像素合成 + 逐文字矩形背景 + 祖先/材质层）把组件估计压到
-		 * **决策区间（探针 < 6:1）max 0.19 / 中位 0.10**（306 组对表，89 张全量矩阵），
-		 * 并按用户授权把闸门改成决策区间口径 + 触发一致性（无假触发/漏触发）。
-		 * 通过闸门并允许求解的组件由 SURFACES_COMPONENT_READY 逐个登记；输入框 /
-		 * 气泡 / 模型胶囊因证据不足或口径不一致仍为 false（见 ACCEPTANCE §8.4）。
+		 * 标定（渲染像素合成 + 逐文字矩形背景 + 祖先/材质层 + B4 的 backdrop-filter
+		 * 邻域模糊）把组件估计压到 **决策区间（探针 < 6:1）max 0.17 / 中位 0.05**
+		 * （324 组对表，89 张全量矩阵），并按用户授权把闸门改成决策区间口径 +
+		 * 触发一致性（无假触发/漏触发）。通过闸门并允许求解的组件由
+		 * SURFACES_COMPONENT_READY 逐个登记；气泡 / 模型胶囊因无决策区间样本或
+		 * 验收矩形口径不一致仍为 false（见 ACCEPTANCE §8.4）。
 		 * 不加设置键、不动 schema。
 		 */
 		const SURFACES_COMPONENT_GUARD_ENABLED = true;
@@ -84,6 +85,11 @@
 		const SURFACES_PANEL_ALPHA_CAP = 1;
 		/** 允许写 inline alpha 的最小变化：小于它就当作"没有可见变化"，不许谎称已提亮。 */
 		const SURFACES_ALPHA_EPSILON = 0.002;
+		/**
+		 * v2.6.0 B4：组件 backdrop-filter 的 blur 半径上限（CSS px）。超过它就当作
+		 * 「不是玻璃模糊」而不是无限放大采样邻域（`--tl-glass-blur-live` 最大 26px）。
+		 */
+		const SURFACES_BLUR_MAX_PX = 48;
 
 		registerTl5Strings({
 			zh: {
@@ -1282,6 +1288,124 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 		}
 
 		/**
+		 * v2.6.0 B4：从 computed `backdrop-filter` / `-webkit-backdrop-filter` 里解析
+		 * `blur(<len>)` 的半径（CSS px）。一串 filter 里可能有多个 blur（镜头滤镜 +
+		 * 常规模糊），取最大的一档；没有 blur 返回 0。上限 48px。
+		 */
+		function surfacesBackdropBlurPx(value) {
+			if (typeof value !== "string" || value === "" || value === "none") return 0;
+			let largest = 0;
+			const pattern = /blur\(\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))px\s*\)/gi;
+			let match = pattern.exec(value);
+			while (match !== null) {
+				const px = Number(match[1]);
+				if (Number.isFinite(px) && px > largest) largest = px;
+				match = pattern.exec(value);
+			}
+			return Math.min(SURFACES_BLUR_MAX_PX, Math.max(0, largest));
+		}
+
+		/**
+		 * v2.6.0 B4：组件背景的**模糊邻域**统计。
+		 *
+		 * 玻璃组件的可见底色不是「文字矩形正下方的壁纸」，而是 `backdrop-filter:
+		 * blur(σ)` 把**邻域**合成到玻璃后面：输入框离画面底部/亮暗交界不到一个
+		 * 模糊半径时，探针 55% 背景簇会明显偏向邻域里更暗（或更亮）的那一侧。
+		 *
+		 * 输入：一块已经合成 veil 的采样网格（每格 3 通道，行宽 `width`），`box`
+		 * 是文字矩形对应的中央格范围（x1/y1 不含）。有 blur 时先做可分离高斯
+		 * （σ 以格为单位，边缘 clamp），再取中央格的 55% 背景簇——与
+		 * `tools/png-probe.mjs` 的 `regionStats` 同一统计口径（深色取最暗 55%、
+		 * 浅色取最亮 55%）。没有 blur 时退化成同一块矩形的簇统计。
+		 */
+		function surfacesBlurredBackgroundCluster(pixels, width, height, sigmaX, sigmaY, box, dark) {
+			if (pixels === null || pixels === undefined || !(width > 0) || !(height > 0)) return null;
+			const x0 = Math.max(0, Math.floor(box.x0));
+			const y0 = Math.max(0, Math.floor(box.y0));
+			const x1 = Math.min(width, Math.ceil(box.x1));
+			const y1 = Math.min(height, Math.ceil(box.y1));
+			if (x1 <= x0 || y1 <= y0) return null;
+			const sx = Number.isFinite(sigmaX) ? Math.max(0, sigmaX) : 0;
+			const sy = Number.isFinite(sigmaY) ? Math.max(0, sigmaY) : 0;
+			const shrink = (source, fromX, fromY, toX, toY, stride) => {
+				const out = new Float32Array((toX - fromX) * (toY - fromY) * 3);
+				let cursor = 0;
+				for (let y = fromY; y < toY; y += 1) {
+					for (let x = fromX; x < toX; x += 1) {
+						const index = (y * stride + x) * 3;
+						out[cursor] = source[index];
+						out[cursor + 1] = source[index + 1];
+						out[cursor + 2] = source[index + 2];
+						cursor += 3;
+					}
+				}
+				return out;
+			};
+			if (!(sx > 0.01) && !(sy > 0.01)) {
+				const stats = surfacesScreenStats(shrink(pixels, x0, y0, x1, y1, width), dark);
+				return stats === null ? null : stats.background;
+			}
+			const radiusX = Math.max(1, Math.ceil(sx * 3));
+			const radiusY = Math.max(1, Math.ceil(sy * 3));
+			const fromX = Math.max(0, x0 - radiusX);
+			const fromY = Math.max(0, y0 - radiusY);
+			const toX = Math.min(width, x1 + radiusX);
+			const toY = Math.min(height, y1 + radiusY);
+			const localW = toX - fromX;
+			const localH = toY - fromY;
+			let grid = shrink(pixels, fromX, fromY, toX, toY, width);
+			const blurPass = (input, horizontal) => {
+				const out = new Float32Array(input.length);
+				const sigma = horizontal ? sx : sy;
+				const radius = Math.max(1, Math.ceil(sigma * 3));
+				const kernel = new Float64Array(radius * 2 + 1);
+				let total = 0;
+				for (let offset = -radius; offset <= radius; offset += 1) {
+					const weight = Math.exp(-(offset * offset) / (2 * sigma * sigma));
+					kernel[offset + radius] = weight;
+					total += weight;
+				}
+				for (let index = 0; index < kernel.length; index += 1) kernel[index] /= total;
+				for (let y = 0; y < localH; y += 1) {
+					for (let x = 0; x < localW; x += 1) {
+						let red = 0;
+						let green = 0;
+						let blue = 0;
+						for (let offset = -radius; offset <= radius; offset += 1) {
+							const sampleX = horizontal ? Math.min(localW - 1, Math.max(0, x + offset)) : x;
+							const sampleY = horizontal ? y : Math.min(localH - 1, Math.max(0, y + offset));
+							const weight = kernel[offset + radius];
+							const sample = (sampleY * localW + sampleX) * 3;
+							red += input[sample] * weight;
+							green += input[sample + 1] * weight;
+							blue += input[sample + 2] * weight;
+						}
+						const target = (y * localW + x) * 3;
+						out[target] = red;
+						out[target + 1] = green;
+						out[target + 2] = blue;
+					}
+				}
+				return out;
+			};
+			grid = blurPass(grid, true);
+			grid = blurPass(grid, false);
+			const central = new Float32Array((x1 - x0) * (y1 - y0) * 3);
+			let cursor = 0;
+			for (let y = y0; y < y1; y += 1) {
+				for (let x = x0; x < x1; x += 1) {
+					const index = ((y - fromY) * localW + (x - fromX)) * 3;
+					central[cursor] = grid[index];
+					central[cursor + 1] = grid[index + 1];
+					central[cursor + 2] = grid[index + 2];
+					cursor += 3;
+				}
+			}
+			const stats = surfacesScreenStats(central, dark);
+			return stats === null ? null : stats.background;
+		}
+
+		/**
 		 * v2.6.0 strict acceptance（A9）：把「上报数字」从「主字色 + 一个稀释系数」升级成
 		 * **探针像素簇仿真**。
 		 *
@@ -2398,6 +2522,12 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			// 「区域衬底（仅当组件在对话面板里）→ 元素玻璃 → 文字与元素之间的半透明层」
 			// 逐层合成。元素矩形上的平均会把卡片下方的暗带算进来（实测可差 25 级），
 			// 而探针量的是文字矩形里的 55% 背景簇。
+			//
+			// B4（v2.6.0 最后一个 B bug）：背景采样还必须带上玻璃自己的
+			// `backdrop-filter: blur()`——输入框的模糊画在 `::before` 上（深 14 / 浅 12px，
+			// glass depth=off 的默认规则），探针量到的是**模糊后的邻域**，不是文字矩形
+			// 正下方的壁纸。trees-169 深色占位（矩形离画面底部暗地面不到一个模糊半径）
+			// 因此曾差 0.56；按邻域高斯 + 55% 簇重算后模型 5.34 vs 探针 5.51。
 			// ---------------------------------------------------------------------
 			const COMPONENT_SURFACES = [
 				{ key: "composer", selector: "[data-tl-composer]", max: 1, textSelector: "textarea, input, [contenteditable=true]", textMax: 3 },
@@ -2406,15 +2536,16 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				{ key: "menu", selector: "[data-tl-menu]", max: 2, textSelector: "p, span, button, [role=menuitem], div", textMax: 8 },
 			];
 			/**
-			 * 组件标定结论（v2.6.0 B2，见 ACCEPTANCE §8）：按用户授权的**决策区间口径**
+			 * 组件标定结论（v2.6.0 B4，见 ACCEPTANCE §8）：按用户授权的**决策区间口径**
 			 * （探针 < 6:1 的样本 max ≤ 0.5 / 中位 ≤ 0.2，且无假触发/漏触发）逐个登记。
 			 *
-			 * 2026-12-06 全量矩阵（89 张、306 组对表）结果：
-			 *   menu     决策区间 n=18  max 0.19  中位 0.16  → 允许求解
-			 *   model    决策区间 n=54  max 0.16  中位 0.10  → 通过，但探针验收矩形是触发按钮
+			 * 2026-12-06 全量矩阵（89 张、324 组对表）结果：
+			 *   menu     决策区间 n=18  max 0.16  中位 0.14  → 允许求解
+			 *   model    决策区间 n=54  max 0.08  中位 0.04  → 通过，但探针验收矩形是触发按钮
 			 *            （display:contents 标签无盒子），与样本子矩形不一致，本轮不启用
-			 *   composer 决策区间 n=0（矩阵里最低 7.46:1）；长文本样本 7.46 处偏差 1.97 → 不启用
-			 *   bubble   决策区间 n=0（最低 10.62:1）→ 无证据，不启用
+			 *   composer 决策区间 n=15  max 0.17  中位 0.07  → 通过（B4 邻域模糊 + 55% 簇）；
+			 *            按用户 2026-12-06 的明确指示参与求解，8 个触发样本仍全部 unreachable
+			 *   bubble   决策区间 n=0（最低 10.62:1）；全量 max 1.15→0.91 → 无证据，不启用
 			 */
 			const SURFACES_COMPONENT_READY = { composer: true, model: false, bubble: false, menu: true };
 			/** 字形覆盖率直方图的档数（64 档：2% 终端的量化误差 < 0.03 对比度）。 */
@@ -2664,10 +2795,98 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				return chain;
 			};
 
-			/** 文字矩形上的壁纸均值（探针的 55% 背景簇是在这块矩形里量的）。 */
-			const componentWallpaperAt = (frame, veil, dark, box) => {
+			/**
+			 * v2.6.0 B4：组件玻璃的**有效模糊半径**（CSS px）。
+			 *
+			 * 输入框的模糊画在 `::before` 上（元素自身不能有 filter，否则 position:fixed
+			 * 子元素会被重新锚定），模型胶囊画在元素自己的 `backdrop-filter` 上。两个位置
+			 * 都读，取最大的一档；`none` → 0。
+			 */
+			const componentBackdropBlur = (element) => {
+				let largest = 0;
+				try {
+					const style = globalThis.getComputedStyle(element);
+					largest = Math.max(largest, surfacesBackdropBlurPx(style.backdropFilter ?? style.webkitBackdropFilter ?? ""));
+				} catch {
+					// unreadable element: no blur
+				}
+				try {
+					const before = globalThis.getComputedStyle(element, "::before");
+					largest = Math.max(largest, surfacesBackdropBlurPx(before.backdropFilter ?? before.webkitBackdropFilter ?? ""));
+				} catch {
+					// no pseudo support: element filter only
+				}
+				return largest;
+			};
+
+			/**
+			 * v2.6.0 B4：文字矩形上的**可见背景**采样。
+			 *
+			 * 与探针同口径：先按 veil 合成壁纸，再按组件的 backdrop-filter blur 半径做
+			 * 邻域高斯，最后取矩形中央的 55% 背景簇（探针 `regionStats` 的 background）。
+			 * `blurPx` 为 0（气泡 / 无 filter 的组件）时退化为同一矩形的簇统计。
+			 *
+			 * 为什么不是均值：探针量的是「深色取最暗 55%、浅色取最亮 55%」的簇，均值会被
+			 * 高频壁纸的亮带拉高（v2.6.0-bveil 实测深色输入框偏高 4–23 级）；模糊邻域则
+			 * 解释输入框贴近画面底部亮暗交界时 0.56 的那一例（trees-169，模糊半径 14px）。
+			 */
+			const componentWallpaperAt = (frame, veil, dark, box, blurPx) => {
 				if (frame === null || frame === undefined) return null;
-				const pixels = readZonePixels(frame, box, veil);
+				const view = frame.view ?? { w: canvas.width, h: canvas.height };
+				const left = Math.max(0, box.left);
+				const top = Math.max(0, box.top);
+				const right = Math.min(view.w, box.right);
+				const bottom = Math.min(view.h, box.bottom);
+				if (right <= left || bottom <= top) return null;
+				const width = canvas.width;
+				const height = canvas.height;
+				const sx = Math.min(width - 1, Math.floor((left / view.w) * width));
+				const sy = Math.min(height - 1, Math.floor((top / view.h) * height));
+				const sw = Math.max(1, Math.min(width - sx, Math.round(((right - left) / view.w) * width)));
+				const sh = Math.max(1, Math.min(height - sy, Math.round(((bottom - top) / view.h) * height)));
+				const blur = Number.isFinite(blurPx) ? Math.min(SURFACES_BLUR_MAX_PX, Math.max(0, blurPx)) : 0;
+				const sigmaX = (blur * width) / view.w;
+				const sigmaY = (blur * height) / view.h;
+				const radiusX = Math.min(width, Math.max(0, Math.ceil(sigmaX * 3)));
+				const radiusY = Math.min(height, Math.max(0, Math.ceil(sigmaY * 3)));
+				const fromX = Math.max(0, sx - radiusX);
+				const fromY = Math.max(0, sy - radiusY);
+				const toX = Math.min(width, sx + sw + radiusX);
+				const toY = Math.min(height, sy + sh + radiusY);
+				const cells = new Float32Array((toX - fromX) * (toY - fromY) * 3);
+				let cursor = 0;
+				for (let y = fromY; y < toY; y += 1) {
+					for (let x = fromX; x < toX; x += 1) {
+						const index = (y * width + x) * 4;
+						if (veil === null) {
+							cells[cursor] = frame.data[index];
+							cells[cursor + 1] = frame.data[index + 1];
+							cells[cursor + 2] = frame.data[index + 2];
+						} else {
+							const alpha = veil[index + 3];
+							const keep = 1 - alpha;
+							cells[cursor] = veil[index] * alpha + frame.data[index] * keep;
+							cells[cursor + 1] = veil[index + 1] * alpha + frame.data[index + 1] * keep;
+							cells[cursor + 2] = veil[index + 2] * alpha + frame.data[index + 2] * keep;
+						}
+						cursor += 3;
+					}
+				}
+				return surfacesBlurredBackgroundCluster(
+					cells,
+					toX - fromX,
+					toY - fromY,
+					sigmaX,
+					sigmaY,
+					{ x0: sx - fromX, y0: sy - fromY, x1: sx - fromX + sw, y1: sy - fromY + sh },
+					dark === true,
+				);
+			};
+
+			/** 标定诊断：文字矩形上的裸壁纸均值（不含 veil / blur），与旧版口径一致。 */
+			const componentWallpaperMean = (frame, dark, box) => {
+				if (frame === null || frame === undefined) return null;
+				const pixels = readZonePixels(frame, box, null);
 				if (pixels === null) return null;
 				const stats = surfacesScreenStats(pixels, dark);
 				return stats === null ? null : stats.mean;
@@ -2676,13 +2895,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			/**
 			 * 组件里的文字样本：与探针（`tools/contrast-probe.mjs` 的 `measureTextSet`）
 			 * **同一批矩形**——输入框取字段矩形，模型胶囊取标签矩形，气泡/菜单取可见叶子
-			 * 元素矩形。每个样本带：渲染出来的覆盖率直方图（glyphMask）、文字矩形上的壁纸
-			 * 均值、以及文字与元素之间的半透明层。
+			 * 元素矩形。每个样本带：渲染出来的覆盖率直方图（glyphMask）、文字矩形上的
+			 * 55% 背景簇（含 veil 与 backdrop-filter 模糊邻域）、以及文字与元素之间的
+			 * 半透明层。`backdropBlur` 由调用方传入时复用（状态缓存路径），否则现读。
 			 */
-			const readComponentTexts = (element, surface, dark, view, frame, veil, withChain) => {
+			const readComponentTexts = (element, surface, dark, view, frame, veil, withChain, cachedBlur) => {
 				const samples = [];
 				const seen = new Set();
 				const limit = Math.min(SURFACES_COMPONENT_TEXT_MAX, surface.textMax);
+				const backdropBlur = Number.isFinite(cachedBlur) ? cachedBlur : componentBackdropBlur(element);
 				const push = (node, rect, rawText, options) => {
 					if (samples.length >= limit || rect === null || rect === undefined) return;
 					const text = String(rawText ?? "").replace(/\s+/g, " ").trim();
@@ -2723,8 +2944,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						lineHeight,
 						ink: { r: ink.r, g: ink.g, b: ink.b, a: Math.min(1, Math.max(0, ink.a * opacity)) },
 						mask,
-						wallpaper: componentWallpaperAt(frame, veil, dark, { left, top, right, bottom }),
-						wallpaperRaw: withChain === true ? componentWallpaperAt(frame, null, dark, { left, top, right, bottom }) : null,
+						wallpaper: componentWallpaperAt(frame, veil, dark, { left, top, right, bottom }, backdropBlur),
+						wallpaperRaw: withChain === true ? componentWallpaperMean(frame, dark, { left, top, right, bottom }) : null,
 						layers: componentMaterialLayers(element, node, { left, top, right, bottom }).concat(
 							componentTextLayers(node, element, settings.includeSelf === true),
 						),
@@ -2868,16 +3089,30 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				} catch {
 					textLength = 0;
 				}
+				const glassKey = (() => {
+					try {
+						return (
+							String(body.getAttribute("data-tl-glass-effective") ?? "") + "|" +
+							String(body.getAttribute("data-tl-glass-live-effective") ?? "") + "|" +
+							String(body.getAttribute("data-tl-lowpower") ?? "") + "|" +
+							String(body.getAttribute("data-tl-render-tier") ?? "")
+						);
+					} catch {
+						return "";
+					}
+				})();
 				const key =
 					(dark === true ? "dark" : "light") + "|" + fontSize + "|" + wallpaperId + "|" + inkDomSize(element) +
-					"|" + textLength + "|" + String(view.w) + "x" + String(view.h) + "|" + (frame === null ? "noframe" : "frame");
+					"|" + textLength + "|" + String(view.w) + "x" + String(view.h) + "|" + (frame === null ? "noframe" : "frame") +
+					"|" + glassKey;
 				const cached = componentCaches.get(element);
 				if (cached !== undefined && cached.key === key) return cached.value;
-				let value = { fill: null, gradient: true, texts: [], rect: null, inPanel: false };
+				let value = { fill: null, gradient: true, texts: [], rect: null, inPanel: false, backdropBlur: 0 };
 				try {
 					const rect = element.getBoundingClientRect();
 					const style = globalThis.getComputedStyle(element);
 					const override = componentOverrides.get(element);
+					const backdropBlur = componentBackdropBlur(element);
 					let inPanel = false;
 					try {
 						inPanel = element.closest("[data-tl-conversation]") !== null;
@@ -2887,13 +3122,14 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					value = {
 						fill: override !== undefined ? override.fill : parseCssColor(style.backgroundColor),
 						gradient: typeof style.backgroundImage === "string" && style.backgroundImage !== "none",
-						texts: readComponentTexts(element, surface, dark, view, frame, veil, false),
+						texts: readComponentTexts(element, surface, dark, view, frame, veil, false, backdropBlur),
 						rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height },
 						inPanel,
 						ancestors: componentAncestorLayers(element),
+						backdropBlur,
 					};
 				} catch {
-					value = { fill: null, gradient: true, texts: [], rect: null, inPanel: false, ancestors: [] };
+					value = { fill: null, gradient: true, texts: [], rect: null, inPanel: false, ancestors: [], backdropBlur: 0 };
 				}
 				componentCaches.set(element, { key, value });
 				return value;
@@ -3029,7 +3265,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						componentSampleMs += (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - sampleStart;
 						const prepared = [];
 						for (const sample of samples) {
-							const wallpaper = sample.wallpaper ?? elementStats.mean;
+							const wallpaper = sample.wallpaper ?? elementStats.background;
 							let backdrop = surfacesCompositeColor(underlay.fill, wallpaper, underlay.alpha);
 							// 组件外面还有半透明层（输入框卡片里的模型胶囊、面板里的气泡）：
 							// 外→内叠上去，否则玻璃后面的底色会算暗几十级。
@@ -3099,6 +3335,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 							textRect: base.sample === null ? null : base.sample.rect,
 							inkRgb: base.sample === null ? null : [Math.round(base.sample.ink.r), Math.round(base.sample.ink.g), Math.round(base.sample.ink.b)],
 							inkAlpha: base.sample === null ? null : Math.round(base.sample.ink.a * 100) / 100,
+							backdropBlur: Math.round((Number.isFinite(state.backdropBlur) ? state.backdropBlur : 0) * 100) / 100,
 							backdropRgb: [Math.round(backdrop.r), Math.round(backdrop.g), Math.round(backdrop.b)],
 							bgRgb: base.stats === null ? null : [Math.round(base.stats.background.r), Math.round(base.stats.background.g), Math.round(base.stats.background.b)],
 						};
@@ -3161,6 +3398,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						const override = componentOverrides.get(element);
 						const fill = override !== undefined ? override.fill : parseCssColor(style.backgroundColor);
 						if (fill === null) continue;
+						const backdropBlur = componentBackdropBlur(element);
 						let inPanel = false;
 						try {
 							inPanel = element.closest("[data-tl-conversation]") !== null;
@@ -3169,7 +3407,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						}
 						let samples = [];
 						try {
-							samples = readComponentTexts(element, surface, dark, view, frame, veil, true);
+							samples = readComponentTexts(element, surface, dark, view, frame, veil, true, backdropBlur);
 						} catch {
 							samples = [];
 						}
@@ -3179,7 +3417,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						const prepared = [];
 						const ancestors = componentAncestorLayers(element);
 						for (const sample of samples) {
-							const wallpaper = sample.wallpaper ?? (elementStats === null ? { r: 0, g: 0, b: 0 } : elementStats.mean);
+							const wallpaper = sample.wallpaper ?? (elementStats === null ? { r: 0, g: 0, b: 0 } : elementStats.background);
 							let backdrop = surfacesCompositeColor(underlay.fill, wallpaper, underlay.alpha);
 							for (const layer of ancestors) backdrop = surfacesCompositeColor(layer.fill, backdrop, layer.alpha);
 							prepared.push({
@@ -3191,6 +3429,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 								font: sample.font,
 								lineHeight: sample.lineHeight,
 								chain: sample.chain,
+								wallpaper,
 								backdrop,
 								rawWallpaper: sample.wallpaperRaw ?? null,
 							});
@@ -3208,6 +3447,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 								font: sample.font,
 								lineHeight: Math.round(sample.lineHeight * 100) / 100,
 								ink: [Math.round(sample.ink.r), Math.round(sample.ink.g), Math.round(sample.ink.b), Math.round(sample.ink.a * 100) / 100],
+								wallpaper: [Math.round(sample.wallpaper.r), Math.round(sample.wallpaper.g), Math.round(sample.wallpaper.b)],
 								backdrop: [Math.round(sample.backdrop.r), Math.round(sample.backdrop.g), Math.round(sample.backdrop.b)],
 								layers: (sample.layers ?? []).map((layer) => [Math.round(layer.fill.r), Math.round(layer.fill.g), Math.round(layer.fill.b), Math.round(layer.alpha * 100) / 100]),
 								bg: [Math.round(background.r), Math.round(background.g), Math.round(background.b)],
@@ -3225,6 +3465,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 							surface: surface.key,
 							dark,
 							inPanel,
+							backdropBlur: Math.round(backdropBlur * 100) / 100,
 							underlay: [Math.round(underlay.fill.r), Math.round(underlay.fill.g), Math.round(underlay.fill.b), Math.round(underlay.alpha * 100) / 100],
 							ancestors: ancestors.map((layer) => [Math.round(layer.fill.r), Math.round(layer.fill.g), Math.round(layer.fill.b), Math.round(layer.alpha * 100) / 100]),
 							elementRect: { x: left / view.w, y: top / view.h, w: (right - left) / view.w, h: (bottom - top) / view.h },
@@ -3246,7 +3487,15 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 										backgroundImage: style.backgroundImage,
 										filter: style.filter,
 										backdropFilter: style.backdropFilter ?? style.webkitBackdropFilter ?? "",
-										before: { background: pseudo.backgroundColor, image: pseudo.backgroundImage, opacity: pseudo.opacity },
+										before: {
+											background: pseudo.backgroundColor,
+											image: pseudo.backgroundImage,
+											opacity: pseudo.opacity,
+											// v2.6.0 B4：输入框的玻璃模糊画在 ::before 上——这里是
+											// 「背景模型为什么需要模糊邻域」的直接证据。
+											filter: pseudo.filter,
+											backdropFilter: pseudo.backdropFilter ?? pseudo.webkitBackdropFilter ?? "",
+										},
 									};
 								} catch {
 									return null;
