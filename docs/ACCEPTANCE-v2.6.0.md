@@ -15,6 +15,7 @@
     `component-calibration*.json`、`surfaces-dom-a9.json`
   - `screenshots/v2.6.0-a9on1/`：contrast-probe 修复前后对照（`contrast-before/after.txt|json`）
   - `screenshots/v2.6.0-e-alpha3/`：alpha.3 最终 6/6 轮复跑；`turns.json`、`component-calibration.json`、`contrast.json`
+  - `screenshots/v2.6.0-e-alpha3b/`：alpha.3 第二次复跑（仅切换对照；27/34/19ms、0 条；turn 1/menu 有 lab 限制，见 README）
 - 命令见 [RELEASE-NOTES-v2.6.0.md §复现命令](RELEASE-NOTES-v2.6.0.md)
 
 ## 0.0 阶段 A 的结项依据（用户授权）
@@ -58,7 +59,7 @@
 | §2.4 已达标 0 差异 | 0 | PASS | 5 张严格 0 + 2 张仅产品模型标签（非皮肤；§8.9） |
 | §2.4 模型 vs 探针 ≤0.2 | ≤0.2 | **PASS（100/100、max 0.18）** | §3.1 / §6.2；A9 表为 50 抓图 × 2 区域；full 86 的 typed/menu 额外状态另列 |
 | §2.4 check | 全绿、新增 ≥12 | PASS | **220 tests**（+31）、ALL CHECKS PASSED |
-| §2.4 主题切换 | ≤700ms、0 条 >50ms | **PASS（最终构建）** | 最终 ON 两轮 a9on4/a9on5：**22/25/17、24/25/19 ms，长任务 0 条**；C1 六轮矩阵见 §6.7；alpha.3 本轮 44/75/49、1 条 76ms，作为跨宿主边界另列 §5.1/§6.7 |
+| §2.4 主题切换 | ≤700ms、0 条 >50ms | **PASS（最终构建）** | 最终 ON 两轮 a9on4/a9on5：**22/25/17、24/25/19 ms，长任务 0 条**；C1 六轮矩阵见 §6.7；alpha.3 本轮 44/75/49、1 条 76ms；第二次 27/34/19、0 条（e-alpha3b，仅切换对照），作为跨宿主边界另列 §5.1/§6.7 |
 | §2.4 单次评估 ≤8ms | ≤8ms | **PASS（连续两轮 86/86）** | a9on4 **p50 1.7 / p90 2.4 / max 7.0**、a9on5 **p50 1.7 / p90 2.3 / max 3.7**，两轮 **86/86 ≤8ms**；区域统计与组件兜底采样已移入预热，见 §4 |
 
 ## 0. 先复现（指令 §2.2）
@@ -300,10 +301,15 @@ C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测
   修复，不是皮肤差异。
 - **新的诚实边界**：本轮 alpha.3 的 dark 主题切换记录到 **1 条 76 ms 长任务**（flip 本身
   75 ms；rc.5 最终两轮为 0 条）。它不改变 ≤700 ms 的切换预算，但破坏「alpha.3 也 0 条长任务」
-  的旧表述；旧 c1alpha3 的 24/33/19、0 条保留为历史。若要宣称所有宿主 0 条，需要在 alpha.3
-  上再复跑一轮。
+  的旧表述；旧 c1alpha3 的 24/33/19、0 条保留为历史。
+- **第二次 alpha.3 复跑（`e-alpha3b`，只用于切换判定）**：**27 / 34 / 19 ms、0 条长任务**，
+  76 ms 未复现。但这一轮自身在 turn 1 的重试上失败（`session-dom` 5 个气泡）且 menu 的
+  `component-debug` 缺失（component-calibrate menu n=0），所以它**不能**替代 `e-alpha3` 的
+  E 证据（6/6、342 组）。结论：76 ms 是非确定性的，不宣称所有 alpha.3 轮 0 条；E 的
+  6/6 与组件一致性仍以 `e-alpha3` 为准。
 - 证据：`screenshots/v2.6.0-e-alpha3/`（`component-calibration.json`、`contrast.json`、
-  `surfaces-dom.json`、`matrix.json`、`turns.json`）；历史 `v2.6.0-c1alpha3/` 保留。
+  `surfaces-dom.json`、`matrix.json`、`turns.json`）；`v2.6.0-e-alpha3b/`（仅切换对照，
+  `README.txt` 写明其 turn 1/menu 限制）；历史 `v2.6.0-c1alpha3/` 保留。
 
 ## 6. 未取证 / 未达标项（写明缺什么）
 
@@ -380,6 +386,8 @@ live（`screenshots/v2.6.0-c1livefull/matrix.json`）**39 / 45 / 27 ms**、
 alpha.3（`screenshots/v2.6.0-c1alpha3/matrix.json`）**24 / 33 / 19 ms**。
 最终 alpha.3 复测（`screenshots/v2.6.0-e-alpha3/matrix.json`）**44 / 75 / 49 ms，dark 切换
 1 条 76 ms**（flip 75 ms）——比旧 c1alpha3 轮差，记录为新的诚实边界，不并入 rc.5 的 0 条结论。
+第二次 alpha.3 复跑 `e-alpha3b` 为 **27 / 34 / 19 ms、0 条**，说明 76 ms 不是确定性的；
+但 e-alpha3b 自身 turn 1 重试失败且 menu debug 缺失，只作切换对照，不作为 E 的 6/6/342 证据。
 历史两轮曾出现：B4 ON 76/100/43 ms、2 条（78/101 ms）；A 的 6 轮会话 95/96/68 ms、3 条
 （104/97/68 ms）。C1 在**同一 6 轮会话矩阵**上重跑没有再出现，归因为当时主机负载；
 `tools/smoke-dsh.mjs` 现在记录 `longTaskStarts` / `longTasksBeforeSettle` /

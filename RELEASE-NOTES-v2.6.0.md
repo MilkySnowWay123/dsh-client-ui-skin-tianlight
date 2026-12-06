@@ -5,7 +5,7 @@
 > 交叉复核 **0.2.3-alpha.3**；最终两轮 ON 矩阵在 `screenshots/v2.6.0-a9on4|a9on5/`。
 > 数值全部来自像素探针（`tools/contrast-probe.mjs`）与裁判（`tools/model-vs-probe.mjs`），
 > 不是插件自报；抓图与 JSON 见 `screenshots/v2.6.0-session/`、`screenshots/v2.6.0/`、
-> `screenshots/v2.6.0-a9on4|a9on5/`、`screenshots/v2.6.0-e-alpha3/`。
+> `screenshots/v2.6.0-a9on4|a9on5/`、`screenshots/v2.6.0-e-alpha3/`（切换对照另见 `e-alpha3b/`）。
 > 详细验收表见 [docs/ACCEPTANCE-v2.6.0.md](docs/ACCEPTANCE-v2.6.0.md)。
 
 ## 一句话
@@ -290,7 +290,8 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   组件 **342 组**（composer 0.16/0.07、menu 0.16/0.03、model 0.13/0.03、bubble 无 band），
   `component-calibrate --enabled composer,menu` **PASS**；区域探针差 transcript 0.00–0.04 /
   sidebar 0.06–0.20。主题切换本轮 **44 / 75 / 49 ms、dark 1 条 76 ms**（旧 c1alpha3 24/33/19、
-  0 条；这条 76ms 作为跨宿主边界保留，不冒充 0 条），见验收报告 §5/§5.1。
+  0 条；第二次 e-alpha3b 为 27/34/19 ms、0 条，说明 76ms 非确定性，但 e-alpha3b 自身
+  turn 1 重试失败且 menu debug 缺失，只作切换对照、不作 6/6/342 证据），见验收报告 §5/§5.1。
 - **alpha.3 第 1 轮产品 dialog**：`tools/smoke-dsh.mjs` 在发送未成功/未提交时重新关闭
   产品 dialog、Escape、清洗 composer 草稿后重发一次；本轮 `[RETRY] turn 1` 后 6 轮全部
   `sent:true / submitted:true / bubbles:true`，`turns.json` 与 `session-dom` 18 张 6 气泡为证。
