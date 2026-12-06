@@ -1500,9 +1500,10 @@ async function captureMatrix(cdp, dir) {
         '(async () => {' +
           'const api = globalThis.tianlightAppearance;' +
           'const longTasks = [];' +
-          'let observer = null;' +
-          'try { observer = new PerformanceObserver((list) => { for (const entry of list.getEntries()) longTasks.push(Math.round(entry.duration)); }); observer.observe({ type: "longtask", buffered: false }); } catch (error) { observer = null; }' +
+          'const longTaskStarts = [];' +
           'const t0 = performance.now();' +
+          'let observer = null;' +
+          'try { observer = new PerformanceObserver((list) => { for (const entry of list.getEntries()) { longTasks.push(Math.round(entry.duration)); longTaskStarts.push(Math.max(0, Math.round(entry.startTime - t0))); } }); observer.observe({ type: "longtask", buffered: false }); } catch (error) { observer = null; }' +
           'api.apply({ mode: ' + JSON.stringify(mode) + ', transition: ' + JSON.stringify(matrixTransition) + ' });' +
           'const flipMs = performance.now() - t0;' +
           'const settled = await new Promise((done) => {' +
@@ -1515,7 +1516,11 @@ async function captureMatrix(cdp, dir) {
           '});' +
           'await new Promise((done) => setTimeout(done, 120));' +
           'try { if (observer !== null) observer.disconnect(); } catch (error) {}' +
-          'return { transition: ' + JSON.stringify(matrixTransition) + ', target: ' + JSON.stringify(mode) + ', flipMs: Math.round(flipMs), settledMs: Math.round(settled), longTasks, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
+          'const settledMs = Math.round(settled);' +
+          'const before = [];' +
+          'const after = [];' +
+          'longTaskStarts.forEach((start, index) => { (start < settledMs ? before : after).push(longTasks[index]); });' +
+          'return { transition: ' + JSON.stringify(matrixTransition) + ', target: ' + JSON.stringify(mode) + ', flipMs: Math.round(flipMs), settledMs, longTasks, longTaskStarts, longTasksBeforeSettle: before, longTasksAfterSettle: after, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), maxLongTaskBeforeSettleMs: before.length === 0 ? 0 : Math.max(...before), maxLongTaskAfterSettleMs: after.length === 0 ? 0 : Math.max(...after), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
           '})()',
         5_000,
       )
