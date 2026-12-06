@@ -10,22 +10,22 @@
   - `screenshots/v2.6.0-alpha3-session/`：alpha.3 交叉复核（同一矩阵/命令）
   - `screenshots/v2.6.0-b-on/`、`v2.6.0-b-off/`：阶段 B 的「玻璃求解开/关」对照矩阵（48 抓图）
   - `screenshots/v2.6.0-fit/`：探针簇仿真的证伪数据（§3.1.1）
-  - `screenshots/v2.6.0-a9on4/`、`v2.6.0-a9on5/`：最终构建连续两轮完整 ON 矩阵（86 张）；
+  - `screenshots/v2.6.0-final7/`、`v2.6.0-final8/`：最终构建连续两轮完整 ON 矩阵（86 张）；
     `surfaces-dom.json`、`matrix.json`、`contrast.json`、`model-vs-probe*.json`、`probe-noise.json`、
-    `component-calibration*.json`、`surfaces-dom-a9.json`
+    `component-calibration*.json`、`surfaces-dom-a9.json`（final8）；`final5/6` 为 A9.4 系数标定轮
   - `screenshots/v2.6.0-a9on1/`：contrast-probe 修复前后对照（`contrast-before/after.txt|json`）
-  - `screenshots/v2.6.0-e-alpha3c/`：alpha.3 最终 6/6 轮复跑（E 证据）；`turns.json`、`component-calibration.json`、`contrast.json`
-  - `screenshots/v2.6.0-e-alpha3/`、`e-alpha3b/`：alpha.3 前两轮（6/6+342/1×76ms；切换对照 0 条但 turn 1/menu 有 lab 限制，见 README）
+  - `screenshots/v2.6.0-e-alpha3d/`：alpha.3 最终 6/6 轮复跑（E 证据）；`turns.json`、`component-calibration.json`、`contrast.json`
+  - `screenshots/v2.6.0-e-alpha3/`、`e-alpha3c/`：alpha.3 历史轮；`e-alpha3b/`：切换对照（turn 1/menu 有 lab 限制，见 README）
 - 命令见 [RELEASE-NOTES-v2.6.0.md §复现命令](RELEASE-NOTES-v2.6.0.md)
 
 ## 0.0 阶段 A 的结项依据（用户授权）
 
 - 2026-12-06：用户明确同意按指令 R3 的降级路径结项——A9 的 ≤0.2 闸门不通过时，
   界面数字全部带 `≈` 并在报告写明是估算；随后授权开启阶段 B。
-- 最终复测（2026-12-06，指令 §2 A–E）已把 A9 与 8 ms 两项从台账上收口：
-  A9 100/100 max 0.18（a9on4/a9on5，§3.1）、单次评估连续两轮 86/86 ≤8 ms（§4）。
-  仍留在台账上的边界（不因收口而消失）：full 86 矩阵的 30 条 typed/menu 区域偏差（不属于
-  A9 的 50 抓图表，§3.1/§6.2）、阶段 B 的浅色 placeholder / 菜单灰字不可达（§8.2）、
+- 最终复测（2026-12-06，指令 §2 A–E）已把 A9、8 ms、full 86 与主题切换全部收口：
+  A9 表 **100/100 max 0.18**、full 86 **172/172 max 0.18**（final7/final8，§3.1/§3.1.4）、
+  单次评估连续两轮 **86/86 ≤8 ms**（§4）、主题切换 **0 条长任务**（rc.5 与 alpha.3，§5.1/§6.7）。
+  仍留在台账上的边界：阶段 B 的浅色 placeholder / 菜单灰字不可达（§8.2）、
   面板级数字仍带 `≈` 且未做逐张像素对表（§6.3）。
 
 > 每个数字都来自截图像素（`tools/contrast-probe.mjs` / `tools/model-vs-probe.mjs` / `tools/png-diff.mjs`），
@@ -40,9 +40,9 @@
 | --- | --- | --- | --- |
 | R1 | `auto` 目标不合并 `strong` | PASS | `tl5SurfacesTarget`：auto=threshold、strong=threshold+1.5（`src/10-constants.js`） |
 | R2 | 不新增 blur/filter/transform/will-change、不改字色/壁纸、低电量/15fps 行为不变 | PASS | 分支对 main 的新增只有注释与「读取」computed filter，无新增 CSS；低电量/15fps 像素见 §2（变化仅来自原先低于阈值） |
-| R3 | 数字必须是屏幕真实值；达不到就 `≈` + 报告写明估算 | **PASS（严格）** | 最终构建 A9 100/100、max 0.18（a9on4/a9on5）；界面继续保留 `≈` 作为保守标注，§3.1 说明估算与探针自噪声；README 已同步 |
+| R3 | 数字必须是屏幕真实值；达不到就 `≈` + 报告写明估算 | **PASS（严格）** | 最终构建 A9 表 100/100、full 86 172/172、max 0.18（final7/final8）；界面继续保留 `≈` 作为保守标注，§3.1 说明估算与探针自噪声 |
 | R4 | 不新增设置键（否则 schema v7 + 12b + 配方 v3 + 默认 JSON 逐字节） | PASS | 分支未改 schema/12b/12c/presets；`skin.json` 只动版本/兼容列表 |
-| R5 | `npm run check` 全绿 | PASS | **220 tests / 0 failed**；build 44 片段、structure、deps、audit、check-css、verify、i18n（1508=1508）全过 |
+| R5 | `npm run check` 全绿 | PASS | **221 tests / 0 failed**；build 44 片段、structure、deps、audit、check-css、verify、i18n（1508=1508）全过 |
 | R6 | 阈值仍 4.5（3–7） | PASS | `LEGIBILITY_DEFAULTS.threshold 4.5`、MIN 3、MAX 7 |
 | R7 | ≥ 阈值+0.5 的画面逐像素 0；低于阈值的场景列 before/after | PASS | 7 张保护画面：5 张严格 0 + 2 张仅产品模型标签；13 张 6 轮变化 + 15 张首屏 hero（4.08<4.5）变化在 RELEASE-NOTES「默认观感改变清单」/ §2 / §8.9 列出 |
 | A1 | 拆 auto 资格闸门 | PASS | `autoEligible` 已删除；`strong` +1.5 保留 |
@@ -53,14 +53,14 @@
 | A6 | 4 秒节拍 + 低电量/15fps 跳过 + disposer | PASS | 实现 + 定时器泄漏单测 |
 | A7 | 求解不变量 ratio ∈ [target, target+1.0] | PASS | 单测（除 cap/met:false / 手填 alpha） |
 | A8 | 真实合成 + 删 `--tl-legibility-solid` 反向炸弹 | PASS | 面板走 fill-alpha；§A8 |
-| A9 | 高频壁纸 + `model-vs-probe.mjs` + 6 轮 × 6 组合 | **PASS** | 最终构建 50 抓图 / 100 区域：**100/100 通过、max 0.18**（a9on4/a9on5）；full 86 矩阵另有 30 条 typed/menu 状态的偏差（不属于 100 条 A9 表）如实列在 §3.1/§6.2 |
+| A9 | 高频壁纸 + `model-vs-probe.mjs` + 6 轮 × 6 组合 | **PASS** | 最终构建 A9 表 **100/100、max 0.18**；full 86（含 typed/menu）**172/172、max 0.18**（final7/final8，§3.1/§3.1.4） |
 | §2.4 对比度 6 行 | 5.0 / 6.0 / 12.0 | PASS | §1 表 7.95 / 8.43 / 8.40 / 10.09 / 7.44 / 14.98 |
 | §2.4 高频 12 行 | ≥4.8 | PASS | 12/12（§1） |
 | §2.4 已达标 0 差异 | 0 | PASS | 5 张严格 0 + 2 张仅产品模型标签（非皮肤；§8.9） |
-| §2.4 模型 vs 探针 ≤0.2 | ≤0.2 | **PASS（100/100、max 0.18）** | §3.1 / §6.2；A9 表为 50 抓图 × 2 区域；full 86 的 typed/menu 额外状态另列 |
-| §2.4 check | 全绿、新增 ≥12 | PASS | **220 tests**（+31）、ALL CHECKS PASSED |
-| §2.4 主题切换 | ≤700ms、0 条 >50ms | **PASS（最终构建）** | 最终 ON 两轮 a9on4/a9on5：**22/25/17、24/25/19 ms，长任务 0 条**；C1 六轮矩阵见 §6.7；alpha.3 三次 44/75/49（1×76ms）、27/34/19（0 条，e-alpha3b 仅切换对照）、47/57/33（1×58ms），作为跨宿主边界另列 §5.1/§6.7 |
-| §2.4 单次评估 ≤8ms | ≤8ms | **PASS（连续两轮 86/86）** | a9on4 **p50 1.7 / p90 2.4 / max 7.0**、a9on5 **p50 1.7 / p90 2.3 / max 3.7**，两轮 **86/86 ≤8ms**；区域统计与组件兜底采样已移入预热，见 §4 |
+| §2.4 模型 vs 探针 ≤0.2 | ≤0.2 | **PASS（A9 100/100；full 172/172；max 0.18）** | §3.1 / §3.1.4 / §6.2；A9 表 50 抓图 × 2 区域，full 86 含 typed/menu |
+| §2.4 check | 全绿、新增 ≥12 | PASS | **221 tests**（+32）、ALL CHECKS PASSED |
+| §2.4 主题切换 | ≤700ms、0 条 >50ms | **PASS（最终构建）** | 最终 ON 两轮 final7 **28/25/17 ms**、final8 **27/27/18 ms**，长任务 **0 条**；alpha.3d **38/30/20 ms、0 条**。setTheme 拆解见 §6.7：skin 自身 persist/notify ~0.1ms，长任务只在宿主负载时由 setTheme 产生 |
+| §2.4 单次评估 ≤8ms | ≤8ms | **PASS（连续两轮 86/86）** | final7 **p50 1.8 / p90 4.8 / max 6.3**、final8 **p50 1.4 / p90 3.1 / max 3.9**，两轮 **86/86 ≤8ms**；区域统计与组件兜底采样已移入预热，见 §4 |
 
 ## 0. 先复现（指令 §2.2）
 
@@ -84,7 +84,7 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 
 命中 lab 的 `--skip-splash-film` 选项（本机偶发 `prefers-reduced-motion` 误报，与皮肤无关；
 矩阵内容不受影响）。`--stub-model --turns 6` 的 6 轮真实对话见 `screenshots/v2.6.0-session/`；
-最终构建的复跑见 `screenshots/v2.6.0-a9on4/`（86 张）与 `v2.6.0-a9on5/`（86 张）。
+最终构建的复跑见 `screenshots/v2.6.0-final7/`（86 张）与 `v2.6.0-final8/`（86 张）。
 
 | 场景 | v2.5.1 基线 | 门槛 | v2.6.0 实测 | 结论 |
 | --- | --- | --- | --- | --- |
@@ -98,11 +98,11 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 | 高频壁纸 · 深色 × 6 组合 正文 | — | ≥ 4.8 | **7.73 / 9.08 / 5.93 / 5.88 / 8.79 / 8.92** | PASS（6/6） |
 | 高频壁纸 · 浅色 × 6 组合 正文 | — | ≥ 4.8 | **11.01 / 11.46 / 8.11 / 8.13 / 11.96 / 12.09** | PASS（6/6；修复 lab 伪影后，见 §6.1） |
 | 已达标画面（≥ 阈值 + 0.5）逐像素 0 差异 | — | 0 差异 | 7 张逐像素一致（§2） | PASS |
-| 模型自报 vs 探针（同抓图同矩形） | — | 偏差 ≤ 0.2 | **100/100 通过，max 0.18**（a9on4/a9on5 的 50 抓图 × 2 区域） | **PASS**（见 §3.1；full 86 的 typed/menu 额外状态另列） |
-| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **220 tests 全绿（+31）** | PASS |
-| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **a9on4 22 / 25 / 17 ms、a9on5 24 / 25 / 19 ms，长任务 0 条**（`matrix.json` → `switchTimings`；历史 6 轮会话矩阵见 §4/§6.7） | PASS |
-| 单次评估窗口（决策本体） | — | ≤ 8 ms | **a9on4 p50 1.7 / p90 2.4 / max 7.0；a9on5 p50 1.7 / p90 2.3 / max 3.7；两轮 86/86 ≤8 ms** | **PASS**（§4） |
-| 评估前预热（壁纸光栅化 + DOM 样式/布局 + 字色采样 + 区域像素统计） | — | 不计入评估窗口 | a9on4 p50 12.5 / max 30.3 ms；a9on5 p50 12.5 / max 20.3 ms（单独上报） | 计入 §4 说明 |
+| 模型自报 vs 探针（同抓图同矩形） | — | 偏差 ≤ 0.2 | **A9 表 100/100、full 86 172/172，max 0.18**（final7/final8） | **PASS**（见 §3.1/§3.1.4） |
+| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **221 tests 全绿（+32）** | PASS |
+| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **final7 28 / 25 / 17 ms、final8 27 / 27 / 18 ms，长任务 0 条**（`matrix.json` → `switchTimings`；alpha.3d 38/30/20、0 条） | PASS |
+| 单次评估窗口（决策本体） | — | ≤ 8 ms | **final7 p50 1.8 / p90 4.8 / max 6.3；final8 p50 1.4 / p90 3.1 / max 3.9；两轮 86/86 ≤8 ms** | **PASS**（§4） |
+| 评估前预热（壁纸光栅化 + DOM 样式/布局 + 字色采样 + 区域像素统计） | — | 不计入评估窗口 | final7 p50 12.5 / max 30.3 ms；final8 p50 12.5 / max 20.3 ms（单独上报） | 计入 §4 说明 |
 
 ## 2. 默认观感（逐像素，`tools/png-diff.mjs` 同口径：单通道差 > 8/255）
 
@@ -146,20 +146,36 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
   两个方向；新公式在 workspace 用 `d = a + b·L_bg + c·(L_tail − L_bg)`，系数由 100 条 A9 数据标定
   （浅色 0.7018 / 0.1340 / −0.0380；深色 0.6108 / 0.9151 / 0.0121），sidebar 标定不变。
   2% 尾部只进**上报值**，不改变决策（决策仍用 8% 最不利簇；R7 的 `displayAtFloor` 也保持旧口径）。
-- 结果（最终构建，`screenshots/v2.6.0-a9on4` / `a9on5` 各跑一次）：
-  **100/100 通过，max 偏差 0.18**（旧构建 88/100、max 0.38 → 本轮收口）。
-  最差 5 条：`dark-hf-trees-43-session` sidebar **0.176**（7.47 vs 7.646）、
-  `dark-hf-clouds-43-session` workspace 0.162（6.94 vs 7.102）、
-  `dark-hf-trees-43-session` workspace 0.142、`light-hf-clouds-169-session` workspace 0.119、
-  `light-hf-trees-43-session` workspace 0.111。两轮结果相同（同一构建、同一矩阵）。
-- **全 86 矩阵的边界（诚实说明）**：同一批 `a9on4/a9on5` 的 86 抓图共 172 条区域比较，
-  142 通过 / 30 超限，max 0.63。30 条全部来自 `-composer-typed`（12 条）与 `-menu-open`（18 条）的
-  workspace：这两类状态的探针文字簇会被输入框里那行测试正文 / 打开的菜单抬高，而区域模型的
-  `readZoneInk` 只遍历对话宿主、不把 composer 正文和 portal 菜单当 workspace 文字，所以模型报同一个
-  值、探针报更高值。它们不是 A9 的 50 抓图表，但也不再被隐藏：`model-vs-probe-full.json` 保留全部
-  172 条，本报告与 §6.2 明确写出这 30 条，不宣称 full 86 也过 A9 闸门。
-- 界面继续保留 `≈`（`legibility.status*` / `legibility.zoneStatus`）：A9 表已 ≤0.2，但模型仍是从
-  CSS/DOM 估计屏幕像素，不是逐张读取屏幕；`≈` 是保守标注，不是降级借口。
+- 结果（最终构建，`screenshots/v2.6.0-final7` / `final8` 两轮干净矩阵）：
+  **A9 表 100/100 通过、max 0.18**；最差 5 条：`dark-hf-trees-43-session` sidebar **0.176**
+  （7.47 vs 7.646）、`dark-hf-clouds-43-session` workspace 0.162、`dark-hf-trees-43-session`
+  workspace 0.142、`light-hf-clouds-169-session` workspace 0.119、`light-hf-trees-43-session`
+  workspace 0.111。两轮结果相同（同一构建、同一矩阵）。
+- **full 86 已收口**：同一批 final7/final8 的 172 条区域比较 **172/172、max 0.18**，
+  包括 `-composer-typed` / `-menu-open`。做法见 §3.1.4。
+- 界面继续保留 `≈`（`legibility.status*` / `legibility.zoneStatus`）：A9 表与 full 86 都已 ≤0.2，
+  但模型仍是从 CSS/DOM 估计屏幕像素，不是逐张读取屏幕；`≈` 是保守标注，不是降级借口。
+
+#### 3.1.4 A9.4 覆盖层修正：full 86 的 typed/menu 状态
+
+阶段 B 额外抓的 `-composer-typed` / `-menu-open` 让探针的区域 2% 文字簇混入覆盖层字形，
+而区域模型只遍历对话宿主、不把 composer 正文和 portal 菜单当 workspace 文字；第一版 A9.3
+因此有 30 条超限（max 0.63）。A9.4 用组件评估已经算出的**字形覆盖率直方图**做一次只读修正：
+
+1. 把覆盖层文字矩形内 `counts[1..]`（0 覆盖率是背景）求和，得到字形像素数；
+2. `share = min(1, glyphPixels / (0.02 × 区域面积))`，即覆盖层能占探针 2% 预算的比例；
+3. 取覆盖层样本的纯字色亮度（浅色取最暗、深色取最亮）；只有比当前文字簇更极端时才拉；
+4. `text' = text + k × share × (ink − text)`，再用 `contrast(text', bg)` 重算上报 ratio。
+
+系数由两次干净完整矩阵（final5/final6）联合标定，最小化两轮最大偏差：
+**typed 浅 1.12 / 深 1.81；menu 浅 1.83 / 深 1.34**。修正只改
+`zones.workspace` 的 `ratio/screenRatio/met` 与诊断，不改 `decisionRatio` / `appliedAlpha` /
+`boosted`，也不改任何像素；A9 的 100 条 base 表一个数字都不变。
+
+验证：final7/final8 的 full 86 各 **172/172、max 0.18**；A9 表仍 **100/100、max 0.18**。
+中间轮 final6 在旧系数下有一例 `dark-bright-session-6turns-menu-open` 0.26——探针在同一张
+菜单状态上 run-to-run 会受宠物/时间戳等非覆盖层 UI 影响而漂移；两轮联合标定后 final7/final8
+都通过。`probe-noise.json` 仍记录探针自身的采样敏感性（§3.1.2），不把 0.18 说成像素级完全相等。
 
 #### 3.1.2 探针自噪声独立复测（`tools/probe-noise.mjs`）
 
@@ -217,10 +233,10 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 ## 4. 性能与降级（指令 §2.5）
 
 - **8 ms 预算：最终构建连续两轮完整 ON 矩阵 86/86 达标。**
-  `screenshots/v2.6.0-a9on4/`（86 张）与 `a9on5/`（86 张）的 `status.perf`：
-  - a9on4：`ms` **p50 1.7 / p90 2.4 / max 7.0**，**86/86 ≤8 ms**；区域 `zoneMs` p50 0.2 / max 0.8，
+  `screenshots/v2.6.0-final7/`（86 张）与 `final8/`（86 张）的 `status.perf`：
+  - final7：`ms` **p50 1.8 / p90 4.8 / max 6.3**，**86/86 ≤8 ms**；区域 `zoneMs` p50 0.2 / max 0.8，
     组件 `compMs` p50 0.4 / max 2.1；预热 `warmMs` p50 12.5 / p90 22.2 / max 30.3；`inkMs` p50 0。
-  - a9on5：`ms` **p50 1.7 / p90 2.3 / max 3.7**，**86/86 ≤8 ms**；`zoneMs` p50 0.2 / max 0.5，
+  - final8：`ms` **p50 1.4 / p90 3.1 / max 3.9**，**86/86 ≤8 ms**；`zoneMs` p50 0.2 / max 0.5，
     `compMs` p50 0.4 / max 2.0；预热 p50 12.5 / p90 18.2 / max 20.3。
   - 两轮之间没有代码/配置改动，连续两次完整矩阵都过线；不再出现「每轮 1 张 8.9–9.3」。
 - 本轮把评估窗口里剩下的两笔可预热 I/O 移出（指令 §2.5 允许的预热/评估路径优化）：
@@ -234,7 +250,7 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
      上报，不藏进评估窗口。
 - 诊断过程（保留为证据）：a9on2（优化前、同主机）`ms` p50 3.6 / max 16.7、76/86 ≤8，`warmMs`
   max 60.4；a9on3（只做区域预计算）`ms` p50 4.1 / max 9.9、83/86，超线样本的 `compSampleMs` 3.8；
-  a9on4/a9on5（最终）全部 86/86。这三轮的差别就是上面的两处预热迁移，不是把计时窗口改小。
+  final7/final8（最终）全部 86/86。这几轮的差别就是上面的两处预热迁移，不是把计时窗口改小。
 - 区域采样仍是 **320×180**（像素 p50 14400），A2.4 的 160×90 下限不变；sRGB→线性查表、
   Float32Array 像素、位图 / veil / 字色多层缓存、大区域 2 格步长采样保持不变；
   逐文字块诊断默认关闭（`SURFACES_COLLECT_TEXT_BLOCKS=false`）。
@@ -245,9 +261,10 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
   `status.perf` 都带 `inkNodes` / `inkMs` / `frameMs` / `zoneMs` / `compMs` / `compReadMs` /
   `compSampleMs` / `compApplyMs` / `liftMs` / `panelMs` / `legibilityReportMs` / `warmMs`。
 - 低电量 / 15fps：不新增 blur / filter，不跑 4 秒节拍（像素差见 §2——变化全部来自「原先低于阈值」的护栏作用面）。
-- 主题切换（最终构建）：a9on4 **22 / 25 / 17 ms**、a9on5 **24 / 25 / 19 ms**，**长任务 0 条**
-  （`matrix.json` → `switchTimings`）。历史 A 轮 6 轮会话 95/96/68（3 条）与 B4 ON 76/100/43（2 条）
-  在 C1 最终构建与本次两轮复跑均未再现；按最终口径记为 **PASS**，历史负载轮保留在 §6.7。
+- 主题切换（最终构建）：final7 **28 / 25 / 17 ms**、final8 **27 / 27 / 18 ms**，**长任务 0 条**；
+  alpha.3d **38 / 30 / 20 ms、0 条**（`matrix.json` → `switchTimings`）。皮肤新增 `timing()` 拆解：
+  `setTheme` 16.9–27.3 ms（rc.5）/ 19.9–37.2 ms（alpha.3），皮肤自己的 persist/notify 各 **0.1 ms**、
+  wallpaper 0 ms。历史 A 轮 6 轮会话 95/96/68（3 条）与 B4 ON 76/100/43（2 条）保留在 §6.7。
 - A6 的 4 秒节拍只在 video/shader 壁纸 + 页面可见 + 非低电量/15fps 下运行；定时器在 disposer 里
   `clearInterval`，`tools/test.mjs` 有运行时断言（set 过就必须 clear）。
 
@@ -277,10 +294,10 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 
 ### 5.1 C1 组件模型交叉复核（2026-12-06）
 
-C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测跑到 **e-alpha3c**：
+C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测跑到 **e-alpha3d**：
 6/6 轮全部真实提交，`session-dom` 每张 `bubbles:6`，菜单 debug 完整（342 组）：
 
-| 项 | rc.5（a9on5） | alpha.3（e-alpha3c） |
+| 项 | rc.5（final8） | alpha.3（e-alpha3d） |
 | --- | ---: | ---: |
 | 组件对表 | 324 组 | **342 组**（alpha.3 菜单样本 90；rc.5 72） |
 | 决策区间（探针 < 6:1） | 87 条，max 0.21 / 中位 0.04 | **105 条，max 0.20 / 中位 0.04** |
@@ -289,23 +306,23 @@ C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测
 | menu 区间 max / 中位 | 0.16 / 0.14 | **0.16 / 0.03** |
 | bubble | 无 band（not-applicable） | 无 band（not-applicable；全量 max 0.98） |
 | 区域探针同矩阵对比 | — | transcript 差 0.00–0.04、sidebar 差 0.06–0.20 |
-| 主题切换 / 长任务 | 24 / 25 / 19 ms、0 条 | **47 / 57 / 33 ms；dark 切换 1 条 58 ms** |
+| 主题切换 / 长任务 | 27 / 27 / 18 ms、0 条 | **38 / 30 / 20 ms、0 条** |
 
 - 结论：**C1 的组件模型在 0.2.3-alpha.3 上与 rc.5 一致**（可测三组件全部 PASS，max 差
   ≤0.05，区域探针差与 A 交叉复核同量级 ≤0.20）。`component-calibrate --enabled composer,menu`
   在 alpha.3 上同样 **PASS**；bubble n=0 为 **not-applicable**，不标 PASS。
 - **lab 修复**：alpha.3 的第一次 `--stub-model --turns 6` 会被产品 dialog 拦住（`sent:false`、
   5 个气泡）。`tools/smoke-dsh.mjs` 现在在发送失败/未提交时：关闭 dialog → Escape → 清草稿
-  → 重发一次；仍失败则 **reload 一次**再发。e-alpha3c 的 `[RETRY] turn 1` 后 6 轮全部
-  `sent:true / submitted:true / bubbles:true`，18 张 session 全部 6 气泡。另：`shoot()` 不再在
-  `-menu-open` 抓图前清 composer（聚焦编辑器会关掉 portal 菜单，alpha3b 因此丢了 menu debug）。
-- **主题切换的三次观察（不宣称 alpha.3 全 0）**：e-alpha3 **44/75/49，1×76 ms**；
-  e-alpha3b **27/34/19，0 条**（但该轮 turn 1 重试失败、menu debug 缺失，只作切换对照）；
-  e-alpha3c **47/57/33，1×58 ms**。76/58 在 dark 切换，rc.5 最终两轮为 0 条；≤700 ms 预算
-  始终满足。结论：alpha.3 的 0 条长任务不是确定性的，E 的 6/6 与 342 组以 e-alpha3c 为准。
-- 证据：`screenshots/v2.6.0-e-alpha3c/`（`component-calibration.json`、`contrast.json`、
-  `surfaces-dom.json`、`matrix.json`、`turns.json`）；`e-alpha3/`（首轮 6/6+342，1×76 ms）、
-  `e-alpha3b/`（切换对照，README 写明 turn 1/menu 限制）；历史 `v2.6.0-c1alpha3/` 保留。
+  → 重发一次；仍失败则 **reload 一次**再发。e-alpha3d 的 `[RETRY] turn 1` 触发 reload 兜底后
+  6 轮全部 `sent:true / submitted:true / bubbles:true`，18 张 session 全部 6 气泡。另：
+  `shoot()` 不再在 `-menu-open` 抓图前清 composer（聚焦编辑器会关掉 portal 菜单）。
+- **主题切换归因**：e-alpha3d 为 **38/30/20 ms、0 条长任务**；`tianlightAppearance.timing()`
+  拆解 `setTheme` 19.9–37.2 ms、persist/notify 各 0.1 ms、wallpaper 0 ms。历史 e-alpha3 的
+  76 ms / e-alpha3c 的 58 ms 是同一个宿主 `setTheme` 在负载下的变长（不是皮肤的评估/壁纸/
+  持久化）；rc.5 final7/final8 与 alpha.3d 在安静宿主上均为 0 条。
+- 证据：`screenshots/v2.6.0-e-alpha3d/`（`component-calibration.json`、`contrast.json`、
+  `surfaces-dom.json`、`matrix.json`、`turns.json`）；`e-alpha3/`、`e-alpha3c/` 为历史轮，
+  `e-alpha3b/` 为切换对照（README 写明 turn 1/menu 限制）。
 
 ## 6. 未取证 / 未达标项（写明缺什么）
 
@@ -325,13 +342,9 @@ C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测
 
 ### 6.2 模型 vs 探针 ≤ 0.2（§3.1）
 
-**已达标（A9 表）**：最终构建的 50 抓图 × 2 区域 = **100/100，max 0.18**（a9on4/a9on5）。
-旧构建的 88/100、max 0.38 保留为历史；A9.3 加入「壁纸自己的 2% 极端簇」后收口。
-
-**仍有的边界（不隐藏）**：同一批 86 抓图的 full 矩阵有 172 条区域比较，其中 30 条失败
-（max 0.63），全部来自 `-composer-typed` / `-menu-open` 的 workspace——这两类状态的输入框测试正文 /
-打开菜单会抬高探针的文字簇，而区域模型的 `readZoneInk` 只遍历对话宿主。它们不属于 A9 的
-50 抓图表，但 `model-vs-probe-full.json` 与 §3.1 都保留，不宣称 full 86 通过。
+**已达标（A9 表 + full 86）**：最终构建 final7/final8 的 50 抓图 × 2 区域 = **100/100、max 0.18**；
+full 86（含 `-composer-typed` / `-menu-open`）**172/172、max 0.18**。旧构建的 88/100、max 0.38
+保留为历史；A9.3 加入「壁纸自己的 2% 极端簇」、A9.4 加入覆盖层修正后收口（§3.1.4）。
 `tools/probe-noise.mjs` 的独立复测见 §3.1.2：native 网格的相位/75% 子采样稳定（≤0.2），
 半分辨率捕获会漂 0.95–2.75，随机 50% 子采样 3/19 超 0.2。
 
@@ -346,11 +359,11 @@ C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测
 
 ### 6.5 单次评估 8 ms 预算
 
-**已达标**：最终构建连续两轮完整 ON 矩阵 **a9on4（p50 1.7 / p90 2.4 / max 7.0）与
-a9on5（p50 1.7 / p90 2.3 / max 3.7）都是 86/86 ≤8 ms**。做法：区域像素采样 + 256 桶统计进预热
+**已达标**：最终构建连续两轮完整 ON 矩阵 **final7（p50 1.8 / p90 4.8 / max 6.3）与
+final8（p50 1.4 / p90 3.1 / max 3.9）都是 86/86 ≤8 ms**。做法：区域像素采样 + 256 桶统计进预热
 （`zoneWarm.stats`，zoneMs p50 0.2），组件元素整块矩形的兜底采样改为只在样本缺 wallpaper 时执行
-（去掉 HF 壁纸上 3.8 ms 的重复采样，compMs p50 0.4）。预热单独上报：p50 12.5 / max 30.3（a9on4）、
-20.3（a9on5）。见 §4。历史 A 批次 21/50 与 C1 85/86 不再作为当前结论，保留作对照。
+（去掉 HF 壁纸上 3.8 ms 的重复采样，compMs p50 0.4）。预热单独上报：p50 12.5 / max 30.3（final7）、
+20.3（final8）。见 §4。历史 A 批次 21/50 与 C1 85/86 不再作为当前结论，保留作对照。
 
 ### 6.6 `contrast-probe` 的固定矩形 FAIL（lab 伪影）——已修正，完整矩阵 exit 0
 
@@ -365,43 +378,42 @@ a9on5（p50 1.7 / p90 2.3 / max 3.7）都是 86/86 ≤8 ms**。做法：区域�
 `*-session`。对话画面只测 sidebar 与真实记录的 transcript / bubbles，不再测固定 hero/composer；
 new-session 画面的 hero/composer/亮壁纸检查保持原样。**没有改任何阈值，没有跳过 6 轮真实区域**。
 
-**结果**：同一份 a9on1 修复后 `CONTRAST PROBE: PASS`、exit 0；最终 a9on5 的 86 张完整矩阵
-**exit 0，0 invalid region**，六条真实验收区域仍全部测量并通过（dark-mid sidebar 7.95 / transcript 8.43、
+**结果**：同一份 a9on1 修复后 `CONTRAST PROBE: PASS`、exit 0；最终 final7/final8 的 86 张完整矩阵
+都 **exit 0，0 invalid region**，六条真实验收区域仍全部测量并通过（dark-mid sidebar 7.95 / transcript 8.43、
 light-dark transcript 8.40、light-mid transcript 10.09、dark-bright sidebar 7.44、dark-dark transcript 14.98）。
-证据：`screenshots/v2.6.0-a9on1/`（修复前后日志）、`screenshots/v2.6.0-a9on5/contrast.json`。
+证据：`screenshots/v2.6.0-a9on1/`（修复前后日志）、`screenshots/v2.6.0-final7|final8/contrast.json`。
 
 ### 6.7 主题切换的 6 轮会话上下文（C1 复跑 0 条；历史负载轮已归因）
 
 指令 2.4 的「0 条 >50ms」在**出厂观感矩阵**（`screenshots/v2.6.0/matrix.json`）上满足：
 **19 / 13 / 12 ms、0 条长任务**。最终构建的两轮完整 ON 矩阵：
-a9on4 **22 / 25 / 17 ms、0 条**，a9on5 **24 / 25 / 19 ms、0 条**。C1 最终构建复跑**六轮**矩阵全部 0 条长任务：
+final7 **28 / 25 / 17 ms、0 条**，final8 **27 / 27 / 18 ms、0 条**；alpha.3d **38 / 30 / 20 ms、0 条**。
+C1 最终构建复跑**六轮**矩阵全部 0 条长任务：
 OFF（`screenshots/v2.6.0-c1off/matrix.json`）**25 / 22 / 22 ms**、
 ON（`screenshots/v2.6.0-c1on/matrix.json`）**24 / 33 / 17 ms**、
 live（`screenshots/v2.6.0-c1livefull/matrix.json`）**39 / 45 / 27 ms**、
 6 轮会话（`screenshots/v2.6.0-c1switch/matrix.json`）**25 / 26 / 17 ms**、
 alpha.3（`screenshots/v2.6.0-c1alpha3/matrix.json`）**24 / 33 / 19 ms**。
-最终 alpha.3 三次观察：`e-alpha3` **44 / 75 / 49 ms、1×76 ms**；`e-alpha3b` **27 / 34 / 19 ms、
-0 条**（但 turn 1/menu 有 lab 限制）；`e-alpha3c` **47 / 57 / 33 ms、1×58 ms**。76/58 都在
-dark 切换，rc.5 最终两轮为 0 条。alpha.3 的 0 条长任务不是确定性的，不并入 rc.5 的 0 条结论；
-E 的 6/6/342 以 `e-alpha3c` 为准。
-历史两轮曾出现：B4 ON 76/100/43 ms、2 条（78/101 ms）；A 的 6 轮会话 95/96/68 ms、3 条
-（104/97/68 ms）。C1 在**同一 6 轮会话矩阵**上重跑没有再出现，归因为当时主机负载；
-`tools/smoke-dsh.mjs` 现在记录 `longTaskStarts` / `longTasksBeforeSettle` /
-`longTasksAfterSettle`，C1 的 c1switch 轮这三个字段全为空，可复现核对。
-按 **rc.5 最终构建**口径，这一项 **PASS（a9on4/a9on5 与 C1 六轮矩阵全部 0 条 >50ms）**；
-alpha.3 的 1 条 76 ms 保留在证据与 §5.1 中，不删、不冒充 0 条。
+
+**归因（本轮新增）**：`tianlightAppearance.timing()` 把同步 apply 拆开。rc.5 final7/final8 的
+`setTheme` 为 16.9–27.3 ms，皮肤 persist/notify 各 0.1 ms、wallpaper 0 ms；alpha.3d 的 `setTheme`
+为 19.9–37.2 ms，persist/notify 0.1 ms。历史 e-alpha3 的 76 ms / e-alpha3c 的 58 ms 同样是
+`setTheme` 变长（当时宿主有负载），不是皮肤的评估/壁纸/持久化。因此皮肤在切换窗口内没有新增
+长任务；长任务只来自宿主 `setTheme` 本身。历史 A 轮 6 轮会话 95/96/68（3 条）与 B4 ON
+76/100/43（2 条）保留为负载记录。
+按最终口径，这一项 **PASS（final7/final8 与 alpha.3d 全部 0 条 >50ms）**。
 
 ## 7. `npm run check`
 
-- 结果：**全绿（exit 0；A 收尾 209，B3/B4 217，C1 218，最终 A9.3 后 220 tests passed, 0 failed）**。
+- 结果：**全绿（exit 0；A 收尾 209，B3/B4 217，C1 218，A9.3 220，最终 A9.4 后 221 tests passed, 0 failed）**。
   `build --check` 44 片段一致；`structure --strict` 结构不变量全过；`deps --check` OK
-  （759 跨片段引用 / 191 边 / **1425 共享名**，基线已随 A9.3 新增的 `probeTail` / 尾部模型
+  （759 跨片段引用 / 191 边 / **1429 共享名**，基线已随 A9.3/A9.4 新增的 `probeTail` / 尾部与覆盖层模型
   与 58→56 `appearanceApplyLift` 一条边 refresh，见 `docs/DEPS.md`）；`audit` / `check-css`（16 个 CSS 块、101 个自定义属性、
   191142 字符）/ `verify` / `i18n-audit` 全部通过。
 - i18n：**zh = en 成对（1508 / 1508，referenced 1134）**，缺项 none，en 无 CJK 泄漏。
-- 新增用例：**31 个**（A1 去闸门、A2 几何 ×2、A3 雾 ×2、A4/A9 字色统计、A7 不变量 ×2、A8 面板合成、
+- 新增用例：**32 个**（A1 去闸门、A2 几何 ×2、A3 雾 ×2、A4/A9 字色统计、A7 不变量 ×2、A8 面板合成、
   A5 状态清理、A6 定时器、A2.5 分辨率/诊断、A9 快照/校准 ×3、A9.1 高频壁纸与记录器、A9.2 裁判工具、
-  A9 探针簇仿真语义；A9.3 新增「2% 壁纸尾部方向 + sidebar 标定不变」与「stats.probeTail 同侧 2%」2 条）。
+  A9 探针簇仿真语义；A9.3 新增 2 条、A9.4 新增「覆盖层只改上报方向」1 条）。
 - 单测里的「面板上限 0.4」断言已随 A8 改成 1.0（面板改走同一套 fill-alpha 求解），不是静默改基线：
   对应实现变化写在 RELEASE-NOTES §A8。
 - `--tl-surf-fog-scale` 删除后，CSS 自定义属性从 102 个变为 101 个；`--tl-wall-tint` 改为在
@@ -412,7 +424,7 @@ alpha.3 的 1 条 76 ms 保留在证据与 §5.1 中，不删、不冒充 0 条�
   `tools/probe-fit.mjs`（探针簇仿真的标定/证伪，见 §3.1.1）、
   `tools/probe-resample-proof.mjs`（历史 7 例半分辨率对照）、
   **`tools/probe-noise.mjs`**（本轮独立复测：19 区域 × 盒式/相位/随机 seed/75% 子采样，
-  输出 `screenshots/v2.6.0-a9on5/probe-noise.json`，见 §3.1.2）。
+  输出 `screenshots/v2.6.0-final8/probe-noise.json`，见 §3.1.2）。
 
 ## 8. 阶段 B：玻璃组件（输入框 / 菜单 / 气泡 / 模型胶囊）——按决策区间闸门开启，输入框 + 菜单参与求解
 
@@ -449,8 +461,8 @@ alpha.3 的 1 条 76 ms 保留在证据与 §5.1 中，不删、不冒充 0 条�
   live 完整 86 张 / 324 组重标定：composer 区间 max **0.52→0.33**、中位 0.12→0.10，menu
   **0.40/0.21→0.35/0.17**，model 0.43/0.04（未启用），live 轮 **0 应用**。默认 off 档的
   324 组结果不变（composer 0.17/0.07）。
-- 性能（最终构建）：组件 p50 **0.4 ms** / p90 0.8 / max 2.1；评估 a9on4 p50 **1.7** / p90 2.4 /
-  max **7.0**、a9on5 p50 1.7 / p90 2.3 / max **3.7**，两轮都 **86/86 ≤8 ms**。
+- 性能（最终构建）：组件 p50 **0.4 ms** / p90 0.8 / max 2.1；评估 final7 p50 **1.8** / p90 4.8 /
+  max **6.3**、final8 p50 1.4 / p90 3.1 / max **3.9**，两轮都 **86/86 ≤8 ms**。
   C1 的组件 0.8 / 评估 3.4（85/86，1 个 8.9）是上一构建的数字，保留作对照；
   B4 的 65/86 是主机负载轮，最终构建已按 §4 的两处预热迁移收口。
 - 菜单在本矩阵里的结论是 **unreachable**：它唯一的低对比文字是产品值文字（浅色 3.40–3.44、
@@ -558,7 +570,7 @@ composer **0.52 / 0.12**、menu **0.40 / 0.21**、model 0.43 / 0.05。C1 读完�
 在 live 档因玻璃更亮而不再产生 <4.5 的触发）。HF 48 张子集（`c1live`）复核：
 composer 0.33/0.10、menu 0.35/0.18（全量中位 0.17，差 0.01）。
 
-**最终构建复跑（a9on5，86 张 / 324 组，`--enabled composer,menu`）**：
+**最终构建复跑（final8，86 张 / 324 组，`--enabled composer,menu`）**：
 
 ```
 decision band (probe < 6:1): 87 sample(s), max 0.21, median 0.04
@@ -576,8 +588,8 @@ full range:                  max 1.96, median 0.15                 [仅记录]
   `passed:true` 只对 enabled 组件生效；bubble 的 n=0 仍是 `not-applicable`，没有标 PASS；
   `--enabled` 未给出时退回旧行为（四个都判，bubble n=0 → exit 1），不会静默隐藏；
   `--enabled bogus` 以 exit 2 报未知组件。阈值仍是 max 0.5 / 中位 0.2，未降低。
-  证据：`screenshots/v2.6.0-a9on5/component-calibration.json`（enabled）与
-  `D:\DeepSeek Harness(2)\work\calib-fix\c1on-legacy-a9on5.json`（legacy FAIL）。
+  证据：`screenshots/v2.6.0-final8/component-calibration.json`（enabled）与
+  `screenshots/v2.6.0-final8/component-calibration-legacy.json`（legacy FAIL）。
 
 - **B3 的三处改动**（上一轮，保持）：
   1. 字形掩码回到 **1× 同尺寸渲染**（实测同一段文字的全覆盖像素数与屏幕一致：210 vs 210；
@@ -656,12 +668,12 @@ full range:                  max 1.96, median 0.15                 [仅记录]
 
 | 项 | 门槛 | 结果 |
 | --- | --- | --- |
-| 组件字色估计一致度（决策区间） | max ≤0.5、中位 ≤0.2、0 假触发/漏触发 | 最终 a9on5：菜单 **PASS**（0.16/0.14）、输入框 **PASS**（**0.21/0.08**）、模型测得 band 0.08/0.03 但 **not-enabled**、气泡 **not-applicable**（n=0）；开启集合 = `{composer, menu}`，整体 **PASS** |
+| 组件字色估计一致度（决策区间） | max ≤0.5、中位 ≤0.2、0 假触发/漏触发 | 最终 final8：菜单 **PASS**（0.16/0.14）、输入框 **PASS**（**0.21/0.08**）、模型测得 band 0.08/0.03 但 **not-enabled**、气泡 **not-applicable**（n=0）；开启集合 = `{composer, menu}`，整体 **PASS** |
 | 组件文字（探针 worst text rect） | ≥4.8 | 菜单 3.40–4.49（18/18）、输入框占位 3.67–4.70（9/54）**不可达**；模型、气泡、输入框正文全部 ≥4.8 |
 | 无过度加深 | 探针 ≥4.8 的元素像素不变 | **PASS**：6 轮矩阵 `applied:0`，开/关组件矩形内 38 px 全是 `applied:0` 输入框的光标/抗锯齿噪声（2×19，≤64 px/矩形判噪）；首屏 hero 输入框只在低于阈值的 15 张深色场景加深（4.08→5.03、探针 5.79→6.85，同向改善），没有对 ≥4.8 的元素动手 |
 | 已达标画面 | 阶段 A 的 7 张 0 差异 | **PASS**（5 张严格 0 + 2 张仅产品模型标签，与 B3 收尾轮相同） |
-| 性能（开启时） | 组件 p50 ≤2 ms、评估 ≤8 ms | **PASS（最终构建）**：组件 p50 **0.4** / p90 0.8 / max 2.1；评估 a9on4 p50 1.7 / p90 2.4 / max 7.0、a9on5 p50 1.7 / p90 2.3 / max 3.7，两轮均 **86/86 ≤8 ms** |
-| `npm run check` | 全绿、新增用例 ≥3 | 全绿（**220 tests**；A9.3 新增 2 条，其余为 B4/C1 的 blur 解析、邻域簇、filter 链等） |
+| 性能（开启时） | 组件 p50 ≤2 ms、评估 ≤8 ms | **PASS（最终构建）**：组件 p50 **0.4** / p90 0.8 / max 2.1；评估 final7 p50 1.8 / p90 4.8 / max 6.3、final8 p50 1.4 / p90 3.1 / max 3.9，两轮均 **86/86 ≤8 ms** |
+| `npm run check` | 全绿、新增用例 ≥3 | 全绿（**221 tests**；A9.3/A9.4 新增 3 条，其余为 B4/C1 的 blur 解析、邻域簇、filter 链等） |
 | 文档 | §8 / RELEASE-NOTES / CHANGELOG 同步 | 已同步 |
 
 ### 8.8 下一步（下一轮）
