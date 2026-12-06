@@ -5985,6 +5985,43 @@ test('v2.6.0 A9: the reported number predicts the probe glyph core, not the idea
   )
 })
 
+test('v2.6.0 A9.3: the wallpaper 2% tail explains the light-trees vs light-bright residual', () => {
+  // v2.6.0-a9on2 (clean 50-shot matrix) anchors: both are light workspace, same body ink
+  // and alpha, but the probe's 2% text cluster is pulled down by the dark tree texture in
+  // one scene and not in the other. The tail-aware model must move the dilution in the
+  // right direction (and stay inside the old 0.72–0.88 clamp).
+  const treesBg = 0.8713 // composite background luminance (fill over 55% cluster)
+  const treesTail = 0.0093 // darkest 2% of the trees wallpaper
+  const brightBg = 0.945
+  const brightTail = 0.69 // no dark texture in the bright wallpaper
+  const treesD = surfacesProbe.surfacesGlyphDilution(false, 'workspace', treesBg, treesTail)
+  const brightD = surfacesProbe.surfacesGlyphDilution(false, 'workspace', brightBg, brightTail)
+  assert.ok(treesD > surfacesProbe.surfacesGlyphDilution(false, 'workspace', treesBg), 'a dark wallpaper tail must dilute less (darker text cluster)')
+  assert.ok(brightD < surfacesProbe.surfacesGlyphDilution(false, 'workspace', brightBg), 'a bright wallpaper tail must not add the same dilution')
+  assert.ok(treesD >= 0.72 && treesD <= 0.88 && brightD >= 0.72 && brightD <= 0.88, 'the calibrated tail model stays inside the shipped clamp')
+  // The tail must only affect the workspace; the sidebar calibration is frozen.
+  assert.equal(
+    surfacesProbe.surfacesGlyphDilution(false, 'sidebar', 0.5, 0.01),
+    surfacesProbe.surfacesGlyphDilution(false, 'sidebar', 0.5),
+    'sidebar calibration is unchanged by the workspace tail term',
+  )
+})
+
+test('v2.6.0 A9.3: the stats expose the same-side 2% wallpaper cluster used by the model', () => {
+  // 100 pixels: two dark (the 2% tail) + 98 bright. Light theme takes the darkest 2%.
+  const pixels = []
+  for (let index = 0; index < 2; index += 1) pixels.push([40, 40, 40])
+  for (let index = 0; index < 98; index += 1) pixels.push([240, 240, 240])
+  const stats = surfacesProbe.surfacesScreenStats(pixels, false)
+  assert.ok(stats !== null && stats.probeTail !== undefined, 'stats carry probeTail')
+  assert.equal(Math.round(stats.probeTail.r), 40, 'light theme probeTail is the darkest 2% mean')
+  assert.equal(Math.round(stats.probeTail.g), 40)
+  assert.equal(Math.round(stats.probeTail.b), 40)
+  // Dark theme takes the brightest 2%.
+  const darkStats = surfacesProbe.surfacesScreenStats(pixels, true)
+  assert.equal(Math.round(darkStats.probeTail.r), 240, 'dark theme probeTail is the brightest 2% mean')
+})
+
 test('v2.6.0 A9: the probe emulation takes the same extreme tail the pixel probe takes', () => {
   // Uniform dark background (luma ~0.05), one bright text colour covering a large area:
   // the extreme-top 2% must be glyph cores, the opposite 55% must be the background.
