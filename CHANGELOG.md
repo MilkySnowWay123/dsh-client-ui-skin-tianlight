@@ -34,7 +34,8 @@
 
 - 天光 v2.6.0 —— 可读性下限（阶段 A）：自动档拆掉「深色 + 极亮壁纸」资格闸门，采样几何 / 雾 / 文字色三处测量链重做，新增像素探针裁判 `tools/model-vs-probe.mjs`（模型自报 vs 探针偏差 ≤ 0.2），面板数字改为真实合成并去掉 0.40 反向着色路径（发布说明见 RELEASE-NOTES-v2.6.0.md；验收见 docs/ACCEPTANCE-v2.6.0.md）
 
-- **阶段 B：玻璃组件**（输入框 / 菜单 / 气泡 / 模型胶囊）：B2 标定改用「离屏 canvas 渲染字形覆盖率 + 探针同口径 2%/55% 统计 + 逐文字矩形背景（含产品材质子层）」，组件估计误差从 max 6.36 / 中位 1.66 降到决策区间（探针 <6:1）max 0.53 / 中位 0.17；但用户口径的全量绝对闸门（max ≤0.5 且中位 ≤0.2）四类组件均未通过，且矩阵内真正 <4.8 的组件文字（菜单值文字 3.40–4.49、浅色 placeholder 4.46）由产品材质层/产品文字色决定——皮肤只改玻璃 alpha 救不了、改产品文字色被 R2 禁止 → **保持默认关闭**（`SURFACES_COMPONENT_GUARD_ENABLED=false`、`SURFACES_COMPONENT_READY` 全 false），默认观感与阶段 A 一致。新增 `tools/component-calibrate.mjs`、`tools/component-diff.mjs`、`tianlightSurfaces.componentDebug()`。详见 `docs/ACCEPTANCE-v2.6.0.md` §8。
+- **阶段 B：玻璃组件**（输入框 / 菜单 / 气泡 / 模型胶囊）：按用户授权的**决策区间闸门**（探针 <6:1 样本 max ≤0.5、中位 ≤0.2、无假/漏触发）开启；B2 标定用「2× 超采样字形掩码 + 逐文字矩形背景 + 祖先层 + 产品材质子层」把决策区间压到 max 0.19 / 中位 0.10，`SURFACES_COMPONENT_READY` 只放行菜单（composer/model/bubble 因证据不足保持 false）。开/关 89 张矩阵组件矩形内仅 19 px 变化，出厂矩阵 31/32 张 0 差异、阶段 A 的 7 张 0 差异保持；开启时组件求解 p50 0.8 ms、评估 p50 3.6 ms。菜单值文字与输入框 placeholder 不可达/未建模，如实列在 `docs/ACCEPTANCE-v2.6.0.md` §8。新增 `tools/component-calibrate.mjs`、`tools/component-diff.mjs`、`tianlightSurfaces.componentDebug()`。
+
 ## [2.5.1] - 2026-12-05
 
 ### 发布说明
