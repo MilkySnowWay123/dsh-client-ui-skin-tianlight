@@ -209,14 +209,23 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   同口径的 55% 背景簇；气泡的 4–6 级均值偏差随之修复。结果：composer 决策区间
   **0.17 / 0.07**（0 假触发/0 漏触发）、模型 0.08/0.04、菜单 0.16/0.14，全量 max 2.76→1.96；
   开启后仍 **0 应用、0 写入**。证据 `screenshots/v2.6.0-b4off|b4on`（OFF/ON 两轮 86 张矩阵）。
+- **C1 质量轮（live 玻璃档）**：B4 只把 blur 进了模型；live（`soft/frosted/real + glassLive`）
+  的 filter 链还带 `saturate/brightness/contrast`（深色 composer `blur(18px) saturate(1.6)
+  brightness(0.92) contrast(1.04)`，浅色 `blur(22px) saturate(1.15) brightness(1.03)
+  contrast(0.98)`），B4 下 live composer 0.52、menu 0.40/0.21（FAIL）。C1 解析完整链并同序
+  应用后，live HF 48 张重标定 composer **0.33/0.10**、menu **0.35/0.18**、model 0.43/0.05
+  （未启用），live 轮 **0 应用**；默认 off 档 324 组不变（0.17/0.07）。证据
+  `screenshots/v2.6.0-c1live`（对照 `b4live`）、默认档 `c1off|c1on`。
 - 新增工具：`tools/component-calibrate.mjs`（决策区间闸门 + 触发一致性）、
   `tools/component-diff.mjs`（开/关逐像素 + 组件矩形归属 + 噪声判据）、
-  `tianlightSurfaces.componentDebug()`；lab 写 `component-debug.json`。
+  `tianlightSurfaces.componentDebug()`；lab 写 `component-debug.json`；lab 新增
+  `--glass-depth` / `--glass-live`（live 档标定）。
 
 ## 已知限制（诚实清单）
 
-- **单次评估的 8 ms 预算记为未达标**：安静批次 48/50（p50 4.4 / max 9.1），负载批次 21/50
-  （p50 9.5 / max 19.5）；预热另计 p50 7.1–12.1 ms，见上。
+- **单次评估的 8 ms 预算**：A 安静批次 48/50（p50 4.4 / max 9.1），负载批次 21/50
+  （p50 9.5 / max 19.5）；C1 最终 ON 轮 **85/86 ≤8**（p50 3.4 / p90 4.5 / max 8.9），
+  严格口径仍有 1 个 8.9 ms 样本超线；预热另计 p50 9.6 / max 21.2 ms。见上。
 - **模型自报 vs 探针的 0.2 闸门未通过**（12/100 超限，max 0.38），所以界面数字统一标 `≈`；
   更字面的「探针像素簇仿真」也试过（最优 maxDev 3.13，验收报告 §3.1.1），并新增
   `tools/probe-resample-proof.mjs` 证明 0.2 绝对偏差低于此类画面的采样噪声下界

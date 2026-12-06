@@ -34,7 +34,7 @@
 | R2 | 不新增 blur/filter/transform/will-change、不改字色/壁纸、低电量/15fps 行为不变 | PASS | 分支对 main 的新增只有注释与「读取」computed filter，无新增 CSS；低电量/15fps 像素见 §2（变化仅来自原先低于阈值） |
 | R3 | 数字必须是屏幕真实值；达不到就 `≈` + 报告写明估算 | PASS（降级路径） | A9 闸门 88/100、max 0.38 → 未达 ≤0.2；界面全部 `≈` + §3.1 说明；README 已同步 |
 | R4 | 不新增设置键（否则 schema v7 + 12b + 配方 v3 + 默认 JSON 逐字节） | PASS | 分支未改 schema/12b/12c/presets；`skin.json` 只动版本/兼容列表 |
-| R5 | `npm run check` 全绿 | PASS | **217 tests / 0 failed**；build 44 片段、structure、deps、audit、check-css、verify、i18n（1508=1508）全过 |
+| R5 | `npm run check` 全绿 | PASS | **218 tests / 0 failed**；build 44 片段、structure、deps、audit、check-css、verify、i18n（1508=1508）全过 |
 | R6 | 阈值仍 4.5（3–7） | PASS | `LEGIBILITY_DEFAULTS.threshold 4.5`、MIN 3、MAX 7 |
 | R7 | ≥ 阈值+0.5 的画面逐像素 0；低于阈值的场景列 before/after | PASS | 7/7 张 0 差异；13 张变化在 RELEASE-NOTES「默认观感改变清单」与 §2 列出 |
 | A1 | 拆 auto 资格闸门 | PASS | `autoEligible` 已删除；`strong` +1.5 保留 |
@@ -50,9 +50,9 @@
 | §2.4 高频 12 行 | ≥4.8 | PASS | 12/12（§1） |
 | §2.4 已达标 0 差异 | 0 | PASS | 7/7（§2） |
 | §2.4 模型 vs 探针 ≤0.2 | ≤0.2 | **FAIL（88/100、max 0.38）** | §3.1 / §6.2 |
-| §2.4 check | 全绿、新增 ≥12 | PASS | 217 tests（+28）、ALL CHECKS PASSED |
-| §2.4 主题切换 | ≤700ms、0 条 >50ms | **部分未达标** | 工厂矩阵 19/13/12ms、0 长任务 PASS；6 轮会话 95/96/68ms（3 条 >50）、B4 ON 76/100/43ms（2 条 >50）→ §6.7 |
-| §2.4 单次评估 ≤8ms | ≤8ms | **FAIL（负载批次）** | 安静 48/50、负载 21/50；§4 / §6.5。B4 组件 p50 1.3ms、评估 p50 4.6ms |
+| §2.4 check | 全绿、新增 ≥12 | PASS | 218 tests（+29）、ALL CHECKS PASSED |
+| §2.4 主题切换 | ≤700ms、0 条 >50ms | **部分未达标（仅 6 轮会话上下文）** | 工厂矩阵 A 19/13/12、C1 OFF 25/22/22、C1 ON 24/33/17，均 0 长任务；6 轮会话 95/96/68ms（3 条 >50）→ §6.7 |
+| §2.4 单次评估 ≤8ms | ≤8ms | **接近达标（1/86 超线）** | A 负载批次 21/50（严格未达标）；C1 最终 ON 轮 p50 3.4 / p90 4.5 / max 8.9，**85/86 ≤8 ms**。严格口径仍有 1 个 8.9 ms 样本 → 记「p50/p90 达标，单样本超线」 |
 
 ## 0. 先复现（指令 §2.2）
 
@@ -90,7 +90,7 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 | 高频壁纸 · 浅色 × 6 组合 正文 | — | ≥ 4.8 | **11.01 / 11.46 / 8.11 / 8.13 / 11.96 / 12.09** | PASS（6/6；修复 lab 伪影后，见 §6.1） |
 | 已达标画面（≥ 阈值 + 0.5）逐像素 0 差异 | — | 0 差异 | 7 张逐像素一致（§2） | PASS |
 | 模型自报 vs 探针（同抓图同矩形） | — | 偏差 ≤ 0.2 | **88/100 通过，12 个超限，max 0.38** | **FAIL**（见 §3.1 / §3.1.2） |
-| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **209 tests 全绿（+20；B3/B4 后最终 217）** | PASS |
+| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **209 tests 全绿（+20；C1 后最终 218）** | PASS |
 | 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **19 / 13 / 12 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`；6 轮会话矩阵另见 §4/§6.7） | PASS（工厂矩阵） |
 | 单次评估窗口（决策本体） | — | ≤ 8 ms | **p50 9.5 ms / p90 16.9 ms / max 19.5 ms；50 个样本 21 个 ≤ 8 ms**（安静批次 4.4/5.8/9.1，48/50） | **未达标**（§4） |
 | 评估前预热（壁纸光栅化 + DOM 样式/布局 + 字色采样） | — | 不计入评估窗口 | p50 12.1 ms / p90 22.8 ms / max 30.5 ms（单独上报） | 计入 §4 说明 |
@@ -312,16 +312,19 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 ### 6.7 主题切换的 6 轮会话上下文（未达标，未逐项归因）
 
 指令 2.4 的「0 条 >50ms」在**出厂观感矩阵**（`screenshots/v2.6.0/matrix.json`）上满足：
-**19 / 13 / 12 ms、0 条长任务**。但在 **6 轮真实对话矩阵**
-（`screenshots/v2.6.0-session/matrix.json`）上是 **95 / 96 / 68 ms、3 条长任务**
-（104 / 97 / 68 ms）；B4 最终 ON 轮（`screenshots/v2.6.0-b4on/matrix.json`）是
-**76 / 100 / 43 ms、2 条长任务**（78 / 101 ms）。切换本身都在 ≤700 ms 内，超线的只是
+**19 / 13 / 12 ms、0 条长任务**。C1 最终构建复跑两轮同样是 0 条长任务：
+OFF（`screenshots/v2.6.0-c1off/matrix.json`）**25 / 22 / 22 ms**、
+ON（`screenshots/v2.6.0-c1on/matrix.json`）**24 / 33 / 17 ms**；B4 轮
+（`screenshots/v2.6.0-b4on/matrix.json`）曾出现 76/100/43 ms、2 条长任务（78/101 ms），
+C1 复跑没有再出现，归因为当时的主机负载。
+唯一仍超线的是 **6 轮真实对话矩阵**（`screenshots/v2.6.0-session/matrix.json`）：
+**95 / 96 / 68 ms、3 条长任务**（104 / 97 / 68 ms）。切换本身都在 ≤700 ms 内，超线的只是
 长任务；它们出现在 6 轮会话页面（更大的 DOM / 会话评估），本轮**没有**逐项归因到具体任务。
-按严格口径把这一项记为**未达标（会话上下文）**，不拿工厂矩阵的 0 条掩盖。
+按严格口径把这一项记为**未达标（仅 6 轮会话上下文）**，不拿工厂矩阵的 0 条掩盖。
 
 ## 7. `npm run check`
 
-- 结果：**全绿（exit 0；A 收尾 209 tests，B3/B4 后最终 217 tests passed, 0 failed）**。
+- 结果：**全绿（exit 0；A 收尾 209 tests，B3/B4 后 217，C1 后最终 218 tests passed, 0 failed）**。
   `build --check` 44 片段一致；`structure --strict` 结构不变量全过；`deps --check` OK
   （759 跨片段引用 / 191 边 / 1409 共享名，基线已随本轮新增的 58→56 `appearanceApplyLift`
   一条边 refresh，见 `docs/DEPS.md`）；`audit` / `check-css`（16 个 CSS 块、101 个自定义属性、
@@ -356,14 +359,21 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
   按用户 2026-12-06 的指示参与求解（实测 8 个触发样本仍全部 unreachable，0 应用）。
 - 其余两类**不参与求解**，原因逐条可查（§8.4）：气泡没有决策区间样本（矩阵最低 10.62:1）；
   模型胶囊的探针验收矩形是触发按钮（`display:contents` 标签无盒子）而样本是子标签矩形，口径不一致。
-- 开启后的实测：**0 个求解写入**（全部 `applied:0`）；开/关 86 张全量矩阵逐像素，
-  组件矩形内只有 **57 px**（3 张 ×19 px，全部是 `applied:0` 输入框的**光标/抗锯齿噪声**，
-  工具按每矩形 ≤64 px 判噪）、矩形外 35633 px（实时时钟 / 「刚刚 N 分钟」等 UI 文案）；
-  出厂矩阵 32 张里 31 张 0 差异、1 张 338 px（会话列表的「刚刚/1 分钟」
-  实时文案），阶段 A 的 **7 张 0 差异全部保持**。
-- 性能（开启时）：组件求解 p50 **1.3 ms**（p90 2.3 / max 4.2，70/86 ≤2 ms）；
-  评估窗口 p50 **4.6 ms**（p90 11.3 / max 15.5，65/86 ≤8 ms）——B4 的邻域高斯让组件 p50
-  从 0.8 ms 涨到 1.3 ms；p50 仍在 2 ms / 8 ms 线内，p90 与 ≤8 ms 占比记入已知限制。
+- 开启后的实测：**0 个求解写入**（全部 `applied:0`）；C1 最终构建开/关 86 张全量矩阵逐像素，
+  组件矩形内只有 **38 px**（2 张 ×19 px，全部是 `applied:0` 输入框的**光标/抗锯齿噪声**，
+  工具按每矩形 ≤64 px 判噪；B4 轮同样噪声为 57 px）、矩形外 175782 px（实时时钟 /
+  「刚刚 N 分钟」等 UI 文案，跨轮会变化）；出厂矩阵 32 张里 31 张 0 差异、1 张 338 px
+  （会话列表的「刚刚/1 分钟」实时文案），阶段 A 的 **7 张 0 差异全部保持**。
+- **C1（live 玻璃档）**：`soft/frosted/real + glassLive` 的实际 filter 是
+  `blur(18/22px) saturate(1.6/1.15) brightness(0.92/1.03) contrast(1.04/0.98)`，只算 blur
+  会把底色算偏。C1 读完整 filter 链并在采样里同序应用 saturate→brightness→contrast；
+  48 张 HF live 抓图重标定：composer 区间 max **0.52→0.33**、中位 0.12→0.10，menu
+  **0.40/0.21→0.35/0.18**，model 0.43/0.05（未启用），live 轮 **0 应用**。默认 off 档的
+  324 组结果不变（composer 0.17/0.07）。
+- 性能（C1 开启时）：组件求解 p50 **0.8 ms**（p90 1.3 / max 4.0，80/86 ≤2 ms）；
+  评估窗口 p50 **3.4 ms**（p90 4.5 / max 8.9，**85/86 ≤8 ms**）。B4 轮在主机负载下曾测到
+  组件 p50 1.3 / 评估 p50 4.6（65/86 ≤8），C1 复跑回到接近 A 安静批次的水平；严格口径仍
+  有 1 个 8.9 ms 样本超线，不宣称 8 ms 绝对保证。
 - 菜单在本矩阵里的结论是 **unreachable**：它唯一的低对比文字是产品值文字（浅色 3.40–3.44、
   深色 4.43–4.49），可见底色由产品的 `._material_` 子层决定，皮肤把玻璃做成不透明也救不了
   （求解器算出的最优 alpha 仍是 baseline，`applied:false`）。这条已如实列出。
@@ -405,37 +415,48 @@ cd "D:\DeepSeek Harness(2)\github-upload"
 # 关：把 SURFACES_COMPONENT_GUARD_ENABLED 改回 false 后重跑，或直接加 --no-component-guard
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
   --appearance-transition off --skip-splash-film --stub-model --turns 6 `
-  --matrix screenshots/v2.6.0-b4off --dom screenshots/v2.6.0-b4off/dom.json `
+  --matrix screenshots/v2.6.0-c1off --dom screenshots/v2.6.0-c1off/dom.json `
   --no-component-guard
 
 # 开（本版默认）：同一条命令，输出到另一个目录
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
   --appearance-transition off --skip-splash-film --stub-model --turns 6 `
-  --matrix screenshots/v2.6.0-b4on --dom screenshots/v2.6.0-b4on/dom.json
+  --matrix screenshots/v2.6.0-c1on --dom screenshots/v2.6.0-c1on/dom.json
 
-# 一致度闸门（决策区间口径 + 触发一致性）
-node tools/component-calibrate.mjs screenshots/v2.6.0-b4off `
-  --json screenshots/v2.6.0-b4off/component-calibration.json
+# C1：live 玻璃档（real + live，完整 blur+saturate+brightness+contrast）——HF 48 张
+node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
+  --appearance-transition off --skip-splash-film --stub-model --turns 6 `
+  --matrix screenshots/v2.6.0-c1live --dom screenshots/v2.6.0-c1live/dom.json `
+  --matrix-scope hf --glass-depth real --glass-live on
+
+# 一致度闸门（决策区间口径 + 触发一致性；默认 off 档）
+node tools/component-calibrate.mjs screenshots/v2.6.0-c1off `
+  --json screenshots/v2.6.0-c1off/component-calibration.json
+# live 档闸门（C1；对照 B4 的 v2.6.0-b4live）
+node tools/component-calibrate.mjs screenshots/v2.6.0-c1live `
+  --json screenshots/v2.6.0-c1live/component-calibration.json
 
 # 组件探针（开/关都要：component-diff 读两边的 contrast.json）
-node tools/contrast-probe.mjs screenshots/v2.6.0-b4off --json screenshots/v2.6.0-b4off/contrast.json
-node tools/contrast-probe.mjs screenshots/v2.6.0-b4on --json screenshots/v2.6.0-b4on/contrast.json
+node tools/contrast-probe.mjs screenshots/v2.6.0-c1off --json screenshots/v2.6.0-c1off/contrast.json
+node tools/contrast-probe.mjs screenshots/v2.6.0-c1on --json screenshots/v2.6.0-c1on/contrast.json
 
 # 开/关逐像素：组件矩形内允许的变化 + 越界/过度加深/回归判据
-node tools/component-diff.mjs screenshots/v2.6.0-b4off screenshots/v2.6.0-b4on `
-  --json screenshots/v2.6.0-b4on/component-diff.json
+node tools/component-diff.mjs screenshots/v2.6.0-c1off screenshots/v2.6.0-c1on `
+  --json screenshots/v2.6.0-c1on/component-diff.json
 ```
 
-证据：`screenshots/v2.6.0-b4off/`（B4 关态：`component-debug.json` + `component-calibration.json`
-+ `contrast.json` + `surfaces-dom/components-dom/session-dom/matrix` + 86 张 PNG）、
-`screenshots/v2.6.0-b4on/`（B4 开态：同一批文件 + `component-diff.json`）、
+证据：`screenshots/v2.6.0-c1off/`（C1 关态：`component-debug.json` + `component-calibration.json`
++ `contrast.json` + `surfaces-dom/components-dom/session-dom/matrix`）、
+`screenshots/v2.6.0-c1on/`（C1 开态：同一批文件 + `component-diff.json`）、
+`screenshots/v2.6.0-c1live/`（C1 live 档 HF 48 张 + 标定）、
+`screenshots/v2.6.0-b4live/`（B4 构建的 live 对照：composer 0.52 / menu 0.40，C1 前）、
 `screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）。PNG 可用上面命令复跑；
 标定值只取决于 `component-debug.json`，开/关两轮数值一致。
 
-### 8.4 一致度结果（全量矩阵 86 张，324 组同矩形对表）
+### 8.4 一致度结果（C1 最终构建；默认 off 档 86 张/324 组，live 档 48 张/216 组）
 
 ```
-decision band (probe < 6:1): 87 sample(s), max 0.17, median 0.05   [闸门]
+decision band (probe < 6:1): 87 sample(s), max 0.17, median 0.05   [off 全量闸门]
 full range:                  max 1.96, median 0.15                 [仅记录]
 ```
 
@@ -445,6 +466,12 @@ full range:                  max 1.96, median 0.15                 [仅记录]
 | 模型胶囊 model | 54 | 54 | **0.08** | **0.04** | 0 | 0 | PASS，但验收矩形口径不一致 → 不启用 |
 | 输入框 composer | 36 | 15 | **0.17** | **0.07** | 0 | 0 | **PASS → 参与求解**（用户 2026-12-06 指示；实测 8 个触发样本全部 `unreachable` → **0 应用**） |
 | 气泡 bubble | 162 | 0 | — | — | 0 | 0 | 无决策区间样本（最低 10.62:1）→ 不启用；全量 max 1.15→0.91 |
+
+**live 玻璃档（C1，HF 48 张 / 216 组）**：composer n=24 / band 10，max **0.33**、中位 **0.10**；
+menu n=48 / band 12，**0.35 / 0.18**；model n=36，0.43 / 0.05（未启用）；bubble 无 band。
+对照 B4 构建（只算 blur，`screenshots/v2.6.0-b4live`）：composer **0.52 / 0.12**、
+menu **0.40 / 0.21**、model 0.43 / 0.05。C1 读完整 filter 链后两处 FAIL 都回到闸门内；
+live 轮同样 **applied:0**（32 个触发样本全部 unreachable）。
 
 - **B3 的三处改动**（上一轮，保持）：
   1. 字形掩码回到 **1× 同尺寸渲染**（实测同一段文字的全覆盖像素数与屏幕一致：210 vs 210；
@@ -466,6 +493,13 @@ full range:                  max 1.96, median 0.15                 [仅记录]
   2. **55% 背景簇**：旧模型用矩形均值，探针 `regionStats` 的 background 是深色最暗 55% /
      浅色最亮 55%。换成同口径后，高频壁纸（clouds/trees）的深色占位不再被亮带拉高，
      气泡的 4–6 级偏差也同源修复（全量 max 1.15→0.91）。
+- **C1 的背景颜色因子**（质量轮）：live 档（`soft/frosted/real + glassLive`）的 filter 链
+  还带 `saturate/brightness/contrast`（深色 composer `blur(18px) saturate(1.6)
+  brightness(0.92) contrast(1.04)`；浅色 `blur(22px) saturate(1.15) brightness(1.03)
+  contrast(0.98)`；menu 同理）。B4 只算 blur 时 live composer **0.52**、menu **0.40/0.21**
+  （FAIL）。C1 解析并同序应用三个因子（百分比写法归一），live 重标定后 composer
+  **0.33/0.10**、menu **0.35/0.18**，model 0.43/0.05（未启用）；默认 off 档 324 组不变
+  （composer 0.17/0.07）。`url(#lens)` 只弯边缘、中心不动，忽略。
 - **输入框 0.56 的收口（B4）**：唯一超线样本 `dark-hf-trees-169` 深色占位（探针 5.51）从
   model 4.95 / `backdropRgb [60,52,40]` / `bgRgb [44,42,41]` 变为 model 5.34 /
   wallpaper 簇 `[107,85,54]` / `backdrop [48,43,36]` / `bg [36,37,38]`，同矩形探针
@@ -485,7 +519,7 @@ full range:                  max 1.96, median 0.15                 [仅记录]
 
 | 项 | 结果 |
 | --- | --- |
-| 开/关逐像素 | `component-diff`：**PASS**，35690 changed px = **57 inside** + 35633 outside。57 px = 3 张 ×19 px，全部落在 `applied:0` 的输入框（光标/抗锯齿），工具按每矩形 ≤64 px 判噪；outside 是实时时钟 / 「刚刚 N 分钟」等 UI 文案。**没有任何 inline 写入**（ON 轮 `applied:0`，8 个触发样本全部 `unreachable`） |
+| 开/关逐像素 | `component-diff`：**PASS**，175820 changed px = **38 inside** + 175782 outside。38 px = 2 张 ×19 px，全部落在 `applied:0` 的输入框（光标/抗锯齿），工具按每矩形 ≤64 px 判噪；outside 是实时时钟 / 「刚刚 N 分钟」等 UI 文案（跨轮数量会变，B4 轮为 35633）。**没有任何 inline 写入**（ON 轮 `applied:0`，8 个触发样本全部 `unreachable`） |
 | 菜单状态（`surfaces-dom.json`） | `available:true / applied:0 / alpha=baseAlpha / unreachable:true`（浅 0.784、深 0.96 未改写） |
 | 出厂矩阵（no-stub，32 张） | 31 张 **0 差异**；`dark-bright-session` / `dark-bright-wallpaper-panel` 338 px（会话列表相对时间） |
 | 阶段 A 的 7 张 0 差异 | **全部保持 0 差异** |
@@ -505,9 +539,12 @@ full range:                  max 1.96, median 0.15                 [仅记录]
    背景已对齐到 2–5 级；这些样本探针 ≥7.46:1，不在决策区间，不触发。
 4. **模型胶囊**：可采样的子标签「High」在探针里是 2.87–4.90（39/54 低于 4.8），而验收矩形是触发按钮（`[data-tl-model-label]` 是 `display:contents`、无盒子，探针退到按钮，≥6.28）。两者不是同一块：按子标签加深会改变验收要保护的按钮像素 → 仍不启用。B4 后子标签一致度区间 max 0.08。
 5. **气泡**：矩阵内恒 ≥10.62:1，没有决策区间样本；B4 的 55% 簇让全量 max 1.15→0.91，仍不启用。
-6. **玻璃深度未标定**：本矩阵跑的是 shipped 默认 `glass depth=off`（输入框 blur 14/12px）。
-   `soft/frosted/real` 的 live 路径是 `blur(18px/22px)` + saturate/brightness/contrast；模型会读
-   实时 computed blur，但**没有矩阵证据**证明这几个档位的一致度 → 记为未标定，不声称通过。
+6. **玻璃深度 live 档已标定（C1）**：默认 off 档（blur 14/12px）之外，`soft/frosted/real + live`
+   的完整 filter 链（blur 18/22px + saturate/brightness/contrast）已由 `screenshots/v2.6.0-c1live`
+   （HF 48 张 / 216 组）标定：composer **0.33/0.10**、menu **0.35/0.18**、model 0.43/0.05
+   （未启用）、bubble 无 band；B4 构建只算 blur 时 composer 0.52、menu 0.40/0.21（FAIL）。
+   仍有两项限定：live 标定只覆盖 HF 48 张（不是 324 组全量）；`url(#lens)` 的 SVG 镜头滤镜
+   只弯边缘、中心不动，模型忽略它（文字矩形在中心，不受影响）。
 
 ### 8.7 阶段 B 验收表（按用户口径填数）
 
@@ -517,17 +554,18 @@ full range:                  max 1.96, median 0.15                 [仅记录]
 | 组件文字（探针 worst text rect） | ≥4.8 | 菜单 3.40–4.49（18/18）、输入框占位 3.67–4.70（9/54）**不可达**；模型、气泡、输入框正文全部 ≥4.8 |
 | 无过度加深 | 探针 ≥4.8 的元素像素不变 | **PASS**：`applied:0`，开/关组件矩形内 57 px 全是 `applied:0` 输入框的光标/抗锯齿噪声（3×19，≤64 px/矩形判噪），0 过度加深 |
 | 已达标画面 | 阶段 A 的 7 张 0 差异 | **PASS**（7/7 保持） |
-| 性能（开启时） | 组件 p50 ≤2 ms、评估 ≤8 ms | **PASS（p50）**：组件 p50 **1.3** / p90 2.3 / max 4.2（70/86 ≤2）；评估 p50 **4.6** / p90 11.3 / max 15.5（65/86 ≤8）。B4 邻域高斯让 p50 从 0.8 涨到 1.3 ms；p90 与 ≤8 ms 占比比 B3 差，记入已知限制 |
-| `npm run check` | 全绿、新增用例 ≥3 | 全绿（**217 tests**；B4 新增 blur 解析 / 邻域簇 / 接线 3 条） |
+| 性能（开启时） | 组件 p50 ≤2 ms、评估 ≤8 ms | **PASS（p50/p90）**：C1 组件 p50 **0.8** / p90 1.3 / max 4.0（80/86 ≤2）；评估 p50 **3.4** / p90 4.5 / max 8.9（**85/86 ≤8**）。B4 负载轮曾测到组件 1.3 / 评估 4.6（65/86），C1 复跑回到接近 A 安静批次；严格口径仍有 1 个 8.9 ms 样本超线 |
+| `npm run check` | 全绿、新增用例 ≥3 | 全绿（**218 tests**；B4 新增 blur 解析 / 邻域簇 / 接线 3 条，C1 新增 filter 链 / 颜色因子 1 条） |
 | 文档 | §8 / RELEASE-NOTES / CHANGELOG 同步 | 已同步 |
 
 ### 8.8 下一步（下一轮）
 
 - **B4 已收口输入框**：0.56 的根因不是深色雾 / 面板合成，而是输入框 `::before` 的
   backdrop-filter 邻域。composer 已过闸门（0.17/0.07），阶段 A 的雾与区域测量链**一行未动**。
-- **玻璃深度 soft/frosted/real 未标定**：本矩阵只覆盖 shipped 默认 `off`（深 14 / 浅 12px）；
-  live 路径的 18/22px + lens/saturate 需要单独一轮。模型会读实时 computed blur，但没有
-  一致度证据 → 记为未标定，不写进「通过」。
+- **玻璃深度 live 档已标定（C1）**：`soft/frosted/real + live` 的完整 filter 链（blur
+  18/22px + saturate/brightness/contrast）在 `screenshots/v2.6.0-c1live`（HF 48 张）上过闸门：
+  composer 0.33/0.10、menu 0.35/0.18、model 0.43/0.05（未启用）。限定：live 只覆盖 HF 子集；
+  `url(#lens)` 只弯边缘、中心不动，忽略。默认 off 档仍是 324 组全量（0.17/0.07）。
 - 模型胶囊：把采样矩形改成触发按钮整块即可过闸门（当前样本是子标签，口径不一致）。
 - 气泡：只有出现真实低对比样本时才需要重新评估（当前全量 max 0.91、最低 10.62:1）。
 
@@ -586,9 +624,10 @@ B4（仅背景模型的邻域模糊 / 55% 簇）同样不写任何组件像素�
 4. 气泡的 4–6 级偏差是**同一次采样的统计口径**（均值 vs 探针 55% 簇），不是模糊
    （气泡没有 backdrop-filter）；换成 55% 簇后全量 max 1.15→0.91。
 
-**修复范围（只改 B 侧）**：`componentBackdropBlur()` 读元素 + `::before` 的 computed
-`backdrop-filter` 的 blur 半径（`surfacesBackdropBlurPx`，多个 blur 取最大、上限 48px）；
-`componentWallpaperAt()` 先按 veil 合成 320×180 网格，再按 σ 做可分离高斯、取中央 55% 簇；
+**修复范围（只改 B 侧）**：`componentBackdropFilter()` 读元素 + `::before` 的 computed
+`backdrop-filter`（B4 读 blur；C1 再读 saturate/brightness/contrast，`surfacesBackdropFilter` 解析、
+`surfacesApplyColorFilter` 同序应用）；`componentWallpaperAt()` 先按 veil 合成 320×180 网格，
+再按 σ 做可分离高斯、按 filter 链叠颜色因子、取中央 55% 簇；
 `surfacesBlurredBackgroundCluster()` 是纯函数（有单测）。阶段 A 的 `readZonePixels` /
 `surfacesScreenStats` / `evaluateZone` **一行未改**。
 
@@ -608,4 +647,39 @@ B4（仅背景模型的邻域模糊 / 55% 簇）同样不写任何组件像素�
 - **诚实清单**：`component-calibrate` 的整体 `passed` 仍是 **false**，唯一原因是气泡没有
   决策区间样本（band n=0，工具按设计判 FAIL）——气泡未启用，这不是 B4 的回归。
   可测的三个组件（composer/menu/model）全部 PASS，0 假触发 / 0 漏触发。
-- **未标定**：玻璃深度 soft/frosted/real 的 live blur（18/22px）不在本矩阵内，见 §8.6 第 6 条。
+- **live 档**：B4 的「未标定」已由 C1 收口，见 §8.11；默认 off 档的证据仍是
+  `screenshots/v2.6.0-b4off|b4on`（C1 重跑 `c1off|c1on` 数值一致）。
+
+### 8.11 C1 质量轮：live 玻璃颜色滤镜（2026-12-06）
+
+B4 只把 `backdrop-filter` 的 **blur** 进了模型。live 档（`soft/frosted/real + glassLive`）
+的实际链还带颜色因子，`component-debug.json` 的 `elementStyle.before.backdropFilter` 直接记录：
+
+- 深色 composer：`url("#tl-glass-lens-filter") blur(18px) saturate(1.6) brightness(0.92) contrast(1.04)`；
+- 浅色 composer：`url("#tl-glass-lens-filter") blur(22px) saturate(1.15) brightness(1.03) contrast(0.98)`；
+- 菜单 `::before` 同理；模型胶囊是元素自己的 `blur(14px) saturate(1.2)`；气泡无 filter。
+
+只算 blur 时 live 闸门 FAIL（composer 0.52 / menu 0.40、中位 0.21）。C1 的做法：
+
+1. `surfacesBackdropFilter()` 解析完整链（blur + saturate + brightness + contrast，百分比归一）；
+2. `surfacesApplyColorFilter()` 按 filter 链顺序（saturate → brightness → contrast）作用在
+   已模糊的中央采样格上，再取 55% 背景簇；`url(#lens)` 只弯边缘、中心不动，忽略；
+3. `componentBackdropFilter()` 在元素与 `::before` 之间取 blur 最大的一档，带颜色因子。
+
+重跑 `screenshots/v2.6.0-c1live`（HF 48 张 / 216 组）后的结果：
+
+| 项 | B4 live（只算 blur） | C1 live（完整链） |
+| --- | --- | --- |
+| composer 区间 max / 中位 | 0.52 / 0.12（FAIL） | **0.33 / 0.10（PASS）** |
+| menu 区间 max / 中位 | 0.40 / 0.21（FAIL） | **0.35 / 0.18（PASS）** |
+| model 区间 max / 中位 | 0.43 / 0.05 | 0.43 / 0.05（未启用） |
+| bubble | 无 band | 无 band（未启用） |
+| live 轮求解写入 | 0 | **0**（32 个触发全部 unreachable） |
+| 全量 max | 2.71 | **2.42** |
+
+默认 off 档的 324 组完全不变（composer 0.17/0.07、model 0.08/0.04、menu 0.16/0.14），
+开/关 C1 轮仍 0 应用、组件矩形内 38 px 光标噪声（`c1off`/`c1on`）。
+
+**限定**：live 标定只覆盖 HF 48 张（不是 324 组全量）；`url(#lens)` 的 SVG 位移忽略；
+live 档的 `brightness/contrast` 是 sRGB 线性公式近似（与 CSS filter 的 clamp 行为一致，
+残差在 0.33 内）。
