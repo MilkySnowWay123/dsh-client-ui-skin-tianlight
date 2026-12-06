@@ -176,9 +176,14 @@ node tools/npm-publish.mjs
 
 ## 七、安装方式（给用户）
 
-1. 从 Release 下载 `.tgz` 与 `SHA256SUMS.txt`，按第五节校验。
-2. `tar -xzf dsh-client-ui-skin-tianlight.tgz` → 得到 `dsh-client-ui-skin-tianlight/` 目录。
-3. DSH Desktop 插件管理器 →「安装本地目录」指向该目录 → 重启 DSH 一次 → Ctrl+F5。
+同一份包同时面向 **DSH Desktop** 与 **DSH Web GUI**：
+
+- **DSH Desktop**：Settings → Plugins → Plugin Market 搜索「天光」安装；或从 Release 下载 `.tgz` 与 `SHA256SUMS.txt`，按第五节校验后解压，在插件管理器用「安装本地目录」指向 `dsh-client-ui-skin-tianlight/`。装完完全退出 DSH（含托盘）再打开，页面按 Ctrl+F5。
+- **DSH Web**：`dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@<version>`（浏览器端通常是 `--profile web`），刷新页面；宿主不支持的路由会自动降级。
+- **npm**：`npx dsh-client-ui-skin-tianlight@<version>` 是桌面端一条命令安装器，npm 包与 Release 同源。
+- **dsh-market**：目录来自 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)，市场卡片会读取最新正式版资产。
+
+从 Release 下载 `.tgz` 的手动步骤：`tar -xzf dsh-client-ui-skin-tianlight.tgz` → 得到 `dsh-client-ui-skin-tianlight/` 目录。
 
 ## 八、仓库内容约定
 

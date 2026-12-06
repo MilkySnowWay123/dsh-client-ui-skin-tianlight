@@ -1,6 +1,7 @@
 # 天光 v2.6.0「可读性下限」发布说明
 
-> 状态：**阶段 A+B 完成，最终复测收口，等待发布**（未发版、未打 tag）。
+> 状态：**v2.6.0 正式版（2026-12-06 发布）**；同一构建同时面向 **DSH Desktop** 与 **DSH Web GUI**，
+> 桌面端从 Settings → Plugins / 插件市场安装，Web 端用 `dsh plugin --profile <profile> add` 安装。
 > 实测宿主：DSH **0.2.2-rc.5**（`tools/smoke-dsh.mjs` 自建隔离 home；Node 24.21、headless Edge），
 > 交叉复核 **0.2.3-alpha.3**；最终两轮 ON 矩阵在 `screenshots/v2.6.0-final7|final8/`。
 > 数值全部来自像素探针（`tools/contrast-probe.mjs`）与裁判（`tools/model-vs-probe.mjs`），
