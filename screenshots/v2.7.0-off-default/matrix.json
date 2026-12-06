@@ -1,0 +1,522 @@
+{
+  "dshVersion": "0.2.2-rc.5",
+  "viewport": "1280x900",
+  "matrixScope": "full",
+  "appearanceTransition": "off",
+  "shots": [
+    {
+      "name": "dark-surfaces-panel-follow",
+      "path": "screenshots\\v2.7.0-off-default\\dark-surfaces-panel-follow.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-surfaces-panel-manual",
+      "path": "screenshots\\v2.7.0-off-default\\dark-surfaces-panel-manual.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0.5",
+        "workspaceVar": "0.34",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0.5)",
+        "conversationBg": "rgba(6, 12, 22, 0.34)"
+      }
+    },
+    {
+      "name": "dark-surfaces-panel-restored",
+      "path": "screenshots\\v2.7.0-off-default\\dark-surfaces-panel-restored.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "light-bright-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-bright-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.232)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.847)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-bright-wallpaper-panel",
+      "path": "screenshots\\v2.7.0-off-default\\light-bright-wallpaper-panel.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.232)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.847)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-mid-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-mid-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.232)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.847)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-mid-wallpaper-panel",
+      "path": "screenshots\\v2.7.0-off-default\\light-mid-wallpaper-panel.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.232)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.847)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-dark-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-dark-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgb(252, 253, 255)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-dark-wallpaper-panel",
+      "path": "screenshots\\v2.7.0-off-default\\light-dark-wallpaper-panel.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgb(252, 253, 255)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-lowpower-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-lowpower-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.232)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.847)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "dark-bright-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-bright-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-bright-wallpaper-panel",
+      "path": "screenshots\\v2.7.0-off-default\\dark-bright-wallpaper-panel.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-mid-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-mid-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-mid-wallpaper-panel",
+      "path": "screenshots\\v2.7.0-off-default\\dark-mid-wallpaper-panel.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-dark-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-dark-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-dark-wallpaper-panel",
+      "path": "screenshots\\v2.7.0-off-default\\dark-dark-wallpaper-panel.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-lowpower-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-lowpower-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-hf-clouds-169-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.253)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.85)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-hf-clouds-43-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0.214)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.843)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-hf-horizon-169-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgb(252, 253, 255)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-hf-horizon-43-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 1)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgb(252, 253, 255)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-hf-trees-169-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.8)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session",
+      "path": "screenshots\\v2.7.0-off-default\\light-hf-trees-43-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "calc(0.80 + 0.20 * 0)",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(252, 253, 255, 0.8)",
+        "conversationBg": "rgba(250, 252, 255, 0)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hf-clouds-169-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hf-clouds-43-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hf-horizon-169-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hf-horizon-43-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hf-trees-169-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hf-trees-43-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-hub-appearance",
+      "path": "screenshots\\v2.7.0-off-default\\dark-hub-appearance.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-settings-appearance",
+      "path": "screenshots\\v2.7.0-off-default\\dark-settings-appearance.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    },
+    {
+      "name": "dark-15fps-session",
+      "path": "screenshots\\v2.7.0-off-default\\dark-15fps-session.png",
+      "surfaces": {
+        "guard": "off",
+        "boost": null,
+        "sidebarVar": "0",
+        "workspaceVar": "0",
+        "fog": "",
+        "sidebarBg": "rgba(9, 16, 28, 0)",
+        "conversationBg": "rgba(6, 12, 22, 0)"
+      }
+    }
+  ],
+  "switchTiming": {
+    "transition": "off",
+    "target": "light",
+    "flipMs": 17,
+    "settledMs": 18,
+    "longTasks": [],
+    "longTaskStarts": [],
+    "longTasksBeforeSettle": [],
+    "longTasksAfterSettle": [],
+    "maxLongTaskMs": 0,
+    "maxLongTaskBeforeSettleMs": 0,
+    "maxLongTaskAfterSettleMs": 0,
+    "skinTiming": {
+      "totalMs": 17.1,
+      "persistMs": 0,
+      "wallpaperMs": 0,
+      "switchMs": 17.1,
+      "setThemeMs": 17,
+      "notifyMs": 0,
+      "mode": "light",
+      "at": 1796573233982
+    },
+    "scheme": "light"
+  },
+  "switchTimings": [
+    {
+      "transition": "off",
+      "target": "light",
+      "flipMs": 17,
+      "settledMs": 18,
+      "longTasks": [],
+      "longTaskStarts": [],
+      "longTasksBeforeSettle": [],
+      "longTasksAfterSettle": [],
+      "maxLongTaskMs": 0,
+      "maxLongTaskBeforeSettleMs": 0,
+      "maxLongTaskAfterSettleMs": 0,
+      "skinTiming": {
+        "totalMs": 17.1,
+        "persistMs": 0,
+        "wallpaperMs": 0,
+        "switchMs": 17.1,
+        "setThemeMs": 17,
+        "notifyMs": 0,
+        "mode": "light",
+        "at": 1796573233982
+      },
+      "scheme": "light"
+    },
+    {
+      "transition": "off",
+      "target": "dark",
+      "flipMs": 13,
+      "settledMs": 13,
+      "longTasks": [],
+      "longTaskStarts": [],
+      "longTasksBeforeSettle": [],
+      "longTasksAfterSettle": [],
+      "maxLongTaskMs": 0,
+      "maxLongTaskBeforeSettleMs": 0,
+      "maxLongTaskAfterSettleMs": 0,
+      "skinTiming": {
+        "totalMs": 12.7,
+        "persistMs": 0.2,
+        "wallpaperMs": 0,
+        "switchMs": 12.5,
+        "setThemeMs": 12.5,
+        "notifyMs": 0,
+        "mode": "dark",
+        "at": 1796573234524
+      },
+      "scheme": "dark"
+    },
+    {
+      "transition": "off",
+      "target": "light",
+      "flipMs": 13,
+      "settledMs": 13,
+      "longTasks": [],
+      "longTaskStarts": [],
+      "longTasksBeforeSettle": [],
+      "longTasksAfterSettle": [],
+      "maxLongTaskMs": 0,
+      "maxLongTaskBeforeSettleMs": 0,
+      "maxLongTaskAfterSettleMs": 0,
+      "skinTiming": {
+        "totalMs": 12.5,
+        "persistMs": 0,
+        "wallpaperMs": 0,
+        "switchMs": 12.4,
+        "setThemeMs": 12.3,
+        "notifyMs": 0,
+        "mode": "light",
+        "at": 1796573235071
+      },
+      "scheme": "light"
+    }
+  ]
+}

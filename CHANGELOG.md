@@ -2,6 +2,13 @@
 
 本文件由 `node tools/release.mjs --note "…"` 维护；条目按版本倒序，格式参考 Keep a Changelog。
 
+## [2.7.0] - 2026-12-06
+
+### 发布说明
+
+- 天光 v2.7.0「安静的默认」：可读性/自动护栏默认关闭（新装、缺键、恢复默认外观均为 `off`；显式 auto/strong/off 原样保留，无迁移、无新设置键、阈值不变），功能仍可在 壁纸 → 高级 → 可读性 手动开启；同时完成壁纸面板 UX/性能/可访问性小步优化（首屏当前壁纸+画质、管理按钮收进高级、长列表一次 48 张 + 显示更多、缩略图 lazy/async、请求可取消、关闭后不再异步切壁纸、上传/导入键盘可达、来源 chips aria-pressed、1024×700/900×650 无横向溢出）。发布说明见 `RELEASE-NOTES-v2.7.0.md`，验收见 `docs/ACCEPTANCE-v2.7.0.md`，审计见 `docs/AUDIT-v2.7.0.md` 与 `docs/AUDIT-WALLPAPER-UI-v2.7.0.md`。
+
+
 
 
 

@@ -5313,6 +5313,17 @@ test('default appearance is applied only on a fresh install and is reachable fro
   assert.match(CLIENT_SOURCE, /hub\.appearance\.reset/)
 })
 
+// ---- v2.7.0: readability guard ships off -------------------------------------
+test('v2.7.0 default: the author default disables the readability guard and the auto surfaces', () => {
+  const legibility = JSON.parse(DEFAULT_APPEARANCE_FILE.appearance['tianlight.legibility'])
+  const surfaces = JSON.parse(DEFAULT_APPEARANCE_FILE.appearance['tianlight.surfaces'])
+  assert.equal(legibility.enabled, false, 'a fresh install does not brighten/dim panels by itself')
+  assert.equal(legibility.threshold, 4.5, 'the threshold itself is unchanged')
+  assert.equal(surfaces.guard, 'off', 'the automatic zone guard is off by default')
+  assert.deepEqual(surfaces.sidebar, { alpha: null }, 'no default dark fill for the sidebar')
+  assert.deepEqual(surfaces.workspace, { alpha: null }, 'no default dark fill for the conversation')
+})
+
 // ---- v2.4.0: legibility surfaces (tianlight.surfaces v1) -------------------
 // The guard's decision table is pure: no DOM, no canvas, no timers. The product is
 // loaded once through the same loader stub the i18n audit uses, and the named
@@ -5359,10 +5370,48 @@ const surfacesProbe = await (async () => {
   }
 })()
 
-test('v2.4.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad guard -> auto)', () => {
+test('v2.7.0 default: a missing setting key falls back to off, stored explicit choices win', () => {
+  assert.ok(surfacesProbe !== null, 'client must expose the surfaces pure functions')
+  assert.match(CLIENT_SOURCE, /const LEGIBILITY_DEFAULTS = \{ enabled: false, threshold: 4\.5, boost: 0\.12 \};/, 'legibility default is off')
+  assert.match(CLIENT_SOURCE, /return \{ v: SURFACES_VERSION, guard: "off"/, 'surfaces default guard is off')
+  // No hidden migration: the stored explicit values are read verbatim by the normalizers.
+  assert.match(CLIENT_SOURCE, /if \(typeof source\.enabled === "boolean"\) model\.enabled = source\.enabled;/, 'legibility.enabled is read, not rewritten')
+  assert.match(CLIENT_SOURCE, /next\.guard = SURFACES_GUARDS\.indexOf\(raw\.guard\) >= 0 \? raw\.guard : next\.guard;/, 'surfaces.guard is read, not rewritten')
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'auto' }).guard, 'auto', 'explicit auto survives an upgrade')
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'strong' }).guard, 'strong', 'explicit strong survives an upgrade')
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'off' }).guard, 'off')
+})
+
+// ---- v2.7.0: wallpaper-panel UX pass ----------------------------------------
+test('v2.7.0 wallpaper panel: current wallpaper on the pick screen, one page of cards, keyboard-reachable file inputs', () => {
+  // The pick view now carries the same two orientation lines the advanced view had.
+  assert.match(CLIENT_SOURCE, /"data-tl-pick-info": ""/, 'pick view exposes the current-wallpaper/quality row')
+  assert.match(CLIENT_SOURCE, /const pickInfoText =/, 'the row reuses currentTitle + qualityNote')
+  // Management buttons (hide/favorite/mode slots) are advanced-only and must not
+  // cover the pick thumbnail (WALLPAPER-UI.md:147).
+  assert.match(CLIENT_SOURCE, /view === "advanced"\s*\n\s*\? React\.createElement\(\s*\n\s*React\.Fragment,/, 'card management is advanced-only')
+  // Long lists render one page and grow on demand.
+  assert.match(CLIENT_SOURCE, /const PANEL_LIST_PAGE = 48;/, 'one grid page is 48 cards')
+  assert.match(CLIENT_SOURCE, /const shownItems = sortedItems\.slice\(0, listRenderCap\);/, 'the grid renders a slice, not the whole library')
+  assert.match(CLIENT_SOURCE, /t\("lib\.list\.more", \{ n: remainingItems \}\)/, 'a show-more control exists')
+  // File inputs stay focusable (visually hidden, not display:none).
+  assert.equal((CLIENT_SOURCE.match(/className: "tl-wall-file-input"/g) ?? []).length, 2, 'upload and bundle import both use the sr-only input class')
+  assert.ok(/type: "file"[\s\S]{0,240}?style: \{ display: "none" \}/.test(CLIENT_SOURCE) === false, 'no file input is removed from the focus order')
+  // Filter/source state is exposed to assistive tech, not colour alone.
+  assert.match(CLIENT_SOURCE, /"aria-pressed": sourceTab === value && composer === "none"/, 'source chips expose aria-pressed')
+  assert.match(CLIENT_SOURCE, /"aria-pressed": view === value/, 'view switch exposes aria-pressed')
+  // Async work started in the panel cannot apply after close.
+  assert.match(CLIENT_SOURCE, /if \(aliveRef\.current !== true\) return;/, 'URL/frame async work checks the alive ref')
+  // Stale list requests are cancelled.
+  assert.match(CLIENT_SOURCE, /listWallpapers\(controller === null \? null : \{ signal: controller\.signal \}\)/, 'the list request is abortable')
+})
+
+test('v2.4.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad guard -> off)', () => {
   assert.ok(surfacesProbe !== null, 'client must expose the surfaces pure functions')
   const defaults = surfacesProbe.tl5SurfacesDefaults()
-  assert.deepEqual(defaults, { v: 1, guard: 'auto', sidebar: { alpha: null }, workspace: { alpha: null } })
+  // v2.7.0: the shipped guard default is off (no automatic zone deepening on a
+  // fresh install / missing key); explicit auto/strong values are still preserved.
+  assert.deepEqual(defaults, { v: 1, guard: 'off', sidebar: { alpha: null }, workspace: { alpha: null } })
   assert.deepEqual(surfacesProbe.normalizeSurfacesValue(null), defaults)
   assert.deepEqual(surfacesProbe.normalizeSurfacesValue('nope'), defaults)
   const normalized = surfacesProbe.normalizeSurfacesValue({
@@ -5373,13 +5422,15 @@ test('v2.4.0 surfaces: the stored model normalizes to v1 (bad alpha -> null, bad
     extra: true,
   })
   assert.equal(normalized.v, 1)
-  assert.equal(normalized.guard, 'strong')
+  assert.equal(normalized.guard, 'strong', 'an explicit strong guard survives normalization')
   assert.equal(normalized.sidebar.alpha, 0.5)
   assert.equal(normalized.workspace.alpha, null, 'a non-numeric alpha falls back to "follow wallpaper"')
   assert.equal('extra' in normalized, false)
   assert.equal(surfacesProbe.normalizeSurfacesValue({ sidebar: { alpha: 2 } }).sidebar.alpha, 1)
   assert.equal(surfacesProbe.normalizeSurfacesValue({ sidebar: { alpha: -3 } }).sidebar.alpha, 0)
-  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'bogus' }).guard, 'auto')
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'bogus' }).guard, 'off')
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'auto' }).guard, 'auto', 'explicit auto is not overridden')
+  assert.equal(surfacesProbe.normalizeSurfacesValue({ guard: 'off' }).guard, 'off')
   // repair: canonical input is left alone, anything else is rewritten
   assert.equal(surfacesProbe.repairSurfacesSetting(JSON.stringify(defaults)), null)
   assert.equal(surfacesProbe.repairSurfacesSetting('{oops'), JSON.stringify(defaults))
@@ -5401,8 +5452,8 @@ test('v2.4.0 surfaces: caps, targets and the effective guard follow the document
   assert.equal(surfacesProbe.tl5SurfacesTarget('off', 4.5), 0)
   assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'strong' }, true), 'strong')
   assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'strong' }, false), 'off', 'the panel switch wins')
-  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'bogus' }, true), 'auto')
-  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard(null, true), 'auto')
+  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard({ guard: 'bogus' }, true), 'off', 'v2.7.0: unknown -> off')
+  assert.equal(surfacesProbe.tl5SurfacesEffectiveGuard(null, true), 'off', 'v2.7.0: missing -> off')
 })
 
 test('v2.4.0 surfaces: the guard raises alpha toward the fill colour, never past the cap', () => {
@@ -5853,6 +5904,48 @@ test('v2.6.0 A1: auto is no longer gated by theme or night-lift', () => {
   })
   assert.equal(strong.target, 6, 'R1: strong keeps its own target (threshold + 1.5)')
   assert.equal(strong.solveTarget, 6.5, 'strong uses the same margin on top of its target')
+})
+
+test('v2.7.0: guard off (and an unknown guard) never writes a zone alpha', () => {
+  for (const guard of ['off', 'bogus', undefined]) {
+    const off = surfacesProbe.surfacesDecideZone({
+      zone: 'workspace',
+      guard,
+      threshold: 4.5,
+      dark: true,
+      userAlpha: null,
+      baseAlpha: 0,
+      fill: { r: 6, g: 12, b: 22 },
+      sample: { r: 240, g: 240, b: 240 },
+      background: { r: 240, g: 240, b: 240 },
+      inkLuminance: 0.86,
+      boosted: false,
+      cap: 0.58,
+    })
+    assert.equal(off.target, 0, 'off means no target: no automatic deepening (' + String(guard) + ')')
+    assert.equal(off.boosted, false, 'off never boosts (' + String(guard) + ')')
+    assert.equal(off.overridden, false, 'off never writes an inline alpha (' + String(guard) + ')')
+    assert.equal(off.appliedAlpha, 0, 'the formula value (transparent) is left untouched (' + String(guard) + ')')
+    assert.equal(off.decisionMet, true, 'off is reported as "not intervening", not as a failed measurement')
+  }
+  // An explicit user alpha is still honoured while the guard is off.
+  const manual = surfacesProbe.surfacesDecideZone({
+    zone: 'workspace',
+    guard: 'off',
+    threshold: 4.5,
+    dark: true,
+    userAlpha: 0.4,
+    baseAlpha: 0,
+    fill: { r: 6, g: 12, b: 22 },
+    sample: { r: 240, g: 240, b: 240 },
+    background: { r: 240, g: 240, b: 240 },
+    inkLuminance: 0.86,
+    boosted: false,
+    cap: 0.58,
+  })
+  assert.equal(manual.overridden, true, 'an explicit depth is user data, not a guard decision')
+  assert.equal(manual.appliedAlpha, 0.4)
+  assert.equal(manual.boosted, false, 'off still never auto-deepens on top of the manual value')
 })
 
 test('v2.6.0 A7: the solve lands in [target, target + 1.0] — margin, never overshoot', () => {

@@ -82,7 +82,7 @@
 		 * with no saved settings; existing user settings are never overwritten. The hub's
 		 * "restore default appearance" button reuses the same map.
 		 */
-		const TL5_DEFAULT_APPEARANCE_JSON = String.raw`{"tianlight.wallpaper":"{\"kind\":\"video\",\"url\":\"/skin-tianlight/bg-4k.mp4\"}","tianlight.zones":"{\"separate\":false,\"main\":{\"fit\":\"cover\",\"fx\":38,\"fy\":50,\"dim\":0,\"blur\":0,\"ratio\":\"auto\",\"zoom\":100,\"cx\":50,\"cy\":50},\"rail\":{\"fit\":\"cover\",\"fx\":50,\"fy\":50,\"dim\":16,\"blur\":0,\"url\":\"\",\"kind\":\"video\"}}","tianlight.layers":"{\"version\":2,\"slots\":[{\"kind\":\"preset\",\"preset\":\"vignette\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0.08,\"blend\":\"normal\"},{\"kind\":\"none\",\"preset\":\"none\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0,\"blend\":\"normal\"}]}","tianlight.glass":"0.98","tianlight.glassDepth":"off","tianlight.glassLive":"0","tianlight.appearance":"{\"v\":1,\"mode\":\"follow\",\"sky\":{\"source\":\"auto\",\"lightAt\":\"06:30\",\"darkAt\":\"18:30\"},\"transition\":\"reveal\",\"wallpapers\":{\"light\":null,\"dark\":null}}","tianlight.font.family":"{\"size\":14,\"ui\":\"system\",\"code\":\"system\",\"weight\":\"normal\",\"lead\":\"normal\",\"track\":\"normal\"}","tianlight.effects":"{\"enabled\":true,\"parallax\":false,\"parallaxStrength\":0.4,\"click\":false,\"clickStyle\":\"ripple\",\"ambience\":\"none\",\"ambienceDensity\":0.5,\"transition\":\"fade\",\"transitionMs\":600,\"budget\":\"auto\"}","tianlight.context":"{\"enabled\":true,\"timeOfDay\":false,\"manualPeriod\":\"auto\",\"focusLink\":false,\"focusDim\":40,\"focusBlur\":6,\"adaptive\":true,\"adaptiveLocked\":false}","tianlight.legibility":"{\"enabled\":true,\"threshold\":4.5,\"boost\":0.12}","tianlight.surfaces":"{\"v\":1,\"guard\":\"auto\",\"sidebar\":{\"alpha\":null},\"workspace\":{\"alpha\":null}}","tianlight.playback":"{\"speed\":1,\"flip\":false,\"paused\":false,\"filter\":{\"on\":false,\"brightness\":100,\"contrast\":100,\"saturate\":100}}","tianlight.petMedia.v1":null}`;
+		const TL5_DEFAULT_APPEARANCE_JSON = String.raw`{"tianlight.wallpaper":"{\"kind\":\"video\",\"url\":\"/skin-tianlight/bg-4k.mp4\"}","tianlight.zones":"{\"separate\":false,\"main\":{\"fit\":\"cover\",\"fx\":38,\"fy\":50,\"dim\":0,\"blur\":0,\"ratio\":\"auto\",\"zoom\":100,\"cx\":50,\"cy\":50},\"rail\":{\"fit\":\"cover\",\"fx\":50,\"fy\":50,\"dim\":16,\"blur\":0,\"url\":\"\",\"kind\":\"video\"}}","tianlight.layers":"{\"version\":2,\"slots\":[{\"kind\":\"preset\",\"preset\":\"vignette\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0.08,\"blend\":\"normal\"},{\"kind\":\"none\",\"preset\":\"none\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0,\"blend\":\"normal\"}]}","tianlight.glass":"0.98","tianlight.glassDepth":"off","tianlight.glassLive":"0","tianlight.appearance":"{\"v\":1,\"mode\":\"follow\",\"sky\":{\"source\":\"auto\",\"lightAt\":\"06:30\",\"darkAt\":\"18:30\"},\"transition\":\"reveal\",\"wallpapers\":{\"light\":null,\"dark\":null}}","tianlight.font.family":"{\"size\":14,\"ui\":\"system\",\"code\":\"system\",\"weight\":\"normal\",\"lead\":\"normal\",\"track\":\"normal\"}","tianlight.effects":"{\"enabled\":true,\"parallax\":false,\"parallaxStrength\":0.4,\"click\":false,\"clickStyle\":\"ripple\",\"ambience\":\"none\",\"ambienceDensity\":0.5,\"transition\":\"fade\",\"transitionMs\":600,\"budget\":\"auto\"}","tianlight.context":"{\"enabled\":true,\"timeOfDay\":false,\"manualPeriod\":\"auto\",\"focusLink\":false,\"focusDim\":40,\"focusBlur\":6,\"adaptive\":true,\"adaptiveLocked\":false}","tianlight.legibility":"{\"enabled\":false,\"threshold\":4.5,\"boost\":0.12}","tianlight.surfaces":"{\"v\":1,\"guard\":\"off\",\"sidebar\":{\"alpha\":null},\"workspace\":{\"alpha\":null}}","tianlight.playback":"{\"speed\":1,\"flip\":false,\"paused\":false,\"filter\":{\"on\":false,\"brightness\":100,\"contrast\":100,\"saturate\":100}}","tianlight.petMedia.v1":null}`;
 
 		/** Parsed author default appearance map (raw host-compatible setting values). */
 		function tl5DefaultAppearance() {
@@ -743,10 +743,12 @@
 		 *   { v: 1, guard: "auto" | "strong" | "off",
 		 *     sidebar:   { alpha: null | 0..1 },
 		 *     workspace: { alpha: null | 0..1 } }
-		 * `alpha: null` means "follow the shipped formula", so the default look is
-		 * pixel-identical to 2.3.1. A non-numeric/out-of-range alpha falls back to
-		 * null; an unknown guard falls back to "auto". Constants live in the
-		 * constants region because the schema, the guard and the presets share them.
+		 * `alpha: null` means "follow the shipped formula". v2.7.0 ships the guard
+		 * default `off`: a missing key no longer auto-deepens any zone, while stored
+		 * explicit auto/strong/off values are untouched (no hidden migration). A
+		 * non-numeric/out-of-range alpha falls back to null; an unknown guard falls
+		 * back to "off". Constants live in the constants region because the schema,
+		 * the guard and the presets share them.
 		 */
 		/** Normalize any stored/imported shape into the canonical surfaces model. */
 		function normalizeSurfacesValue(raw) {

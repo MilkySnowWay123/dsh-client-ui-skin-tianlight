@@ -1,0 +1,1626 @@
+{
+  "generatedFrom": "screenshots\\v2.7.0-on2",
+  "tolerance": 0.2,
+  "comparisons": [
+    {
+      "shot": "dark-surfaces-panel-follow",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 2.69,
+      "probe": 2.703414,
+      "deviation": 0.013414,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-surfaces-panel-follow",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 2.81,
+      "probe": 2.800982,
+      "deviation": 0.009018,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-surfaces-panel-manual",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 5.73,
+      "probe": 5.588592,
+      "deviation": 0.141408,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-surfaces-panel-manual",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 4.73,
+      "probe": 4.568604,
+      "deviation": 0.161396,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-surfaces-panel-restored",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 2.69,
+      "probe": 2.703414,
+      "deviation": 0.013414,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-surfaces-panel-restored",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 2.81,
+      "probe": 2.800871,
+      "deviation": 0.009129,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-bright-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.162689,
+      "deviation": 0.067311,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-bright-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 3.979864,
+      "deviation": 0.019864,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-bright-wallpaper-panel",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.162689,
+      "deviation": 0.067311,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-bright-wallpaper-panel",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 3.976675,
+      "deviation": 0.016675,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.162689,
+      "deviation": 0.067311,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 3.976676,
+      "deviation": 0.016676,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-mid-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.162915,
+      "deviation": 0.067085,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-mid-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 4.054285,
+      "deviation": 0.094285,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-mid-wallpaper-panel",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.162689,
+      "deviation": 0.067311,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-mid-wallpaper-panel",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 3.976676,
+      "deviation": 0.016676,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.162689,
+      "deviation": 0.067311,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 3.976676,
+      "deviation": 0.016676,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-dark-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.496595,
+      "deviation": 0.016595,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-dark-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.53,
+      "probe": 3.584168,
+      "deviation": 0.054168,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-dark-wallpaper-panel",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.495555,
+      "deviation": 0.015555,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-dark-wallpaper-panel",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.53,
+      "probe": 3.514754,
+      "deviation": 0.015246,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.495555,
+      "deviation": 0.015555,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.53,
+      "probe": 3.514754,
+      "deviation": 0.015246,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-lowpower-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.23,
+      "probe": 6.158436,
+      "deviation": 0.071564,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-lowpower-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.96,
+      "probe": 4.054285,
+      "deviation": 0.094285,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-bright-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.47,
+      "probe": 6.453519,
+      "deviation": 0.016481,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-bright-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.17,
+      "probe": 6.191259,
+      "deviation": 0.021259,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-bright-wallpaper-panel",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.47,
+      "probe": 6.453519,
+      "deviation": 0.016481,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-bright-wallpaper-panel",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.17,
+      "probe": 6.19018,
+      "deviation": 0.02018,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.47,
+      "probe": 6.453519,
+      "deviation": 0.016481,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.17,
+      "probe": 6.19018,
+      "deviation": 0.02018,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-mid-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.777941,
+      "deviation": 0.022059,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-mid-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.797883,
+      "deviation": 0.047883,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-mid-wallpaper-panel",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.750631,
+      "deviation": 0.049369,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-mid-wallpaper-panel",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.734156,
+      "deviation": 0.015844,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.750631,
+      "deviation": 0.049369,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.734156,
+      "deviation": 0.015844,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-dark-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 9.9,
+      "probe": 9.900847,
+      "deviation": 0.000847,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-dark-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 10.15,
+      "probe": 10.165468,
+      "deviation": 0.015468,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-dark-wallpaper-panel",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 9.9,
+      "probe": 9.897337,
+      "deviation": 0.002663,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-dark-wallpaper-panel",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 10.15,
+      "probe": 10.074469,
+      "deviation": 0.075531,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 9.9,
+      "probe": 9.897337,
+      "deviation": 0.002663,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 10.15,
+      "probe": 10.074469,
+      "deviation": 0.075531,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-lowpower-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.780006,
+      "deviation": 0.019994,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-lowpower-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.800871,
+      "deviation": 0.050871,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-169-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.26,
+      "probe": 6.297136,
+      "deviation": 0.037136,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-169-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.33,
+      "probe": 4.250147,
+      "deviation": 0.079853,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.26,
+      "probe": 6.297136,
+      "deviation": 0.037136,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.33,
+      "probe": 4.250147,
+      "deviation": 0.079853,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-43-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.25,
+      "probe": 6.264005,
+      "deviation": 0.014005,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-43-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.19,
+      "probe": 4.21778,
+      "deviation": 0.02778,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.25,
+      "probe": 6.264005,
+      "deviation": 0.014005,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.19,
+      "probe": 4.140777,
+      "deviation": 0.049223,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-169-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.503659,
+      "deviation": 0.023659,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-169-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.59,
+      "probe": 3.663116,
+      "deviation": 0.073116,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.503659,
+      "deviation": 0.023659,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.59,
+      "probe": 3.595826,
+      "deviation": 0.005826,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-43-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.503659,
+      "deviation": 0.023659,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-43-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.59,
+      "probe": 3.67037,
+      "deviation": 0.08037,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.48,
+      "probe": 6.503659,
+      "deviation": 0.023659,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 3.59,
+      "probe": 3.602704,
+      "deviation": 0.012704,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-169-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.35,
+      "probe": 6.389819,
+      "deviation": 0.039819,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-169-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.81,
+      "probe": 4.907947,
+      "deviation": 0.097947,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.35,
+      "probe": 6.389819,
+      "deviation": 0.039819,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.81,
+      "probe": 4.851809,
+      "deviation": 0.041809,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-43-session",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.35,
+      "probe": 6.377403,
+      "deviation": 0.027403,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-43-session",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.81,
+      "probe": 4.936567,
+      "deviation": 0.126567,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "scheme": "light",
+      "region": "sidebar",
+      "model": 6.35,
+      "probe": 6.377403,
+      "deviation": 0.027403,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "scheme": "light",
+      "region": "workspace",
+      "model": 4.81,
+      "probe": 4.873169,
+      "deviation": 0.063169,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-169-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.51,
+      "probe": 7.44637,
+      "deviation": 0.06363,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-169-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 7.07,
+      "probe": 7.13212,
+      "deviation": 0.06212,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.51,
+      "probe": 7.44637,
+      "deviation": 0.06363,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 7.07,
+      "probe": 7.13212,
+      "deviation": 0.06212,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-43-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.35,
+      "probe": 7.359302,
+      "deviation": 0.009302,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-43-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.94,
+      "probe": 7.105231,
+      "deviation": 0.165231,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.35,
+      "probe": 7.359302,
+      "deviation": 0.009302,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.94,
+      "probe": 7.041048,
+      "deviation": 0.101048,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-169-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 10.75,
+      "probe": 10.681656,
+      "deviation": 0.068344,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-169-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 11.21,
+      "probe": 11.28496,
+      "deviation": 0.07496,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 10.75,
+      "probe": 10.681656,
+      "deviation": 0.068344,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 11.21,
+      "probe": 11.192549,
+      "deviation": 0.017451,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 10.73,
+      "probe": 10.666811,
+      "deviation": 0.063189,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 11.2,
+      "probe": 11.269661,
+      "deviation": 0.069661,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 10.73,
+      "probe": 10.666811,
+      "deviation": 0.063189,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 11.2,
+      "probe": 11.180426,
+      "deviation": 0.019574,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-169-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.72,
+      "probe": 7.837753,
+      "deviation": 0.117753,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-169-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 7.65,
+      "probe": 7.720787,
+      "deviation": 0.070787,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.72,
+      "probe": 7.837753,
+      "deviation": 0.117753,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 7.65,
+      "probe": 7.648143,
+      "deviation": 0.001857,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-43-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.47,
+      "probe": 7.647273,
+      "deviation": 0.177273,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-43-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 7.38,
+      "probe": 7.527096,
+      "deviation": 0.147096,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 7.47,
+      "probe": 7.647273,
+      "deviation": 0.177273,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 7.38,
+      "probe": 7.457748,
+      "deviation": 0.077748,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hub-appearance",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.780356,
+      "deviation": 0.019644,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-hub-appearance",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.744637,
+      "deviation": 0.005363,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-settings-appearance",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.780356,
+      "deviation": 0.019644,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-settings-appearance",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.742349,
+      "deviation": 0.007651,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-15fps-session",
+      "scheme": "dark",
+      "region": "sidebar",
+      "model": 6.8,
+      "probe": 6.780356,
+      "deviation": 0.019644,
+      "status": "pass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0.21875,
+        "h": 1
+      },
+      "rectSource": "zone"
+    },
+    {
+      "shot": "dark-15fps-session",
+      "scheme": "dark",
+      "region": "workspace",
+      "model": 6.75,
+      "probe": 6.798797,
+      "deviation": 0.048797,
+      "status": "pass",
+      "rect": {
+        "x": 0.21875,
+        "y": 0,
+        "w": 0.78125,
+        "h": 1
+      },
+      "rectSource": "zone"
+    }
+  ],
+  "summary": {
+    "shots": 50,
+    "comparisons": 100,
+    "passed": 100,
+    "failed": 0,
+    "invalid": 0,
+    "missing": 0,
+    "maxDeviation": 0.177273,
+    "zones": {
+      "comparisons": 100,
+      "passed": 100,
+      "failed": 0,
+      "invalid": 0,
+      "maxDeviation": 0.177273
+    },
+    "panel": {
+      "comparisons": 0,
+      "maxDeviation": 0
+    }
+  }
+}

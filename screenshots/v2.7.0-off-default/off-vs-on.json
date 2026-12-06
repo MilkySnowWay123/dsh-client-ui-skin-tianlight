@@ -1,0 +1,171 @@
+{
+  "contract": "tianlight-off-vs-on v1",
+  "generatedAt": "2026-12-06T16:07:49.355Z",
+  "note": "ON = explicit guard auto (v2.7.0 acceptance matrix); OFF = shipped default (guard off). Same recorded zone rects and the same PNG dimensions.",
+  "rows": [
+    {
+      "shot": "dark-bright-session",
+      "scheme": "dark",
+      "on": {
+        "guard": "auto",
+        "sidebarAlpha": 0.62,
+        "workspaceAlpha": 0.58,
+        "sidebarContrast": 6.453519497828494,
+        "workspaceContrast": 6.191172481378846,
+        "sidebarBackground": {
+          "r": 54.211969696969696,
+          "g": 63.30925685425685,
+          "b": 75.31453102453102
+        },
+        "workspaceBackground": {
+          "r": 56.06803232323232,
+          "g": 64.04493131313131,
+          "b": 74.09005656565657
+        }
+      },
+      "off": {
+        "guard": "off",
+        "sidebarAlpha": 0,
+        "workspaceAlpha": 0,
+        "sidebarContrast": 2.3310032814095423,
+        "workspaceContrast": 1.9780403198434306,
+        "sidebarBackground": {
+          "r": 125.57272005772006,
+          "g": 138.49031746031747,
+          "b": 151.27797258297258
+        },
+        "workspaceBackground": {
+          "r": 127.36106868686869,
+          "g": 134.033301010101,
+          "b": 140.9765797979798
+        }
+      },
+      "sidebarBackgroundLumaDelta": 0.2007,
+      "sidebarVsWorkspaceLumaOn": 0.0012,
+      "sidebarVsWorkspaceLumaOff": 0.0144
+    },
+    {
+      "shot": "dark-mid-session",
+      "scheme": "dark",
+      "on": {
+        "guard": "auto",
+        "sidebarAlpha": 0.62,
+        "workspaceAlpha": 0.58,
+        "sidebarContrast": 6.777941336492988,
+        "workspaceContrast": 6.7977542513150455,
+        "sidebarBackground": {
+          "r": 45.12005772005772,
+          "g": 59.87838383838384,
+          "b": 77.4916305916306
+        },
+        "workspaceBackground": {
+          "r": 43.64979191919192,
+          "g": 58.880650505050504,
+          "b": 76.14743232323232
+        }
+      },
+      "off": {
+        "guard": "off",
+        "sidebarAlpha": 0,
+        "workspaceAlpha": 0,
+        "sidebarContrast": 2.5991110012430605,
+        "workspaceContrast": 2.4075891543331633,
+        "sidebarBackground": {
+          "r": 101.29941558441558,
+          "g": 129.25313852813852,
+          "b": 157.16246031746033
+        },
+        "workspaceBackground": {
+          "r": 95.49346666666666,
+          "g": 120.94080606060606,
+          "b": 145.92387676767677
+        }
+      },
+      "sidebarBackgroundLumaDelta": 0.1667,
+      "sidebarVsWorkspaceLumaOn": 0.0016,
+      "sidebarVsWorkspaceLumaOff": 0.028
+    },
+    {
+      "shot": "light-dark-session",
+      "scheme": "light",
+      "on": {
+        "guard": "auto",
+        "sidebarAlpha": 1,
+        "workspaceAlpha": 0.58,
+        "sidebarContrast": 6.4965952783707035,
+        "workspaceContrast": 3.5855253178743256,
+        "sidebarBackground": {
+          "r": 252.00164502164503,
+          "g": 253.00109668109667,
+          "b": 255
+        },
+        "workspaceBackground": {
+          "r": 201.3843414141414,
+          "g": 205.40821818181817,
+          "b": 212.29860606060606
+        }
+      },
+      "off": {
+        "guard": "off",
+        "sidebarAlpha": 1,
+        "workspaceAlpha": 0,
+        "sidebarContrast": 5.532144405778125,
+        "workspaceContrast": 2.6826625181861496,
+        "sidebarBackground": {
+          "r": 252.00164502164503,
+          "g": 253.00109668109667,
+          "b": 255
+        },
+        "workspaceBackground": {
+          "r": 133.04524242424242,
+          "g": 140.25306666666665,
+          "b": 152.13080404040403
+        }
+      },
+      "sidebarBackgroundLumaDelta": 0,
+      "sidebarVsWorkspaceLumaOn": 0.3707,
+      "sidebarVsWorkspaceLumaOff": 0.7208
+    },
+    {
+      "shot": "dark-hf-clouds-169-session",
+      "scheme": "dark",
+      "on": {
+        "guard": "auto",
+        "sidebarAlpha": 0.62,
+        "workspaceAlpha": 0.58,
+        "sidebarContrast": 7.446370082798333,
+        "workspaceContrast": 7.127447095253868,
+        "sidebarBackground": {
+          "r": 37.53949494949495,
+          "g": 52.91046176046176,
+          "b": 69.70992784992785
+        },
+        "workspaceBackground": {
+          "r": 39.18475151515152,
+          "g": 55.13890101010101,
+          "b": 72.10185656565656
+        }
+      },
+      "off": {
+        "guard": "off",
+        "sidebarAlpha": 0,
+        "workspaceAlpha": 0,
+        "sidebarContrast": 3.9117015631835197,
+        "workspaceContrast": 3.261540964391708,
+        "sidebarBackground": {
+          "r": 82.35965367965368,
+          "g": 111.86820346320346,
+          "b": 137.66036075036075
+        },
+        "workspaceBackground": {
+          "r": 86.95578181818182,
+          "g": 116.90132323232324,
+          "b": 142.8476383838384
+        }
+      },
+      "sidebarBackgroundLumaDelta": 0.1181,
+      "sidebarVsWorkspaceLumaOn": 0.0027,
+      "sidebarVsWorkspaceLumaOff": 0.0151
+    }
+  ]
+}

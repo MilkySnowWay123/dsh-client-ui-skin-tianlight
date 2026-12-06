@@ -27,7 +27,7 @@
 		 * must equal `package.json` `version`; tools/test.mjs fails the chain when the
 		 * two drift (the 2.1.0-2.1.3 builds printed a stale "2.0.4").
 		 */
-		const TL_BUILD_VERSION = "2.6.0";
+		const TL_BUILD_VERSION = "2.7.0";
 
 		/**
 		 * Host identity last reported by `_engines`: `build` is the host's
@@ -179,9 +179,16 @@
 		/** 区域采样：每个区域取背后矩形的 8% 最亮/最暗簇（与 contrast-probe 同口径）。 */
 		const SURFACES_CLUSTER_RATIO = 0.08;
 
-		/** 新的表面默认值（每次调用都是新对象，避免共享可变状态）。 */
+		/**
+		 * 新的表面默认值（每次调用都是新对象，避免共享可变状态）。
+		 *
+		 * v2.7.0: 缺省护栏是 **off**，不再自动给侧栏/对话区加深色底。这是有意的
+		 * 默认观感变更，不是偷偷迁移：已有安装里存过的 auto/strong/off 原样保留，
+		 * 只有「没有这个键 / 键坏了」的新安装与全新会话才落到 off。用户仍可在
+		 * 壁纸面板「高级 → 可读性」里手动切回 auto/strong。
+		 */
 		function tl5SurfacesDefaults() {
-			return { v: SURFACES_VERSION, guard: "auto", sidebar: { alpha: null }, workspace: { alpha: null } };
+			return { v: SURFACES_VERSION, guard: "off", sidebar: { alpha: null }, workspace: { alpha: null } };
 		}
 
 		/** 区域上限；`strong` 模式的加成与天花板都在这里收口。 */
@@ -206,11 +213,15 @@
 		 * 生效的护栏模式。面板既有的 `tianlight.legibility.enabled` 开关（排版浮窗里
 		 * 也有一个同款）优先：关掉它就是 off；其余情况取 `tianlight.surfaces.guard`。
 		 * 两个控件因此永远不会互相打架。
+		 *
+		 * v2.7.0: 缺失或无法识别的 guard 也回退到 **off**（与
+		 * `tl5SurfacesDefaults()` 同一口径）。旧安装里明确存过的 auto/strong 不受
+		 * 影响；只有「没有值」才不再自动加深。
 		 */
 		function tl5SurfacesEffectiveGuard(state, enabled) {
 			if (enabled === false) return "off";
 			const guard = state !== null && typeof state === "object" ? state.guard : null;
-			return SURFACES_GUARDS.indexOf(guard) >= 0 ? guard : "auto";
+			return SURFACES_GUARDS.indexOf(guard) >= 0 ? guard : "off";
 		}
 		//#endregion
 

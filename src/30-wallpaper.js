@@ -2382,9 +2382,10 @@
 			});
 		}
 
-		async function listWallpapers() {
+		async function listWallpapers(options) {
 			try {
-				const response = await fetch(ASSET_BASE + "/_wallpapers", { cache: "no-store" });
+				const signal = options !== null && typeof options === "object" ? options.signal : undefined;
+				const response = await fetch(ASSET_BASE + "/_wallpapers", { cache: "no-store", signal });
 				if (!response.ok) return null;
 				const value = await response.json();
 				return Array.isArray(value?.items) ? value.items : null;

@@ -100,6 +100,14 @@ if (glassDepthArg !== null && ['off', 'frosted', 'soft', 'real'].includes(glassD
 }
 const glassLiveArg = option('--glass-live', null)
 if (glassLiveArg !== null && ['on', 'off'].includes(glassLiveArg) === false) fail('--glass-live takes on|off')
+// v2.7.0: the readability guard now ships off by default. The historical contrast /
+// A9 acceptance matrices were captured with the guard ON; this option re-seeds the
+// explicit auto/strong settings so the feature itself can be re-verified, while the
+// default (no option) run proves the new off default.
+const surfacesGuardArg = option('--surfaces-guard', null)
+if (surfacesGuardArg !== null && ['auto', 'strong', 'off'].includes(surfacesGuardArg) === false) {
+  fail('--surfaces-guard takes auto|strong|off')
+}
 const sendText = option('--send', null)
 // v2.4.0 acceptance §5.1: seed a real 6-turn session so the contrast probe can measure
 // actual bubbles instead of falling back to the hero headline. The lab has no model, so
@@ -738,6 +746,32 @@ async function captureMatrix(cdp, dir) {
         .join('') +
       'return true; })()'
     await cdp.eval(script, 10_000)
+  }
+  /**
+   * v2.7.0: write explicit settings through the host's authoritative route. A plain
+   * localStorage seed is overwritten by the host snapshot on the next reload (the host
+   * file is authoritative), which is exactly what happened when the ON matrix still
+   * reported guard=off. PUT + reload makes the seeded value survive every matrix reload.
+   */
+  const seedHostSettings = async (entries) => {
+    const script =
+      '(async () => {' +
+      'try {' +
+      'const current = await (await fetch("/skin-tianlight/_settings")).json();' +
+      'const response = await fetch("/skin-tianlight/_settings", {' +
+      'method: "PUT",' +
+      'headers: { "content-type": "application/json" },' +
+      'body: JSON.stringify({ expectedRevision: current.revision, settings: ' + JSON.stringify(entries) + ' })' +
+      '});' +
+      'return { status: response.status, body: await response.json().catch(() => null) };' +
+      '} catch (error) { return { status: 0, body: String(error) }; }' +
+      '})()'
+    const result = await cdp.eval(script, 15_000)
+    if (result === null || result.status !== 200) {
+      throw new Error('host settings seed failed: ' + JSON.stringify(result))
+    }
+    await setStored(entries)
+    console.log('  [HOST] seeded ' + Object.keys(entries).length + ' setting(s) at revision ' + (result.body?.revision ?? '?'))
   }
   /**
    * v2.6.0: one wallpaper + scheme + transition write, shared by the v2.3.0 matrix and the
@@ -1385,6 +1419,15 @@ async function captureMatrix(cdp, dir) {
       'tianlight.glassLive': glassLiveArg === 'on' ? '1' : '0',
     })
     console.log('  [GLASS] depth=' + glassDepthArg + ' live=' + (glassLiveArg === 'on' ? 'on' : 'off'))
+  }
+  // v2.7.0: explicit guard for the ON acceptance matrix (the shipped default is off).
+  if (surfacesGuardArg !== null) {
+    const guardEntries = {
+      'tianlight.surfaces': JSON.stringify({ v: 1, guard: surfacesGuardArg, sidebar: { alpha: null }, workspace: { alpha: null } }),
+      'tianlight.legibility': JSON.stringify({ enabled: surfacesGuardArg !== 'off', threshold: 4.5, boost: 0.12 }),
+    }
+    await seedHostSettings(guardEntries)
+    console.log('  [SURFACES] guard=' + surfacesGuardArg)
   }
   const appearanceSchemes = matrixScope === 'full' ? [['light', 'light'], ['dark', 'dark']] : []
   for (const [scheme, mode] of appearanceSchemes) {

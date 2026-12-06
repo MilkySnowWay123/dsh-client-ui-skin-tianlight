@@ -1,0 +1,27 @@
+panel-lab: DSH 0.2.2-rc.5 from D:\dsh\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh\lib
+panel-lab: browser C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+panel-lab: work dir C:\Users\57579\AppData\Local\Temp\tl-panel-lab-2026-12-06T15-16-19-852Z
+panel-lab: using provided skin build C:\Users\57579\AppData\Local\Temp\tl-panel-before-pack\dsh-client-ui-skin-tianlight-2.6.0
+panel-lab: installed dsh-client-ui-skin-tianlight@2.6.0 into a throwaway DSH home
+panel-lab: attached CDP (cache disabled for reproducible request counts)
+panel-lab: WE scanner isolated (DSH_WE_DIR points at an invalid dir)
+panel-lab: shipped-1280x900-light-en  open=56.599999994039536ms list=174.09999999403954ms thumb=317.09999999403954ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: fixtures 10 files (1×3840x2160, 1×1200x900, 1×600x1200, 6×960x600) in C:\Users\57579\AppData\Local\Temp\tl-panel-lab-2026-12-06T15-16-19-852Z\home\profiles\web\node_modules\dsh-client-ui-skin-tianlight\assets
+panel-lab: 1024x700-light-en-titlebar  open=54.5ms list=146.19999998807907ms thumb=207.2999999821186ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 1280x900-light-en-fixtures  open=42ms list=101.09999999403954ms thumb=130.30000001192093ms cards=0 scroll=0px bottomThumbs=0/0 advancedScroll=0px
+panel-lab: 1024x700-light-en-fixtures  open=49.099999994039536ms list=124.2999999821186ms thumb=189.69999998807907ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 900x650-light-en-fixtures  open=38.099999994039536ms list=109.5ms thumb=139ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 1280x900-dark-en-fixtures  open=55.900000005960464ms list=257.5ms thumb=292.5ms cards=0 scroll=0px bottomThumbs=0/0 advancedScroll=0px
+panel-lab: 1024x700-dark-en-fixtures  open=38.10000002384186ms list=224.30000001192093ms thumb=258ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 900x650-dark-en-fixtures  open=33.900000005960464ms list=83.2000000178814ms thumb=94ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: language -> zh (modal clicks: 1)
+panel-lab: 1280x900-light-zh-fixtures  open=33.19999998807907ms list=193.09999999403954ms thumb=222ms cards=0 scroll=0px bottomThumbs=0/0 advancedScroll=0px
+panel-lab: 1024x700-light-zh-fixtures  open=39.20000001788139ms list=101.90000000596046ms thumb=146.10000002384186ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 900x650-light-zh-fixtures  open=34ms list=95.30000001192093ms thumb=146ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 1280x900-dark-zh-fixtures  open=43.30000001192093ms list=126.5ms thumb=224.09999999403954ms cards=0 scroll=0px bottomThumbs=0/0 advancedScroll=0px
+panel-lab: 1024x700-dark-zh-fixtures  open=38.900000005960464ms list=92.90000000596046ms thumb=135.69999998807907ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: 900x650-dark-zh-fixtures  open=33.400000005960464ms list=80.69999998807907ms thumb=111.5ms cards=0 scroll=0px advancedScroll=0px
+panel-lab: apply ring=27.099999994039536ms ready=93.69999998807907ms paint=103.40000000596046ms scene=3840x2160
+panel-lab: captured 14 states, 0 failed, apply phase captured
+panel-lab: wrote D:\DeepSeek Harness(2)\github-upload\screenshots\v2.7.0-before\metrics.json
+panel-lab: PASS

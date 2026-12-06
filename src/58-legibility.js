@@ -16,7 +16,15 @@
 		 * 排版面板与壁纸面板的“可读性”分区共用这一份状态，subscribe 即时同步。
 		 */
 		const LEGIBILITY_KEY = "tianlight.legibility";
-		const LEGIBILITY_DEFAULTS = { enabled: true, threshold: 4.5, boost: 0.12 };
+		/**
+		 * v2.7.0: the readability guard ships **off** by default. A missing
+		 * `tianlight.legibility` key (new install / fresh profile) no longer adds the
+		 * panel tint, text shadow or a second blur layer on its own. Existing stored
+		 * settings (enabled/disabled, threshold, boost) are read unchanged — this is
+		 * a default-value change, not a hidden migration. Users can still turn the
+		 * guard on in Wallpaper → Advanced → Readability.
+		 */
+		const LEGIBILITY_DEFAULTS = { enabled: false, threshold: 4.5, boost: 0.12 };
 		const LEGIBILITY_THRESHOLD_MIN = 3;
 		const LEGIBILITY_THRESHOLD_MAX = 7;
 		/**
@@ -108,6 +116,8 @@
 				"legibility.followWallpaper": "跟随壁纸",
 				"legibility.restoreFollow": "恢复跟随",
 				"legibility.guardLabel": "护栏",
+				"legibility.guard.defaultOff": "默认关闭",
+				"legibility.guard.defaultOffHint": "新安装默认不加深侧栏和对话区，只在需要时手动打开。切到「自动」或「加强」后仍只改文字底下的底色，壁纸本身不动。",
 				"legibility.guard.auto": "自动",
 				"legibility.guard.strong": "加强",
 				"legibility.guard.off": "关闭",
@@ -145,6 +155,8 @@
 				"legibility.followWallpaper": "Follow wallpaper",
 				"legibility.restoreFollow": "Restore follow",
 				"legibility.guardLabel": "Guard",
+				"legibility.guard.defaultOff": "Off by default",
+				"legibility.guard.defaultOffHint": "A fresh install does not deepen the sidebar or the conversation on its own. Switch the guard to Auto or Strong when you want the extra underlay; the wallpaper itself is still untouched.",
 				"legibility.guard.auto": "Auto",
 				"legibility.guard.strong": "Strong",
 				"legibility.guard.off": "Off",
@@ -933,7 +945,8 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 		 */
 		function surfacesDecideZone(input) {
 			const zone = SURFACES_ZONES.indexOf(input.zone) >= 0 ? input.zone : "sidebar";
-			const guard = SURFACES_GUARDS.indexOf(input.guard) >= 0 ? input.guard : "auto";
+			// v2.7.0: an unknown/missing guard is off, matching tl5SurfacesDefaults().
+			const guard = SURFACES_GUARDS.indexOf(input.guard) >= 0 ? input.guard : "off";
 			const target = tl5SurfacesTarget(guard, input.threshold);
 			// v2.6.0 §2.4: 求解目标 = 阈值 + SOLVE_MARGIN（默认 4.5 + 0.5 = 5.0）。
 			// 阈值本身（target / 面板显示 / 滑杆）不变 —— 余量只加在求解器里。
@@ -4557,12 +4570,19 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 										className: "tl-font-option",
 										"data-tl-surf-guard": value,
 										"data-active": guard === value ? "" : undefined,
+										"aria-pressed": guard === value ? "true" : "false",
+										"aria-label": t("legibility.guardLabel") + " · " + t("legibility.guard." + value),
 										onClick: () => updateSurfaces({ guard: value }),
 									},
 									t("legibility.guard." + value),
 								),
 							),
 						),
+					),
+					React.createElement(
+						"p",
+						{ className: "tl-wall-hint", "data-tl-surf-default-hint": "" },
+						t("legibility.guard.defaultOff") + " · " + t("legibility.guard.defaultOffHint"),
 					),
 					// 表面厚度：两个区域各一行 + 一行真实对比度
 					React.createElement("div", { className: "tl-font-section-title" }, t("legibility.surfaces")),

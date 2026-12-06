@@ -181,6 +181,8 @@
 				"lib.pick.more": "更多设置",
 				"lib.pick.back": "返回快捷选择",
 				"lib.pick.applied": "已切换：{name}",
+				"lib.pick.already": "已经是当前壁纸",
+				"lib.list.more": "显示更多（还有 {n} 张）",
 				"lib.pick.failed": "切换失败：{reason}",
 				"lib.pick.noScene": "壁纸场景未启用：请先在高级中开启壁纸模块",
 				"lib.card.inUse": "使用中",
@@ -550,6 +552,8 @@
 				"lib.pick.more": "More settings",
 				"lib.pick.back": "Back to quick pick",
 				"lib.pick.applied": "Switched to: {name}",
+				"lib.pick.already": "Already showing this wallpaper",
+				"lib.list.more": "Show more ({n} left)",
 				"lib.pick.failed": "Switch failed: {reason}",
 				"lib.pick.noScene": "Wallpaper scene is off: enable the Wallpaper module in Advanced",
 				"lib.card.inUse": "In use",
@@ -1026,6 +1030,94 @@ body[data-dsh-tianlight] [data-tl-wall] .tl-wall-badge-hint {
 	font-weight: 600;
 	line-height: 1.6;
 	cursor: help;
+}
+/* ---- v2.7.0 wallpaper-panel UX/perf pass ---------------------------------
+   All rules stay scoped to the skin body + the wallpaper host. No new colour
+   literals: every colour comes from an existing --tl-* token. */
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-pick-info {
+	width: 100%;
+	margin: 0;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--tl-ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* Keyboard-reachable file inputs: the label is the visible button, the input is
+   visually hidden but stays in the focus order (display:none removed). */
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-file-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-upload:focus-within {
+	outline: 2px solid var(--tl-accent);
+	outline-offset: 2px;
+}
+/* Long libraries grow one page at a time. */
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-more {
+	display: flex;
+	justify-content: center;
+	margin: 4px 0 0;
+}
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-more-btn {
+	border-color: var(--tl-accent);
+	background: color-mix(in srgb, var(--tl-accent) 12%, transparent);
+	color: var(--tl-ink);
+	font-weight: 600;
+}
+/* Offscreen cards skip layout/paint; the intrinsic size keeps scroll height
+   stable before a card has ever been rendered. */
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-cell {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 200px;
+}
+/* A scene/web card without a host preview gets a readable tile instead of an
+   empty <img> that collapses to a blank box. */
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-thumb-fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--tl-ink-soft);
+}
+/* Selected state is not conveyed by colour alone: a thicker underlined label
+   accompanies the accent fill (aria-pressed carries the same fact to AT). */
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-filter-row .tl-wall-filter-chip[data-active],
+body[data-dsh-tianlight] [data-tl-wall] .tl-wall-view-switch button[data-active] {
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+/* 1024x700 / 900x650: trim vertical chrome so the first wallpaper row stays in
+   the first screen; the panel itself stays 320px (or 88vw on narrower windows). */
+@media (max-width: 1100px) {
+	body[data-dsh-tianlight] [data-tl-wall] .tl-wall-inner {
+		gap: 8px;
+	}
+}
+@media (max-height: 720px) {
+	body[data-dsh-tianlight] [data-tl-wall] .tl-wall-inner {
+		gap: 7px;
+		padding-top: 10px;
+	}
+	body[data-dsh-tianlight] [data-tl-wall] .tl-wall-sticky {
+		margin-top: -10px;
+		padding-top: 10px;
+		padding-bottom: 8px;
+		gap: 5px;
+	}
 }
 `);
 

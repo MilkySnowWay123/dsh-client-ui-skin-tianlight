@@ -5,6 +5,12 @@
 			 * presets/*.json as shareable copies; the panel uses this list so browsing
 			 * the gallery never needs a network call.
 			 */
+			/**
+			 * v2.7.0: the wallpaper grid renders one page at a time (48 cards) and grows
+			 * on demand, so a large WE/upload library does not build hundreds of
+			 * offscreen cards (and start hundreds of lazy image requests) on open.
+			 */
+			const PANEL_LIST_PAGE = 48;
 			const PRESET_ZONES = {
 				separate: false,
 				main: { fit: "cover", ratio: "auto", zoom: 100, cx: 50, cy: 50, fx: 38, fy: 50, dim: 0, blur: 0 },
@@ -120,6 +126,16 @@
 				// discoverability hint; the pick view is a pure visual grid.
 				const [toast, setToast] = React.useState(null);
 				const [pickError, setPickError] = React.useState("");
+				// v2.7.0: async work started from the panel (URL probe, frame sampling)
+				// must stop applying once the panel is closed; closing unmounts the tree,
+				// but an awaited promise keeps its old closure alive.
+				const aliveRef = React.useRef(true);
+				React.useEffect(() => {
+					aliveRef.current = true;
+					return () => {
+						aliveRef.current = false;
+					};
+				}, []);
 				const showToast = (text) => {
 					const next = { text, at: Date.now() };
 					setToast(next);
@@ -142,14 +158,37 @@
 				// "error" only after both attempts failed, with an inline retry button.
 				const [listState, setListState] = React.useState("loading");
 				const [listAttempt, setListAttempt] = React.useState(0);
+				// v2.7.0: render one page of the grid at a time. A large WE/uploads
+				// library no longer builds every card (and starts every lazy image) on
+				// open; "show more" grows the page by PANEL_LIST_PAGE.
+				const [listRenderCap, setListRenderCap] = React.useState(PANEL_LIST_PAGE);
+				const [engineProbeBusy, setEngineProbeBusy] = React.useState(false);
 				const applyWallpaperList = (list) => {
 					if (list === null) return;
 					setItems(list);
 					setListState("ready");
 				};
+				// v2.7.0: one reset path for every route back to the pick view, so a
+				// filter opened in Advanced can never become a "ghost filter" that makes
+				// the simple grid look empty. Mirrors the view-switch reset below.
+				const resetPickFilters = () => {
+					setQuery("");
+					setFavoritesOnly(false);
+					setTagFilter([]);
+					setShowHidden(false);
+					setTagEditorUrl("");
+					setComposer("none");
+					setNote("");
+					setPickError("");
+				};
 				// ---- library v2: explicit sort + recent-use order ----
 				const [sortMode, setSortMode] = React.useState("name");
 				const [recentUrls, setRecentUrls] = React.useState(() => readPanelRecent());
+				// Reset the grid page whenever the visible set can change. Declared after
+				// every state it reads: a dependency array is evaluated during render.
+				React.useEffect(() => {
+					setListRenderCap(PANEL_LIST_PAGE);
+				}, [query, favoritesOnly, tagFilter, sourceTab, sortMode, showHidden, listAttempt]);
 				const rememberWallpaper = (url) => {
 					if (typeof url !== "string" || url === "") return;
 					// S4: one shared recent-list implementation (also used by the WE library);
@@ -162,25 +201,43 @@
 				const [engineProbe, setEngineProbe] = React.useState(0);
 				React.useEffect(() => {
 					let alive = true;
+					const controller = typeof AbortController === "function" ? new AbortController() : null;
+					setEngineProbeBusy(true);
 					// The api query is the host/client route-contract handshake: a host that
 					// speaks a different contract answers `stale: true`, which the panel
 					// surfaces as a "restart DSH" hint instead of a bare network error. The
 					// host build number is diagnostics only, so a browser-half update no
 					// longer demands a restart.
-					void fetch(ASSET_BASE + "/_engines?api=" + encodeURIComponent(HOST_API), { cache: "no-store" })
+					void fetch(ASSET_BASE + "/_engines?api=" + encodeURIComponent(HOST_API), {
+						cache: "no-store",
+						signal: controller === null ? undefined : controller.signal,
+					})
 						.then((response) => (response.ok ? response.json() : null))
 						.then((value) => {
 							rememberHostIdentity(value);
-							if (alive) setEngine(value ?? { webwallgl: false, adapter: false, sceneProjects: 0, unreachable: true });
+							if (alive) {
+								setEngine(value ?? { webwallgl: false, adapter: false, sceneProjects: 0, unreachable: true });
+								setEngineProbeBusy(false);
+							}
 						})
 						.catch(() => {
 							// A failed request is NOT "host too old": the host may be healthy and
 							// the network (or a reload) transiently broken. Track it separately so
 							// the panel never tells the user to restart DSH for a network blip.
-							if (alive) setEngine({ webwallgl: false, adapter: false, sceneProjects: 0, unreachable: true });
+							if (alive) {
+								setEngine({ webwallgl: false, adapter: false, sceneProjects: 0, unreachable: true });
+								setEngineProbeBusy(false);
+							}
 						});
 					return () => {
 						alive = false;
+						if (controller !== null) {
+							try {
+								controller.abort();
+							} catch {
+								// already settled
+							}
+						}
 					};
 				}, [engineProbe]);
 				const hostStale = engine !== null && engine.stale === true;
@@ -355,9 +412,23 @@
 				React.useEffect(() => {
 					let alive = true;
 					let retryTimer = 0;
+					let requestSeq = 0;
+					let controller = null;
 					const load = (attempt) => {
-						void listWallpapers().then((list) => {
-							if (alive === false) return;
+						// v2.7.0: abort the previous in-flight list request and ignore a late
+						// answer from an older attempt (a fast retry/close used to be able to
+						// overwrite the newer list).
+						if (controller !== null) {
+							try {
+								controller.abort();
+							} catch {
+								// already settled
+							}
+						}
+						controller = typeof AbortController === "function" ? new AbortController() : null;
+						const seq = ++requestSeq;
+						void listWallpapers(controller === null ? null : { signal: controller.signal }).then((list) => {
+							if (alive === false || seq !== requestSeq) return;
 							if (list !== null) {
 								setItems(list);
 								setListState("ready");
@@ -379,6 +450,13 @@
 					return () => {
 						alive = false;
 						if (retryTimer !== 0) globalThis.clearTimeout(retryTimer);
+						if (controller !== null) {
+							try {
+								controller.abort();
+							} catch {
+								// already settled
+							}
+						}
 					};
 				}, [listAttempt]);
 				const pick = (choice) => {
@@ -411,6 +489,18 @@
 					// real failure the user must see, not a silent dead click.
 					if (wallpaperController === null) {
 						setPickError(t("lib.pick.noScene"));
+						return;
+					}
+					// v2.7.0: clicking the wallpaper that is already active is a no-op
+					// (toast only). Re-applying it re-triggered the scene swap and the
+					// panel's own re-render for no visual change.
+					const unchanged =
+						active === (choice === null ? "" : choice.url) &&
+						(choice === null
+							? activeChoice === null
+							: activeChoice !== null && activeChoice.kind === choice.kind && activeChoice.still === choice.still);
+					if (unchanged) {
+						showToast(t("lib.pick.already"));
 						return;
 					}
 					const previousActive = active;
@@ -997,6 +1087,9 @@
 					let kind = draftKind === "image" ? "image" : draftKind === "video" ? "video" : null;
 					if (kind === null) kind = tl5MediaKindFromName(clean);
 					if (kind === null) kind = await probeUrlKind(url);
+					// v2.7.0: the probe can take up to ~11 s. If the panel was closed while
+					// it ran, do not switch the wallpaper behind the user's back.
+					if (aliveRef.current !== true) return;
 					if (kind === null) {
 						setDraftBusy(false);
 						setDraftNote(t("lib.url.notMedia"));
@@ -1064,6 +1157,7 @@
 					setFrameBusy(true);
 					setFrameStatus(t("lib.frame.sampling"));
 					void sampleVideoFrames(url, 6).then((result) => {
+						if (aliveRef.current !== true) return;
 						setFrameBusy(false);
 						if (result.ok === true) {
 							setFrames(result.frames);
@@ -1316,6 +1410,10 @@
 					return copy;
 				};
 				const sortedItems = sortLibraryItems(visibleItems);
+				// v2.7.0: one rendered page; "show more" extends it. The auto card is
+				// always rendered separately, before this list.
+				const shownItems = sortedItems.slice(0, listRenderCap);
+				const remainingItems = sortedItems.length - shownItems.length;
 				const editingItem = tagEditorUrl === "" ? null : items.find((item) => item.url === tagEditorUrl) ?? null;
 				const editingMeta = editingItem === null ? { favorite: false, tags: [] } : metaOf(editingItem);
 				const addTag = () => {
@@ -1543,6 +1641,12 @@
 					}
 					return "";
 				})();
+				// v2.7.0: the default pick view keeps the two orientation lines the
+				// requirements ask for ("current wallpaper / quality") on one compact row.
+				const pickInfoText =
+					t("lib.current.prefix") +
+					currentTitle +
+					(qualityNote + qualityExtra === "" ? "" : " · " + qualityNote + qualityExtra);
 				const readyListHint =
 					composer === "url"
 						? t("lib.listHint.url")
@@ -1667,19 +1771,13 @@
 											key: value,
 											type: "button",
 											"data-active": view === value ? "" : undefined,
+											"aria-pressed": view === value,
 											onClick: () => {
 												setView(value);
 												setPickError("");
 												// Simple view has no filter row; clear hidden filters so the list
 												// cannot look mysteriously empty after leaving 高级.
-												if (value === "pick") {
-													setQuery("");
-													setFavoritesOnly(false);
-													setTagFilter([]);
-													setShowHidden(false);
-													setTagEditorUrl("");
-													setComposer("none");
-												}
+												if (value === "pick") resetPickFilters();
 											},
 										},
 										label,
@@ -1704,7 +1802,7 @@
 						view === "pick"
 							? React.createElement(
 									"div",
-									{ className: "tl-wall-pick-status", "data-tl-pick-status": "" },
+									{ className: "tl-wall-pick-status", "data-tl-pick-status": "", role: "status", "aria-live": "polite" },
 									React.createElement(
 										"p",
 										{ className: "tl-wall-status", "data-tone": statusTone, title: statusHint },
@@ -1718,7 +1816,16 @@
 												actionLabel,
 											)
 										: null,
-									pickError === "" ? null : React.createElement("p", { className: "tl-wall-pick-error", "data-tl-pick-error": "" }, pickError),
+									React.createElement(
+										"p",
+										{
+											className: "tl-wall-current tl-wall-pick-info",
+											"data-tl-pick-info": "",
+											title: pickInfoText,
+										},
+										pickInfoText,
+									),
+									pickError === "" ? null : React.createElement("p", { className: "tl-wall-pick-error", "data-tl-pick-error": "", role: "alert" }, pickError),
 								)
 							: null,
 						React.createElement(
@@ -1736,8 +1843,9 @@
 												"data-tl-back-quick": "",
 												onClick: () => {
 													setView("pick");
-													setComposer("none");
-													setPickError("");
+													// v2.7.0: same reset as the view switch; previously this
+													// path left ghost filters active in the pick grid.
+													resetPickFilters();
 												},
 											},
 											t("lib.pick.back"),
@@ -1819,6 +1927,7 @@
 														className: "tl-source-card tl-wall-quick-source-btn",
 														"data-tl-quick-source": id,
 														title: hint,
+														"aria-label": label + " · " + hint,
 														onClick: () => openQuickSource(id),
 													},
 													React.createElement("span", { className: "tl-source-name" }, label),
@@ -1828,7 +1937,7 @@
 										),
 										React.createElement(
 											"div",
-											{ className: "tl-wall-filter-row" },
+											{ className: "tl-wall-filter-row", role: "group", "aria-label": t("lib.group.sources") },
 											[
 												["all", t("lib.source.all"), allCount],
 												["local", t("lib.source.localShort"), localCount],
@@ -1842,6 +1951,7 @@
 														type: "button",
 														className: "tl-wall-filter-chip",
 														"data-active": sourceTab === value && composer === "none" ? "" : undefined,
+														"aria-pressed": sourceTab === value && composer === "none",
 														onClick: () => {
 															setSourceTab(value);
 															setComposer("none");
@@ -1871,6 +1981,11 @@
 										{ className: "tl-wall-hint tl-wall-quality", title: qualityNote + qualityExtra },
 										qualityNote + qualityExtra,
 									)
+								: null,
+							// v2.7.0: the advanced view used to swallow apply failures (pickError
+							// and the toast were pick-only), so a click could look dead.
+							view === "advanced" && pickError !== ""
+								? React.createElement("p", { className: "tl-wall-pick-error", "data-tl-pick-error": "", role: "alert" }, pickError)
 								: null,
 							view === "advanced" && showPlaybackAction
 								? React.createElement(
@@ -2027,6 +2142,7 @@
 											className: "tl-wall-textarea",
 											rows: 3,
 											placeholder: t("lib.we.placeholder"),
+											"aria-label": t("lib.we.manual"),
 											value: weDraft,
 											onChange: (event) => setWeDraft(event.target.value),
 										}),
@@ -2075,8 +2191,10 @@
 									"div",
 									{ className: "tl-wall-library" },
 							// v0.5.3: upload is an advanced-view action; the pick view must not
-							// contain a file picker at all.
-							view === "advanced"
+							// contain a file picker at all. v2.7.0: except when the library is
+							// empty — the empty-state copy tells the user to upload, so the entry
+							// must exist in the default view too.
+							view === "advanced" || (listState === "ready" && allCount === 0)
 								? React.createElement(
 								"div",
 								{ className: "tl-wall-tabs" },
@@ -2091,9 +2209,10 @@
 									React.createElement("input", {
 										type: "file",
 										accept: "video/*,image/*",
+										className: "tl-wall-file-input",
+										"aria-label": t("lib.upload.button"),
 										disabled: uploadBusy,
 										onChange: uploadWallpaper,
-										style: { display: "none" },
 									}),
 								),
 								React.createElement(
@@ -2111,19 +2230,23 @@
 											{
 												type: "button",
 												className: "tl-font-option",
+												disabled: engineProbeBusy,
+												"aria-busy": engineProbeBusy,
 												onClick: () => {
 													setUploadNote(t("lib.upload.redetecting"));
 													setEngineProbe((value) => value + 1);
 												},
 											},
-											t("lib.upload.redetect"),
+											engineProbeBusy ? t("lib.upload.redetecting") : t("lib.upload.redetect"),
 										)
 									: null,
 								)
 								: null,
 							view === "advanced" && uploadNote !== ""
-								? React.createElement("p", { className: "tl-wall-hint" }, uploadNote)
-								: null,
+								? React.createElement("p", { className: "tl-wall-hint", role: "status", "aria-live": "polite" }, uploadNote)
+								: (listState === "ready" && allCount === 0) && uploadNote !== ""
+									? React.createElement("p", { className: "tl-wall-hint", role: "status", "aria-live": "polite" }, uploadNote)
+									: null,
 							React.createElement("input", {
 								className: "tl-font-input",
 								type: "search",
@@ -2134,7 +2257,10 @@
 							}),
 							// v0.5.0 D1: sort is its own labelled row, so the filter chips keep
 							// their v0.4.0 shape ("全部 N" / "本地" / "WE") that skinlab asserts.
-							React.createElement(
+							// v2.7.0: sorting is an advanced concern; hiding it in the pick view
+							// leaves the first wallpaper card ~40px higher on small windows.
+							view === "advanced"
+								? React.createElement(
 								"div",
 								{ className: "tl-wall-sort-row", role: "group", "aria-label": t("lib.sort") },
 								React.createElement("span", { className: "tl-wall-label" }, t("lib.sort")),
@@ -2157,7 +2283,8 @@
 										label,
 									),
 								),
-							),
+							)
+								: null,
 							// v0.5.3: favorites/tags/clear facets stay in 高级; the pick view keeps
 							// only the source chips, search and sort.
 							view === "advanced"
@@ -2247,6 +2374,7 @@
 															type: "button",
 															className: "tl-font-option",
 															title: t("lib.tag.remove"),
+															"aria-label": t("lib.tag.remove"),
 															onClick: () => removeTag(tag),
 														},
 														"#" + tag + " ×",
@@ -2257,6 +2385,7 @@
 										className: "tl-font-input",
 										type: "text",
 										placeholder: t("lib.tag.placeholder"),
+										"aria-label": t("lib.tag.prefix"),
 										value: tagDraft,
 										onChange: (event) => setTagDraft(event.target.value),
 										onKeyDown: (event) => {
@@ -2305,7 +2434,7 @@
 										React.createElement("span", { className: "tl-wall-tags-mini" }, t("lib.card.autoNote")),
 										active === "" ? React.createElement("span", { className: "tl-wall-using", "data-tl-in-use": "" }, t("lib.card.inUse")) : null,
 									),
-							sortedItems.map(({ item, meta }) =>
+							shownItems.map(({ item, meta }) =>
 								React.createElement(
 									"div",
 									{ key: item.id, className: "tl-wall-cell", "data-tl-hidden": meta.hidden ? "" : undefined },
@@ -2332,19 +2461,18 @@
 														src: previewOf(item),
 														alt: displayNameOf(item),
 														loading: "lazy",
+														decoding: "async",
+														draggable: false,
 														onError: (event) => {
 															event.currentTarget.style.display = "none";
 														},
 													})
 												: item.kind === "scene" || item.kind === "web"
-													? React.createElement("img", {
-															src: "",
-															alt: displayNameOf(item),
-															loading: "lazy",
-															onError: (event) => {
-																event.currentTarget.style.display = "none";
-															},
-														})
+													? React.createElement(
+															"span",
+															{ className: "tl-wall-thumb-fallback", "aria-hidden": "true" },
+															kindLabelOf(item),
+														)
 													: item.kind === "video"
 														? React.createElement("video", {
 																src: item.url + "#t=0.1",
@@ -2364,6 +2492,11 @@
 																src: item.url,
 																alt: displayNameOf(item),
 																loading: "lazy",
+																decoding: "async",
+																draggable: false,
+																onError: (event) => {
+																	event.currentTarget.style.display = "none";
+																},
 															}),
 										),
 										React.createElement("span", { className: "tl-wall-name" }, displayNameOf(item)),
@@ -2389,6 +2522,13 @@
 												)
 											: null,
 									),
+									// v2.7.0: hide/favourite/mode-slot are management actions, not part
+									// of the pick grid (WALLPAPER-UI.md:147). They covered the
+									// thumbnail and added four Tab stops to every card.
+									view === "advanced"
+										? React.createElement(
+										React.Fragment,
+										null,
 									React.createElement(
 										"button",
 										{
@@ -2439,6 +2579,8 @@
 										},
 										"\u263e",
 									),
+									)
+										: null,
 									// Tag editing is an advanced-view action; its editor container is
 									// hidden in the pick view, so rendering the "#" there made a
 									// button that could not do anything.
@@ -2461,6 +2603,24 @@
 								),
 							),
 						),
+						// v2.7.0: grow the grid one page at a time instead of mounting a
+						// 1000-card WE library at once. `aria-live` announces the count.
+						composer === "none" && remainingItems > 0
+							? React.createElement(
+									"div",
+									{ className: "tl-wall-more", role: "status", "aria-live": "polite" },
+									React.createElement(
+										"button",
+										{
+											type: "button",
+											className: "tl-font-option tl-wall-more-btn",
+											"data-tl-more": "",
+											onClick: () => setListRenderCap((cap) => cap + PANEL_LIST_PAGE),
+										},
+										t("lib.list.more", { n: remainingItems }),
+									),
+								)
+							: null,
 						composer === "none" && listState === "ready" && filtersActive && visibleItems.length === 0
 							? React.createElement(
 									"div",
@@ -2590,6 +2750,7 @@
 										type: "url",
 										"data-tl-wall-url-input": "",
 										placeholder: t("lib.url.placeholder"),
+										"aria-label": t("lib.quick.url"),
 										value: draft,
 										onChange: (event) => {
 											setDraft(event.target.value);
@@ -2611,7 +2772,7 @@
 									),
 									React.createElement(
 										"p",
-										{ className: "tl-wall-hint" },
+										{ className: "tl-wall-hint", role: "status", "aria-live": "polite" },
 										draftNote === ""
 											? t("lib.url.autoHint")
 											: draftNote,
@@ -2886,7 +3047,7 @@
 										t("lib.frame.currentPrefix") + Number(activeChoice.still).toFixed(1) + t("lib.frame.currentSuffix"),
 									)
 								: null,
-							frameStatus === "" ? null : React.createElement("p", { className: "tl-wall-hint" }, frameStatus),
+							frameStatus === "" ? null : React.createElement("p", { className: "tl-wall-hint", role: "status" }, frameStatus),
 							frameSource === "" || activeChoice === null || frameSource !== activeChoice.url || frames.length === 0
 								? null
 								: React.createElement(
@@ -3498,9 +3659,10 @@
 														React.createElement("input", {
 															type: "file",
 															accept: ".tgz,.tar.gz,application/gzip,application/x-gzip",
+															className: "tl-wall-file-input",
+															"aria-label": t("lib.bundleImport"),
 															disabled: importBusy,
 															onChange: importBundle,
-															style: { display: "none" },
 														}),
 													)
 												: null,
@@ -3556,8 +3718,9 @@
 						React.createElement(section.Component, { key: "tl5-" + section.id }),
 					),
 					// v0.5.3: transient picker feedback ("已切换：…"/inline errors live in the
-					// compact status row). Rendered last so it floats above the grid.
-					toast === null || view !== "pick"
+					// compact status row). Rendered last so it floats above the grid. v2.7.0:
+					// also visible in the advanced view, where a click used to fail silently.
+					toast === null
 						? null
 						: React.createElement("div", { className: "tl-wall-toast", "data-tl-toast": "", role: "status" }, toast.text),
 				);
