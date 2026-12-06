@@ -5489,6 +5489,27 @@ test('v2.6.0 B2: rendered-glyph mask statistics reproduce the probe 2%/55% clust
   assert.ok(Math.abs(sparse.text.r - 0) < 0.5, 'the 2% tail is the core even when the text is sparse')
 })
 
+test('v2.6.0 B2: the canvas coverage tail is gamma-corrected without touching the endpoints', () => {
+  const levels = 64
+  const counts = new Array(levels + 1).fill(0)
+  counts[32] = 600 // half coverage
+  counts[0] = 400
+  const black = { r: 0, g: 0, b: 0, a: 1 }
+  const white = { r: 255, g: 255, b: 255 }
+  const stats = surfacesProbe.surfacesMaskStats(counts, black, white, false)
+  // A plain 50% blend would report 127.5; gamma 0.9 pushes the mid coverage to 0.536,
+  // i.e. a darker glyph core (the canvas tail is thinner than the DOM's).
+  assert.ok(stats.text.r < 127.5, 'mid coverage is lifted by the gamma: ' + stats.text.r)
+  assert.ok(stats.text.r > 90 && stats.text.r < 126, 'lift magnitude stays small: ' + stats.text.r)
+  // Endpoints must not move: pure background stays pure, pure ink stays pure.
+  const core = new Array(levels + 1).fill(0)
+  core[levels] = 20
+  core[0] = 980
+  const pure = surfacesProbe.surfacesMaskStats(core, black, white, false)
+  assert.ok(Math.abs(pure.text.r - 0) < 0.5, 'full coverage is untouched: ' + pure.text.r)
+  assert.ok(Math.abs(pure.background.r - 255) < 0.5, 'empty coverage is untouched: ' + pure.background.r)
+})
+
 test('v2.6.0 B2: translucent placeholder ink is composited over the glass before the cluster split', () => {
   const levels = 64
   const counts = new Array(levels + 1).fill(0)

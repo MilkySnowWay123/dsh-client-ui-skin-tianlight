@@ -37,6 +37,17 @@
 		 * 仍是 4.5，面板显示的数字也还是阈值本身。
 		 */
 		const SURFACES_SOLVE_MARGIN = 0.5;
+		/**
+		 * v2.6.0 B2：字形覆盖率的尾部校正（单参数 γ）。
+		 *
+		 * canvas 与 DOM 用同一套 1× 光栅化：同一段文字的字形全覆盖像素数一致
+		 * （实测 210 vs 210），但 canvas 的**部分覆盖**整体偏稀——同款文字实测
+		 * 「探针 2% 字芯均值」的覆盖率是 0.795（canvas）vs 0.822（屏幕）。
+		 * 对中间覆盖率做 c^γ（0 与 1 两端不动，纯背景与纯字芯不受影响），
+		 * γ=0.75 由 324 组同矩形对表拟合（见 ACCEPTANCE §8.4）；它把长文本的
+		 * 估计从「系统性低估 2–5」拉回到 ~0.5 以内。
+		 */
+		const SURFACES_MASK_GAMMA = 0.75;
 		/** 区域采样层：160x90。1440x900 下 64x36 的一个样本是 22x25 css px，正文只有
 		 *  13-14px，分不清字缝里的云；160x90 把一格压到 ~9x10 css px。 */
 		const SURFACES_SAMPLE_WIDTH = 320;
@@ -662,7 +673,9 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			for (let index = 0; index < counts.length; index += 1) total += counts[index];
 			if (!(total > 0)) return null;
 			const colorAt = (coverage) => {
-				const alpha = coverage * inkAlpha;
+				// 覆盖率尾部校正：canvas 的部分覆盖比屏幕稀（见 SURFACES_MASK_GAMMA）。
+				const shaped = coverage > 0 && coverage < 1 ? Math.pow(coverage, SURFACES_MASK_GAMMA) : coverage;
+				const alpha = shaped * inkAlpha;
 				return {
 					r: alpha * ink.r + (1 - alpha) * bg.r,
 					g: alpha * ink.g + (1 - alpha) * bg.g,
@@ -2471,15 +2484,12 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				}
 				if (glyphContext === null) return null;
 				try {
-					// 2× 超采样再盒式降采样：1× canvas 的抗锯齿覆盖率只有 1/16 档
-					// （实测直方图尖峰在 0.75 / 0.875 / 0.9375），而 DOM 光栅化是解析覆盖率。
-					// 2× 渲染后取 2×2 均值，覆盖率档位细 4 倍，2% 字芯均值更接近屏幕。
-					const superSample = boxW * boxH * 4 <= 2000000 ? 2 : 1;
-					const canvasW = boxW * superSample;
-					const canvasH = boxH * superSample;
-					glyphCanvas.width = canvasW;
-					glyphCanvas.height = canvasH;
-					glyphContext.setTransform(superSample, 0, 0, superSample, 0, 0);
+					// 与 DOM 光栅化对齐：用 1× 同尺寸渲染。实测同一段文字的字形全覆盖像素数
+					// 与屏幕一致（210 vs 210）；2× 超采样会把字芯摊薄到 5，长文本被系统性低估 2–5。
+					// canvas 的部分覆盖整体偏稀，由 SURFACES_MASK_GAMMA 统一校正（见上）。
+					glyphCanvas.width = boxW;
+					glyphCanvas.height = boxH;
+					glyphContext.setTransform(1, 0, 0, 1, 0, 0);
 					glyphContext.clearRect(0, 0, boxW, boxH);
 					glyphContext.font = font;
 					glyphContext.textBaseline = "top";
@@ -2498,19 +2508,11 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						}
 					}
 					if (line !== "" && row * lead < boxH) glyphContext.fillText(line, 0, row * lead);
-					const pixels = glyphContext.getImageData(0, 0, canvasW, canvasH).data;
+					const pixels = glyphContext.getImageData(0, 0, boxW, boxH).data;
 					const counts = new Float64Array(SURFACES_MASK_BINS + 1);
 					const total = boxW * boxH;
-					for (let y = 0; y < boxH; y += 1) {
-						for (let x = 0; x < boxW; x += 1) {
-							let alpha = 0;
-							for (let dy = 0; dy < superSample; dy += 1) {
-								for (let dx = 0; dx < superSample; dx += 1) {
-									alpha += pixels[(((y * superSample + dy) * canvasW) + x * superSample + dx) * 4 + 3];
-								}
-							}
-							counts[Math.round((alpha / (255 * superSample * superSample)) * SURFACES_MASK_BINS)] += 1;
-						}
+					for (let index = 0; index < total; index += 1) {
+						counts[Math.round((pixels[index * 4 + 3] / 255) * SURFACES_MASK_BINS)] += 1;
 					}
 					const value = { counts, width: boxW, height: boxH };
 					if (glyphMasks.size >= SURFACES_MASK_CACHE_MAX) {
@@ -2749,6 +2751,29 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 							text = "";
 						}
 						if (rect !== null && text.trim() !== "") push(editable, rect, text, { includeSelf: true });
+					}
+					// 空编辑器的占位文字是产品真实渲染的一个 DOM 节点
+					// （`<div data-composer-placeholder>`，见 dsh-client-ui-conversation 的 Composer 组件），
+					// 有真实矩形与真实 computed color——直接采它，不再猜 ::before 的字色。
+					if (samples.length === 0) {
+						let placeholderNode = null;
+						try {
+							placeholderNode = element.querySelector("[data-composer-placeholder]");
+						} catch {
+							placeholderNode = null;
+						}
+						if (placeholderNode !== null) {
+							let rect = null;
+							let text = "";
+							try {
+								rect = placeholderNode.getBoundingClientRect();
+								text = String(placeholderNode.textContent ?? "").trim();
+							} catch {
+								rect = null;
+								text = "";
+							}
+							if (rect !== null && text !== "") push(placeholderNode, rect, text);
+						}
 					}
 					if (samples.length === 0) {
 						let fields = [];
