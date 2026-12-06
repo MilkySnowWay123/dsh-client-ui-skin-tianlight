@@ -123,6 +123,8 @@ for (const shot of shots) {
         pixels: stats.pixels,
         ink: sample.ink,
         bg: sample.bg,
+        probeBg: [round2(stats.background.r), round2(stats.background.g), round2(stats.background.b)],
+        probeText: [round2(stats.text.r), round2(stats.text.g), round2(stats.text.b)],
       })
     }
   }
