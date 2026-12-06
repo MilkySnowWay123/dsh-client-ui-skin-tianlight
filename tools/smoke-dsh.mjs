@@ -1276,6 +1276,17 @@ async function captureMatrix(cdp, dir) {
             if (typedFacts !== null && typedFacts.rects !== undefined && typedFacts.rects.composerText !== null) {
               componentsDomAll.push(typedFacts)
             }
+            // v2.6.0 A9.4: typing changes the composer text but not the attributes the
+            // legibility observer watches, so the zone snapshot could still describe the
+            // pre-typing state. Ask the skin for a normal (throttled) evaluation while the
+            // typed text is on screen, then record it — no checkNow, no full-resolution
+            // diagnostic path, so the 8 ms perf sample stays a normal evaluation.
+            try {
+              await cdp.eval('(() => { try { globalThis.tianlightSurfaces?.refresh?.(); return true; } catch (error) { return String(error); } })()', 5_000)
+            } catch (error) {
+              console.log('  [NOTE] typed-state refresh failed: ' + (error instanceof Error ? error.message : String(error)))
+            }
+            await sleep(2_000)
             await shoot(shotName + '-composer-typed')
             await captureComponentDebug(shotName + '-composer-typed')
             // The product's composer is a Lexical contenteditable, so the old
@@ -1298,6 +1309,13 @@ async function captureMatrix(cdp, dir) {
             '})()')
           if (menuOpened === true) {
             // 节流评估最长 1.5 s：等它跑完再拍，截到的才是「菜单已被求解」的画面。
+            // v2.6.0 A9.4: make the menu-open state part of a normal evaluation explicitly
+            // (the attribute observer usually does this, but a just-mounted portal can race).
+            try {
+              await cdp.eval('(() => { try { globalThis.tianlightSurfaces?.refresh?.(); return true; } catch (error) { return String(error); } })()', 5_000)
+            } catch (error) {
+              console.log('  [NOTE] menu-state refresh failed: ' + (error instanceof Error ? error.message : String(error)))
+            }
             await sleep(2_200)
             const componentFacts = await cdp.eval(
               '(() => {' +
@@ -1529,11 +1547,13 @@ async function captureMatrix(cdp, dir) {
           '});' +
           'await new Promise((done) => setTimeout(done, 120));' +
           'try { if (observer !== null) observer.disconnect(); } catch (error) {}' +
+          'let skinTiming = null;' +
+          'try { skinTiming = typeof api.timing === "function" ? api.timing() : null; } catch (error) { skinTiming = null; }' +
           'const settledMs = Math.round(settled);' +
           'const before = [];' +
           'const after = [];' +
           'longTaskStarts.forEach((start, index) => { (start < settledMs ? before : after).push(longTasks[index]); });' +
-          'return { transition: ' + JSON.stringify(matrixTransition) + ', target: ' + JSON.stringify(mode) + ', flipMs: Math.round(flipMs), settledMs, longTasks, longTaskStarts, longTasksBeforeSettle: before, longTasksAfterSettle: after, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), maxLongTaskBeforeSettleMs: before.length === 0 ? 0 : Math.max(...before), maxLongTaskAfterSettleMs: after.length === 0 ? 0 : Math.max(...after), scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
+          'return { transition: ' + JSON.stringify(matrixTransition) + ', target: ' + JSON.stringify(mode) + ', flipMs: Math.round(flipMs), settledMs, longTasks, longTaskStarts, longTasksBeforeSettle: before, longTasksAfterSettle: after, maxLongTaskMs: longTasks.length === 0 ? 0 : Math.max(...longTasks), maxLongTaskBeforeSettleMs: before.length === 0 ? 0 : Math.max(...before), maxLongTaskAfterSettleMs: after.length === 0 ? 0 : Math.max(...after), skinTiming, scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light" };' +
           '})()',
         5_000,
       )
