@@ -34,7 +34,7 @@
 
 - 天光 v2.6.0 —— 可读性下限（阶段 A）：自动档拆掉「深色 + 极亮壁纸」资格闸门，采样几何 / 雾 / 文字色三处测量链重做，新增像素探针裁判 `tools/model-vs-probe.mjs`（模型自报 vs 探针偏差 ≤ 0.2），面板数字改为真实合成并去掉 0.40 反向着色路径（发布说明见 RELEASE-NOTES-v2.6.0.md；验收见 docs/ACCEPTANCE-v2.6.0.md）
 
-- **阶段 B：玻璃组件**（输入框 / 菜单 / 气泡 / 模型胶囊）：机制已实现（每元素派生填充 alpha、缓存 + 预热、与区域共用评估、快照诊断），**默认关闭**——组件字色估计与探针仍有 max 6.36 偏差，开启会在已达标场景过度加深，等标定完成再打开（常量 `SURFACES_COMPONENT_GUARD_ENABLED`，不加设置键）。详见 `docs/ACCEPTANCE-v2.6.0.md` §8。
+- **阶段 B：玻璃组件**（输入框 / 菜单 / 气泡 / 模型胶囊）：B2 标定改用「离屏 canvas 渲染字形覆盖率 + 探针同口径 2%/55% 统计 + 逐文字矩形背景（含产品材质子层）」，组件估计误差从 max 6.36 / 中位 1.66 降到决策区间（探针 <6:1）max 0.53 / 中位 0.17；但用户口径的全量绝对闸门（max ≤0.5 且中位 ≤0.2）四类组件均未通过，且矩阵内真正 <4.8 的组件文字（菜单值文字 3.40–4.49、浅色 placeholder 4.46）由产品材质层/产品文字色决定——皮肤只改玻璃 alpha 救不了、改产品文字色被 R2 禁止 → **保持默认关闭**（`SURFACES_COMPONENT_GUARD_ENABLED=false`、`SURFACES_COMPONENT_READY` 全 false），默认观感与阶段 A 一致。新增 `tools/component-calibrate.mjs`、`tools/component-diff.mjs`、`tianlightSurfaces.componentDebug()`。详见 `docs/ACCEPTANCE-v2.6.0.md` §8。
 ## [2.5.1] - 2026-12-05
 
 ### 发布说明
