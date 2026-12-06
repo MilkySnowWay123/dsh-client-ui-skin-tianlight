@@ -849,7 +849,9 @@ async function captureMatrix(cdp, dir) {
     // 每张非 typed 抓图前清掉，后续 session/workspace 抓图的文字 2% 簇会被这行字污染
     // （实测 dark-mid 的探针文字簇 187→189，深色场景的对比度就漂 0.24）。清理是 lab 的
     // 责任，不是产品像素：typed 抓图本身保留这行字，其它抓图一律回到空 composer。
-    if (name.endsWith('-composer-typed') === false) {
+    // `-menu-open` also keeps its state: focusing/clearing the composer closes the portal
+    // menu before the screenshot/debug pass (alpha.3b lost all menu debug rows this way).
+    if (name.endsWith('-composer-typed') === false && name.endsWith('-menu-open') === false) {
       await clearComposerDraft()
       await sleep(120)
     }
@@ -2419,6 +2421,7 @@ async function sendTurns(cdp, count) {
     let sent = await sendOneMessage(cdp, text)
     let grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(before) || 0), 20_000)
     let retried = false
+    let reloaded = false
     // A failed first send is a lab artifact, not a product/skin result: dismiss any
     // late-mounting dialog, blur it, then try the same turn once more.
     if (grew.ok !== true && (sent.ok !== true || sent.submitted !== true)) {
@@ -2438,6 +2441,29 @@ async function sendTurns(cdp, count) {
       if (grew.ok !== true && sent.ok === true && sent.submitted === true) {
         grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(before) || 0), 10_000)
       }
+      // Last resort for alpha.3's first-run dialog: a reload closes every product overlay
+      // and draft. The seeded conversation is persisted, so the same turn can be sent once
+      // more without duplicating a delivered message (the failure means it never submitted).
+      if (grew.ok !== true && (sent.ok !== true || sent.submitted !== true)) {
+        reloaded = true
+        console.log('  [RELOAD-RETRY] turn ' + (index + 1) + ' still blocked; reloading once and resending')
+        try {
+          await cdp.reload()
+          await cdp.waitFor('document.body !== null && document.body.hasAttribute(' + JSON.stringify(SKIN_ATTR) + ')', 20_000)
+          await cdp.waitFor('document.querySelector("[data-tl-composer]") !== null', 15_000)
+          await sleep(1_500)
+          await dismissProductModals(cdp)
+          await sleep(500)
+          const afterReload = await cdp.eval('document.querySelectorAll("[data-tl-bubble]").length', 5_000)
+          sent = await sendOneMessage(cdp, text)
+          grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(afterReload) || 0), 20_000)
+          if (grew.ok !== true && sent.ok === true && sent.submitted === true) {
+            grew = await cdp.waitFor(bubbleSelector + ' > ' + String(Number(afterReload) || 0), 10_000)
+          }
+        } catch (error) {
+          console.log('  [NOTE] reload retry failed: ' + (error instanceof Error ? error.message : String(error)))
+        }
+      }
     }
     // Let the reply finish streaming before the next turn.
     await sleep(1200)
@@ -2450,6 +2476,7 @@ async function sendTurns(cdp, count) {
       viaButton: sent.viaButton ?? null,
       bubbles: grew.ok === true,
       retried,
+      reloaded,
       focus: sent.typed?.focus ?? null,
     })
   }
