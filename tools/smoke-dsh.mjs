@@ -625,11 +625,43 @@ async function captureMatrix(cdp, dir) {
   const sessionFactsAll = []
   /** v2.6.0 阶段 B: component rectangles (composer / model / bubble / menu) for the glass probe. */
   const componentsDomAll = []
+  /**
+   * v2.6.0 B2 calibration: per component text sample, the skin's rendered-glyph estimate
+   * plus the coverage histogram, so `tools/component-calibrate.mjs` can compare it with the
+   * pixel probe on the SAME rectangle. Diagnostic only — the product computes it on demand.
+   */
+  const componentDebugAll = []
   const writeSessionDom = () => {
     if (sessionFactsAll.length === 0) return
     writeFileSync(join(dir, 'session-dom.json'), JSON.stringify({ generatedFrom: dir, shots: sessionFactsAll }, null, 2) + '\n', 'utf8')
     if (componentsDomAll.length > 0) {
       writeFileSync(join(dir, 'components-dom.json'), JSON.stringify({ generatedFrom: dir, shots: componentsDomAll }, null, 2) + '\n', 'utf8')
+    }
+    if (componentDebugAll.length > 0) {
+      writeFileSync(
+        join(dir, 'component-debug.json'),
+        JSON.stringify({ generatedFrom: dir, contract: 'tianlight-component-calibration v1', shots: componentDebugAll }, null, 2) + '\n',
+        'utf8',
+      )
+    }
+  }
+  const captureComponentDebug = async (label) => {
+    try {
+      const entries = await cdp.eval(
+        '(() => {' +
+          'const surfaces = globalThis.tianlightSurfaces;' +
+          'if (surfaces === null || surfaces === undefined || typeof surfaces.componentDebug !== "function") return null;' +
+          'return surfaces.componentDebug();' +
+          '})()',
+        20_000,
+      )
+      if (Array.isArray(entries)) {
+        componentDebugAll.push({ shot: label, entries })
+        // Write after every shot: a killed or flaky run still leaves the earlier evidence.
+        writeSessionDom()
+      }
+    } catch (error) {
+      console.log('  [NOTE] component debug failed: ' + (error instanceof Error ? error.message : String(error)))
     }
   }
   /**
@@ -1137,6 +1169,7 @@ async function captureMatrix(cdp, dir) {
         // 矩形记录完再等一小会儿，确保截图与矩形处于同一个滚动位置。
         await sleep(180)
         await shoot(shotName)
+        await captureComponentDebug(shotName)
         // v2.6.0 阶段 B：往输入框里真打一行字再拍——探针要量的是「用户正在打的
         // 不透明正文」，不是灰色的 placeholder 提示。
         try {
@@ -1179,6 +1212,7 @@ async function captureMatrix(cdp, dir) {
               componentsDomAll.push(typedFacts)
             }
             await shoot(shotName + '-composer-typed')
+            await captureComponentDebug(shotName + '-composer-typed')
             await cdp.eval('(() => {' +
               'const active = document.activeElement;' +
               'if (active !== null && (active.tagName === "TEXTAREA" || active.tagName === "INPUT")) {' +
@@ -1249,6 +1283,7 @@ async function captureMatrix(cdp, dir) {
               componentsDomAll.push(componentFacts)
             }
             await shoot(shotName + '-menu-open')
+            await captureComponentDebug(shotName + '-menu-open')
             await cdp.eval('(() => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); document.body.click(); return true; })()')
             await sleep(450)
           }

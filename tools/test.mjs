@@ -5331,6 +5331,7 @@ const surfacesProbe = await (async () => {
       '\t\t\twallpaperSourceRect, surfacesVeilOverlay, surfacesStackOverlay,',
       '\t\t\tsurfacesCompositePixel, surfacesScreenStats, roundSurfacesAlpha,',
       '\t\t\tsurfacesGlyphDilution, surfacesGlyphRatio, surfacesProbeEmulation, surfacesSolveGlassAlpha,',
+      '\t\t\tsurfacesMaskStats, surfacesSolveComponentFill,',
       '\t\t\tSURFACES_PROBE_GLYPH_COVERAGE, SURFACES_PROBE_CORE_FRACTION,',
       '\t\t\tSURFACES_SOLVE_MARGIN, SURFACES_SAMPLE_WIDTH, SURFACES_SAMPLE_HEIGHT,',
       '\t\t\tSURFACES_SELFCHECK_WIDTH, SURFACES_LIFT_POLL_MS, SURFACES_LIFT_DELTA,',
@@ -5457,6 +5458,71 @@ test('v2.6.0 B: the glass solver handles translucent ink and never fakes met', (
   // instead of pretending a higher alpha fixed it (darkening a light fill lightens the text).
   const translucent = surfacesProbe.surfacesSolveGlassAlpha(fill, backdrop, { r: 24, g: 30, b: 40, a: 0.62 }, 5, 0.52, 1)
   assert.equal(translucent.met, false, 'translucent ink over a light fill is reported unreachable, not faked')
+})
+
+test('v2.6.0 B2: rendered-glyph mask statistics reproduce the probe 2%/55% clusters', () => {
+  const levels = 64
+  const mask = (total, share) => {
+    const counts = new Array(levels + 1).fill(0)
+    counts[levels] = Math.round(total * share)
+    counts[0] = total - counts[levels]
+    return counts
+  }
+  const total = 1000
+  const black = { r: 0, g: 0, b: 0, a: 1 }
+  const white = { r: 255, g: 255, b: 255 }
+  // Light scheme, dark glyphs on white glass: the darkest 2% is the glyph core (pure ink).
+  const light = surfacesProbe.surfacesMaskStats(mask(total, 0.2), black, white, false)
+  assert.ok(Math.abs(light.text.r - 0) < 0.5, 'light text cluster is the ink core: ' + light.text.r)
+  assert.ok(Math.abs(light.background.r - 255) < 0.5, 'light background cluster is the glass: ' + light.background.r)
+  assert.ok(Math.abs(light.ratio - 21) < 0.2, 'black on white is 21:1: ' + light.ratio)
+  // Dark scheme, light glyphs on a dark glass: the brightest 2% is the glyph core.
+  const dark = surfacesProbe.surfacesMaskStats(mask(total, 0.2), { r: 255, g: 255, b: 255, a: 1 }, { r: 0, g: 0, b: 0 }, true)
+  assert.ok(Math.abs(dark.text.r - 255) < 0.5, 'dark text cluster is the ink core: ' + dark.text.r)
+  assert.ok(Math.abs(dark.background.r - 0) < 0.5, 'dark background cluster is the glass: ' + dark.background.r)
+  // A sparse mask (2% of the rect in glyph core) still reports the core, not a diluted average.
+  const sparse = surfacesProbe.surfacesMaskStats(mask(total, 0.02), black, white, false)
+  assert.ok(Math.abs(sparse.text.r - 0) < 0.5, 'the 2% tail is the core even when the text is sparse')
+})
+
+test('v2.6.0 B2: translucent placeholder ink is composited over the glass before the cluster split', () => {
+  const levels = 64
+  const counts = new Array(levels + 1).fill(0)
+  counts[levels] = 400
+  counts[0] = 600
+  const bg = { r: 250, g: 252, b: 255 }
+  const solid = surfacesProbe.surfacesMaskStats(counts, { r: 90, g: 98, b: 110, a: 1 }, bg, false)
+  const translucent = surfacesProbe.surfacesMaskStats(counts, { r: 90, g: 98, b: 110, a: 0.55 }, bg, false)
+  assert.ok(translucent.ratio < solid.ratio, 'a translucent glyph core is closer to the glass than an opaque one')
+  // The glyph core colour is exactly ink*alpha + bg*(1-alpha).
+  const expected = 0.55 * 90 + 0.45 * 250
+  assert.ok(Math.abs(translucent.text.r - expected) < 0.6, 'composited core red: ' + translucent.text.r + ' vs ' + expected)
+})
+
+test('v2.6.0 B2: the component solver only touches below-threshold glass and never fakes met', () => {
+  const levels = 64
+  const counts = new Array(levels + 1).fill(0)
+  counts[levels] = 300
+  counts[0] = 700
+  const sample = { ink: { r: 20, g: 26, b: 34, a: 1 }, mask: { counts }, backdrop: { r: 12, g: 18, b: 26 } }
+  const fill = { r: 252, g: 253, b: 255 }
+  const dark = false
+  // A failing glass is deepened until the worst text clears threshold + margin.
+  const solved = surfacesProbe.surfacesSolveComponentFill(fill, [sample], 4.5, 0.3, 1, dark)
+  assert.equal(solved.changed, true, 'a below-threshold glass is raised')
+  assert.ok(solved.afterRatio >= 5, 'the solved alpha reaches threshold + 0.5: ' + solved.afterRatio)
+  assert.ok(solved.alpha > 0.3 && solved.alpha <= 1)
+  // A glass that already passes the threshold is left untouched (R7: zero pixel diff).
+  const passing = surfacesProbe.surfacesSolveComponentFill(fill, [sample], 4.5, 0.95, 1, dark)
+  assert.equal(passing.changed, false, 'an already-legible glass is not darkened')
+  assert.equal(passing.alpha, 0.95)
+  // An unreachable text (ink == backdrop) must keep the shipped alpha and say so.
+  const flat = { r: 128, g: 128, b: 128 }
+  const stuckSample = { ink: { r: 128, g: 128, b: 128, a: 1 }, mask: { counts }, backdrop: flat }
+  const stuck = surfacesProbe.surfacesSolveComponentFill(flat, [stuckSample], 4.5, 0.38, 1, dark)
+  assert.equal(stuck.unreachable, true, 'a flat backdrop is reported unreachable')
+  assert.equal(stuck.changed, false, 'an unreachable text is never "fixed" by darkening pixels')
+  assert.equal(stuck.alpha, 0.38)
 })
 
 test('v2.4.0 surfaces: the decision table covers auto/strong/off, hysteresis and null alpha', () => {
