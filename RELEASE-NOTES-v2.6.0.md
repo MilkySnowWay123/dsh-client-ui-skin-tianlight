@@ -164,10 +164,17 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
 | 深色 × 中 `lowpower` / 15fps / 面板 / 中枢 / 设置（同一张中亮壁纸） | 3.00 / 2.70 | **7.95 / 8.43** | 变化（983.7–987.3‰） | 同一张中亮壁纸，自动档首次生效；这些是同一场景的不同页面状态 |
 | 深色 × 亮 **整页夜雾** | 0.15 alpha（0.5×） | 0.30 alpha（满额） | 变化（同一抓图） | 抓图核对：页面变深，不过曝、壁纸没有被洗白；探针 6.33→7.44 说明是「变深」而不是「变白」 |
 
-**逐像素汇总**：20 对同名抓图中 **7 张 0 差异**（`light-bright-session`、`light-bright-wallpaper-panel`、
-`light-mid-session`、`light-mid-wallpaper-panel`、`light-lowpower-session`、`dark-dark-session`、
-`dark-dark-wallpaper-panel`）；**13 张变化**（全部是基线低于阈值或护栏作用面；占比 770.9–987.3‰，
+**逐像素汇总**：20 对同名抓图中 **5 张严格 0 差异**（`light-mid-session`、`light-mid-wallpaper-panel`、
+`light-lowpower-session`、`dark-dark-session`、`dark-dark-wallpaper-panel`）+ **2 张仅产品模型标签**
+（`light-bright-session`、`light-bright-wallpaper-panel`，356 px，bbox 864,530-930,539）；
+**13 张变化**（全部是基线低于阈值或护栏作用面；占比 770.9–987.3‰，
 逐张数据在 `screenshots/v2.6.0/acceptance.json` 的 `pixels` 段）。12 张高频壁纸是新增抓图（基线不存在）。
+
+**首屏 hero 输入框（C1 出厂复核，15 张深色）**：composer 开启前 model **4.08** / 区域探针
+**5.79**；开启后 model **5.03** / 区域探针 **6.85**（dark-mid；dark-bright 5.72→6.81），
+每张约 **77.9k px**（bbox 418,442-1129,557）。这是低于 4.5 的场景，R7 允许变化且探针同向
+改善；阶段 A 的 7 张保护画面（5 严格 0 + 2 标签）不变。B4 轮「31/32 张 0 差异」的 composer
+采样是 `noText`（覆盖缺口），已被 C1 出厂轮订正。详见 ACCEPTANCE §8.9。
 
 
 ## 阶段 B：玻璃组件（输入框 / 菜单 / 气泡 / 模型胶囊）——按决策区间闸门开启
@@ -182,18 +189,23 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   `SURFACES_COMPONENT_READY = { composer: true, model: false, bubble: false, menu: true }`。
   菜单通过闸门（决策区间 n=18，max 0.16 / 中位 0.14，0 假触发 0 漏触发）；输入框在 **B4**
   后也过闸门（n=15，max **0.17** / 中位 **0.07**，0/0），按用户 2026-12-06 的明确指示参与
-  求解 —— 实测 8 个触发样本全部 `unreachable`（浅色占位纯白上限 4.58），**0 应用、0 像素写入**。
+  求解 —— 6 轮矩阵实测 8 个触发样本全部 `unreachable`（浅色占位纯白上限 4.58），**0 应用、
+  0 像素写入**；首屏 hero 输入框是另一个可达样本，见下面「出厂首屏矩阵」的订正。
   气泡（无决策区间样本，最低 10.62:1）、模型胶囊（采样矩形与验收矩形不一致）不参与求解，
   原因与数据见 ACCEPTANCE §8.4。
-- **实测（开/关同命令，86 张全量矩阵）**：`component-diff` PASS——35690 changed px =
-  **57 inside**（3×19，全部 `applied:0` 输入框的光标/抗锯齿，每矩形 ≤64 px 判噪）
-  \+ 35633 outside（实时时钟/「刚刚 N 分钟」等 UI 文案）；菜单 `applied:0 / unreachable:true`，
-  浅色 0.784 / 深色 0.96 的玻璃 alpha 未被改写。
-- **出厂矩阵（no-stub，32 张）**：31 张 0 差异；`dark-bright-session` / `dark-bright-wallpaper-panel`
-  338 px（会话列表相对时间）。**阶段 A 的 7 张 0 差异全部保持**。
-- **性能（开启时）**：组件求解 p50 **1.3 ms** / p90 2.3 / max 4.2（70/86 ≤2 ms）；评估窗口
-  p50 **4.6 ms** / p90 11.3 / max 15.5（65/86 ≤8 ms）。B4 的邻域高斯让 p50 从 0.8/3.6 涨到
-  1.3/4.6 ms；p50 仍在门槛内，p90 与 ≤8 ms 占比记入已知限制。
+- **实测（C1 最终构建，开/关同命令 86 张全量矩阵）**：`component-diff` PASS——
+  175820 changed px = **38 inside**（2×19，全部 `applied:0` 输入框的光标/抗锯齿，每矩形 ≤64 px
+  判噪）+ 175782 outside（实时时钟/「刚刚 N 分钟」等 UI 文案，跨轮数量会变）；菜单
+  `applied:0 / unreachable:true`，浅色 0.784 / 深色 0.96 的玻璃 alpha 未被改写。
+- **出厂首屏矩阵（no-stub 32 张，C1 `c1factory` vs `v2.6.0`）**：**15/32 一致**；15 张深色
+  场景的 hero 输入框被护栏加深——model **4.08 < 4.5 → 5.03**，探针区域 5.79→6.85
+  （dark-mid）/ 5.72→6.81（dark-bright），bbox `(418,442)-(1129,557)`、每张约 77.9k px；
+  低于阈值、R7 允许且同向改善。2 张 `light-bright-*` 只差产品模型标签（356 px）。
+  **订正**：B4 轮 `bon-factory` 的 composer 采样是 `noText`（覆盖缺口），「31/32 张 0 差异」
+  不是最终构建的结论；阶段 A 的 7 张保护画面仍是 5 张严格 0 + 2 张仅标签。
+- **性能（C1 开启时）**：组件求解 p50 **0.8 ms** / p90 1.3 / max 4.0（80/86 ≤2 ms）；
+  评估窗口 p50 **3.4 ms** / p90 4.5 / max 8.9（**85/86 ≤8 ms**）。严格口径仍有 1 个
+  8.9 ms 样本超线；B4 负载轮的 65/86 是主机负载，C1 复跑没有复现。
 - **仍不可达 / 未建模**：菜单值文字（浅 3.40–3.44、深 4.43–4.49，产品材质层决定）与
   输入框空态 placeholder（3.67–4.70；B3 已改采产品真实渲染节点、B4 后估计与探针一致，
   但纯白玻璃上限 4.58 属结构性不可达）——如实列在 ACCEPTANCE §8.6，没有假装达标。
