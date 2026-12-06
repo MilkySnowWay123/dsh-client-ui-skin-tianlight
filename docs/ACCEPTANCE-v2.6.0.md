@@ -1,4 +1,4 @@
-# 天光 v2.6.0 验收报告（可读性下限 · 阶段 A）
+# 天光 v2.6.0 验收报告（可读性下限 · 阶段 A+B）
 
 - 日期：2026-12-05
 - 实测宿主：DSH **0.2.2-rc.5**（隔离 lab，`tools/smoke-dsh.mjs` 自建并删除 `DSH_HOME`；Node 24.21.0、headless Edge）；
@@ -22,6 +22,37 @@
 
 > 每个数字都来自截图像素（`tools/contrast-probe.mjs` / `tools/model-vs-probe.mjs` / `tools/png-diff.mjs`），
 > 不是插件自报。未达标与未取证项在 §1/§6 明写，不使用占位顶替。
+
+### 0.1 对指令的逐项对照（2026-12-06，B4 收尾时）
+
+> 范围：指令第 2 节的零容忍规则（R1–R7）、A1–A9、验收线 §2.4。PASS 只写结论；
+> FAIL / 部分达标写清证据与差距，**不把未取证项写成 PASS**。
+
+| 项 | 要求 | 状态 | 证据 / 差距 |
+| --- | --- | --- | --- |
+| R1 | `auto` 目标不合并 `strong` | PASS | `tl5SurfacesTarget`：auto=threshold、strong=threshold+1.5（`src/10-constants.js`） |
+| R2 | 不新增 blur/filter/transform/will-change、不改字色/壁纸、低电量/15fps 行为不变 | PASS | 分支对 main 的新增只有注释与「读取」computed filter，无新增 CSS；低电量/15fps 像素见 §2（变化仅来自原先低于阈值） |
+| R3 | 数字必须是屏幕真实值；达不到就 `≈` + 报告写明估算 | PASS（降级路径） | A9 闸门 88/100、max 0.38 → 未达 ≤0.2；界面全部 `≈` + §3.1 说明；README 已同步 |
+| R4 | 不新增设置键（否则 schema v7 + 12b + 配方 v3 + 默认 JSON 逐字节） | PASS | 分支未改 schema/12b/12c/presets；`skin.json` 只动版本/兼容列表 |
+| R5 | `npm run check` 全绿 | PASS | **217 tests / 0 failed**；build 44 片段、structure、deps、audit、check-css、verify、i18n（1508=1508）全过 |
+| R6 | 阈值仍 4.5（3–7） | PASS | `LEGIBILITY_DEFAULTS.threshold 4.5`、MIN 3、MAX 7 |
+| R7 | ≥ 阈值+0.5 的画面逐像素 0；低于阈值的场景列 before/after | PASS | 7/7 张 0 差异；13 张变化在 RELEASE-NOTES「默认观感改变清单」与 §2 列出 |
+| A1 | 拆 auto 资格闸门 | PASS | `autoEligible` 已删除；`strong` +1.5 保留 |
+| A2 | 几何纯函数 + 单测 ≤1px + contain null + 采样 ≥160×90 | PASS | `wallpaperSourceRect` + §3.2；实现取 **320×180**（高于下限） |
+| A3 | veil 按位置求值 + 删 `--tl-surf-fog-scale`（方案 1） | PASS | `surfacesVeilOverlay`；§3.3；深色×亮整页 0.15→0.30 |
+| A4 | ink TreeWalker/opacity/24 色/placeholder/缓存 ≤1ms | PASS | 实现 + 单测；`status.perf.inkMs` p50 0.2 |
+| A5 | host 缺失立刻清状态 | PASS | `evaluateZone` host 分支 + 本轮重算 |
+| A6 | 4 秒节拍 + 低电量/15fps 跳过 + disposer | PASS | 实现 + 定时器泄漏单测 |
+| A7 | 求解不变量 ratio ∈ [target, target+1.0] | PASS | 单测（除 cap/met:false / 手填 alpha） |
+| A8 | 真实合成 + 删 `--tl-legibility-solid` 反向炸弹 | PASS | 面板走 fill-alpha；§A8 |
+| A9 | 高频壁纸 + `model-vs-probe.mjs` + 6 轮 × 6 组合 | PASS（取证）/ **FAIL（≤0.2）** | 88/100、max 0.38；§3.1.2 证明 0.2 低于采样噪声下界；按 R3 降级 |
+| §2.4 对比度 6 行 | 5.0 / 6.0 / 12.0 | PASS | §1 表 7.95 / 8.43 / 8.40 / 10.09 / 7.44 / 14.98 |
+| §2.4 高频 12 行 | ≥4.8 | PASS | 12/12（§1） |
+| §2.4 已达标 0 差异 | 0 | PASS | 7/7（§2） |
+| §2.4 模型 vs 探针 ≤0.2 | ≤0.2 | **FAIL（88/100、max 0.38）** | §3.1 / §6.2 |
+| §2.4 check | 全绿、新增 ≥12 | PASS | 217 tests（+28）、ALL CHECKS PASSED |
+| §2.4 主题切换 | ≤700ms、0 条 >50ms | **部分未达标** | 工厂矩阵 19/13/12ms、0 长任务 PASS；6 轮会话 95/96/68ms（3 条 >50）、B4 ON 76/100/43ms（2 条 >50）→ §6.7 |
+| §2.4 单次评估 ≤8ms | ≤8ms | **FAIL（负载批次）** | 安静 48/50、负载 21/50；§4 / §6.5。B4 组件 p50 1.3ms、评估 p50 4.6ms |
 
 ## 0. 先复现（指令 §2.2）
 
@@ -59,8 +90,8 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 | 高频壁纸 · 浅色 × 6 组合 正文 | — | ≥ 4.8 | **11.01 / 11.46 / 8.11 / 8.13 / 11.96 / 12.09** | PASS（6/6；修复 lab 伪影后，见 §6.1） |
 | 已达标画面（≥ 阈值 + 0.5）逐像素 0 差异 | — | 0 差异 | 7 张逐像素一致（§2） | PASS |
 | 模型自报 vs 探针（同抓图同矩形） | — | 偏差 ≤ 0.2 | **88/100 通过，12 个超限，max 0.38** | **FAIL**（见 §3.1 / §3.1.2） |
-| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **208 tests 全绿（+19）** | PASS |
-| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **51 / 48 / 46 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`） | PASS |
+| `npm run check` | 189 tests | 全绿、新增 ≥ 12 | **209 tests 全绿（+20；B3/B4 后最终 217）** | PASS |
+| 主题切换 | 46/39/29 ms，0 条 > 50ms | ≤ 700ms，0 条 > 50ms | **19 / 13 / 12 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`；6 轮会话矩阵另见 §4/§6.7） | PASS（工厂矩阵） |
 | 单次评估窗口（决策本体） | — | ≤ 8 ms | **p50 9.5 ms / p90 16.9 ms / max 19.5 ms；50 个样本 21 个 ≤ 8 ms**（安静批次 4.4/5.8/9.1，48/50） | **未达标**（§4） |
 | 评估前预热（壁纸光栅化 + DOM 样式/布局 + 字色采样） | — | 不计入评估窗口 | p50 12.1 ms / p90 22.8 ms / max 30.5 ms（单独上报） | 计入 §4 说明 |
 
@@ -189,14 +220,22 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
   不占常规评估预算。
 - 诚实结论：严格口径「单次评估 ≤8 ms」按最终批次记为**未达标（21/50）**；预热成本单独列出，
   不把它藏进评估窗口来邀功。
-- **阶段 B 之后（最终构建，`screenshots/v2.6.0-b-on/` 的 48 张 HF 抓图）**：组件求解 1.24 ms（p50）、
+- **B3 时的阶段 B 性能（`screenshots/v2.6.0-b-on/` 的 48 张 HF 抓图）**：组件求解 1.24 ms（p50）、
   评估窗口 p50 5.0 / p90 7.1 / max 11.3 ms，45/48 ≤8 ms。做法是把组件计算公式放进了
   与区域相同的缓存：`getBoundingClientRect` + 计算样式 + 字色候选都按（主题/字号/壁纸/节点数/
   视口）缓存，并在预热里填充；评估窗口里组件只剩「读缓存 + 采样小矩形」。
+- **B4 最终 ON 轮（`screenshots/v2.6.0-b4on/surfaces-dom.json`，86 张）**：组件求解 p50
+  **1.3 ms**（p90 2.3 / max 4.2，70/86 ≤2 ms）、评估窗口 p50 **4.6 ms**（p90 11.3 / max 15.5，
+  65/86 ≤8 ms）。B4 的邻域高斯让组件 p50 从 0.8 涨到 1.3 ms；p50 仍在 2/8 ms 线内，
+  p90 与 ≤8 ms 占比比 B3 差，已记入 §8.7 与 RELEASE-NOTES 的已知限制。
 - `getComputedStyle` 规模进诊断：`tl5Diag("legibility", { inkNodes, ms, warmMs })` 与快照
   `status.perf` 都带 `inkNodes` / `inkMs` / `frameMs` / `zoneMs` / `warmMs`。
 - 低电量 / 15fps：不新增 blur / filter，不跑 4 秒节拍（像素差见 §2——变化全部来自「原先低于阈值」的护栏作用面）。
-- 主题切换：**51 / 48 / 46 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` → `switchTimings`）。
+- 主题切换：工厂矩阵 **19 / 13 / 12 ms，长任务 0 条**（`screenshots/v2.6.0/matrix.json` →
+  `switchTimings`，满足 ≤700ms / 0 条 >50ms）。**但 6 轮会话矩阵
+  （`screenshots/v2.6.0-session/matrix.json`）为 95/96/68 ms、3 条 >50ms；B4 最终 ON 轮
+  （`screenshots/v2.6.0-b4on/matrix.json`）为 76/100/43 ms、2 条 >50ms**——切换本身都 ≤700ms，
+  超线的是长任务；按严格口径在会话上下文记为**未达标**（§6.7），不拿工厂矩阵的 0 条掩盖。
 - A6 的 4 秒节拍只在 video/shader 壁纸 + 页面可见 + 非低电量/15fps 下运行；定时器在 disposer 里
   `clearInterval`，`tools/test.mjs` 有运行时断言（set 过就必须 clear）。
 
@@ -270,9 +309,19 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 `--require-session` 的区域全部有效。探针因此以 `2 FAILURE(S)` 退出，数字见
 `screenshots/v2.6.0-session/contrast.json`。
 
+### 6.7 主题切换的 6 轮会话上下文（未达标，未逐项归因）
+
+指令 2.4 的「0 条 >50ms」在**出厂观感矩阵**（`screenshots/v2.6.0/matrix.json`）上满足：
+**19 / 13 / 12 ms、0 条长任务**。但在 **6 轮真实对话矩阵**
+（`screenshots/v2.6.0-session/matrix.json`）上是 **95 / 96 / 68 ms、3 条长任务**
+（104 / 97 / 68 ms）；B4 最终 ON 轮（`screenshots/v2.6.0-b4on/matrix.json`）是
+**76 / 100 / 43 ms、2 条长任务**（78 / 101 ms）。切换本身都在 ≤700 ms 内，超线的只是
+长任务；它们出现在 6 轮会话页面（更大的 DOM / 会话评估），本轮**没有**逐项归因到具体任务。
+按严格口径把这一项记为**未达标（会话上下文）**，不拿工厂矩阵的 0 条掩盖。
+
 ## 7. `npm run check`
 
-- 结果：**全绿（exit 0；209 tests passed, 0 failed）**。
+- 结果：**全绿（exit 0；A 收尾 209 tests，B3/B4 后最终 217 tests passed, 0 failed）**。
   `build --check` 44 片段一致；`structure --strict` 结构不变量全过；`deps --check` OK
   （759 跨片段引用 / 191 边 / 1409 共享名，基线已随本轮新增的 58→56 `appearanceApplyLift`
   一条边 refresh，见 `docs/DEPS.md`）；`audit` / `check-css`（16 个 CSS 块、101 个自定义属性、
