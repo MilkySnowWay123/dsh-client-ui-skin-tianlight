@@ -6,7 +6,7 @@
   "shots": [
     {
       "name": "dark-surfaces-panel-follow",
-      "path": "screenshots\\v2.6.0-bon\\dark-surfaces-panel-follow.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-surfaces-panel-follow.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -19,7 +19,7 @@
     },
     {
       "name": "dark-surfaces-panel-manual",
-      "path": "screenshots\\v2.6.0-bon\\dark-surfaces-panel-manual.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-surfaces-panel-manual.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -32,7 +32,7 @@
     },
     {
       "name": "dark-surfaces-panel-restored",
-      "path": "screenshots\\v2.6.0-bon\\dark-surfaces-panel-restored.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-surfaces-panel-restored.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -45,7 +45,7 @@
     },
     {
       "name": "light-bright-session",
-      "path": "screenshots\\v2.6.0-bon\\light-bright-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-bright-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -58,7 +58,7 @@
     },
     {
       "name": "light-bright-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-bon\\light-bright-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-bright-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -71,7 +71,7 @@
     },
     {
       "name": "light-bright-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-bright-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-bright-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -84,7 +84,7 @@
     },
     {
       "name": "light-bright-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-bright-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-bright-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -97,7 +97,7 @@
     },
     {
       "name": "light-bright-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-bright-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-bright-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -110,7 +110,7 @@
     },
     {
       "name": "light-mid-session",
-      "path": "screenshots\\v2.6.0-bon\\light-mid-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-mid-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -123,7 +123,7 @@
     },
     {
       "name": "light-mid-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-bon\\light-mid-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-mid-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -136,7 +136,7 @@
     },
     {
       "name": "light-mid-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-mid-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-mid-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -149,7 +149,7 @@
     },
     {
       "name": "light-mid-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-mid-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-mid-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -162,7 +162,7 @@
     },
     {
       "name": "light-mid-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-mid-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-mid-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -175,7 +175,7 @@
     },
     {
       "name": "light-dark-session",
-      "path": "screenshots\\v2.6.0-bon\\light-dark-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-dark-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -188,7 +188,7 @@
     },
     {
       "name": "light-dark-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-bon\\light-dark-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-dark-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -201,7 +201,7 @@
     },
     {
       "name": "light-dark-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-dark-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-dark-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -214,7 +214,7 @@
     },
     {
       "name": "light-dark-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-dark-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-dark-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -227,7 +227,7 @@
     },
     {
       "name": "light-dark-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-dark-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-dark-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -240,7 +240,7 @@
     },
     {
       "name": "light-lowpower-session",
-      "path": "screenshots\\v2.6.0-bon\\light-lowpower-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-lowpower-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -253,7 +253,7 @@
     },
     {
       "name": "dark-bright-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-bright-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-bright-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -266,7 +266,7 @@
     },
     {
       "name": "dark-bright-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-bon\\dark-bright-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-bright-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -279,7 +279,7 @@
     },
     {
       "name": "dark-bright-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-bright-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-bright-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -292,7 +292,7 @@
     },
     {
       "name": "dark-bright-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-bright-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-bright-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -305,7 +305,7 @@
     },
     {
       "name": "dark-bright-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-bright-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-bright-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -318,7 +318,7 @@
     },
     {
       "name": "dark-mid-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-mid-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-mid-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -331,7 +331,7 @@
     },
     {
       "name": "dark-mid-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-bon\\dark-mid-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-mid-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -344,7 +344,7 @@
     },
     {
       "name": "dark-mid-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-mid-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-mid-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -357,7 +357,7 @@
     },
     {
       "name": "dark-mid-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-mid-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-mid-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -370,7 +370,7 @@
     },
     {
       "name": "dark-mid-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-mid-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-mid-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -383,7 +383,7 @@
     },
     {
       "name": "dark-dark-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-dark-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-dark-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -396,7 +396,7 @@
     },
     {
       "name": "dark-dark-wallpaper-panel",
-      "path": "screenshots\\v2.6.0-bon\\dark-dark-wallpaper-panel.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-dark-wallpaper-panel.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -409,7 +409,7 @@
     },
     {
       "name": "dark-dark-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-dark-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-dark-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -422,7 +422,7 @@
     },
     {
       "name": "dark-dark-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-dark-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-dark-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -435,7 +435,7 @@
     },
     {
       "name": "dark-dark-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-dark-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-dark-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": null,
@@ -448,7 +448,7 @@
     },
     {
       "name": "dark-lowpower-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-lowpower-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-lowpower-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -461,7 +461,7 @@
     },
     {
       "name": "light-hf-clouds-169-session",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-169-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -474,7 +474,7 @@
     },
     {
       "name": "light-hf-clouds-169-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-169-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-169-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -487,7 +487,7 @@
     },
     {
       "name": "light-hf-clouds-169-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-169-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-169-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -500,7 +500,7 @@
     },
     {
       "name": "light-hf-clouds-169-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-169-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-169-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -513,7 +513,7 @@
     },
     {
       "name": "light-hf-clouds-43-session",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-43-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -526,7 +526,7 @@
     },
     {
       "name": "light-hf-clouds-43-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-43-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-43-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -539,7 +539,7 @@
     },
     {
       "name": "light-hf-clouds-43-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-43-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-43-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -552,7 +552,7 @@
     },
     {
       "name": "light-hf-clouds-43-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-clouds-43-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-clouds-43-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -565,7 +565,7 @@
     },
     {
       "name": "light-hf-horizon-169-session",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-169-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -578,7 +578,7 @@
     },
     {
       "name": "light-hf-horizon-169-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-169-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-169-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -591,7 +591,7 @@
     },
     {
       "name": "light-hf-horizon-169-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-169-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-169-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -604,7 +604,7 @@
     },
     {
       "name": "light-hf-horizon-169-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-169-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-169-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -617,7 +617,7 @@
     },
     {
       "name": "light-hf-horizon-43-session",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-43-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -630,7 +630,7 @@
     },
     {
       "name": "light-hf-horizon-43-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-43-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-43-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -643,7 +643,7 @@
     },
     {
       "name": "light-hf-horizon-43-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-43-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-43-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -656,7 +656,7 @@
     },
     {
       "name": "light-hf-horizon-43-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-horizon-43-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-horizon-43-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "workspace",
@@ -669,7 +669,7 @@
     },
     {
       "name": "light-hf-trees-169-session",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-169-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -682,7 +682,7 @@
     },
     {
       "name": "light-hf-trees-169-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-169-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-169-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -695,7 +695,7 @@
     },
     {
       "name": "light-hf-trees-169-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-169-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-169-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -708,7 +708,7 @@
     },
     {
       "name": "light-hf-trees-169-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-169-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-169-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -721,7 +721,7 @@
     },
     {
       "name": "light-hf-trees-43-session",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-43-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -734,7 +734,7 @@
     },
     {
       "name": "light-hf-trees-43-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-43-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-43-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -747,7 +747,7 @@
     },
     {
       "name": "light-hf-trees-43-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-43-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-43-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -760,7 +760,7 @@
     },
     {
       "name": "light-hf-trees-43-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\light-hf-trees-43-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\light-hf-trees-43-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -773,7 +773,7 @@
     },
     {
       "name": "dark-hf-clouds-169-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-169-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -786,7 +786,7 @@
     },
     {
       "name": "dark-hf-clouds-169-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-169-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-169-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -799,7 +799,7 @@
     },
     {
       "name": "dark-hf-clouds-169-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-169-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-169-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -812,7 +812,7 @@
     },
     {
       "name": "dark-hf-clouds-169-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-169-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-169-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -825,7 +825,7 @@
     },
     {
       "name": "dark-hf-clouds-43-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-43-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -838,7 +838,7 @@
     },
     {
       "name": "dark-hf-clouds-43-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-43-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-43-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -851,7 +851,7 @@
     },
     {
       "name": "dark-hf-clouds-43-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-43-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-43-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -864,7 +864,7 @@
     },
     {
       "name": "dark-hf-clouds-43-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-clouds-43-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-clouds-43-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -877,7 +877,7 @@
     },
     {
       "name": "dark-hf-horizon-169-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-169-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -890,7 +890,7 @@
     },
     {
       "name": "dark-hf-horizon-169-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-169-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-169-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -903,7 +903,7 @@
     },
     {
       "name": "dark-hf-horizon-169-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-169-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-169-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -916,7 +916,7 @@
     },
     {
       "name": "dark-hf-horizon-169-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-169-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-169-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -929,7 +929,7 @@
     },
     {
       "name": "dark-hf-horizon-43-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-43-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -942,7 +942,7 @@
     },
     {
       "name": "dark-hf-horizon-43-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-43-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-43-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -955,7 +955,7 @@
     },
     {
       "name": "dark-hf-horizon-43-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-43-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-43-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -968,7 +968,7 @@
     },
     {
       "name": "dark-hf-horizon-43-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-horizon-43-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-horizon-43-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -981,7 +981,7 @@
     },
     {
       "name": "dark-hf-trees-169-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-169-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-169-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -994,7 +994,7 @@
     },
     {
       "name": "dark-hf-trees-169-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-169-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-169-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1007,7 +1007,7 @@
     },
     {
       "name": "dark-hf-trees-169-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-169-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-169-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1020,7 +1020,7 @@
     },
     {
       "name": "dark-hf-trees-169-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-169-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-169-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1033,7 +1033,7 @@
     },
     {
       "name": "dark-hf-trees-43-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-43-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-43-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1046,7 +1046,7 @@
     },
     {
       "name": "dark-hf-trees-43-session-6turns",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-43-session-6turns.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-43-session-6turns.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1059,7 +1059,7 @@
     },
     {
       "name": "dark-hf-trees-43-session-6turns-composer-typed",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-43-session-6turns-composer-typed.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-43-session-6turns-composer-typed.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1072,7 +1072,7 @@
     },
     {
       "name": "dark-hf-trees-43-session-6turns-menu-open",
-      "path": "screenshots\\v2.6.0-bon\\dark-hf-trees-43-session-6turns-menu-open.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hf-trees-43-session-6turns-menu-open.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1085,7 +1085,7 @@
     },
     {
       "name": "dark-hub-appearance",
-      "path": "screenshots\\v2.6.0-bon\\dark-hub-appearance.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-hub-appearance.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1098,7 +1098,7 @@
     },
     {
       "name": "dark-settings-appearance",
-      "path": "screenshots\\v2.6.0-bon\\dark-settings-appearance.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-settings-appearance.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1111,7 +1111,7 @@
     },
     {
       "name": "dark-15fps-session",
-      "path": "screenshots\\v2.6.0-bon\\dark-15fps-session.png",
+      "path": "screenshots\\v2.6.0-bon2\\dark-15fps-session.png",
       "surfaces": {
         "guard": "auto",
         "boost": "sidebar workspace",
@@ -1145,8 +1145,8 @@
     {
       "transition": "off",
       "target": "dark",
-      "flipMs": 32,
-      "settledMs": 32,
+      "flipMs": 25,
+      "settledMs": 25,
       "longTasks": [],
       "maxLongTaskMs": 0,
       "scheme": "dark"
@@ -1154,8 +1154,8 @@
     {
       "transition": "off",
       "target": "light",
-      "flipMs": 17,
-      "settledMs": 17,
+      "flipMs": 19,
+      "settledMs": 19,
       "longTasks": [],
       "maxLongTaskMs": 0,
       "scheme": "light"

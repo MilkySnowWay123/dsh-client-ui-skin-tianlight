@@ -1,0 +1,8610 @@
+{
+  "generatedFrom": "screenshots/v2.6.0-bon2",
+  "gate": {
+    "decisionBand": 6,
+    "max": 0.5,
+    "median": 0.2,
+    "trigger": 4.5,
+    "passLine": 4.8
+  },
+  "total": 324,
+  "decisionBand": 87,
+  "bandMax": 0.56,
+  "bandMedian": 0.03,
+  "fullMax": 2.76,
+  "fullMedian": 0.15,
+  "surfaces": {
+    "composer": {
+      "comparisons": 36,
+      "band": 15,
+      "bandMax": 0.56,
+      "bandMedian": 0.05,
+      "fullMax": 2.76,
+      "bandMean": 0.12,
+      "falseTriggers": 0,
+      "missedTriggers": 0,
+      "pass": false
+    },
+    "model": {
+      "comparisons": 54,
+      "band": 54,
+      "bandMax": 0.16,
+      "bandMedian": 0.03,
+      "fullMax": 0.16,
+      "bandMean": 0.05,
+      "falseTriggers": 0,
+      "missedTriggers": 0,
+      "pass": true
+    },
+    "bubble": {
+      "comparisons": 162,
+      "band": 0,
+      "bandMax": null,
+      "bandMedian": null,
+      "fullMax": 1.15,
+      "falseTriggers": 0,
+      "missedTriggers": 0,
+      "pass": false
+    },
+    "menu": {
+      "comparisons": 72,
+      "band": 18,
+      "bandMax": 0.16,
+      "bandMedian": 0.14,
+      "fullMax": 0.28,
+      "bandMean": 0.08,
+      "falseTriggers": 0,
+      "missedTriggers": 0,
+      "pass": true
+    }
+  },
+  "passed": false,
+  "falseTriggers": [],
+  "missedTriggers": [],
+  "failures": [
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.95,
+      "probe": 5.51,
+      "deviation": 0.56,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        44,
+        42,
+        41
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "shot": "light-bright-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.41,
+      "probe": 4.37,
+      "deviation": 0.04,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        250,
+        251,
+        251
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.37,
+      "probe": 3.32,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        250,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 15.26,
+      "probe": 14.94,
+      "deviation": 0.32,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        248,
+        254
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 15.56,
+      "probe": 14.9,
+      "deviation": 0.66,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        250,
+        254
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 15.69,
+      "probe": 15.55,
+      "deviation": 0.14,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 9.46,
+      "probe": 8.96,
+      "deviation": 0.5,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        251,
+        251
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.37,
+      "probe": 3.32,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        250,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 15.26,
+      "probe": 14.94,
+      "deviation": 0.32,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        248,
+        254
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 15.56,
+      "probe": 14.9,
+      "deviation": 0.66,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        250,
+        254
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 15.69,
+      "probe": 15.55,
+      "deviation": 0.14,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.37,
+      "probe": 3.31,
+      "deviation": 0.06,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        250,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 15.26,
+      "probe": 14.94,
+      "deviation": 0.32,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        248,
+        254
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 15.56,
+      "probe": 14.9,
+      "deviation": 0.66,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        250,
+        254
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 15.69,
+      "probe": 15.55,
+      "deviation": 0.14,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.84,
+      "probe": 15.85,
+      "deviation": 0.01,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        252,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.84,
+      "probe": 15.85,
+      "deviation": 0.01,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        252,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.48,
+      "probe": 3.46,
+      "deviation": 0.02,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        250,
+        252,
+        253
+      ]
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.84,
+      "probe": 15.85,
+      "deviation": 0.01,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        252,
+        253
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 3.76,
+      "probe": 3.71,
+      "deviation": 0.05,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        227,
+        233,
+        240
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.16,
+      "probe": 3.13,
+      "deviation": 0.03,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        238,
+        242,
+        247
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 13.67,
+      "probe": 13.43,
+      "deviation": 0.24,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        229,
+        236,
+        243
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.98,
+      "probe": 13.41,
+      "deviation": 0.57,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        232,
+        238,
+        245
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 13.82,
+      "probe": 13.73,
+      "deviation": 0.09,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        230,
+        237,
+        244
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 8.43,
+      "probe": 8.01,
+      "deviation": 0.42,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        227,
+        233,
+        240
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.16,
+      "probe": 3.13,
+      "deviation": 0.03,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        238,
+        242,
+        247
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 13.67,
+      "probe": 13.43,
+      "deviation": 0.24,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        229,
+        236,
+        243
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.98,
+      "probe": 13.41,
+      "deviation": 0.57,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        232,
+        238,
+        245
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 13.82,
+      "probe": 13.73,
+      "deviation": 0.09,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        230,
+        237,
+        244
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.16,
+      "probe": 3.13,
+      "deviation": 0.03,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        238,
+        242,
+        247
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 13.67,
+      "probe": 13.43,
+      "deviation": 0.24,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        229,
+        236,
+        243
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.98,
+      "probe": 13.41,
+      "deviation": 0.57,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        232,
+        238,
+        245
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 13.82,
+      "probe": 13.73,
+      "deviation": 0.09,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        230,
+        237,
+        244
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.54,
+      "probe": 15.57,
+      "deviation": 0.03,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        248,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.52,
+      "probe": 15.58,
+      "deviation": 0.06,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        247,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.43,
+      "probe": 3.42,
+      "deviation": 0.01,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        247,
+        249,
+        252
+      ]
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.5,
+      "probe": 15.69,
+      "deviation": 0.19,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        247,
+        249,
+        252
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 3.4,
+      "probe": 3.4,
+      "deviation": 0,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        227
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.03,
+      "probe": 3.02,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        236,
+        240
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.24,
+      "probe": 12.05,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        220,
+        223,
+        228
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.51,
+      "probe": 11.97,
+      "deviation": 0.54,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        226,
+        231
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.48,
+      "probe": 12.39,
+      "deviation": 0.09,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        225,
+        230
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 7.85,
+      "probe": 7.55,
+      "deviation": 0.3,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        227
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.03,
+      "probe": 3.02,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        236,
+        240
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.24,
+      "probe": 12.05,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        220,
+        223,
+        228
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.51,
+      "probe": 11.97,
+      "deviation": 0.54,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        226,
+        231
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.48,
+      "probe": 12.39,
+      "deviation": 0.09,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        225,
+        230
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.03,
+      "probe": 3.01,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        236,
+        240
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.24,
+      "probe": 12.05,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        220,
+        223,
+        228
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.51,
+      "probe": 11.97,
+      "deviation": 0.54,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        226,
+        231
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.48,
+      "probe": 12.39,
+      "deviation": 0.09,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        225,
+        230
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.36,
+      "probe": 15.44,
+      "deviation": 0.08,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        247,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.34,
+      "probe": 15.51,
+      "deviation": 0.17,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.39,
+      "probe": 3.4,
+      "deviation": 0.01,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.32,
+      "probe": 15.58,
+      "deviation": 0.26,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.51,
+      "probe": 4.64,
+      "deviation": 0.13,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        44,
+        50,
+        59
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.14,
+      "probe": 4.13,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        33,
+        40,
+        52
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.45,
+      "probe": 11.09,
+      "deviation": 0.64,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        46,
+        57,
+        71
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.07,
+      "probe": 10.88,
+      "deviation": 0.81,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        59,
+        72
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.66,
+      "probe": 11.13,
+      "deviation": 0.47,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        48,
+        55,
+        66
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 8.6,
+      "probe": 9.85,
+      "deviation": 1.25,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        44,
+        50,
+        59
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.14,
+      "probe": 4.13,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        33,
+        40,
+        52
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.45,
+      "probe": 11.09,
+      "deviation": 0.64,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        46,
+        57,
+        71
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.07,
+      "probe": 10.88,
+      "deviation": 0.81,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        59,
+        72
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.66,
+      "probe": 11.13,
+      "deviation": 0.47,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        48,
+        55,
+        66
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.14,
+      "probe": 4.13,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        33,
+        40,
+        52
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.45,
+      "probe": 11.09,
+      "deviation": 0.64,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        46,
+        57,
+        71
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.07,
+      "probe": 10.88,
+      "deviation": 0.81,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        59,
+        72
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.66,
+      "probe": 11.13,
+      "deviation": 0.47,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        48,
+        55,
+        66
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.44,
+      "probe": 13.5,
+      "deviation": 0.06,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.44,
+      "probe": 13.51,
+      "deviation": 0.07,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.29,
+      "probe": 4.44,
+      "deviation": 0.15,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.44,
+      "probe": 13.52,
+      "deviation": 0.08,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.93,
+      "probe": 5.05,
+      "deviation": 0.12,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        32,
+        43,
+        59
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.34,
+      "probe": 4.32,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        25,
+        36,
+        51
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.68,
+      "probe": 11.29,
+      "deviation": 0.61,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        41,
+        56,
+        74
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.19,
+      "probe": 10.98,
+      "deviation": 0.79,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        45,
+        59,
+        76
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.19,
+      "probe": 11.64,
+      "deviation": 0.45,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        40,
+        53,
+        69
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 9.31,
+      "probe": 10.74,
+      "deviation": 1.43,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        32,
+        44,
+        59
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.34,
+      "probe": 4.32,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        25,
+        36,
+        51
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.68,
+      "probe": 11.29,
+      "deviation": 0.61,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        41,
+        56,
+        74
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.19,
+      "probe": 10.98,
+      "deviation": 0.79,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        45,
+        59,
+        76
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.19,
+      "probe": 11.64,
+      "deviation": 0.45,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        40,
+        53,
+        69
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.34,
+      "probe": 4.32,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        25,
+        36,
+        51
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.68,
+      "probe": 11.29,
+      "deviation": 0.61,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        41,
+        56,
+        74
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.19,
+      "probe": 10.98,
+      "deviation": 0.79,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        45,
+        59,
+        76
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.19,
+      "probe": 11.64,
+      "deviation": 0.45,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        40,
+        53,
+        69
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.46,
+      "probe": 13.5,
+      "deviation": 0.04,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.47,
+      "probe": 13.51,
+      "deviation": 0.04,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.3,
+      "probe": 4.44,
+      "deviation": 0.14,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.47,
+      "probe": 13.52,
+      "deviation": 0.05,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 6.29,
+      "probe": 6.36,
+      "deviation": 0.07,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        13,
+        22,
+        37
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.85,
+      "probe": 4.83,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        14,
+        23,
+        38
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.95,
+      "probe": 15.31,
+      "deviation": 0.36,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        19,
+        30,
+        48
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 14.85,
+      "probe": 15.36,
+      "deviation": 0.51,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        19,
+        30,
+        50
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 15.4,
+      "probe": 15.63,
+      "deviation": 0.23,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        17,
+        27,
+        45
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 11.46,
+      "probe": 13.27,
+      "deviation": 1.81,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        13,
+        22,
+        37
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.85,
+      "probe": 4.83,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        14,
+        23,
+        38
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.95,
+      "probe": 15.31,
+      "deviation": 0.36,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        19,
+        30,
+        48
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 14.85,
+      "probe": 15.36,
+      "deviation": 0.51,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        19,
+        30,
+        50
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 15.4,
+      "probe": 15.63,
+      "deviation": 0.23,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        17,
+        27,
+        45
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.85,
+      "probe": 4.83,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        14,
+        23,
+        38
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.95,
+      "probe": 15.31,
+      "deviation": 0.36,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        19,
+        30,
+        48
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 14.85,
+      "probe": 15.36,
+      "deviation": 0.51,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        19,
+        30,
+        50
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 15.4,
+      "probe": 15.63,
+      "deviation": 0.23,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        17,
+        27,
+        45
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.55,
+      "probe": 13.68,
+      "deviation": 0.13,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.55,
+      "probe": 13.68,
+      "deviation": 0.13,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.33,
+      "probe": 4.49,
+      "deviation": 0.16,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.56,
+      "probe": 13.66,
+      "deviation": 0.1,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.12,
+      "probe": 4.15,
+      "deviation": 0.03,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        239,
+        243,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.22,
+      "probe": 3.23,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        241,
+        245,
+        249
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.62,
+      "probe": 12.42,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        220,
+        227,
+        235
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.36,
+      "probe": 12.81,
+      "deviation": 0.55,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        226,
+        233,
+        241
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.47,
+      "probe": 14.35,
+      "deviation": 0.12,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        236,
+        242,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 9.02,
+      "probe": 8.74,
+      "deviation": 0.28,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        239,
+        244,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.22,
+      "probe": 3.23,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        241,
+        245,
+        249
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.62,
+      "probe": 12.42,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        220,
+        227,
+        235
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.36,
+      "probe": 12.81,
+      "deviation": 0.55,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        226,
+        233,
+        241
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.47,
+      "probe": 14.35,
+      "deviation": 0.12,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        236,
+        242,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.22,
+      "probe": 3.22,
+      "deviation": 0,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        241,
+        245,
+        249
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.62,
+      "probe": 12.42,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        220,
+        227,
+        235
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.36,
+      "probe": 12.81,
+      "deviation": 0.55,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        226,
+        233,
+        241
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.47,
+      "probe": 14.35,
+      "deviation": 0.12,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        236,
+        242,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.56,
+      "probe": 15.59,
+      "deviation": 0.03,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        248,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.56,
+      "probe": 15.69,
+      "deviation": 0.13,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        248,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.45,
+      "probe": 3.44,
+      "deviation": 0.01,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        249,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.66,
+      "probe": 15.72,
+      "deviation": 0.06,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.16,
+      "probe": 4.18,
+      "deviation": 0.02,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        240,
+        244,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.19,
+      "probe": 3.18,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        240,
+        243,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 13.13,
+      "probe": 12.93,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        225,
+        231,
+        237
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.4,
+      "probe": 12.85,
+      "deviation": 0.55,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        226,
+        234,
+        241
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.04,
+      "probe": 13.96,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        232,
+        239,
+        245
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 9.07,
+      "probe": 8.75,
+      "deviation": 0.32,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        240,
+        244,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.19,
+      "probe": 3.18,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        240,
+        243,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 13.13,
+      "probe": 12.93,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        225,
+        231,
+        237
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.4,
+      "probe": 12.85,
+      "deviation": 0.55,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        226,
+        234,
+        241
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.04,
+      "probe": 13.96,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        232,
+        239,
+        245
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.19,
+      "probe": 3.17,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        240,
+        243,
+        248
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 13.13,
+      "probe": 12.93,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        225,
+        231,
+        237
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 13.4,
+      "probe": 12.85,
+      "deviation": 0.55,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        226,
+        234,
+        241
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.04,
+      "probe": 13.96,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        232,
+        239,
+        245
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.63,
+      "probe": 15.67,
+      "deviation": 0.04,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        248,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.68,
+      "probe": 15.7,
+      "deviation": 0.02,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.46,
+      "probe": 3.44,
+      "deviation": 0.02,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        249,
+        251,
+        253
+      ]
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.63,
+      "probe": 15.72,
+      "deviation": 0.09,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        248,
+        250,
+        252
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 3.35,
+      "probe": 3.34,
+      "deviation": 0.01,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        218,
+        220,
+        224
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.01,
+      "probe": 2.99,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        235,
+        238
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.08,
+      "probe": 11.89,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        226
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.36,
+      "probe": 11.84,
+      "deviation": 0.52,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.38,
+      "probe": 12.3,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 7.76,
+      "probe": 7.46,
+      "deviation": 0.3,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        218,
+        220,
+        223
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.01,
+      "probe": 2.99,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        235,
+        238
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.08,
+      "probe": 11.89,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        226
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.36,
+      "probe": 11.84,
+      "deviation": 0.52,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.38,
+      "probe": 12.3,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.01,
+      "probe": 2.98,
+      "deviation": 0.03,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        235,
+        238
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.08,
+      "probe": 11.89,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        226
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.36,
+      "probe": 11.84,
+      "deviation": 0.52,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.38,
+      "probe": 12.3,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.33,
+      "probe": 15.4,
+      "deviation": 0.07,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.32,
+      "probe": 15.45,
+      "deviation": 0.13,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.39,
+      "probe": 3.4,
+      "deviation": 0.01,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.29,
+      "probe": 15.57,
+      "deviation": 0.28,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 3.35,
+      "probe": 3.34,
+      "deviation": 0.01,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        218,
+        220,
+        224
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.01,
+      "probe": 2.99,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        235,
+        238
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.09,
+      "probe": 11.9,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        226
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.37,
+      "probe": 11.84,
+      "deviation": 0.53,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.38,
+      "probe": 12.3,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        225,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 7.76,
+      "probe": 7.47,
+      "deviation": 0.29,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        218,
+        220,
+        224
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.01,
+      "probe": 2.99,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        235,
+        238
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.09,
+      "probe": 11.9,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        226
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.37,
+      "probe": 11.84,
+      "deviation": 0.53,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.38,
+      "probe": 12.3,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        225,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.01,
+      "probe": 2.98,
+      "deviation": 0.03,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        233,
+        235,
+        238
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.09,
+      "probe": 11.9,
+      "deviation": 0.19,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        219,
+        222,
+        226
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 12.37,
+      "probe": 11.84,
+      "deviation": 0.53,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        224,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 12.38,
+      "probe": 12.3,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        222,
+        225,
+        228
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.33,
+      "probe": 15.4,
+      "deviation": 0.07,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.32,
+      "probe": 15.45,
+      "deviation": 0.13,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.39,
+      "probe": 3.4,
+      "deviation": 0.01,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.29,
+      "probe": 15.57,
+      "deviation": 0.28,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        248,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.04,
+      "probe": 3.9,
+      "deviation": 0.14,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        248,
+        239,
+        227
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 2.89,
+      "probe": 2.88,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        227,
+        229,
+        232
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.75,
+      "probe": 14.55,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        244,
+        243
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 15.32,
+      "probe": 14.7,
+      "deviation": 0.62,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        248,
+        242
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.97,
+      "probe": 14.93,
+      "deviation": 0.04,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        245,
+        234
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 8.91,
+      "probe": 8.41,
+      "deviation": 0.5,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        248,
+        239,
+        227
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 2.89,
+      "probe": 2.88,
+      "deviation": 0.01,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        227,
+        229,
+        232
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.75,
+      "probe": 14.55,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        244,
+        243
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 15.32,
+      "probe": 14.7,
+      "deviation": 0.62,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        248,
+        242
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.97,
+      "probe": 14.93,
+      "deviation": 0.04,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        245,
+        234
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 2.89,
+      "probe": 2.87,
+      "deviation": 0.02,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        227,
+        229,
+        232
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.75,
+      "probe": 14.55,
+      "deviation": 0.2,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        244,
+        243
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 15.32,
+      "probe": 14.7,
+      "deviation": 0.62,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        248,
+        242
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.97,
+      "probe": 14.93,
+      "deviation": 0.04,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        245,
+        234
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.71,
+      "probe": 15.75,
+      "deviation": 0.04,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        251,
+        251,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.69,
+      "probe": 15.72,
+      "deviation": 0.03,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        251,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.46,
+      "probe": 3.44,
+      "deviation": 0.02,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        250,
+        251,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.67,
+      "probe": 15.64,
+      "deviation": 0.03,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.05,
+      "probe": 4.05,
+      "deviation": 0,
+      "pixels": 16416,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        249,
+        240,
+        227
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 2.89,
+      "probe": 2.94,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        227,
+        229,
+        232
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.72,
+      "probe": 14.56,
+      "deviation": 0.16,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        244,
+        242
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 14.77,
+      "probe": 14.44,
+      "deviation": 0.33,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        244,
+        237
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.83,
+      "probe": 14.91,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        244,
+        233
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 8.94,
+      "probe": 8.58,
+      "deviation": 0.36,
+      "pixels": 25416,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        240,
+        227
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 2.89,
+      "probe": 2.94,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        227,
+        229,
+        232
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.72,
+      "probe": 14.56,
+      "deviation": 0.16,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        244,
+        242
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 14.77,
+      "probe": 14.44,
+      "deviation": 0.33,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        244,
+        237
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.83,
+      "probe": 14.91,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        244,
+        233
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 2.89,
+      "probe": 2.92,
+      "deviation": 0.03,
+      "pixels": 560,
+      "ink": [
+        95,
+        120,
+        145,
+        0.85
+      ],
+      "bg": [
+        227,
+        229,
+        232
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 14.72,
+      "probe": 14.56,
+      "deviation": 0.16,
+      "pixels": 3990,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        242,
+        244,
+        242
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 14.77,
+      "probe": 14.44,
+      "deviation": 0.33,
+      "pixels": 3192,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        246,
+        244,
+        237
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 14.83,
+      "probe": 14.91,
+      "deviation": 0.08,
+      "pixels": 4427,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        249,
+        244,
+        233
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 15.72,
+      "probe": 15.75,
+      "deviation": 0.03,
+      "pixels": 520,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        251,
+        251,
+        251
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.7,
+      "probe": 15.73,
+      "deviation": 0.03,
+      "pixels": 1040,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        251,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 3.45,
+      "probe": 3.45,
+      "deviation": 0,
+      "pixels": 2760,
+      "ink": [
+        95,
+        120,
+        145,
+        1
+      ],
+      "bg": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 15.65,
+      "probe": 15.73,
+      "deviation": 0.08,
+      "pixels": 2340,
+      "ink": [
+        13,
+        33,
+        54,
+        1
+      ],
+      "bg": [
+        250,
+        250,
+        250
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.18,
+      "probe": 4.43,
+      "deviation": 0.25,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        45,
+        55,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.19,
+      "probe": 4.03,
+      "deviation": 0.16,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        29,
+        39,
+        54
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.85,
+      "probe": 13.44,
+      "deviation": 0.59,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        27,
+        43,
+        61
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 11.47,
+      "probe": 12.21,
+      "deviation": 0.74,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        36,
+        51,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.09,
+      "probe": 10.62,
+      "deviation": 0.53,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        60,
+        74
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 8.02,
+      "probe": 9.46,
+      "deviation": 1.44,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        46,
+        55,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.19,
+      "probe": 4.03,
+      "deviation": 0.16,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        29,
+        39,
+        54
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.85,
+      "probe": 13.44,
+      "deviation": 0.59,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        27,
+        43,
+        61
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 11.47,
+      "probe": 12.21,
+      "deviation": 0.74,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        36,
+        51,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.09,
+      "probe": 10.62,
+      "deviation": 0.53,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        60,
+        74
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.19,
+      "probe": 4.03,
+      "deviation": 0.16,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        29,
+        39,
+        54
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 12.85,
+      "probe": 13.44,
+      "deviation": 0.59,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        27,
+        43,
+        61
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 11.47,
+      "probe": 12.21,
+      "deviation": 0.74,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        36,
+        51,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.09,
+      "probe": 10.62,
+      "deviation": 0.53,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        60,
+        74
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.46,
+      "probe": 13.5,
+      "deviation": 0.04,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.46,
+      "probe": 13.5,
+      "deviation": 0.04,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.29,
+      "probe": 4.43,
+      "deviation": 0.14,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.43,
+      "probe": 13.5,
+      "deviation": 0.07,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.09,
+      "probe": 4.35,
+      "deviation": 0.26,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        47,
+        56,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.26,
+      "probe": 4.16,
+      "deviation": 0.1,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        27,
+        38,
+        52
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 11.73,
+      "probe": 12.88,
+      "deviation": 1.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        36,
+        50,
+        65
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 11.29,
+      "probe": 12.04,
+      "deviation": 0.75,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        37,
+        52,
+        70
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.78,
+      "probe": 11.53,
+      "deviation": 0.75,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        43,
+        55,
+        70
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 7.91,
+      "probe": 9.33,
+      "deviation": 1.42,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        56,
+        68
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.26,
+      "probe": 4.16,
+      "deviation": 0.1,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        27,
+        38,
+        52
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 11.73,
+      "probe": 12.88,
+      "deviation": 1.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        36,
+        50,
+        65
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 11.29,
+      "probe": 12.04,
+      "deviation": 0.75,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        37,
+        52,
+        70
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.78,
+      "probe": 11.53,
+      "deviation": 0.75,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        43,
+        55,
+        70
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.26,
+      "probe": 4.16,
+      "deviation": 0.1,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        27,
+        38,
+        52
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 11.73,
+      "probe": 12.88,
+      "deviation": 1.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        36,
+        50,
+        65
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 11.29,
+      "probe": 12.04,
+      "deviation": 0.75,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        37,
+        52,
+        70
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 10.78,
+      "probe": 11.53,
+      "deviation": 0.75,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        43,
+        55,
+        70
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.44,
+      "probe": 13.5,
+      "deviation": 0.06,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.43,
+      "probe": 13.5,
+      "deviation": 0.07,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.29,
+      "probe": 4.43,
+      "deviation": 0.14,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.44,
+      "probe": 13.5,
+      "deviation": 0.06,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        39,
+        47
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 6.6,
+      "probe": 6.63,
+      "deviation": 0.03,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        9,
+        16,
+        27
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.96,
+      "probe": 4.9,
+      "deviation": 0.06,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 16.53,
+      "probe": 16.68,
+      "deviation": 0.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 16.49,
+      "probe": 16.71,
+      "deviation": 0.22,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 16.55,
+      "probe": 16.68,
+      "deviation": 0.13,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        31
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 11.91,
+      "probe": 13.84,
+      "deviation": 1.93,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        9,
+        16,
+        27
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.96,
+      "probe": 4.9,
+      "deviation": 0.06,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 16.53,
+      "probe": 16.68,
+      "deviation": 0.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 16.49,
+      "probe": 16.71,
+      "deviation": 0.22,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 16.55,
+      "probe": 16.68,
+      "deviation": 0.13,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        31
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.96,
+      "probe": 4.9,
+      "deviation": 0.06,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 16.53,
+      "probe": 16.68,
+      "deviation": 0.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 16.49,
+      "probe": 16.71,
+      "deviation": 0.22,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 16.55,
+      "probe": 16.68,
+      "deviation": 0.13,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        31
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.58,
+      "probe": 13.64,
+      "deviation": 0.06,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.58,
+      "probe": 13.64,
+      "deviation": 0.06,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.33,
+      "probe": 4.48,
+      "deviation": 0.15,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.58,
+      "probe": 13.68,
+      "deviation": 0.1,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 6.59,
+      "probe": 6.59,
+      "deviation": 0,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        10,
+        16,
+        27
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.9,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 16.51,
+      "probe": 16.66,
+      "deviation": 0.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 16.48,
+      "probe": 16.71,
+      "deviation": 0.23,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 16.53,
+      "probe": 16.66,
+      "deviation": 0.13,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        31
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 11.9,
+      "probe": 13.78,
+      "deviation": 1.88,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        10,
+        16,
+        27
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.9,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 16.51,
+      "probe": 16.66,
+      "deviation": 0.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 16.48,
+      "probe": 16.71,
+      "deviation": 0.23,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 16.53,
+      "probe": 16.66,
+      "deviation": 0.13,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        31
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.9,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 16.51,
+      "probe": 16.66,
+      "deviation": 0.15,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 16.48,
+      "probe": 16.71,
+      "deviation": 0.23,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        32
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 16.53,
+      "probe": 16.66,
+      "deviation": 0.13,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        12,
+        20,
+        31
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.57,
+      "probe": 13.64,
+      "deviation": 0.07,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.57,
+      "probe": 13.64,
+      "deviation": 0.07,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.33,
+      "probe": 4.48,
+      "deviation": 0.15,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.58,
+      "probe": 13.68,
+      "deviation": 0.1,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        34,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.95,
+      "probe": 5.51,
+      "deviation": 0.56,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        44,
+        42,
+        41
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.9,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.85,
+      "probe": 11.54,
+      "deviation": 0.69,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        55,
+        62
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.13,
+      "probe": 11.08,
+      "deviation": 0.95,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        55,
+        59,
+        61
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.27,
+      "probe": 11.76,
+      "deviation": 0.49,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        51,
+        49
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 9.35,
+      "probe": 12.11,
+      "deviation": 2.76,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        44,
+        42,
+        41
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.9,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.85,
+      "probe": 11.54,
+      "deviation": 0.69,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        55,
+        62
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.13,
+      "probe": 11.08,
+      "deviation": 0.95,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        55,
+        59,
+        61
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.27,
+      "probe": 11.76,
+      "deviation": 0.49,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        51,
+        49
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.9,
+      "deviation": 0.05,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.85,
+      "probe": 11.54,
+      "deviation": 0.69,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        47,
+        55,
+        62
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.13,
+      "probe": 11.08,
+      "deviation": 0.95,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        55,
+        59,
+        61
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.27,
+      "probe": 11.76,
+      "deviation": 0.49,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        51,
+        49
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.46,
+      "probe": 13.5,
+      "deviation": 0.04,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.46,
+      "probe": 13.52,
+      "deviation": 0.06,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.3,
+      "probe": 4.44,
+      "deviation": 0.14,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.47,
+      "probe": 13.52,
+      "deviation": 0.05,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "surface": "composer",
+      "text": "发消息或创建任务, / 调用指令, @ 文件或对话",
+      "rect": {
+        "x": 0.33828125,
+        "y": 0.87,
+        "w": 0.534375,
+        "h": 0.02666666666666667
+      },
+      "model": 4.88,
+      "probe": 5.03,
+      "deviation": 0.15,
+      "pixels": 16416,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        45,
+        43,
+        42
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.81,
+      "deviation": 0.14,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.72,
+      "probe": 11.39,
+      "deviation": 0.67,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        49,
+        55,
+        62
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.65,
+      "probe": 11.41,
+      "deviation": 0.76,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.26,
+      "probe": 11.77,
+      "deviation": 0.51,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        51,
+        49
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "surface": "composer",
+      "text": "读得清这一行字吗？",
+      "rect": {
+        "x": 0.32734375,
+        "y": 0.8655555555555555,
+        "w": 0.5515625,
+        "h": 0.04
+      },
+      "model": 9.22,
+      "probe": 10.74,
+      "deviation": 1.52,
+      "pixels": 25416,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        45,
+        43,
+        42
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.81,
+      "deviation": 0.14,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.72,
+      "probe": 11.39,
+      "deviation": 0.67,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        49,
+        55,
+        62
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.65,
+      "probe": 11.41,
+      "deviation": 0.76,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.26,
+      "probe": 11.77,
+      "deviation": 0.51,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        51,
+        49
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "model",
+      "text": "High",
+      "rect": {
+        "x": 0.78563232421875,
+        "y": 0.9288888888888889,
+        "w": 0.02139892578125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.95,
+      "probe": 4.81,
+      "deviation": 0.14,
+      "pixels": 560,
+      "ink": [
+        127,
+        155,
+        184,
+        0.85
+      ],
+      "bg": [
+        12,
+        20,
+        33
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "「加强」和「关闭」有什么区别？",
+      "rect": {
+        "x": 0.69296875,
+        "y": 0.1388888888888889,
+        "w": 0.1640625,
+        "h": 0.021111111111111112
+      },
+      "model": 10.72,
+      "probe": 11.39,
+      "deviation": 0.67,
+      "pixels": 3990,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        49,
+        55,
+        62
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "检查当前画面能给我什么？",
+      "rect": {
+        "x": 0.72578125,
+        "y": 0.37777777777777777,
+        "w": 0.13125,
+        "h": 0.021111111111111112
+      },
+      "model": 10.65,
+      "probe": 11.41,
+      "deviation": 0.76,
+      "pixels": 3192,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "bubble",
+      "text": "Good. Keep the wallpaper untouched.",
+      "rect": {
+        "x": 0.675048828125,
+        "y": 0.6166666666666667,
+        "w": 0.181982421875,
+        "h": 0.021111111111111112
+      },
+      "model": 11.26,
+      "probe": 11.77,
+      "deviation": 0.51,
+      "pixels": 4427,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        51,
+        51,
+        49
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "模型",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8055555555555556,
+        "w": 0.0203125,
+        "h": 0.022222222222222223
+      },
+      "model": 13.45,
+      "probe": 13.48,
+      "deviation": 0.03,
+      "pixels": 520,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "推理等级",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8433333333333334,
+        "w": 0.040625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.46,
+      "probe": 13.52,
+      "deviation": 0.06,
+      "pixels": 1040,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "High",
+      "rect": {
+        "x": 0.6984375,
+        "y": 0.8433333333333334,
+        "w": 0.1078125,
+        "h": 0.022222222222222223
+      },
+      "model": 4.3,
+      "probe": 4.44,
+      "deviation": 0.14,
+      "pixels": 2760,
+      "ink": [
+        127,
+        155,
+        184,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "menu",
+      "text": "启用智能体团队协作",
+      "rect": {
+        "x": 0.653125,
+        "y": 0.8811111111111111,
+        "w": 0.09140625,
+        "h": 0.022222222222222223
+      },
+      "model": 13.47,
+      "probe": 13.52,
+      "deviation": 0.05,
+      "pixels": 2340,
+      "ink": [
+        234,
+        243,
+        255,
+        1
+      ],
+      "bg": [
+        35,
+        38,
+        46
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "surface": "composer",
+      "reason": "rect overlapped by another component"
+    }
+  ]
+}

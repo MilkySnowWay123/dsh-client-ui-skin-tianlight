@@ -1,1137 +1,1127 @@
 {
-  "offDir": "screenshots/v2.6.0-bcal7",
-  "onDir": "screenshots/v2.6.0-bon",
+  "offDir": "screenshots/v2.6.0-bcal9",
+  "onDir": "screenshots/v2.6.0-bon2",
   "threshold": 8,
-  "changedPixels": 32636,
-  "insideComponentRects": 19,
-  "outsideComponentRects": 32617,
+  "changedPixels": 183278,
+  "insideComponentRects": 0,
+  "outsideComponentRects": 183278,
   "shots": [
     {
       "shot": "dark-15fps-session",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-bright-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2054,
+      "outside": 2054,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-bright-session-6turns-menu-open",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2054,
+      "outside": 2054,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-bright-session-6turns",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2054,
+      "outside": 2054,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-bright-session",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2054,
+      "outside": 2054,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-bright-wallpaper-panel",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2054,
+      "outside": 2054,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-dark-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 373,
-      "outside": 373,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-dark-session-6turns-menu-open",
       "status": "changed",
-      "changed": 373,
-      "outside": 373,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-dark-session-6turns",
       "status": "changed",
-      "changed": 373,
-      "outside": 373,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-dark-session",
       "status": "changed",
-      "changed": 373,
-      "outside": 373,
+      "changed": 2280,
+      "outside": 2280,
       "components": [],
       "outsideBox": {
-        "x0": 670,
-        "y0": 603,
+        "x0": 230,
+        "y0": 309,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-dark-wallpaper-panel",
       "status": "changed",
-      "changed": 373,
-      "outside": 373,
+      "changed": 2280,
+      "outside": 2280,
       "components": [],
       "outsideBox": {
-        "x0": 670,
-        "y0": 603,
+        "x0": 230,
+        "y0": 309,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2029,
+      "outside": 2029,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-169-session-6turns-menu-open",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2029,
+      "outside": 2029,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-169-session-6turns",
       "status": "changed",
-      "changed": 358,
-      "outside": 358,
+      "changed": 2029,
+      "outside": 2029,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-169-session",
       "status": "changed",
-      "changed": 377,
-      "outside": 358,
-      "components": [
-        {
-          "key": "composer",
-          "pixels": 19,
-          "applied": 0,
-          "unreachable": false,
-          "probeBefore": null,
-          "probeAfter": null,
-          "note": "noise (caret / antialias)"
-        }
-      ],
+      "changed": 2029,
+      "outside": 2029,
+      "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 357,
-      "outside": 357,
+      "changed": 2042,
+      "outside": 2042,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-43-session-6turns-menu-open",
       "status": "changed",
-      "changed": 357,
-      "outside": 357,
+      "changed": 2042,
+      "outside": 2042,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-43-session-6turns",
       "status": "changed",
-      "changed": 357,
-      "outside": 357,
+      "changed": 2042,
+      "outside": 2042,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-clouds-43-session",
       "status": "changed",
-      "changed": 357,
-      "outside": 357,
+      "changed": 2072,
+      "outside": 2072,
       "components": [],
       "outsideBox": {
-        "x0": 671,
-        "y0": 603,
+        "x0": 230,
+        "y0": 309,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-169-session-6turns-menu-open",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-169-session-6turns",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-169-session",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 381,
-      "outside": 381,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-43-session-6turns-menu-open",
       "status": "changed",
-      "changed": 381,
-      "outside": 381,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-43-session-6turns",
       "status": "changed",
-      "changed": 381,
-      "outside": 381,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-horizon-43-session",
       "status": "changed",
-      "changed": 381,
-      "outside": 381,
+      "changed": 2251,
+      "outside": 2251,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-169-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 380,
-      "outside": 380,
+      "changed": 2268,
+      "outside": 2268,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-169-session-6turns-menu-open",
       "status": "changed",
-      "changed": 380,
-      "outside": 380,
+      "changed": 2268,
+      "outside": 2268,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-169-session-6turns",
       "status": "changed",
-      "changed": 380,
-      "outside": 380,
+      "changed": 2268,
+      "outside": 2268,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-169-session",
       "status": "changed",
-      "changed": 380,
-      "outside": 380,
+      "changed": 2268,
+      "outside": 2268,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-43-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2265,
+      "outside": 2265,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-43-session-6turns-menu-open",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2265,
+      "outside": 2265,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-43-session-6turns",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2265,
+      "outside": 2265,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hf-trees-43-session",
       "status": "changed",
-      "changed": 382,
-      "outside": 382,
+      "changed": 2265,
+      "outside": 2265,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-hub-appearance",
       "status": "changed",
-      "changed": 499,
-      "outside": 499,
+      "changed": 2105,
+      "outside": 2105,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 91,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-lowpower-session",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-mid-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-mid-session-6turns-menu-open",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-mid-session-6turns",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-mid-session",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-mid-wallpaper-panel",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-settings-appearance",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-surfaces-panel-follow",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-surfaces-panel-manual",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "dark-surfaces-panel-restored",
       "status": "changed",
-      "changed": 360,
-      "outside": 360,
+      "changed": 2058,
+      "outside": 2058,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-bright-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 419,
-      "outside": 419,
+      "changed": 2204,
+      "outside": 2204,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-bright-session-6turns-menu-open",
       "status": "changed",
-      "changed": 419,
-      "outside": 419,
+      "changed": 2204,
+      "outside": 2204,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-bright-session-6turns",
       "status": "changed",
-      "changed": 419,
-      "outside": 419,
+      "changed": 2204,
+      "outside": 2204,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-bright-session",
       "status": "changed",
-      "changed": 419,
-      "outside": 419,
+      "changed": 2204,
+      "outside": 2204,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-bright-wallpaper-panel",
       "status": "changed",
-      "changed": 419,
-      "outside": 419,
+      "changed": 2204,
+      "outside": 2204,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-dark-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2104,
+      "outside": 2104,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-dark-session-6turns-menu-open",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2104,
+      "outside": 2104,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-dark-session-6turns",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2104,
+      "outside": 2104,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-dark-session",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2344,
+      "outside": 2344,
       "components": [],
       "outsideBox": {
-        "x0": 671,
-        "y0": 603,
+        "x0": 213,
+        "y0": 307,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-dark-wallpaper-panel",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2344,
+      "outside": 2344,
       "components": [],
       "outsideBox": {
-        "x0": 671,
-        "y0": 603,
+        "x0": 213,
+        "y0": 307,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-169-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 392,
-      "outside": 392,
+      "changed": 2186,
+      "outside": 2186,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-169-session-6turns-menu-open",
       "status": "changed",
-      "changed": 392,
-      "outside": 392,
+      "changed": 2186,
+      "outside": 2186,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-169-session-6turns",
       "status": "changed",
-      "changed": 392,
-      "outside": 392,
+      "changed": 2186,
+      "outside": 2186,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-169-session",
       "status": "changed",
-      "changed": 392,
-      "outside": 392,
+      "changed": 2186,
+      "outside": 2186,
       "components": [],
       "outsideBox": {
-        "x0": 670,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-43-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 398,
-      "outside": 398,
+      "changed": 2149,
+      "outside": 2149,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-43-session-6turns-menu-open",
       "status": "changed",
-      "changed": 398,
-      "outside": 398,
+      "changed": 2149,
+      "outside": 2149,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-43-session-6turns",
       "status": "changed",
-      "changed": 398,
-      "outside": 398,
+      "changed": 2149,
+      "outside": 2149,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-clouds-43-session",
       "status": "changed",
-      "changed": 398,
-      "outside": 398,
+      "changed": 2149,
+      "outside": 2149,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-169-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2102,
+      "outside": 2102,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-169-session-6turns-menu-open",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2102,
+      "outside": 2102,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-169-session-6turns",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2102,
+      "outside": 2102,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-169-session",
       "status": "changed",
-      "changed": 374,
-      "outside": 374,
+      "changed": 2102,
+      "outside": 2102,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-43-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 375,
-      "outside": 375,
+      "changed": 2101,
+      "outside": 2101,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-43-session-6turns-menu-open",
       "status": "changed",
-      "changed": 375,
-      "outside": 375,
+      "changed": 2101,
+      "outside": 2101,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-43-session-6turns",
       "status": "changed",
-      "changed": 375,
-      "outside": 375,
+      "changed": 2101,
+      "outside": 2101,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-horizon-43-session",
       "status": "changed",
-      "changed": 375,
-      "outside": 375,
+      "changed": 2101,
+      "outside": 2101,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-169-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 393,
-      "outside": 393,
+      "changed": 1950,
+      "outside": 1950,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-169-session-6turns-menu-open",
       "status": "changed",
-      "changed": 393,
-      "outside": 393,
+      "changed": 1950,
+      "outside": 1950,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-169-session-6turns",
       "status": "changed",
-      "changed": 393,
-      "outside": 393,
+      "changed": 1950,
+      "outside": 1950,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-169-session",
       "status": "changed",
-      "changed": 393,
-      "outside": 393,
+      "changed": 1950,
+      "outside": 1950,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-43-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 1938,
+      "outside": 1938,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-43-session-6turns-menu-open",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 1938,
+      "outside": 1938,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-43-session-6turns",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 1938,
+      "outside": 1938,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-hf-trees-43-session",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 1938,
+      "outside": 1938,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
-        "x1": 1066,
-        "y1": 889
+        "x1": 1065,
+        "y1": 891
       }
     },
     {
       "shot": "light-lowpower-session",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 2129,
+      "outside": 2129,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-mid-session-6turns-composer-typed",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 2129,
+      "outside": 2129,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-mid-session-6turns-menu-open",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 2129,
+      "outside": 2129,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-mid-session-6turns",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 2129,
+      "outside": 2129,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-mid-session",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 2129,
+      "outside": 2129,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     },
     {
       "shot": "light-mid-wallpaper-panel",
       "status": "changed",
-      "changed": 385,
-      "outside": 385,
+      "changed": 2129,
+      "outside": 2129,
       "components": [],
       "outsideBox": {
-        "x0": 671,
+        "x0": 584,
         "y0": 603,
         "x1": 1065,
-        "y1": 889
+        "y1": 891
       }
     }
   ],
