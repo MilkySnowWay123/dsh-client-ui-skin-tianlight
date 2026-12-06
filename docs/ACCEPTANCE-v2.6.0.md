@@ -14,8 +14,8 @@
     `surfaces-dom.json`、`matrix.json`、`contrast.json`、`model-vs-probe*.json`、`probe-noise.json`、
     `component-calibration*.json`、`surfaces-dom-a9.json`
   - `screenshots/v2.6.0-a9on1/`：contrast-probe 修复前后对照（`contrast-before/after.txt|json`）
-  - `screenshots/v2.6.0-e-alpha3/`：alpha.3 最终 6/6 轮复跑；`turns.json`、`component-calibration.json`、`contrast.json`
-  - `screenshots/v2.6.0-e-alpha3b/`：alpha.3 第二次复跑（仅切换对照；27/34/19ms、0 条；turn 1/menu 有 lab 限制，见 README）
+  - `screenshots/v2.6.0-e-alpha3c/`：alpha.3 最终 6/6 轮复跑（E 证据）；`turns.json`、`component-calibration.json`、`contrast.json`
+  - `screenshots/v2.6.0-e-alpha3/`、`e-alpha3b/`：alpha.3 前两轮（6/6+342/1×76ms；切换对照 0 条但 turn 1/menu 有 lab 限制，见 README）
 - 命令见 [RELEASE-NOTES-v2.6.0.md §复现命令](RELEASE-NOTES-v2.6.0.md)
 
 ## 0.0 阶段 A 的结项依据（用户授权）
@@ -59,7 +59,7 @@
 | §2.4 已达标 0 差异 | 0 | PASS | 5 张严格 0 + 2 张仅产品模型标签（非皮肤；§8.9） |
 | §2.4 模型 vs 探针 ≤0.2 | ≤0.2 | **PASS（100/100、max 0.18）** | §3.1 / §6.2；A9 表为 50 抓图 × 2 区域；full 86 的 typed/menu 额外状态另列 |
 | §2.4 check | 全绿、新增 ≥12 | PASS | **220 tests**（+31）、ALL CHECKS PASSED |
-| §2.4 主题切换 | ≤700ms、0 条 >50ms | **PASS（最终构建）** | 最终 ON 两轮 a9on4/a9on5：**22/25/17、24/25/19 ms，长任务 0 条**；C1 六轮矩阵见 §6.7；alpha.3 本轮 44/75/49、1 条 76ms；第二次 27/34/19、0 条（e-alpha3b，仅切换对照），作为跨宿主边界另列 §5.1/§6.7 |
+| §2.4 主题切换 | ≤700ms、0 条 >50ms | **PASS（最终构建）** | 最终 ON 两轮 a9on4/a9on5：**22/25/17、24/25/19 ms，长任务 0 条**；C1 六轮矩阵见 §6.7；alpha.3 三次 44/75/49（1×76ms）、27/34/19（0 条，e-alpha3b 仅切换对照）、47/57/33（1×58ms），作为跨宿主边界另列 §5.1/§6.7 |
 | §2.4 单次评估 ≤8ms | ≤8ms | **PASS（连续两轮 86/86）** | a9on4 **p50 1.7 / p90 2.4 / max 7.0**、a9on5 **p50 1.7 / p90 2.3 / max 3.7**，两轮 **86/86 ≤8ms**；区域统计与组件兜底采样已移入预热，见 §4 |
 
 ## 0. 先复现（指令 §2.2）
@@ -277,39 +277,35 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 
 ### 5.1 C1 组件模型交叉复核（2026-12-06）
 
-C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测再跑一轮
-（`screenshots/v2.6.0-e-alpha3/`，6/6 轮全部真实提交，`session-dom` 每张 `bubbles:6`）：
+C1 最终构建在 alpha.3 上重跑同一 6 轮矩阵；2026-12-06 最终复测跑到 **e-alpha3c**：
+6/6 轮全部真实提交，`session-dom` 每张 `bubbles:6`，菜单 debug 完整（342 组）：
 
-| 项 | rc.5（a9on5） | alpha.3（e-alpha3） |
+| 项 | rc.5（a9on5） | alpha.3（e-alpha3c） |
 | --- | ---: | ---: |
 | 组件对表 | 324 组 | **342 组**（alpha.3 菜单样本 90；rc.5 72） |
-| 决策区间（探针 < 6:1） | 87 条，max 0.21 / 中位 0.04 | **105 条，max 0.16 / 中位 0.04** |
-| composer 区间 max / 中位 | 0.21 / 0.08 | **0.16 / 0.07** |
+| 决策区间（探针 < 6:1） | 87 条，max 0.21 / 中位 0.04 | **105 条，max 0.20 / 中位 0.04** |
+| composer 区间 max / 中位 | 0.21 / 0.08 | **0.20 / 0.07** |
 | model 区间 max / 中位 | 0.08 / 0.03 | **0.13 / 0.03**（not-enabled） |
 | menu 区间 max / 中位 | 0.16 / 0.14 | **0.16 / 0.03** |
 | bubble | 无 band（not-applicable） | 无 band（not-applicable；全量 max 0.98） |
 | 区域探针同矩阵对比 | — | transcript 差 0.00–0.04、sidebar 差 0.06–0.20 |
-| 主题切换 / 长任务 | 24 / 25 / 19 ms、0 条 | **44 / 75 / 49 ms；dark 切换 1 条 76 ms** |
+| 主题切换 / 长任务 | 24 / 25 / 19 ms、0 条 | **47 / 57 / 33 ms；dark 切换 1 条 58 ms** |
 
 - 结论：**C1 的组件模型在 0.2.3-alpha.3 上与 rc.5 一致**（可测三组件全部 PASS，max 差
   ≤0.05，区域探针差与 A 交叉复核同量级 ≤0.20）。`component-calibrate --enabled composer,menu`
   在 alpha.3 上同样 **PASS**；bubble n=0 为 **not-applicable**，不标 PASS。
-- **本轮修掉 lab 限制**：alpha.3 的第一次 `--stub-model --turns 6` 在历史上会被产品 dialog
-  拦住（`sent:false`、5 个气泡）。`tools/smoke-dsh.mjs` 现在在发送失败/未提交时重新关闭
-  dialog、Escape、清洗 composer 草稿后再发一次；本轮日志 `[RETRY] turn 1 ...` 后 6 轮全部
-  `sent:true / submitted:true / bubbles:true`，`session-dom` 18 张全部 6 个气泡。这是 lab
-  修复，不是皮肤差异。
-- **新的诚实边界**：本轮 alpha.3 的 dark 主题切换记录到 **1 条 76 ms 长任务**（flip 本身
-  75 ms；rc.5 最终两轮为 0 条）。它不改变 ≤700 ms 的切换预算，但破坏「alpha.3 也 0 条长任务」
-  的旧表述；旧 c1alpha3 的 24/33/19、0 条保留为历史。
-- **第二次 alpha.3 复跑（`e-alpha3b`，只用于切换判定）**：**27 / 34 / 19 ms、0 条长任务**，
-  76 ms 未复现。但这一轮自身在 turn 1 的重试上失败（`session-dom` 5 个气泡）且 menu 的
-  `component-debug` 缺失（component-calibrate menu n=0），所以它**不能**替代 `e-alpha3` 的
-  E 证据（6/6、342 组）。结论：76 ms 是非确定性的，不宣称所有 alpha.3 轮 0 条；E 的
-  6/6 与组件一致性仍以 `e-alpha3` 为准。
-- 证据：`screenshots/v2.6.0-e-alpha3/`（`component-calibration.json`、`contrast.json`、
-  `surfaces-dom.json`、`matrix.json`、`turns.json`）；`v2.6.0-e-alpha3b/`（仅切换对照，
-  `README.txt` 写明其 turn 1/menu 限制）；历史 `v2.6.0-c1alpha3/` 保留。
+- **lab 修复**：alpha.3 的第一次 `--stub-model --turns 6` 会被产品 dialog 拦住（`sent:false`、
+  5 个气泡）。`tools/smoke-dsh.mjs` 现在在发送失败/未提交时：关闭 dialog → Escape → 清草稿
+  → 重发一次；仍失败则 **reload 一次**再发。e-alpha3c 的 `[RETRY] turn 1` 后 6 轮全部
+  `sent:true / submitted:true / bubbles:true`，18 张 session 全部 6 气泡。另：`shoot()` 不再在
+  `-menu-open` 抓图前清 composer（聚焦编辑器会关掉 portal 菜单，alpha3b 因此丢了 menu debug）。
+- **主题切换的三次观察（不宣称 alpha.3 全 0）**：e-alpha3 **44/75/49，1×76 ms**；
+  e-alpha3b **27/34/19，0 条**（但该轮 turn 1 重试失败、menu debug 缺失，只作切换对照）；
+  e-alpha3c **47/57/33，1×58 ms**。76/58 在 dark 切换，rc.5 最终两轮为 0 条；≤700 ms 预算
+  始终满足。结论：alpha.3 的 0 条长任务不是确定性的，E 的 6/6 与 342 组以 e-alpha3c 为准。
+- 证据：`screenshots/v2.6.0-e-alpha3c/`（`component-calibration.json`、`contrast.json`、
+  `surfaces-dom.json`、`matrix.json`、`turns.json`）；`e-alpha3/`（首轮 6/6+342，1×76 ms）、
+  `e-alpha3b/`（切换对照，README 写明 turn 1/menu 限制）；历史 `v2.6.0-c1alpha3/` 保留。
 
 ## 6. 未取证 / 未达标项（写明缺什么）
 
@@ -384,10 +380,10 @@ ON（`screenshots/v2.6.0-c1on/matrix.json`）**24 / 33 / 17 ms**、
 live（`screenshots/v2.6.0-c1livefull/matrix.json`）**39 / 45 / 27 ms**、
 6 轮会话（`screenshots/v2.6.0-c1switch/matrix.json`）**25 / 26 / 17 ms**、
 alpha.3（`screenshots/v2.6.0-c1alpha3/matrix.json`）**24 / 33 / 19 ms**。
-最终 alpha.3 复测（`screenshots/v2.6.0-e-alpha3/matrix.json`）**44 / 75 / 49 ms，dark 切换
-1 条 76 ms**（flip 75 ms）——比旧 c1alpha3 轮差，记录为新的诚实边界，不并入 rc.5 的 0 条结论。
-第二次 alpha.3 复跑 `e-alpha3b` 为 **27 / 34 / 19 ms、0 条**，说明 76 ms 不是确定性的；
-但 e-alpha3b 自身 turn 1 重试失败且 menu debug 缺失，只作切换对照，不作为 E 的 6/6/342 证据。
+最终 alpha.3 三次观察：`e-alpha3` **44 / 75 / 49 ms、1×76 ms**；`e-alpha3b` **27 / 34 / 19 ms、
+0 条**（但 turn 1/menu 有 lab 限制）；`e-alpha3c` **47 / 57 / 33 ms、1×58 ms**。76/58 都在
+dark 切换，rc.5 最终两轮为 0 条。alpha.3 的 0 条长任务不是确定性的，不并入 rc.5 的 0 条结论；
+E 的 6/6/342 以 `e-alpha3c` 为准。
 历史两轮曾出现：B4 ON 76/100/43 ms、2 条（78/101 ms）；A 的 6 轮会话 95/96/68 ms、3 条
 （104/97/68 ms）。C1 在**同一 6 轮会话矩阵**上重跑没有再出现，归因为当时主机负载；
 `tools/smoke-dsh.mjs` 现在记录 `longTaskStarts` / `longTasksBeforeSettle` /
