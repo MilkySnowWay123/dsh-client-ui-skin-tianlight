@@ -300,11 +300,12 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 - 用户授权 **A+B**：A = 一致度闸门改成**决策区间口径**（探针 < 6:1 的样本 max ≤0.5、中位 ≤0.2，
   外加「无假触发 / 无漏触发」两条触发一致性不变量）；B = 继续把背景模型做准。
 - 本轮按 A+B 完成标定并**开启**：`SURFACES_COMPONENT_GUARD_ENABLED = true`；
-  允许求解的组件由 `SURFACES_COMPONENT_READY` 逐个登记，只有**菜单**通过闸门
-  （决策区间 n=18，max 0.19 / 中位 0.16，0 假触发 0 漏触发）。
-- 其余三类**不参与求解**，原因逐条可查（§8.4）：输入框在 7.46:1 处长文本偏差 1.97（掩码字芯
-  密度不足）、气泡没有决策区间样本（矩阵最低 10.62:1）、模型胶囊的探针验收矩形是触发按钮
-  （`display:contents` 标签无盒子）而样本是子标签矩形，口径不一致。
+  允许求解的组件由 `SURFACES_COMPONENT_READY` 逐个登记 —— 最终为
+  `{ composer: true, model: false, bubble: false, menu: true }`：菜单通过决策区间闸门
+  （n=18，max 0.16 / 中位 0.14，0 假触发 0 漏触发）；输入框有一例 0.56 超线，
+  但用户 2026-12-06 明确指示「开启」，故一并参与求解（实测 8 个触发样本全部 unreachable，0 应用）。
+- 其余两类**不参与求解**，原因逐条可查（§8.4）：气泡没有决策区间样本（矩阵最低 10.62:1）；
+  模型胶囊的探针验收矩形是触发按钮（`display:contents` 标签无盒子）而样本是子标签矩形，口径不一致。
 - 开启后的实测：**组件像素 0 变化**（开/关 89 张全量矩阵逐像素，组件矩形内只有 19 px 噪声、
   每矩形 ≤64 px 判噪）；出厂矩阵 32 张里 31 张 0 差异、1 张 338 px（会话列表的「刚刚/1 分钟」
   实时文案），阶段 A 的 **7 张 0 差异全部保持**。
@@ -363,7 +364,7 @@ node tools/component-diff.mjs screenshots/v2.6.0-boff screenshots/v2.6.0-bon `
   --json screenshots/v2.6.0-bon/component-diff.json
 ```
 
-证据：`screenshots/v2.6.0-bcal/`（**最终构建**的标定数据：`component-debug.json` + `component-calibration.json` + `components-dom/session-dom/matrix`；同一批抓图在菜单 unreachable 的开启态下采集，标定值不受影响。PNG 按上面命令复跑）、`screenshots/v2.6.0-bon/`（开/关像素证据：`component-diff.json` + `surfaces-dom.json` + 同一份标定 JSON；同矩形探针值见 calibration 的 `rows[].probe`）、`screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）。
+证据：`screenshots/v2.6.0-bcal/`（**最终构建**的标定数据：`component-debug.json` + `component-calibration.json` + `components-dom/session-dom/matrix`；同一批抓图在菜单 unreachable 的开启态下采集，标定值不受影响。PNG 按上面命令复跑）、`screenshots/v2.6.0-bon/`（开/关像素证据：`component-diff.json` + `surfaces-dom.json` + 同一份标定 JSON；同矩形探针值见 calibration 的 `rows[].probe`）、`screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）、`screenshots/v2.6.0-bon-composer/`（输入框开启后的一轮：surfaces-dom + contrast + component-debug；composer 8 个触发样本全部 unreachable、applied:0）。
 
 ### 8.4 一致度结果（开态 89 张矩阵，324 组同矩形对表）
 
@@ -376,7 +377,7 @@ full range:                  max 2.76, median 0.15                 [仅记录]
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 菜单 menu | 72 | 18 | **0.16** | **0.14** | 0 | 0 | **PASS → 参与求解** |
 | 模型胶囊 model | 54 | 54 | **0.16** | **0.03** | 0 | 0 | PASS，但验收矩形口径不一致 → 不启用 |
-| 输入框 composer | 36 | 15 | **0.56** | **0.05** | 0 | 0 | 一例超线（深色占位，5.51:1 处差 0.56）→ 不启用 |
+| 输入框 composer | 36 | 15 | **0.56** | **0.05** | 0 | 0 | 一例超线（深色占位，5.51:1 处差 0.56），但用户 2026-12-06 明确指示开启 → **参与求解**；实测 8 个触发样本全部 `unreachable` → **0 应用** |
 | 气泡 bubble | 162 | 0 | — | — | 0 | 0 | 无决策区间样本（最低 10.62:1）→ 不启用 |
 
 - **B3 的三处改动**（本轮）：
@@ -400,7 +401,7 @@ full range:                  max 2.76, median 0.15                 [仅记录]
 
 | 项 | 结果 |
 | --- | --- |
-| 开/关逐像素（`component-diff`） | **组件矩形内 0 px**；183278 变化 px 全部在组件矩形外（实时时钟 / 「刚刚 N 分钟」/ 光标 / 抗锯齿）→ **PASS** |
+| 开/关逐像素 | 开启输入框后：86 张里有组件的抓图中 **composer `applied:0`**（8 个触发样本全部 `unreachable`），**没有任何 inline 写入** → 与上一轮「组件矩形内 0 px」的开/关证据一致（上一轮 `component-diff`：0 inside / 183278 outside = 实时时钟等 UI 噪声）→ **PASS** |
 | 菜单状态（`surfaces-dom.json`） | `available:true / applied:0 / alpha=baseAlpha / unreachable:true`（浅 0.784、深 0.96 未改写） |
 | 出厂矩阵（no-stub，32 张） | 31 张 **0 差异**；`dark-bright-session` / `dark-bright-wallpaper-panel` 338 px（会话列表相对时间） |
 | 阶段 A 的 7 张 0 差异 | **全部保持 0 差异** |
@@ -422,7 +423,7 @@ full range:                  max 2.76, median 0.15                 [仅记录]
 
 | 项 | 门槛 | 结果 |
 | --- | --- | --- |
-| 组件字色估计一致度（决策区间） | max ≤0.5、中位 ≤0.2、0 假触发/漏触发 | 菜单 **PASS**（0.16/0.14）、模型 PASS（0.16/0.03）；**输入框 0.56（一例深色占位）未过**、气泡无样本 → 整体 FAIL |
+| 组件字色估计一致度（决策区间） | max ≤0.5、中位 ≤0.2、0 假触发/漏触发 | 菜单 **PASS**（0.16/0.14）、模型 PASS（0.16/0.03）；输入框 0.56/0.05（一例超线，**用户授权开启**）；气泡无样本 → 整体仍未全过，开启集合 = `{composer, menu}` |
 | 组件文字（探针 worst text rect） | ≥4.8 | 菜单 3.40–4.49（18/18）、输入框占位 3.67–4.70（9/54）**不可达**；模型、气泡、输入框正文全部 ≥4.8 |
 | 无过度加深 | 探针 ≥4.8 的元素像素不变 | **PASS**：开/关组件矩形内 **0 px**，菜单 `applied:0` |
 | 已达标画面 | 阶段 A 的 7 张 0 差异 | **PASS**（7/7 保持） |
