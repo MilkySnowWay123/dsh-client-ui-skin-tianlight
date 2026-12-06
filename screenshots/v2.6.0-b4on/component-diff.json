@@ -1,0 +1,1160 @@
+{
+  "offDir": "screenshots/v2.6.0-b4off",
+  "onDir": "screenshots/v2.6.0-b4on",
+  "threshold": 8,
+  "changedPixels": 35690,
+  "insideComponentRects": 57,
+  "outsideComponentRects": 35633,
+  "shots": [
+    {
+      "shot": "dark-15fps-session",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-bright-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-bright-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-bright-session-6turns",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-bright-session",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-bright-wallpaper-panel",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-dark-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 419,
+      "outside": 419,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-dark-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 419,
+      "outside": 419,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-dark-session-6turns",
+      "status": "changed",
+      "changed": 419,
+      "outside": 419,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-dark-session",
+      "status": "changed",
+      "changed": 419,
+      "outside": 419,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-dark-wallpaper-panel",
+      "status": "changed",
+      "changed": 419,
+      "outside": 419,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 429,
+      "outside": 429,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 429,
+      "outside": 429,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session-6turns",
+      "status": "changed",
+      "changed": 429,
+      "outside": 429,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-169-session",
+      "status": "changed",
+      "changed": 418,
+      "outside": 399,
+      "components": [
+        {
+          "key": "composer",
+          "pixels": 19,
+          "applied": 0,
+          "unreachable": false,
+          "probeBefore": null,
+          "probeAfter": null,
+          "note": "noise (caret / antialias)"
+        }
+      ],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 399,
+      "outside": 399,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 399,
+      "outside": 399,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session-6turns",
+      "status": "changed",
+      "changed": 399,
+      "outside": 399,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-clouds-43-session",
+      "status": "changed",
+      "changed": 399,
+      "outside": 399,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session-6turns",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-169-session",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session-6turns",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-horizon-43-session",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 426,
+      "outside": 426,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 426,
+      "outside": 426,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session-6turns",
+      "status": "changed",
+      "changed": 426,
+      "outside": 426,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-169-session",
+      "status": "changed",
+      "changed": 426,
+      "outside": 426,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 428,
+      "outside": 428,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 428,
+      "outside": 428,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session-6turns",
+      "status": "changed",
+      "changed": 428,
+      "outside": 428,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hf-trees-43-session",
+      "status": "changed",
+      "changed": 458,
+      "outside": 458,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-hub-appearance",
+      "status": "changed",
+      "changed": 508,
+      "outside": 508,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 91,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-lowpower-session",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-mid-session-6turns",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-mid-session",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-mid-wallpaper-panel",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-settings-appearance",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-surfaces-panel-follow",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-surfaces-panel-manual",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "dark-surfaces-panel-restored",
+      "status": "changed",
+      "changed": 400,
+      "outside": 400,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 436,
+      "outside": 436,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 436,
+      "outside": 436,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-bright-session-6turns",
+      "status": "changed",
+      "changed": 436,
+      "outside": 436,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-bright-session",
+      "status": "changed",
+      "changed": 455,
+      "outside": 436,
+      "components": [
+        {
+          "key": "composer",
+          "pixels": 19,
+          "applied": 0,
+          "unreachable": true,
+          "probeBefore": null,
+          "probeAfter": null,
+          "note": "noise (caret / antialias)"
+        }
+      ],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-bright-wallpaper-panel",
+      "status": "changed",
+      "changed": 436,
+      "outside": 436,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-dark-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-dark-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-dark-session-6turns",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-dark-session",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-dark-wallpaper-panel",
+      "status": "changed",
+      "changed": 401,
+      "outside": 401,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session-6turns",
+      "status": "changed",
+      "changed": 423,
+      "outside": 423,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-169-session",
+      "status": "changed",
+      "changed": 442,
+      "outside": 423,
+      "components": [
+        {
+          "key": "composer",
+          "pixels": 19,
+          "applied": 0,
+          "unreachable": false,
+          "probeBefore": null,
+          "probeAfter": null,
+          "note": "noise (caret / antialias)"
+        }
+      ],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 424,
+      "outside": 424,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 424,
+      "outside": 424,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session-6turns",
+      "status": "changed",
+      "changed": 424,
+      "outside": 424,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-clouds-43-session",
+      "status": "changed",
+      "changed": 424,
+      "outside": 424,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 394,
+      "outside": 394,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 394,
+      "outside": 394,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session-6turns",
+      "status": "changed",
+      "changed": 394,
+      "outside": 394,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-169-session",
+      "status": "changed",
+      "changed": 420,
+      "outside": 420,
+      "components": [],
+      "outsideBox": {
+        "x0": 230,
+        "y0": 309,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 395,
+      "outside": 395,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 395,
+      "outside": 395,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session-6turns",
+      "status": "changed",
+      "changed": 395,
+      "outside": 395,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-horizon-43-session",
+      "status": "changed",
+      "changed": 395,
+      "outside": 395,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 413,
+      "outside": 413,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 413,
+      "outside": 413,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session-6turns",
+      "status": "changed",
+      "changed": 413,
+      "outside": 413,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-169-session",
+      "status": "changed",
+      "changed": 413,
+      "outside": 413,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 404,
+      "outside": 404,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 404,
+      "outside": 404,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session-6turns",
+      "status": "changed",
+      "changed": 404,
+      "outside": 404,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-hf-trees-43-session",
+      "status": "changed",
+      "changed": 404,
+      "outside": 404,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-lowpower-session",
+      "status": "changed",
+      "changed": 415,
+      "outside": 415,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns-composer-typed",
+      "status": "changed",
+      "changed": 415,
+      "outside": 415,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns-menu-open",
+      "status": "changed",
+      "changed": 415,
+      "outside": 415,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-mid-session-6turns",
+      "status": "changed",
+      "changed": 415,
+      "outside": 415,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-mid-session",
+      "status": "changed",
+      "changed": 415,
+      "outside": 415,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    },
+    {
+      "shot": "light-mid-wallpaper-panel",
+      "status": "changed",
+      "changed": 415,
+      "outside": 415,
+      "components": [],
+      "outsideBox": {
+        "x0": 667,
+        "y0": 603,
+        "x1": 1065,
+        "y1": 889
+      }
+    }
+  ],
+  "failures": [],
+  "passed": true
+}
