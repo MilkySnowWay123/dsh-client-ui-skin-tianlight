@@ -1,0 +1,6030 @@
+{
+  "generatedFrom": "screenshots/v2.6.0-e-alpha3b",
+  "regionsSource": "dom",
+  "shots": [
+    {
+      "name": "dark-15fps-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-bright-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 58.72117044228695,
+            "g": 71.69897518878102,
+            "b": 86.9853829557713
+          },
+          "background": {
+            "r": 52.561537707168775,
+            "g": 65.93390212807688,
+            "b": 81.59644993625577
+          },
+          "text": {
+            "r": 211.21862348178138,
+            "g": 221.35897435897436,
+            "b": 234.21052631578948
+          },
+          "contrast": 7.496114975993141,
+          "lumaMin": 0.027405070609681084,
+          "lumaMedian": 0.05708562026516762,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2132578914935045,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.61,
+          "valid": true,
+          "textContrast": 9.84,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 7.95,
+          "valid": true,
+          "textContrast": 8.09,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 10.41,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-bright-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 58.72117044228695,
+            "g": 71.69897518878102,
+            "b": 86.9853829557713
+          },
+          "background": {
+            "r": 52.561537707168775,
+            "g": 65.93390212807688,
+            "b": 81.59644993625577
+          },
+          "text": {
+            "r": 211.21862348178138,
+            "g": 221.35897435897436,
+            "b": 234.21052631578948
+          },
+          "contrast": 7.496114975993141,
+          "lumaMin": 0.027405070609681084,
+          "lumaMedian": 0.05708562026516762,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2132578914935045,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 6.45,
+          "valid": true,
+          "textContrast": 6.45,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 7.95,
+          "valid": true,
+          "textContrast": 8.09,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.3,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 10.41,
+          "valid": true,
+          "textContrast": 10.88,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-bright-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 58.72117044228695,
+            "g": 71.69897518878102,
+            "b": 86.9853829557713
+          },
+          "background": {
+            "r": 52.561537707168775,
+            "g": 65.93390212807688,
+            "b": 81.59644993625577
+          },
+          "text": {
+            "r": 211.21862348178138,
+            "g": 221.35897435897436,
+            "b": 234.21052631578948
+          },
+          "contrast": 7.496114975993141,
+          "lumaMin": 0.027405070609681084,
+          "lumaMedian": 0.05708562026516762,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2132578914935045,
+          "stddev": 0.101,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 86.00459558823529,
+            "g": 95.97928921568628,
+            "b": 107.934375
+          },
+          "background": {
+            "r": 62.65764260249554,
+            "g": 73.09347147950089,
+            "b": 85.26593137254902
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.169770971652587,
+          "lumaMin": 0.027802826989819927,
+          "lumaMedian": 0.07205626755367046,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.19579049015792183,
+          "stddev": 0.229,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 60.5374531835206,
+            "g": 67.66683690840995,
+            "b": 78.52238678924073
+          },
+          "background": {
+            "r": 47.041789196718774,
+            "g": 54.010989010989015,
+            "b": 64.71413093948306
+          },
+          "text": {
+            "r": 229.84615384615384,
+            "g": 238.76068376068375,
+            "b": 250.73504273504273
+          },
+          "contrast": 10.476454453481862,
+          "lumaMin": 0.019883760643966353,
+          "lumaMedian": 0.03754102552561431,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.1704209161525341,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 86.00459558823529,
+            "g": 95.97928921568628,
+            "b": 107.934375
+          },
+          "background": {
+            "r": 62.65764260249554,
+            "g": 73.09347147950089,
+            "b": 85.26593137254902
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.169770971652587,
+          "lumaMin": 0.027802826989819927,
+          "lumaMedian": 0.07205626755367046,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.19579049015792183,
+          "stddev": 0.229,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 6.45,
+          "valid": true,
+          "textContrast": 6.45,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 7.95,
+          "valid": true,
+          "textContrast": 8.09,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 10.41,
+          "valid": true,
+          "textContrast": 10.88,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-bright-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 58.72117044228695,
+            "g": 71.69897518878102,
+            "b": 86.9853829557713
+          },
+          "background": {
+            "r": 52.561537707168775,
+            "g": 65.93390212807688,
+            "b": 81.59644993625577
+          },
+          "text": {
+            "r": 211.21862348178138,
+            "g": 221.35897435897436,
+            "b": 234.21052631578948
+          },
+          "contrast": 7.496114975993141,
+          "lumaMin": 0.027405070609681084,
+          "lumaMedian": 0.05708562026516762,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2132578914935045,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-bright-wallpaper-panel.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 58.72117044228695,
+            "g": 71.69897518878102,
+            "b": 86.9853829557713
+          },
+          "background": {
+            "r": 52.561537707168775,
+            "g": 65.93390212807688,
+            "b": 81.59644993625577
+          },
+          "text": {
+            "r": 211.21862348178138,
+            "g": 221.35897435897436,
+            "b": 234.21052631578948
+          },
+          "contrast": 7.496114975993141,
+          "lumaMin": 0.027405070609681084,
+          "lumaMedian": 0.05708562026516762,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2132578914935045,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-dark-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 22.275458468176915,
+            "g": 32.319066882416394,
+            "b": 48.683306364617046
+          },
+          "background": {
+            "r": 16.51652446798078,
+            "g": 26.257526723546142,
+            "b": 42.68588800627636
+          },
+          "text": {
+            "r": 206.91632928475033,
+            "g": 216.68690958164643,
+            "b": 229.69770580296895
+          },
+          "contrast": 12.160410066088598,
+          "lumaMin": 0.004699117550235673,
+          "lumaMedian": 0.010774546555527936,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43421988341719436,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 11.51,
+          "valid": true,
+          "textContrast": 13.26,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 9.56,
+          "valid": true,
+          "textContrast": 9.74,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 14.82,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-dark-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 22.275458468176915,
+            "g": 32.319066882416394,
+            "b": 48.683306364617046
+          },
+          "background": {
+            "r": 16.51652446798078,
+            "g": 26.257526723546142,
+            "b": 42.68588800627636
+          },
+          "text": {
+            "r": 206.91632928475033,
+            "g": 216.68690958164643,
+            "b": 229.69770580296895
+          },
+          "contrast": 12.160410066088598,
+          "lumaMin": 0.004699117550235673,
+          "lumaMedian": 0.010774546555527936,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43421988341719436,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.6,
+          "valid": true,
+          "textContrast": 8.6,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.56,
+          "valid": true,
+          "textContrast": 9.74,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.02,
+          "valid": true,
+          "textContrast": 1,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 14.82,
+          "valid": true,
+          "textContrast": 15.32,
+          "textPixels": 3990
+        }
+      }
+    },
+    {
+      "name": "dark-dark-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 22.275458468176915,
+            "g": 32.319066882416394,
+            "b": 48.683306364617046
+          },
+          "background": {
+            "r": 16.51652446798078,
+            "g": 26.257526723546142,
+            "b": 42.68588800627636
+          },
+          "text": {
+            "r": 206.91632928475033,
+            "g": 216.68690958164643,
+            "b": 229.69770580296895
+          },
+          "contrast": 12.160410066088598,
+          "lumaMin": 0.004699117550235673,
+          "lumaMedian": 0.010774546555527936,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43421988341719436,
+          "stddev": 0.103,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 45.924058823529414,
+            "g": 57.018764705882354,
+            "b": 76.20864705882353
+          },
+          "background": {
+            "r": 18.520534759358288,
+            "g": 29.598181818181818,
+            "b": 49.49764705882353
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 14.967107904877553,
+          "lumaMin": 0.005096932335276307,
+          "lumaMedian": 0.014387876079714477,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4482072038632695,
+          "stddev": 0.238,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 31.371722846441948,
+            "g": 41.81401089547157,
+            "b": 59.070990806945865
+          },
+          "background": {
+            "r": 16.133261105092092,
+            "g": 26.499767837796007,
+            "b": 43.94412629623897
+          },
+          "text": {
+            "r": 229.05128205128204,
+            "g": 238.008547008547,
+            "b": 249.9102564102564
+          },
+          "contrast": 14.819733052883523,
+          "lumaMin": 0.005142437899805693,
+          "lumaMedian": 0.011469352388199534,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4448473495492925,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 45.924058823529414,
+            "g": 57.018764705882354,
+            "b": 76.20864705882353
+          },
+          "background": {
+            "r": 18.520534759358288,
+            "g": 29.598181818181818,
+            "b": 49.49764705882353
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 14.967107904877553,
+          "lumaMin": 0.005096932335276307,
+          "lumaMedian": 0.014387876079714477,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4482072038632695,
+          "stddev": 0.238,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.59,
+          "valid": true,
+          "textContrast": 8.59,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.56,
+          "valid": true,
+          "textContrast": 9.74,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 14.82,
+          "valid": true,
+          "textContrast": 15.32,
+          "textPixels": 3990
+        }
+      }
+    },
+    {
+      "name": "dark-dark-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 22.275458468176915,
+            "g": 32.319066882416394,
+            "b": 48.683306364617046
+          },
+          "background": {
+            "r": 16.51652446798078,
+            "g": 26.257526723546142,
+            "b": 42.68588800627636
+          },
+          "text": {
+            "r": 206.91632928475033,
+            "g": 216.68690958164643,
+            "b": 229.69770580296895
+          },
+          "contrast": 12.160410066088598,
+          "lumaMin": 0.004699117550235673,
+          "lumaMedian": 0.010774546555527936,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43421988341719436,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-dark-wallpaper-panel.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 22.275458468176915,
+            "g": 32.319066882416394,
+            "b": 48.683306364617046
+          },
+          "background": {
+            "r": 16.51652446798078,
+            "g": 26.257526723546142,
+            "b": 42.68588800627636
+          },
+          "text": {
+            "r": 206.91632928475033,
+            "g": 216.68690958164643,
+            "b": 229.69770580296895
+          },
+          "contrast": 12.160410066088598,
+          "lumaMin": 0.004699117550235673,
+          "lumaMedian": 0.010774546555527936,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43421988341719436,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hf-clouds-169-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 41.9997572815534,
+            "g": 57.37340884573894,
+            "b": 73.15981661272923
+          },
+          "background": {
+            "r": 29.077179562616458,
+            "g": 46.105472197705204,
+            "b": 64.55079925468274
+          },
+          "text": {
+            "r": 209.55735492577597,
+            "g": 219.81376518218624,
+            "b": 232.7638326585695
+          },
+          "contrast": 9.945362318734695,
+          "lumaMin": 0.016656619994015968,
+          "lumaMedian": 0.030218925079924144,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.3186753113128197,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 9.25,
+          "valid": true,
+          "textContrast": 10.8,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 8.2,
+          "valid": true,
+          "textContrast": 8.24,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 10.13,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 41.9997572815534,
+            "g": 57.37340884573894,
+            "b": 73.15981661272923
+          },
+          "background": {
+            "r": 29.077179562616458,
+            "g": 46.105472197705204,
+            "b": 64.55079925468274
+          },
+          "text": {
+            "r": 209.55735492577597,
+            "g": 219.81376518218624,
+            "b": 232.7638326585695
+          },
+          "contrast": 9.945362318734695,
+          "lumaMin": 0.016656619994015968,
+          "lumaMedian": 0.030218925079924144,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.3186753113128197,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 6.93,
+          "valid": true,
+          "textContrast": 6.93,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 8.2,
+          "valid": true,
+          "textContrast": 8.24,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.83,
+          "valid": true,
+          "textContrast": 1.02,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 10.13,
+          "valid": true,
+          "textContrast": 10.71,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 41.9997572815534,
+            "g": 57.37340884573894,
+            "b": 73.15981661272923
+          },
+          "background": {
+            "r": 29.077179562616458,
+            "g": 46.105472197705204,
+            "b": 64.55079925468274
+          },
+          "text": {
+            "r": 209.55735492577597,
+            "g": 219.81376518218624,
+            "b": 232.7638326585695
+          },
+          "contrast": 9.945362318734695,
+          "lumaMin": 0.016656619994015968,
+          "lumaMedian": 0.030218925079924144,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.3186753113128197,
+          "stddev": 0.103,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 75.05073529411764,
+            "g": 86.23143382352941,
+            "b": 97.46207107843138
+          },
+          "background": {
+            "r": 62.33600713012478,
+            "g": 74.12611408199643,
+            "b": 86.07754010695187
+          },
+          "text": {
+            "r": 228.46012269938652,
+            "g": 237.33742331288343,
+            "b": 249.15030674846625
+          },
+          "contrast": 7.673185493942877,
+          "lumaMin": 0.03186137865760904,
+          "lumaMedian": 0.07738971798255956,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.16224910068931298,
+          "stddev": 0.147,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 58.6816479400749,
+            "g": 71.23255022131427,
+            "b": 85.96024855294519
+          },
+          "background": {
+            "r": 43.783005726667696,
+            "g": 56.881132951555486,
+            "b": 72.22256616622813
+          },
+          "text": {
+            "r": 229.84615384615384,
+            "g": 238.76923076923077,
+            "b": 250.7991452991453
+          },
+          "contrast": 10.133248735598002,
+          "lumaMin": 0.018691882618602884,
+          "lumaMedian": 0.04320559384839669,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2413016187928166,
+          "stddev": 0.164,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 75.05073529411764,
+            "g": 86.23143382352941,
+            "b": 97.46207107843138
+          },
+          "background": {
+            "r": 62.33600713012478,
+            "g": 74.12611408199643,
+            "b": 86.07754010695187
+          },
+          "text": {
+            "r": 228.46012269938652,
+            "g": 237.33742331288343,
+            "b": 249.15030674846625
+          },
+          "contrast": 7.673185493942877,
+          "lumaMin": 0.03186137865760904,
+          "lumaMedian": 0.07738971798255956,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.16224910068931298,
+          "stddev": 0.147,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 6.93,
+          "valid": true,
+          "textContrast": 6.93,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 8.2,
+          "valid": true,
+          "textContrast": 8.24,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 10.13,
+          "valid": true,
+          "textContrast": 10.71,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-clouds-169-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 41.9997572815534,
+            "g": 57.37340884573894,
+            "b": 73.15981661272923
+          },
+          "background": {
+            "r": 29.077179562616458,
+            "g": 46.105472197705204,
+            "b": 64.55079925468274
+          },
+          "text": {
+            "r": 209.55735492577597,
+            "g": 219.81376518218624,
+            "b": 232.7638326585695
+          },
+          "contrast": 9.945362318734695,
+          "lumaMin": 0.016656619994015968,
+          "lumaMedian": 0.030218925079924144,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.3186753113128197,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hf-clouds-43-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 42.47575512405609,
+            "g": 58.181526429341965,
+            "b": 75.37988133764833
+          },
+          "background": {
+            "r": 33.12577228596646,
+            "g": 49.68784936746102,
+            "b": 67.6587721878984
+          },
+          "text": {
+            "r": 209.31174089068827,
+            "g": 219.65721997300943,
+            "b": 232.75033738191632
+          },
+          "contrast": 9.442558668441071,
+          "lumaMin": 0.017443105088636595,
+          "lumaMedian": 0.03524600670726975,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.31189004953039345,
+          "stddev": 0.102,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 9.55,
+          "valid": true,
+          "textContrast": 10.81,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 8.53,
+          "valid": true,
+          "textContrast": 8.6,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.05,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 42.47575512405609,
+            "g": 58.181526429341965,
+            "b": 75.37988133764833
+          },
+          "background": {
+            "r": 33.12577228596646,
+            "g": 49.68784936746102,
+            "b": 67.6587721878984
+          },
+          "text": {
+            "r": 209.31174089068827,
+            "g": 219.65721997300943,
+            "b": 232.75033738191632
+          },
+          "contrast": 9.442558668441071,
+          "lumaMin": 0.017443105088636595,
+          "lumaMedian": 0.03524600670726975,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.31189004953039345,
+          "stddev": 0.102,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 7.14,
+          "valid": true,
+          "textContrast": 7.14,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 8.53,
+          "valid": true,
+          "textContrast": 8.6,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.78,
+          "valid": true,
+          "textContrast": 1.05,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 11.05,
+          "valid": true,
+          "textContrast": 11.54,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 42.47575512405609,
+            "g": 58.181526429341965,
+            "b": 75.37988133764833
+          },
+          "background": {
+            "r": 33.12577228596646,
+            "g": 49.68784936746102,
+            "b": 67.6587721878984
+          },
+          "text": {
+            "r": 209.31174089068827,
+            "g": 219.65721997300943,
+            "b": 232.75033738191632
+          },
+          "contrast": 9.442558668441071,
+          "lumaMin": 0.017443105088636595,
+          "lumaMedian": 0.03524600670726975,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.31189004953039345,
+          "stddev": 0.102,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 76.65135294117647,
+            "g": 91.88735294117647,
+            "b": 106.8114705882353
+          },
+          "background": {
+            "r": 50.85422459893048,
+            "g": 67.02310160427807,
+            "b": 82.8663101604278
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 9.073274610262333,
+          "lumaMin": 0.01624536734505262,
+          "lumaMedian": 0.06674717933963328,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2619759703153608,
+          "stddev": 0.23,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 54.96518556350017,
+            "g": 66.96807967313585,
+            "b": 81.5769492679605
+          },
+          "background": {
+            "r": 38.75313418975391,
+            "g": 50.86766754372388,
+            "b": 65.99690450394675
+          },
+          "text": {
+            "r": 229.6153846153846,
+            "g": 238.76495726495727,
+            "b": 250.75641025641025
+          },
+          "contrast": 11.045150993040062,
+          "lumaMin": 0.016323319500585666,
+          "lumaMedian": 0.03539421422930815,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.25221313078518726,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 76.65135294117647,
+            "g": 91.88735294117647,
+            "b": 106.8114705882353
+          },
+          "background": {
+            "r": 50.85422459893048,
+            "g": 67.02310160427807,
+            "b": 82.8663101604278
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 9.073274610262333,
+          "lumaMin": 0.01624536734505262,
+          "lumaMedian": 0.06674717933963328,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2619759703153608,
+          "stddev": 0.23,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 7.14,
+          "valid": true,
+          "textContrast": 7.14,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 8.53,
+          "valid": true,
+          "textContrast": 8.6,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.05,
+          "valid": true,
+          "textContrast": 11.54,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-clouds-43-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 42.47575512405609,
+            "g": 58.181526429341965,
+            "b": 75.37988133764833
+          },
+          "background": {
+            "r": 33.12577228596646,
+            "g": 49.68784936746102,
+            "b": 67.6587721878984
+          },
+          "text": {
+            "r": 209.31174089068827,
+            "g": 219.65721997300943,
+            "b": 232.75033738191632
+          },
+          "contrast": 9.442558668441071,
+          "lumaMin": 0.017443105088636595,
+          "lumaMedian": 0.03524600670726975,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.31189004953039345,
+          "stddev": 0.102,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hf-horizon-169-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.843878101402375,
+            "g": 24.026456310679613,
+            "b": 35.00919633225458
+          },
+          "background": {
+            "r": 10.988722173188192,
+            "g": 17.97965087770913,
+            "b": 28.664558203393156
+          },
+          "text": {
+            "r": 206.32118758434547,
+            "g": 215.69770580296895,
+            "b": 228.08771929824562
+          },
+          "contrast": 13.010744294506715,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.005924683340721652,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.436371607640883,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 12,
+          "valid": true,
+          "textContrast": 13.84,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 9.85,
+          "valid": true,
+          "textContrast": 10.02,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 15.91,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.843878101402375,
+            "g": 24.026456310679613,
+            "b": 35.00919633225458
+          },
+          "background": {
+            "r": 10.988722173188192,
+            "g": 17.97965087770913,
+            "b": 28.664558203393156
+          },
+          "text": {
+            "r": 206.32118758434547,
+            "g": 215.69770580296895,
+            "b": 228.08771929824562
+          },
+          "contrast": 13.010744294506715,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.005924683340721652,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.436371607640883,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.96,
+          "valid": true,
+          "textContrast": 8.96,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.85,
+          "valid": true,
+          "textContrast": 10.02,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.04,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 15.91,
+          "valid": true,
+          "textContrast": 16.67,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.843878101402375,
+            "g": 24.026456310679613,
+            "b": 35.00919633225458
+          },
+          "background": {
+            "r": 10.988722173188192,
+            "g": 17.97965087770913,
+            "b": 28.664558203393156
+          },
+          "text": {
+            "r": 206.32118758434547,
+            "g": 215.69770580296895,
+            "b": 228.08771929824562
+          },
+          "contrast": 13.010744294506715,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.005924683340721652,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.436371607640883,
+          "stddev": 0.103,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 116.6364705882353,
+            "g": 115.49111764705883,
+            "b": 103.68735294117647
+          },
+          "background": {
+            "r": 98.83155080213903,
+            "g": 95.0564705882353,
+            "b": 77.93465240641711
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 5.724919280925732,
+          "lumaMin": 0.01919481781678471,
+          "lumaMedian": 0.12950711715520308,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.14916287602429687,
+          "stddev": 0.216,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 27.16436840313245,
+            "g": 34.88032005447736,
+            "b": 46.533112019067076
+          },
+          "background": {
+            "r": 11.559510911623587,
+            "g": 19.04596811639065,
+            "b": 30.542485683330753
+          },
+          "text": {
+            "r": 229.05555555555554,
+            "g": 237.95726495726495,
+            "b": 249.95726495726495
+          },
+          "contrast": 15.90583538015105,
+          "lumaMin": 0.004300802409022984,
+          "lumaMedian": 0.006827588330662571,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43178746240661803,
+          "stddev": 0.166,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 116.6364705882353,
+            "g": 115.49111764705883,
+            "b": 103.68735294117647
+          },
+          "background": {
+            "r": 98.83155080213903,
+            "g": 95.0564705882353,
+            "b": 77.93465240641711
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 5.724919280925732,
+          "lumaMin": 0.01919481781678471,
+          "lumaMedian": 0.12950711715520308,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.14916287602429687,
+          "stddev": 0.216,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.96,
+          "valid": true,
+          "textContrast": 8.96,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.85,
+          "valid": true,
+          "textContrast": 10.02,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 15.91,
+          "valid": true,
+          "textContrast": 16.67,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-horizon-169-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.843878101402375,
+            "g": 24.026456310679613,
+            "b": 35.00919633225458
+          },
+          "background": {
+            "r": 10.988722173188192,
+            "g": 17.97965087770913,
+            "b": 28.664558203393156
+          },
+          "text": {
+            "r": 206.32118758434547,
+            "g": 215.69770580296895,
+            "b": 228.08771929824562
+          },
+          "contrast": 13.010744294506715,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.005924683340721652,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.436371607640883,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hf-horizon-43-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.998570658036677,
+            "g": 24.26383495145631,
+            "b": 35.36302588996764
+          },
+          "background": {
+            "r": 11.093605962538001,
+            "g": 18.11753456899088,
+            "b": 29.070805138766303
+          },
+          "text": {
+            "r": 206.3387314439946,
+            "g": 215.7098515519568,
+            "b": 228.10526315789474
+          },
+          "contrast": 12.995744840137887,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.0062560052976378564,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4358742975978598,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 11.98,
+          "valid": true,
+          "textContrast": 13.77,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 9.85,
+          "valid": true,
+          "textContrast": 10.02,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 15.88,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.998570658036677,
+            "g": 24.26383495145631,
+            "b": 35.36302588996764
+          },
+          "background": {
+            "r": 11.093605962538001,
+            "g": 18.11753456899088,
+            "b": 29.070805138766303
+          },
+          "text": {
+            "r": 206.3387314439946,
+            "g": 215.7098515519568,
+            "b": 228.10526315789474
+          },
+          "contrast": 12.995744840137887,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.0062560052976378564,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4358742975978598,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.94,
+          "valid": true,
+          "textContrast": 8.94,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.85,
+          "valid": true,
+          "textContrast": 10.02,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.04,
+          "valid": true,
+          "textContrast": 1,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 15.88,
+          "valid": true,
+          "textContrast": 16.65,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.998570658036677,
+            "g": 24.26383495145631,
+            "b": 35.36302588996764
+          },
+          "background": {
+            "r": 11.093605962538001,
+            "g": 18.11753456899088,
+            "b": 29.070805138766303
+          },
+          "text": {
+            "r": 206.3387314439946,
+            "g": 215.7098515519568,
+            "b": 228.10526315789474
+          },
+          "contrast": 12.995744840137887,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.0062560052976378564,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4358742975978598,
+          "stddev": 0.103,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 116.35952941176471,
+            "g": 115.69923529411764,
+            "b": 104.95582352941176
+          },
+          "background": {
+            "r": 98.5048128342246,
+            "g": 95.42641711229946,
+            "b": 79.56705882352941
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 5.699800714640623,
+          "lumaMin": 0.013250241322079406,
+          "lumaMedian": 0.12935151718440918,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.14049491456000637,
+          "stddev": 0.216,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 27.246765406877767,
+            "g": 34.90713312904324,
+            "b": 46.648450800136196
+          },
+          "background": {
+            "r": 11.734251663829129,
+            "g": 19.18263426714131,
+            "b": 30.827580869834392
+          },
+          "text": {
+            "r": 229.05128205128204,
+            "g": 237.94871794871796,
+            "b": 249.95299145299145
+          },
+          "contrast": 15.88401325091434,
+          "lumaMin": 0.004300802409022984,
+          "lumaMedian": 0.006827588330662571,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.43014467546155205,
+          "stddev": 0.166,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 116.35952941176471,
+            "g": 115.69923529411764,
+            "b": 104.95582352941176
+          },
+          "background": {
+            "r": 98.5048128342246,
+            "g": 95.42641711229946,
+            "b": 79.56705882352941
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 5.699800714640623,
+          "lumaMin": 0.013250241322079406,
+          "lumaMedian": 0.12935151718440918,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.14049491456000637,
+          "stddev": 0.216,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.94,
+          "valid": true,
+          "textContrast": 8.94,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.85,
+          "valid": true,
+          "textContrast": 10.02,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 15.88,
+          "valid": true,
+          "textContrast": 16.65,
+          "textPixels": 4427
+        }
+      }
+    },
+    {
+      "name": "dark-hf-horizon-43-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 16.998570658036677,
+            "g": 24.26383495145631,
+            "b": 35.36302588996764
+          },
+          "background": {
+            "r": 11.093605962538001,
+            "g": 18.11753456899088,
+            "b": 29.070805138766303
+          },
+          "text": {
+            "r": 206.3387314439946,
+            "g": 215.7098515519568,
+            "b": 228.10526315789474
+          },
+          "contrast": 12.995744840137887,
+          "lumaMin": 0.0038997849207689818,
+          "lumaMedian": 0.0062560052976378564,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.4358742975978598,
+          "stddev": 0.103,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hf-trees-169-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 61.388160733549086,
+            "g": 68.38797195253505,
+            "b": 74.52311218985976
+          },
+          "background": {
+            "r": 52.04393449053643,
+            "g": 60.099686182210455,
+            "b": 68.09409630283416
+          },
+          "text": {
+            "r": 211.4885290148448,
+            "g": 220.86909581646424,
+            "b": 232.71524966261808
+          },
+          "contrast": 8.138057135378878,
+          "lumaMin": 0.004275616708400308,
+          "lumaMedian": 0.056073833797952395,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11711980343676018,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 11.69,
+          "valid": true,
+          "textContrast": 11.72,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 9.84,
+          "valid": true,
+          "textContrast": 10.01,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.09,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 61.388160733549086,
+            "g": 68.38797195253505,
+            "b": 74.52311218985976
+          },
+          "background": {
+            "r": 52.04393449053643,
+            "g": 60.099686182210455,
+            "b": 68.09409630283416
+          },
+          "text": {
+            "r": 211.4885290148448,
+            "g": 220.86909581646424,
+            "b": 232.71524966261808
+          },
+          "contrast": 8.138057135378878,
+          "lumaMin": 0.004275616708400308,
+          "lumaMedian": 0.056073833797952395,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11711980343676018,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.68,
+          "valid": true,
+          "textContrast": 8.68,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.84,
+          "valid": true,
+          "textContrast": 10.01,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.45,
+          "valid": true,
+          "textContrast": 1.1,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 11.09,
+          "valid": true,
+          "textContrast": 11.22,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 61.388160733549086,
+            "g": 68.38797195253505,
+            "b": 74.52311218985976
+          },
+          "background": {
+            "r": 52.04393449053643,
+            "g": 60.099686182210455,
+            "b": 68.09409630283416
+          },
+          "text": {
+            "r": 211.4885290148448,
+            "g": 220.86909581646424,
+            "b": 232.71524966261808
+          },
+          "contrast": 8.138057135378878,
+          "lumaMin": 0.004275616708400308,
+          "lumaMedian": 0.056073833797952395,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11711980343676018,
+          "stddev": 0.101,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 90.63026960784313,
+            "g": 94.01758578431372,
+            "b": 93.58339460784313
+          },
+          "background": {
+            "r": 65.03163992869875,
+            "g": 67.54322638146168,
+            "b": 65.28420231729055
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.859484440935896,
+          "lumaMin": 0.0025289239496181113,
+          "lumaMedian": 0.07231479886963027,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.09984090933159334,
+          "stddev": 0.229,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 62.69152196118488,
+            "g": 63.41436840313245,
+            "b": 62.796901600272385
+          },
+          "background": {
+            "r": 48.51431666924625,
+            "g": 48.77201671567869,
+            "b": 47.58458442965485
+          },
+          "text": {
+            "r": 229.83333333333334,
+            "g": 238.7094017094017,
+            "b": 250.2948717948718
+          },
+          "contrast": 11.244757721544758,
+          "lumaMin": 0.0036225770085970355,
+          "lumaMedian": 0.03416336634496675,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.055928268625145584,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 90.63026960784313,
+            "g": 94.01758578431372,
+            "b": 93.58339460784313
+          },
+          "background": {
+            "r": 65.03163992869875,
+            "g": 67.54322638146168,
+            "b": 65.28420231729055
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.859484440935896,
+          "lumaMin": 0.0025289239496181113,
+          "lumaMedian": 0.07231479886963027,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.09984090933159334,
+          "stddev": 0.229,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.68,
+          "valid": true,
+          "textContrast": 8.68,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.84,
+          "valid": true,
+          "textContrast": 10.01,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.09,
+          "valid": true,
+          "textContrast": 11.22,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-hf-trees-169-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 61.388160733549086,
+            "g": 68.38797195253505,
+            "b": 74.52311218985976
+          },
+          "background": {
+            "r": 52.04393449053643,
+            "g": 60.099686182210455,
+            "b": 68.09409630283416
+          },
+          "text": {
+            "r": 211.4885290148448,
+            "g": 220.86909581646424,
+            "b": 232.71524966261808
+          },
+          "contrast": 8.138057135378878,
+          "lumaMin": 0.004275616708400308,
+          "lumaMedian": 0.056073833797952395,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11711980343676018,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hf-trees-43-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 62.94867853290183,
+            "g": 69.80072815533981,
+            "b": 75.39781553398058
+          },
+          "background": {
+            "r": 53.48970285378052,
+            "g": 61.28606452878297,
+            "b": 68.6395508482887
+          },
+          "text": {
+            "r": 211.8502024291498,
+            "g": 221.2442645074224,
+            "b": 233.055330634278
+          },
+          "contrast": 8.020369508601302,
+          "lumaMin": 0.002962713281823619,
+          "lumaMedian": 0.059262535436352924,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11039918092672854,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 10.87,
+          "valid": true,
+          "textContrast": 10.69,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 9.52,
+          "valid": true,
+          "textContrast": 9.67,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.18,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 62.94867853290183,
+            "g": 69.80072815533981,
+            "b": 75.39781553398058
+          },
+          "background": {
+            "r": 53.48970285378052,
+            "g": 61.28606452878297,
+            "b": 68.6395508482887
+          },
+          "text": {
+            "r": 211.8502024291498,
+            "g": 221.2442645074224,
+            "b": 233.055330634278
+          },
+          "contrast": 8.020369508601302,
+          "lumaMin": 0.002962713281823619,
+          "lumaMedian": 0.059262535436352924,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11039918092672854,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.08,
+          "valid": true,
+          "textContrast": 8.08,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.52,
+          "valid": true,
+          "textContrast": 9.67,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.37,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 11.18,
+          "valid": true,
+          "textContrast": 11.33,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 62.94867853290183,
+            "g": 69.80072815533981,
+            "b": 75.39781553398058
+          },
+          "background": {
+            "r": 53.48970285378052,
+            "g": 61.28606452878297,
+            "b": 68.6395508482887
+          },
+          "text": {
+            "r": 211.8502024291498,
+            "g": 221.2442645074224,
+            "b": 233.055330634278
+          },
+          "contrast": 8.020369508601302,
+          "lumaMin": 0.002962713281823619,
+          "lumaMedian": 0.059262535436352924,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11039918092672854,
+          "stddev": 0.101,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 91.22763480392157,
+            "g": 94.24387254901961,
+            "b": 93.22101715686274
+          },
+          "background": {
+            "r": 65.00456773618538,
+            "g": 67.09369429590018,
+            "b": 64.24977718360071
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.915568372498628,
+          "lumaMin": 0.002311841450983983,
+          "lumaMedian": 0.07523412021291613,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.1084353740391173,
+          "stddev": 0.229,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 63.583333333333336,
+            "g": 63.89708886618999,
+            "b": 62.97514470548178
+          },
+          "background": {
+            "r": 49.12552236495898,
+            "g": 49.15941804674199,
+            "b": 47.71397616468039
+          },
+          "text": {
+            "r": 229.81623931623932,
+            "g": 238.69230769230768,
+            "b": 250.2948717948718
+          },
+          "contrast": 11.175542338428356,
+          "lumaMin": 0.0029301999141039792,
+          "lumaMedian": 0.0353337935289153,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.0663389933416746,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 91.22763480392157,
+            "g": 94.24387254901961,
+            "b": 93.22101715686274
+          },
+          "background": {
+            "r": 65.00456773618538,
+            "g": 67.09369429590018,
+            "b": 64.24977718360071
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.915568372498628,
+          "lumaMin": 0.002311841450983983,
+          "lumaMedian": 0.07523412021291613,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.1084353740391173,
+          "stddev": 0.229,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 8.08,
+          "valid": true,
+          "textContrast": 8.08,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 9.52,
+          "valid": true,
+          "textContrast": 9.67,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.18,
+          "valid": true,
+          "textContrast": 11.33,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-hf-trees-43-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 62.94867853290183,
+            "g": 69.80072815533981,
+            "b": 75.39781553398058
+          },
+          "background": {
+            "r": 53.48970285378052,
+            "g": 61.28606452878297,
+            "b": 68.6395508482887
+          },
+          "text": {
+            "r": 211.8502024291498,
+            "g": 221.2442645074224,
+            "b": 233.055330634278
+          },
+          "contrast": 8.020369508601302,
+          "lumaMin": 0.002962713281823619,
+          "lumaMedian": 0.059262535436352924,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.11039918092672854,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-hub-appearance.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-lowpower-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-mid-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 9.35,
+          "valid": true,
+          "textContrast": 10.72,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 8.36,
+          "valid": true,
+          "textContrast": 8.51,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 10.54,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "dark-mid-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 7,
+          "valid": true,
+          "textContrast": 7,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 8.36,
+          "valid": true,
+          "textContrast": 8.51,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.24,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 3280
+        },
+        "bubble": {
+          "contrast": 10.54,
+          "valid": true,
+          "textContrast": 11,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-mid-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 79.763,
+            "g": 94.14670588235295,
+            "b": 109.54411764705883
+          },
+          "background": {
+            "r": 56.720213903743314,
+            "g": 71.85711229946524,
+            "b": 87.75807486631017
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.392318863248743,
+          "lumaMin": 0.027217527469530076,
+          "lumaMedian": 0.06765519552963091,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.24946652297793095,
+          "stddev": 0.229,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 52.76566224038134,
+            "g": 65.1852230166837,
+            "b": 80.98527408920667
+          },
+          "background": {
+            "r": 38.53227054635505,
+            "g": 51.089150286333386,
+            "b": 67.08125677139762
+          },
+          "text": {
+            "r": 229.52564102564102,
+            "g": 238.74358974358975,
+            "b": 250.73504273504273
+          },
+          "contrast": 11.003978603564557,
+          "lumaMin": 0.017220292621715635,
+          "lumaMedian": 0.03426993339992014,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.27153429489774383,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 79.763,
+            "g": 94.14670588235295,
+            "b": 109.54411764705883
+          },
+          "background": {
+            "r": 56.720213903743314,
+            "g": 71.85711229946524,
+            "b": 87.75807486631017
+          },
+          "text": {
+            "r": 234,
+            "g": 243,
+            "b": 255
+          },
+          "contrast": 8.392318863248743,
+          "lumaMin": 0.027217527469530076,
+          "lumaMedian": 0.06765519552963091,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.24946652297793095,
+          "stddev": 0.229,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {
+        "composer": {
+          "contrast": 6.99,
+          "valid": true,
+          "textContrast": 6.99,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 8.36,
+          "valid": true,
+          "textContrast": 8.51,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 10.54,
+          "valid": true,
+          "textContrast": 11,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "dark-mid-session.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-mid-wallpaper-panel.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-settings-appearance.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-surfaces-panel-follow.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-surfaces-panel-manual.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "dark-surfaces-panel-restored.png",
+      "size": "1280x900",
+      "scheme": "dark",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 50.84670981661273,
+            "g": 67.44625134843581,
+            "b": 87.1854099244876
+          },
+          "background": {
+            "r": 44.46768657448269,
+            "g": 61.25821319996077,
+            "b": 81.34260076493086
+          },
+          "text": {
+            "r": 210.3144399460189,
+            "g": 220.76788124156545,
+            "b": 234.2051282051282
+          },
+          "contrast": 8.021934101089773,
+          "lumaMin": 0.024301856018622735,
+          "lumaMedian": 0.049112225957588386,
+          "lumaMax": 0.8881360929179252,
+          "saturation": 0.2875157564173281,
+          "stddev": 0.101,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "components": {}
+    },
+    {
+      "name": "light-bright-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.1905879180151,
+            "g": 241.26742179072275,
+            "b": 248.35822545846818
+          },
+          "background": {
+            "r": 240.97592429145828,
+            "g": 246.380945376091,
+            "b": 252.9947043248014
+          },
+          "text": {
+            "r": 54.960863697705804,
+            "g": 73.92037786774628,
+            "b": 93.71794871794872
+          },
+          "contrast": 8.427988794940829,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9152864828852364,
+          "lumaMax": 0.933452468932069,
+          "saturation": 0.7035089367957053,
+          "stddev": 0.13,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 6.3,
+          "valid": true,
+          "textContrast": 8.97,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 7.25,
+          "valid": true,
+          "textContrast": 7.64,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 13.96,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-bright-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.1905879180151,
+            "g": 241.26742179072275,
+            "b": 248.35822545846818
+          },
+          "background": {
+            "r": 240.97592429145828,
+            "g": 246.380945376091,
+            "b": 252.9947043248014
+          },
+          "text": {
+            "r": 54.960863697705804,
+            "g": 73.92037786774628,
+            "b": 93.71794871794872
+          },
+          "contrast": 8.427988794940829,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9152864828852364,
+          "lumaMax": 0.933452468932069,
+          "saturation": 0.7035089367957053,
+          "stddev": 0.13,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.62,
+          "valid": true,
+          "textContrast": 4.62,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 7.25,
+          "valid": true,
+          "textContrast": 7.64,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.07,
+          "valid": true,
+          "textContrast": 1,
+          "textPixels": 3280
+        },
+        "bubble": {
+          "contrast": 13.96,
+          "valid": true,
+          "textContrast": 14.89,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-bright-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.1905879180151,
+            "g": 241.26742179072275,
+            "b": 248.35822545846818
+          },
+          "background": {
+            "r": 240.97592429145828,
+            "g": 246.380945376091,
+            "b": 252.9947043248014
+          },
+          "text": {
+            "r": 54.960863697705804,
+            "g": 73.92037786774628,
+            "b": 93.71794871794872
+          },
+          "contrast": 8.427988794940829,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9152864828852364,
+          "lumaMax": 0.933452468932069,
+          "saturation": 0.7035089367957053,
+          "stddev": 0.13,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 235.89932598039215,
+            "g": 237.64950980392157,
+            "b": 239.2905024509804
+          },
+          "background": {
+            "r": 247.8283199643494,
+            "g": 248.95176024955435,
+            "b": 249.98273172905525
+          },
+          "text": {
+            "r": 27.312883435582823,
+            "g": 46.17484662576687,
+            "b": 66.00306748466258
+          },
+          "contrast": 13.101203619773997,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9393081508153655,
+          "lumaMax": 0.9535594780808019,
+          "saturation": 0.16519442961322797,
+          "stddev": 0.191,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 234.54315628192032,
+            "g": 237.15083418454205,
+            "b": 241.34312223357168
+          },
+          "background": {
+            "r": 248.6230269266481,
+            "g": 250,
+            "b": 253.34277313525223
+          },
+          "text": {
+            "r": 23.004273504273506,
+            "g": 42.205128205128204,
+            "b": 62.41880341880342
+          },
+          "contrast": 13.956068384085558,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9541952178480875,
+          "lumaMax": 0.9566670833649863,
+          "saturation": 0.49731524359194745,
+          "stddev": 0.211,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 235.89932598039215,
+            "g": 237.64950980392157,
+            "b": 239.2905024509804
+          },
+          "background": {
+            "r": 247.8283199643494,
+            "g": 248.95176024955435,
+            "b": 249.98273172905525
+          },
+          "text": {
+            "r": 27.312883435582823,
+            "g": 46.17484662576687,
+            "b": 66.00306748466258
+          },
+          "contrast": 13.101203619773997,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9393081508153655,
+          "lumaMax": 0.9535594780808019,
+          "saturation": 0.16519442961322797,
+          "stddev": 0.191,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.6,
+          "valid": true,
+          "textContrast": 4.6,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 7.25,
+          "valid": true,
+          "textContrast": 7.64,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 13.96,
+          "valid": true,
+          "textContrast": 14.89,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-bright-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.1905879180151,
+            "g": 241.26742179072275,
+            "b": 248.35822545846818
+          },
+          "background": {
+            "r": 240.97592429145828,
+            "g": 246.380945376091,
+            "b": 252.9947043248014
+          },
+          "text": {
+            "r": 54.960863697705804,
+            "g": 73.92037786774628,
+            "b": 93.71794871794872
+          },
+          "contrast": 8.427988794940829,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9152864828852364,
+          "lumaMax": 0.933452468932069,
+          "saturation": 0.7035089367957053,
+          "stddev": 0.13,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {}
+    },
+    {
+      "name": "light-bright-wallpaper-panel.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.1905879180151,
+            "g": 241.26742179072275,
+            "b": 248.35822545846818
+          },
+          "background": {
+            "r": 240.97592429145828,
+            "g": 246.380945376091,
+            "b": 252.9947043248014
+          },
+          "text": {
+            "r": 54.960863697705804,
+            "g": 73.92037786774628,
+            "b": 93.71794871794872
+          },
+          "contrast": 8.427988794940829,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9152864828852364,
+          "lumaMax": 0.933452468932069,
+          "saturation": 0.7035089367957053,
+          "stddev": 0.13,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {}
+    },
+    {
+      "name": "light-dark-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 5.12,
+          "valid": true,
+          "textContrast": 7.56,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.39,
+          "valid": true,
+          "textContrast": 6.7,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.35,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-dark-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 3.76,
+          "valid": true,
+          "textContrast": 3.76,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.39,
+          "valid": true,
+          "textContrast": 6.7,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.42,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 11.35,
+          "valid": true,
+          "textContrast": 11.97,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-dark-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 183.0186887254902,
+            "g": 187.7544730392157,
+            "b": 195.47064950980393
+          },
+          "background": {
+            "r": 194.04801693404636,
+            "g": 198.03799019607843,
+            "b": 205.17056595365418
+          },
+          "text": {
+            "r": 24.242331288343557,
+            "g": 42.987730061349694,
+            "b": 63.144171779141104
+          },
+          "contrast": 8.41471421876705,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.5499811992063021,
+          "lumaMax": 0.5819767165561976,
+          "saturation": 0.10542468740971717,
+          "stddev": 0.11,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 208.9636533878107,
+            "g": 213.09218590398365,
+            "b": 219.51021450459652
+          },
+          "background": {
+            "r": 222.53667595171774,
+            "g": 225.6835345094398,
+            "b": 231.0255338904364
+          },
+          "text": {
+            "r": 21.85042735042735,
+            "g": 41.05555555555556,
+            "b": 61.39316239316239
+          },
+          "contrast": 11.353345297363704,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.7439663223641116,
+          "lumaMax": 0.7721729080029102,
+          "saturation": 0.15319000335323907,
+          "stddev": 0.165,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 183.0186887254902,
+            "g": 187.7544730392157,
+            "b": 195.47064950980393
+          },
+          "background": {
+            "r": 194.04801693404636,
+            "g": 198.03799019607843,
+            "b": 205.17056595365418
+          },
+          "text": {
+            "r": 24.242331288343557,
+            "g": 42.987730061349694,
+            "b": 63.144171779141104
+          },
+          "contrast": 8.41471421876705,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.5499811992063021,
+          "lumaMax": 0.5819767165561976,
+          "saturation": 0.10542468740971717,
+          "stddev": 0.11,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 3.75,
+          "valid": true,
+          "textContrast": 3.75,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.39,
+          "valid": true,
+          "textContrast": 6.7,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.35,
+          "valid": true,
+          "textContrast": 11.97,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-dark-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {}
+    },
+    {
+      "name": "light-dark-wallpaper-panel.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {}
+    },
+    {
+      "name": "light-hf-clouds-169-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 225.24420172599784,
+            "g": 230.38562567421792,
+            "b": 235.6781823085221
+          },
+          "background": {
+            "r": 232.3593213690301,
+            "g": 236.76267529665589,
+            "b": 240.92262430126507
+          },
+          "text": {
+            "r": 53.502024291497975,
+            "g": 72.17408906882591,
+            "b": 91.66801619433198
+          },
+          "contrast": 7.949558290596799,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8163088811646594,
+          "lumaMax": 0.9547598590513481,
+          "saturation": 0.23445176248436103,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 29,
+        "mean": 0.04665130908218114,
+        "max": 0.06605961047774432
+      },
+      "components": {
+        "composer": {
+          "contrast": 6.12,
+          "valid": true,
+          "textContrast": 8.74,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 7.18,
+          "valid": true,
+          "textContrast": 7.59,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 12.64,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 225.24420172599784,
+            "g": 230.38562567421792,
+            "b": 235.6781823085221
+          },
+          "background": {
+            "r": 232.3593213690301,
+            "g": 236.76267529665589,
+            "b": 240.92262430126507
+          },
+          "text": {
+            "r": 53.502024291497975,
+            "g": 72.17408906882591,
+            "b": 91.66801619433198
+          },
+          "contrast": 7.949558290596799,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8163088811646594,
+          "lumaMax": 0.9547598590513481,
+          "saturation": 0.23445176248436103,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 29,
+        "mean": 0.04665130908218114,
+        "max": 0.06605961047774432
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.49,
+          "valid": true,
+          "textContrast": 4.49,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 7.18,
+          "valid": true,
+          "textContrast": 7.59,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.3,
+          "valid": true,
+          "textContrast": 1.03,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 12.64,
+          "valid": true,
+          "textContrast": 12.41,
+          "textPixels": 3990
+        }
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 225.24420172599784,
+            "g": 230.38562567421792,
+            "b": 235.6781823085221
+          },
+          "background": {
+            "r": 232.3593213690301,
+            "g": 236.76267529665589,
+            "b": 240.92262430126507
+          },
+          "text": {
+            "r": 53.502024291497975,
+            "g": 72.17408906882591,
+            "b": 91.66801619433198
+          },
+          "contrast": 7.949558290596799,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8163088811646594,
+          "lumaMax": 0.9547598590513481,
+          "saturation": 0.23445176248436103,
+          "stddev": 0.121,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 178.13854166666667,
+            "g": 190.37604166666668,
+            "b": 201.93045343137254
+          },
+          "background": {
+            "r": 202.77439839572193,
+            "g": 213.37188057040999,
+            "b": 222.8416889483066
+          },
+          "text": {
+            "r": 13,
+            "g": 33,
+            "b": 54
+          },
+          "contrast": 10.988199944142444,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.6318396156897719,
+          "lumaMax": 0.9264601253456969,
+          "saturation": 0.2568103124412884,
+          "stddev": 0.196,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 221.95675859720802,
+            "g": 228.68922369765068,
+            "b": 236.07431052093975
+          },
+          "background": {
+            "r": 236.42943361188486,
+            "g": 242.09904054472298,
+            "b": 248.41906530485917
+          },
+          "text": {
+            "r": 22.405982905982906,
+            "g": 41.82905982905983,
+            "b": 62.07692307692308
+          },
+          "contrast": 13.012973241331824,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8735007236511283,
+          "lumaMax": 0.9460650087557684,
+          "saturation": 0.42075862584312795,
+          "stddev": 0.193,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 178.13854166666667,
+            "g": 190.37604166666668,
+            "b": 201.93045343137254
+          },
+          "background": {
+            "r": 202.77439839572193,
+            "g": 213.37188057040999,
+            "b": 222.8416889483066
+          },
+          "text": {
+            "r": 13,
+            "g": 33,
+            "b": 54
+          },
+          "contrast": 10.988199944142444,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.6318396156897719,
+          "lumaMax": 0.9264601253456969,
+          "saturation": 0.2568103124412884,
+          "stddev": 0.196,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 29,
+        "mean": 0.04665130908218114,
+        "max": 0.06605961047774432
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.48,
+          "valid": true,
+          "textContrast": 4.48,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 7.18,
+          "valid": true,
+          "textContrast": 7.59,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 12.64,
+          "valid": true,
+          "textContrast": 12.41,
+          "textPixels": 3990
+        }
+      }
+    },
+    {
+      "name": "light-hf-clouds-169-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 225.24420172599784,
+            "g": 230.38562567421792,
+            "b": 235.6781823085221
+          },
+          "background": {
+            "r": 232.3593213690301,
+            "g": 236.76267529665589,
+            "b": 240.92262430126507
+          },
+          "text": {
+            "r": 53.502024291497975,
+            "g": 72.17408906882591,
+            "b": 91.66801619433198
+          },
+          "contrast": 7.949558290596799,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8163088811646594,
+          "lumaMax": 0.9547598590513481,
+          "saturation": 0.23445176248436103,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 29,
+        "mean": 0.04665130908218114,
+        "max": 0.06605961047774432
+      },
+      "components": {}
+    },
+    {
+      "name": "light-hf-clouds-43-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 224.02667206040994,
+            "g": 229.57100862998922,
+            "b": 235.5356526429342
+          },
+          "background": {
+            "r": 230.38354417966067,
+            "g": 235.20898303422575,
+            "b": 240.54908306364618
+          },
+          "text": {
+            "r": 53.19298245614035,
+            "g": 71.9608636977058,
+            "b": 91.57219973009447
+          },
+          "contrast": 7.864709386010636,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8173564568340769,
+          "lumaMax": 0.9185566537718429,
+          "saturation": 0.257109703239916,
+          "stddev": 0.116,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.046592449749391786,
+        "max": 0.06452624349361159
+      },
+      "components": {
+        "composer": {
+          "contrast": 6.06,
+          "valid": true,
+          "textContrast": 8.76,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.95,
+          "valid": true,
+          "textContrast": 7.33,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 12.72,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 224.02667206040994,
+            "g": 229.57100862998922,
+            "b": 235.5356526429342
+          },
+          "background": {
+            "r": 230.38354417966067,
+            "g": 235.20898303422575,
+            "b": 240.54908306364618
+          },
+          "text": {
+            "r": 53.19298245614035,
+            "g": 71.9608636977058,
+            "b": 91.57219973009447
+          },
+          "contrast": 7.864709386010636,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8173564568340769,
+          "lumaMax": 0.9185566537718429,
+          "saturation": 0.257109703239916,
+          "stddev": 0.116,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.046592449749391786,
+        "max": 0.06452624349361159
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.45,
+          "valid": true,
+          "textContrast": 4.45,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.95,
+          "valid": true,
+          "textContrast": 7.33,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.39,
+          "valid": true,
+          "textContrast": 1.05,
+          "textPixels": 3280
+        },
+        "bubble": {
+          "contrast": 12.72,
+          "valid": true,
+          "textContrast": 12.86,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 224.02667206040994,
+            "g": 229.57100862998922,
+            "b": 235.5356526429342
+          },
+          "background": {
+            "r": 230.38354417966067,
+            "g": 235.20898303422575,
+            "b": 240.54908306364618
+          },
+          "text": {
+            "r": 53.19298245614035,
+            "g": 71.9608636977058,
+            "b": 91.57219973009447
+          },
+          "contrast": 7.864709386010636,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8173564568340769,
+          "lumaMax": 0.9185566537718429,
+          "saturation": 0.257109703239916,
+          "stddev": 0.116,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 209.0283700980392,
+            "g": 218.059375,
+            "b": 225.6357230392157
+          },
+          "background": {
+            "r": 225.11775846702318,
+            "g": 233.25902406417111,
+            "b": 239.32130124777183
+          },
+          "text": {
+            "r": 26.29447852760736,
+            "g": 45.355828220858896,
+            "b": 65.26993865030674
+          },
+          "contrast": 11.40817366789697,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.7364157422212833,
+          "lumaMax": 0.9709356500263067,
+          "saturation": 0.3056615429165718,
+          "stddev": 0.166,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 218.9634831460674,
+            "g": 225.35299625468164,
+            "b": 232.78549540347294
+          },
+          "background": {
+            "r": 233.72253172392448,
+            "g": 239.19312906220983,
+            "b": 245.56793562364592
+          },
+          "text": {
+            "r": 22.247863247863247,
+            "g": 41.61965811965812,
+            "b": 62.00854700854701
+          },
+          "contrast": 12.715273393404741,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8345089426124626,
+          "lumaMax": 0.9271131688760436,
+          "saturation": 0.34173301242133336,
+          "stddev": 0.188,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 209.0283700980392,
+            "g": 218.059375,
+            "b": 225.6357230392157
+          },
+          "background": {
+            "r": 225.11775846702318,
+            "g": 233.25902406417111,
+            "b": 239.32130124777183
+          },
+          "text": {
+            "r": 26.29447852760736,
+            "g": 45.355828220858896,
+            "b": 65.26993865030674
+          },
+          "contrast": 11.40817366789697,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.7364157422212833,
+          "lumaMax": 0.9709356500263067,
+          "saturation": 0.3056615429165718,
+          "stddev": 0.166,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.046592449749391786,
+        "max": 0.06452624349361159
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.44,
+          "valid": true,
+          "textContrast": 4.44,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.95,
+          "valid": true,
+          "textContrast": 7.33,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 12.72,
+          "valid": true,
+          "textContrast": 12.86,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-clouds-43-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 224.02667206040994,
+            "g": 229.57100862998922,
+            "b": 235.5356526429342
+          },
+          "background": {
+            "r": 230.38354417966067,
+            "g": 235.20898303422575,
+            "b": 240.54908306364618
+          },
+          "text": {
+            "r": 53.19298245614035,
+            "g": 71.9608636977058,
+            "b": 91.57219973009447
+          },
+          "contrast": 7.864709386010636,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8173564568340769,
+          "lumaMax": 0.9185566537718429,
+          "saturation": 0.257109703239916,
+          "stddev": 0.116,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.046592449749391786,
+        "max": 0.06452624349361159
+      },
+      "components": {}
+    },
+    {
+      "name": "light-hf-horizon-169-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 5.05,
+          "valid": true,
+          "textContrast": 7.47,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.34,
+          "valid": true,
+          "textContrast": 6.65,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.28,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 3.71,
+          "valid": true,
+          "textContrast": 3.71,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.34,
+          "valid": true,
+          "textContrast": 6.65,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.45,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 11.28,
+          "valid": true,
+          "textContrast": 11.83,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 181.04901960784315,
+            "g": 184.29957107843137,
+            "b": 188.94920343137255
+          },
+          "background": {
+            "r": 191.9031862745098,
+            "g": 194.30748663101605,
+            "b": 198.07676024955435
+          },
+          "text": {
+            "r": 24.10122699386503,
+            "g": 42.763803680981596,
+            "b": 62.717791411042946
+          },
+          "contrast": 8.124049337210556,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.5263194567530124,
+          "lumaMax": 0.6006854086870504,
+          "saturation": 0.06322986238307987,
+          "stddev": 0.106,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 208.79911474293496,
+            "g": 212.3454204971059,
+            "b": 217.42024174327545
+          },
+          "background": {
+            "r": 222.41117301145155,
+            "g": 224.93082636954503,
+            "b": 229.003559269576
+          },
+          "text": {
+            "r": 21.846153846153847,
+            "g": 41.042735042735046,
+            "b": 61.26923076923077
+          },
+          "contrast": 11.2807376906002,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.7374894089255857,
+          "lumaMax": 0.7824577434058337,
+          "saturation": 0.11848913782707855,
+          "stddev": 0.164,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 181.04901960784315,
+            "g": 184.29957107843137,
+            "b": 188.94920343137255
+          },
+          "background": {
+            "r": 191.9031862745098,
+            "g": 194.30748663101605,
+            "b": 198.07676024955435
+          },
+          "text": {
+            "r": 24.10122699386503,
+            "g": 42.763803680981596,
+            "b": 62.717791411042946
+          },
+          "contrast": 8.124049337210556,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.5263194567530124,
+          "lumaMax": 0.6006854086870504,
+          "saturation": 0.06322986238307987,
+          "stddev": 0.106,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 3.71,
+          "valid": true,
+          "textContrast": 3.71,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.34,
+          "valid": true,
+          "textContrast": 6.65,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.28,
+          "valid": true,
+          "textContrast": 11.83,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-horizon-169-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {}
+    },
+    {
+      "name": "light-hf-horizon-43-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 5.05,
+          "valid": true,
+          "textContrast": 7.48,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.35,
+          "valid": true,
+          "textContrast": 6.66,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.28,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 3.72,
+          "valid": true,
+          "textContrast": 3.72,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.35,
+          "valid": true,
+          "textContrast": 6.66,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.44,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 11.28,
+          "valid": true,
+          "textContrast": 11.84,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 181.28700980392156,
+            "g": 184.5737745098039,
+            "b": 189.34368872549018
+          },
+          "background": {
+            "r": 192.11274509803923,
+            "g": 194.55525846702318,
+            "b": 198.46189839572193
+          },
+          "text": {
+            "r": 24.12269938650307,
+            "g": 42.7760736196319,
+            "b": 62.7239263803681
+          },
+          "contrast": 8.144133243571654,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.5307260029965282,
+          "lumaMax": 0.6140231860436968,
+          "saturation": 0.06471802487308252,
+          "stddev": 0.106,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 208.82507660878449,
+            "g": 212.36295539666327,
+            "b": 217.49174327545114
+          },
+          "background": {
+            "r": 222.4015784586815,
+            "g": 224.92525533890435,
+            "b": 229.06994738471062
+          },
+          "text": {
+            "r": 21.85042735042735,
+            "g": 41.042735042735046,
+            "b": 61.26923076923077
+          },
+          "contrast": 11.280545423974054,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.7422951239033657,
+          "lumaMax": 0.787028928087276,
+          "saturation": 0.1193919921450096,
+          "stddev": 0.164,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 181.28700980392156,
+            "g": 184.5737745098039,
+            "b": 189.34368872549018
+          },
+          "background": {
+            "r": 192.11274509803923,
+            "g": 194.55525846702318,
+            "b": 198.46189839572193
+          },
+          "text": {
+            "r": 24.12269938650307,
+            "g": 42.7760736196319,
+            "b": 62.7239263803681
+          },
+          "contrast": 8.144133243571654,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.5307260029965282,
+          "lumaMax": 0.6140231860436968,
+          "saturation": 0.06471802487308252,
+          "stddev": 0.106,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {
+        "composer": {
+          "contrast": 3.72,
+          "valid": true,
+          "textContrast": 3.72,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.35,
+          "valid": true,
+          "textContrast": 6.66,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 11.28,
+          "valid": true,
+          "textContrast": 11.84,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-horizon-43-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 246.746736785329,
+            "g": 248.2285059331176,
+            "b": 250.70463861920172
+          },
+          "background": {
+            "r": 252,
+            "g": 253,
+            "b": 255
+          },
+          "text": {
+            "r": 56.37112010796221,
+            "g": 74.81781376518218,
+            "b": 94.12280701754386
+          },
+          "contrast": 8.840790251099692,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9816600623369479,
+          "lumaMax": 0.9816600623369479,
+          "saturation": 0.9647377266278716,
+          "stddev": 0.14,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 0,
+        "mean": 0,
+        "max": 0
+      },
+      "components": {}
+    },
+    {
+      "name": "light-hf-trees-169-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.83406148867314,
+            "g": 237.53354908306363,
+            "b": 238.22146709816613
+          },
+          "background": {
+            "r": 244.212023144062,
+            "g": 244.74188486809845,
+            "b": 243.7242326174365
+          },
+          "text": {
+            "r": 54.89068825910931,
+            "g": 73.1417004048583,
+            "b": 91.90958164642375
+          },
+          "contrast": 8.44198594862604,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9653186507632501,
+          "saturation": 0.12365212439696023,
+          "stddev": 0.137,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 2,
+        "mean": 0.02484251043752395,
+        "max": 0.04152352924330861
+      },
+      "components": {
+        "composer": {
+          "contrast": 5.58,
+          "valid": true,
+          "textContrast": 8.48,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.02,
+          "valid": true,
+          "textContrast": 6.3,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 13.5,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.83406148867314,
+            "g": 237.53354908306363,
+            "b": 238.22146709816613
+          },
+          "background": {
+            "r": 244.212023144062,
+            "g": 244.74188486809845,
+            "b": 243.7242326174365
+          },
+          "text": {
+            "r": 54.89068825910931,
+            "g": 73.1417004048583,
+            "b": 91.90958164642375
+          },
+          "contrast": 8.44198594862604,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9653186507632501,
+          "saturation": 0.12365212439696023,
+          "stddev": 0.137,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 2,
+        "mean": 0.02484251043752395,
+        "max": 0.04152352924330861
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.1,
+          "valid": true,
+          "textContrast": 4.1,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.02,
+          "valid": true,
+          "textContrast": 6.3,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.43,
+          "valid": true,
+          "textContrast": 1.02,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 13.5,
+          "valid": true,
+          "textContrast": 14.55,
+          "textPixels": 3990
+        }
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.83406148867314,
+            "g": 237.53354908306363,
+            "b": 238.22146709816613
+          },
+          "background": {
+            "r": 244.212023144062,
+            "g": 244.74188486809845,
+            "b": 243.7242326174365
+          },
+          "text": {
+            "r": 54.89068825910931,
+            "g": 73.1417004048583,
+            "b": 91.90958164642375
+          },
+          "contrast": 8.44198594862604,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9653186507632501,
+          "saturation": 0.12365212439696023,
+          "stddev": 0.137,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 236.453125,
+            "g": 221.99436274509804,
+            "b": 196.58988970588234
+          },
+          "background": {
+            "r": 251.55938057040999,
+            "g": 235.0758689839572,
+            "b": 206.38313279857397
+          },
+          "text": {
+            "r": 27.36196319018405,
+            "g": 45.0398773006135,
+            "b": 63.144171779141104
+          },
+          "contrast": 11.974433390328784,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8376264480589131,
+          "lumaMax": 0.9154631373326259,
+          "saturation": 0.7491420739509012,
+          "stddev": 0.184,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 235.614657814096,
+            "g": 231.00570309839972,
+            "b": 222.38363976847123
+          },
+          "background": {
+            "r": 250.9891674404209,
+            "g": 244.9555865057258,
+            "b": 234.48235840297122
+          },
+          "text": {
+            "r": 22.935897435897434,
+            "g": 41.81623931623932,
+            "b": 61.547008547008545
+          },
+          "contrast": 13.499525826808606,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9115110996943251,
+          "lumaMax": 0.9571999704983897,
+          "saturation": 0.574125307401066,
+          "stddev": 0.205,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 236.453125,
+            "g": 221.99436274509804,
+            "b": 196.58988970588234
+          },
+          "background": {
+            "r": 251.55938057040999,
+            "g": 235.0758689839572,
+            "b": 206.38313279857397
+          },
+          "text": {
+            "r": 27.36196319018405,
+            "g": 45.0398773006135,
+            "b": 63.144171779141104
+          },
+          "contrast": 11.974433390328784,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8376264480589131,
+          "lumaMax": 0.9154631373326259,
+          "saturation": 0.7491420739509012,
+          "stddev": 0.184,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 2,
+        "mean": 0.02484251043752395,
+        "max": 0.04152352924330861
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.1,
+          "valid": true,
+          "textContrast": 4.1,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.02,
+          "valid": true,
+          "textContrast": 6.3,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 13.5,
+          "valid": true,
+          "textContrast": 14.55,
+          "textPixels": 3990
+        }
+      }
+    },
+    {
+      "name": "light-hf-trees-169-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.83406148867314,
+            "g": 237.53354908306363,
+            "b": 238.22146709816613
+          },
+          "background": {
+            "r": 244.212023144062,
+            "g": 244.74188486809845,
+            "b": 243.7242326174365
+          },
+          "text": {
+            "r": 54.89068825910931,
+            "g": 73.1417004048583,
+            "b": 91.90958164642375
+          },
+          "contrast": 8.44198594862604,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9653186507632501,
+          "saturation": 0.12365212439696023,
+          "stddev": 0.137,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 2,
+        "mean": 0.02484251043752395,
+        "max": 0.04152352924330861
+      },
+      "components": {}
+    },
+    {
+      "name": "light-hf-trees-43-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.88856526429342,
+            "g": 237.42731930960088,
+            "b": 237.8782092772384
+          },
+          "background": {
+            "r": 244.21614200254976,
+            "g": 244.67799352750808,
+            "b": 243.56389134059037
+          },
+          "text": {
+            "r": 55.16464237516869,
+            "g": 73.49797570850203,
+            "b": 92.26450742240216
+          },
+          "contrast": 8.392735702418591,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9659193493374223,
+          "saturation": 0.11349791226476845,
+          "stddev": 0.137,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 3,
+        "mean": 0.04055865104918065,
+        "max": 0.0611182204924532
+      },
+      "components": {
+        "composer": {
+          "contrast": 5.89,
+          "valid": true,
+          "textContrast": 8.59,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.23,
+          "valid": true,
+          "textContrast": 6.52,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 13.53,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.88856526429342,
+            "g": 237.42731930960088,
+            "b": 237.8782092772384
+          },
+          "background": {
+            "r": 244.21614200254976,
+            "g": 244.67799352750808,
+            "b": 243.56389134059037
+          },
+          "text": {
+            "r": 55.16464237516869,
+            "g": 73.49797570850203,
+            "b": 92.26450742240216
+          },
+          "contrast": 8.392735702418591,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9659193493374223,
+          "saturation": 0.11349791226476845,
+          "stddev": 0.137,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 3,
+        "mean": 0.04055865104918065,
+        "max": 0.0611182204924532
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.35,
+          "valid": true,
+          "textContrast": 4.35,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.23,
+          "valid": true,
+          "textContrast": 6.52,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.77,
+          "valid": true,
+          "textContrast": 1.01,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 13.53,
+          "valid": true,
+          "textContrast": 14.45,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.88856526429342,
+            "g": 237.42731930960088,
+            "b": 237.8782092772384
+          },
+          "background": {
+            "r": 244.21614200254976,
+            "g": 244.67799352750808,
+            "b": 243.56389134059037
+          },
+          "text": {
+            "r": 55.16464237516869,
+            "g": 73.49797570850203,
+            "b": 92.26450742240216
+          },
+          "contrast": 8.392735702418591,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9659193493374223,
+          "saturation": 0.11349791226476845,
+          "stddev": 0.137,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 236.6000612745098,
+            "g": 222.44417892156864,
+            "b": 197.16458333333333
+          },
+          "background": {
+            "r": 251.67056595365418,
+            "g": 235.51559714795007,
+            "b": 207.04567736185382
+          },
+          "text": {
+            "r": 26.634969325153374,
+            "g": 44.487730061349694,
+            "b": 62.84049079754601
+          },
+          "contrast": 12.104611956228032,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8401262993854101,
+          "lumaMax": 0.9485761529213649,
+          "saturation": 0.7527446997365125,
+          "stddev": 0.185,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 235.0237487231869,
+            "g": 230.45275791624107,
+            "b": 221.92381681988422
+          },
+          "background": {
+            "r": 250.99752398638194,
+            "g": 244.82451253481895,
+            "b": 234.2513153822346
+          },
+          "text": {
+            "r": 22.65811965811966,
+            "g": 41.56837606837607,
+            "b": 61.36752136752137
+          },
+          "contrast": 13.529589376700386,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.9115110996943251,
+          "lumaMax": 0.9181220371681467,
+          "saturation": 0.5712719540750387,
+          "stddev": 0.207,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 236.6000612745098,
+            "g": 222.44417892156864,
+            "b": 197.16458333333333
+          },
+          "background": {
+            "r": 251.67056595365418,
+            "g": 235.51559714795007,
+            "b": 207.04567736185382
+          },
+          "text": {
+            "r": 26.634969325153374,
+            "g": 44.487730061349694,
+            "b": 62.84049079754601
+          },
+          "contrast": 12.104611956228032,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8401262993854101,
+          "lumaMax": 0.9485761529213649,
+          "saturation": 0.7527446997365125,
+          "stddev": 0.185,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 3,
+        "mean": 0.04055865104918065,
+        "max": 0.0611182204924532
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.35,
+          "valid": true,
+          "textContrast": 4.35,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.23,
+          "valid": true,
+          "textContrast": 6.52,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 13.53,
+          "valid": true,
+          "textContrast": 14.45,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-hf-trees-43-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 235.88856526429342,
+            "g": 237.42731930960088,
+            "b": 237.8782092772384
+          },
+          "background": {
+            "r": 244.21614200254976,
+            "g": 244.67799352750808,
+            "b": 243.56389134059037
+          },
+          "text": {
+            "r": 55.16464237516869,
+            "g": 73.49797570850203,
+            "b": 92.26450742240216
+          },
+          "contrast": 8.392735702418591,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.901711849445741,
+          "lumaMax": 0.9659193493374223,
+          "saturation": 0.11349791226476845,
+          "stddev": 0.137,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 3,
+        "mean": 0.04055865104918065,
+        "max": 0.0611182204924532
+      },
+      "components": {}
+    },
+    {
+      "name": "light-lowpower-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 227.76270226537216,
+            "g": 233.5529395900755,
+            "b": 240.27130528586838
+          },
+          "background": {
+            "r": 233.19971560262823,
+            "g": 238.47077571834853,
+            "b": 244.74350299107581
+          },
+          "text": {
+            "r": 53.902834008097166,
+            "g": 72.78407557354926,
+            "b": 92.48582995951416
+          },
+          "contrast": 7.996561102282246,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8500436313746361,
+          "lumaMax": 0.866361649476492,
+          "saturation": 0.3512031772927047,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.050846173563865865,
+        "max": 0.06670395191061831
+      },
+      "components": {}
+    },
+    {
+      "name": "light-mid-session-6turns-composer-typed.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 227.76270226537216,
+            "g": 233.5529395900755,
+            "b": 240.27130528586838
+          },
+          "background": {
+            "r": 233.19971560262823,
+            "g": 238.47077571834853,
+            "b": 244.74350299107581
+          },
+          "text": {
+            "r": 53.902834008097166,
+            "g": 72.78407557354926,
+            "b": 92.48582995951416
+          },
+          "contrast": 7.996561102282246,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8500436313746361,
+          "lumaMax": 0.866361649476492,
+          "saturation": 0.3512031772927047,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.050846173563865865,
+        "max": 0.06670395191061831
+      },
+      "components": {
+        "composer": {
+          "contrast": 5.51,
+          "valid": true,
+          "textContrast": 8.02,
+          "textPixels": 25416
+        },
+        "model": {
+          "contrast": 6.69,
+          "valid": true,
+          "textContrast": 7.02,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 12.47,
+          "valid": true
+        }
+      }
+    },
+    {
+      "name": "light-mid-session-6turns-menu-open.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "components-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 227.76270226537216,
+            "g": 233.5529395900755,
+            "b": 240.27130528586838
+          },
+          "background": {
+            "r": 233.19971560262823,
+            "g": 238.47077571834853,
+            "b": 244.74350299107581
+          },
+          "text": {
+            "r": 53.902834008097166,
+            "g": 72.78407557354926,
+            "b": 92.48582995951416
+          },
+          "contrast": 7.996561102282246,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8500436313746361,
+          "lumaMax": 0.866361649476492,
+          "saturation": 0.3512031772927047,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.050846173563865865,
+        "max": 0.06670395191061831
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.05,
+          "valid": true,
+          "textContrast": 4.05,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.69,
+          "valid": true,
+          "textContrast": 7.02,
+          "textPixels": 2520
+        },
+        "menu": {
+          "contrast": 1.26,
+          "valid": true,
+          "textContrast": 1,
+          "textPixels": 520
+        },
+        "bubble": {
+          "contrast": 12.47,
+          "valid": true,
+          "textContrast": 13.4,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-mid-session-6turns.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "session-dom",
+        "shot-name",
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 227.76270226537216,
+            "g": 233.5529395900755,
+            "b": 240.27130528586838
+          },
+          "background": {
+            "r": 233.19971560262823,
+            "g": 238.47077571834853,
+            "b": 244.74350299107581
+          },
+          "text": {
+            "r": 53.902834008097166,
+            "g": 72.78407557354926,
+            "b": 92.48582995951416
+          },
+          "contrast": 7.996561102282246,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8500436313746361,
+          "lumaMax": 0.866361649476492,
+          "saturation": 0.3512031772927047,
+          "stddev": 0.121,
+          "valid": true
+        },
+        "transcript": {
+          "pixels": 16320,
+          "mean": {
+            "r": 197.0144607843137,
+            "g": 208.43707107843136,
+            "b": 220.03823529411764
+          },
+          "background": {
+            "r": 208.35360962566844,
+            "g": 219.33054812834226,
+            "b": 230.36263368983958
+          },
+          "text": {
+            "r": 24.984662576687118,
+            "g": 44.49079754601227,
+            "b": 64.79141104294479
+          },
+          "contrast": 10.106654502977378,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.683489563008967,
+          "lumaMax": 0.7271291419752794,
+          "saturation": 0.2887738743191847,
+          "stddev": 0.138,
+          "valid": true
+        },
+        "userBubble": {
+          "pixels": 11748,
+          "mean": {
+            "r": 217.43871297242083,
+            "g": 224.1734763363977,
+            "b": 232.44892747701738
+          },
+          "background": {
+            "r": 231.08047044258743,
+            "g": 236.9040544722996,
+            "b": 244.3087279480037
+          },
+          "text": {
+            "r": 22.15811965811966,
+            "g": 41.547008547008545,
+            "b": 62.034188034188034
+          },
+          "contrast": 12.466263617155466,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8334555321027354,
+          "lumaMax": 0.8489744859704197,
+          "saturation": 0.3496892313229147,
+          "stddev": 0.184,
+          "valid": true
+        },
+        "assistantBubble": {
+          "pixels": 16320,
+          "mean": {
+            "r": 197.0144607843137,
+            "g": 208.43707107843136,
+            "b": 220.03823529411764
+          },
+          "background": {
+            "r": 208.35360962566844,
+            "g": 219.33054812834226,
+            "b": 230.36263368983958
+          },
+          "text": {
+            "r": 24.984662576687118,
+            "g": 44.49079754601227,
+            "b": 64.79141104294479
+          },
+          "contrast": 10.106654502977378,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.683489563008967,
+          "lumaMax": 0.7271291419752794,
+          "saturation": 0.2887738743191847,
+          "stddev": 0.138,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.050846173563865865,
+        "max": 0.06670395191061831
+      },
+      "components": {
+        "composer": {
+          "contrast": 4.04,
+          "valid": true,
+          "textContrast": 4.04,
+          "textPixels": 74048
+        },
+        "model": {
+          "contrast": 6.69,
+          "valid": true,
+          "textContrast": 7.02,
+          "textPixels": 2520
+        },
+        "bubble": {
+          "contrast": 12.47,
+          "valid": true,
+          "textContrast": 13.4,
+          "textPixels": 3192
+        }
+      }
+    },
+    {
+      "name": "light-mid-session.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 227.76270226537216,
+            "g": 233.5529395900755,
+            "b": 240.27130528586838
+          },
+          "background": {
+            "r": 233.19971560262823,
+            "g": 238.47077571834853,
+            "b": 244.74350299107581
+          },
+          "text": {
+            "r": 53.902834008097166,
+            "g": 72.78407557354926,
+            "b": 92.48582995951416
+          },
+          "contrast": 7.996561102282246,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8500436313746361,
+          "lumaMax": 0.866361649476492,
+          "saturation": 0.3512031772927047,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.050846173563865865,
+        "max": 0.06670395191061831
+      },
+      "components": {}
+    },
+    {
+      "name": "light-mid-wallpaper-panel.png",
+      "size": "1280x900",
+      "scheme": "light",
+      "conversation": true,
+      "conversationEvidence": [
+        "dom-messages"
+      ],
+      "regions": {
+        "sidebar": {
+          "pixels": 36900,
+          "mean": {
+            "r": 227.76270226537216,
+            "g": 233.5529395900755,
+            "b": 240.27130528586838
+          },
+          "background": {
+            "r": 233.19971560262823,
+            "g": 238.47077571834853,
+            "b": 244.74350299107581
+          },
+          "text": {
+            "r": 53.902834008097166,
+            "g": 72.78407557354926,
+            "b": 92.48582995951416
+          },
+          "contrast": 7.996561102282246,
+          "lumaMin": 0.014396202672358905,
+          "lumaMedian": 0.8500436313746361,
+          "lumaMax": 0.866361649476492,
+          "saturation": 0.3512031772927047,
+          "stddev": 0.121,
+          "valid": true
+        }
+      },
+      "invalid": [],
+      "sidebarTiles": {
+        "tiles": 30,
+        "mean": 0.050846173563865865,
+        "max": 0.06670395191061831
+      },
+      "components": {}
+    }
+  ]
+}
