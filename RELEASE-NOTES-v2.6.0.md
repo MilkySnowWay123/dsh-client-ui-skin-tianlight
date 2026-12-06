@@ -213,9 +213,10 @@ autoEligible: guardNow() === "strong" || (dark === true && readLiftValue("--tl-n
   的 filter 链还带 `saturate/brightness/contrast`（深色 composer `blur(18px) saturate(1.6)
   brightness(0.92) contrast(1.04)`，浅色 `blur(22px) saturate(1.15) brightness(1.03)
   contrast(0.98)`），B4 下 live composer 0.52、menu 0.40/0.21（FAIL）。C1 解析完整链并同序
-  应用后，live HF 48 张重标定 composer **0.33/0.10**、menu **0.35/0.18**、model 0.43/0.05
-  （未启用），live 轮 **0 应用**；默认 off 档 324 组不变（0.17/0.07）。证据
-  `screenshots/v2.6.0-c1live`（对照 `b4live`）、默认档 `c1off|c1on`。
+  应用后，live 完整 **86 张 / 324 组**重标定 composer **0.33/0.10**、menu **0.35/0.17**、
+  model 0.43/0.04（未启用），live 轮 **0 应用**；默认 off 档 324 组不变（0.17/0.07）。
+  证据 `screenshots/v2.6.0-c1livefull`（HF 48 张子集 `c1live` 同值；对照 `b4live`）、
+  默认档 `c1off|c1on`。
 - 新增工具：`tools/component-calibrate.mjs`（决策区间闸门 + 触发一致性）、
   `tools/component-diff.mjs`（开/关逐像素 + 组件矩形归属 + 噪声判据）、
   `tianlightSurfaces.componentDebug()`；lab 写 `component-debug.json`；lab 新增

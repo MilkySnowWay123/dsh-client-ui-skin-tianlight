@@ -312,9 +312,10 @@ v2.5.1 基线（干净工作树、同一 lab、同一命令）6 组「浅/深 ×
 ### 6.7 主题切换的 6 轮会话上下文（未达标，未逐项归因）
 
 指令 2.4 的「0 条 >50ms」在**出厂观感矩阵**（`screenshots/v2.6.0/matrix.json`）上满足：
-**19 / 13 / 12 ms、0 条长任务**。C1 最终构建复跑两轮同样是 0 条长任务：
+**19 / 13 / 12 ms、0 条长任务**。C1 最终构建复跑三轮同样是 0 条长任务：
 OFF（`screenshots/v2.6.0-c1off/matrix.json`）**25 / 22 / 22 ms**、
-ON（`screenshots/v2.6.0-c1on/matrix.json`）**24 / 33 / 17 ms**；B4 轮
+ON（`screenshots/v2.6.0-c1on/matrix.json`）**24 / 33 / 17 ms**、
+live（`screenshots/v2.6.0-c1livefull/matrix.json`）**39 / 45 / 27 ms**；B4 轮
 （`screenshots/v2.6.0-b4on/matrix.json`）曾出现 76/100/43 ms、2 条长任务（78/101 ms），
 C1 复跑没有再出现，归因为当时的主机负载。
 唯一仍超线的是 **6 轮真实对话矩阵**（`screenshots/v2.6.0-session/matrix.json`）：
@@ -367,8 +368,8 @@ C1 复跑没有再出现，归因为当时的主机负载。
 - **C1（live 玻璃档）**：`soft/frosted/real + glassLive` 的实际 filter 是
   `blur(18/22px) saturate(1.6/1.15) brightness(0.92/1.03) contrast(1.04/0.98)`，只算 blur
   会把底色算偏。C1 读完整 filter 链并在采样里同序应用 saturate→brightness→contrast；
-  48 张 HF live 抓图重标定：composer 区间 max **0.52→0.33**、中位 0.12→0.10，menu
-  **0.40/0.21→0.35/0.18**，model 0.43/0.05（未启用），live 轮 **0 应用**。默认 off 档的
+  live 完整 86 张 / 324 组重标定：composer 区间 max **0.52→0.33**、中位 0.12→0.10，menu
+  **0.40/0.21→0.35/0.17**，model 0.43/0.04（未启用），live 轮 **0 应用**。默认 off 档的
   324 组结果不变（composer 0.17/0.07）。
 - 性能（C1 开启时）：组件求解 p50 **0.8 ms**（p90 1.3 / max 4.0，80/86 ≤2 ms）；
   评估窗口 p50 **3.4 ms**（p90 4.5 / max 8.9，**85/86 ≤8 ms**）。B4 轮在主机负载下曾测到
@@ -423,16 +424,19 @@ node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
   --appearance-transition off --skip-splash-film --stub-model --turns 6 `
   --matrix screenshots/v2.6.0-c1on --dom screenshots/v2.6.0-c1on/dom.json
 
-# C1：live 玻璃档（real + live，完整 blur+saturate+brightness+contrast）——HF 48 张
+# C1：live 玻璃档（real + live，完整 blur+saturate+brightness+contrast）——完整 86 张
 node tools/smoke-dsh.mjs --dsh <rc5>/node_modules/@deepseek-ai `
   --appearance-transition off --skip-splash-film --stub-model --turns 6 `
-  --matrix screenshots/v2.6.0-c1live --dom screenshots/v2.6.0-c1live/dom.json `
-  --matrix-scope hf --glass-depth real --glass-live on
+  --matrix screenshots/v2.6.0-c1livefull --dom screenshots/v2.6.0-c1livefull/dom.json `
+  --glass-depth real --glass-live on
+# （可选）HF 48 张子集复核：同上再加 --matrix-scope hf，输出到 v2.6.0-c1live
 
 # 一致度闸门（决策区间口径 + 触发一致性；默认 off 档）
 node tools/component-calibrate.mjs screenshots/v2.6.0-c1off `
   --json screenshots/v2.6.0-c1off/component-calibration.json
 # live 档闸门（C1；对照 B4 的 v2.6.0-b4live）
+node tools/component-calibrate.mjs screenshots/v2.6.0-c1livefull `
+  --json screenshots/v2.6.0-c1livefull/component-calibration.json
 node tools/component-calibrate.mjs screenshots/v2.6.0-c1live `
   --json screenshots/v2.6.0-c1live/component-calibration.json
 
@@ -448,12 +452,13 @@ node tools/component-diff.mjs screenshots/v2.6.0-c1off screenshots/v2.6.0-c1on `
 证据：`screenshots/v2.6.0-c1off/`（C1 关态：`component-debug.json` + `component-calibration.json`
 + `contrast.json` + `surfaces-dom/components-dom/session-dom/matrix`）、
 `screenshots/v2.6.0-c1on/`（C1 开态：同一批文件 + `component-diff.json`）、
-`screenshots/v2.6.0-c1live/`（C1 live 档 HF 48 张 + 标定）、
-`screenshots/v2.6.0-b4live/`（B4 构建的 live 对照：composer 0.52 / menu 0.40，C1 前）、
+`screenshots/v2.6.0-c1livefull/`（C1 live 完整 86 张 + 标定）、
+`screenshots/v2.6.0-c1live/`（C1 live HF 48 张子集，复核）、
+`screenshots/v2.6.0-b4live/`（B4 构建的 live HF 对照：composer 0.52 / menu 0.40，C1 前）、
 `screenshots/v2.6.0-bon-factory/`（出厂矩阵开态：32 张 PNG + JSON）。PNG 可用上面命令复跑；
 标定值只取决于 `component-debug.json`，开/关两轮数值一致。
 
-### 8.4 一致度结果（C1 最终构建；默认 off 档 86 张/324 组，live 档 48 张/216 组）
+### 8.4 一致度结果（C1 最终构建；默认 off 档 86 张/324 组，live 档 86 张/324 组）
 
 ```
 decision band (probe < 6:1): 87 sample(s), max 0.17, median 0.05   [off 全量闸门]
@@ -467,11 +472,13 @@ full range:                  max 1.96, median 0.15                 [仅记录]
 | 输入框 composer | 36 | 15 | **0.17** | **0.07** | 0 | 0 | **PASS → 参与求解**（用户 2026-12-06 指示；实测 8 个触发样本全部 `unreachable` → **0 应用**） |
 | 气泡 bubble | 162 | 0 | — | — | 0 | 0 | 无决策区间样本（最低 10.62:1）→ 不启用；全量 max 1.15→0.91 |
 
-**live 玻璃档（C1，HF 48 张 / 216 组）**：composer n=24 / band 10，max **0.33**、中位 **0.10**；
-menu n=48 / band 12，**0.35 / 0.18**；model n=36，0.43 / 0.05（未启用）；bubble 无 band。
-对照 B4 构建（只算 blur，`screenshots/v2.6.0-b4live`）：composer **0.52 / 0.12**、
-menu **0.40 / 0.21**、model 0.43 / 0.05。C1 读完整 filter 链后两处 FAIL 都回到闸门内；
-live 轮同样 **applied:0**（32 个触发样本全部 unreachable）。
+**live 玻璃档（C1，完整 86 张 / 324 组）**：composer n=36 / band 15，max **0.33**、中位 **0.10**；
+menu n=72 / band 18，**0.35 / 0.17**；model n=54，0.43 / 0.04（未启用）；bubble 无 band；
+全量 max 2.42。对照 B4 构建（只算 blur，`screenshots/v2.6.0-b4live` 的 HF 子集）：
+composer **0.52 / 0.12**、menu **0.40 / 0.21**、model 0.43 / 0.05。C1 读完整 filter 链后
+两处 FAIL 都回到闸门内；live 轮同样 **applied:0**（64 个触发样本全部 unreachable，composer
+在 live 档因玻璃更亮而不再产生 <4.5 的触发）。HF 48 张子集（`c1live`）复核：
+composer 0.33/0.10、menu 0.35/0.18（全量中位 0.17，差 0.01）。
 
 - **B3 的三处改动**（上一轮，保持）：
   1. 字形掩码回到 **1× 同尺寸渲染**（实测同一段文字的全覆盖像素数与屏幕一致：210 vs 210；
@@ -497,8 +504,8 @@ live 轮同样 **applied:0**（32 个触发样本全部 unreachable）。
   还带 `saturate/brightness/contrast`（深色 composer `blur(18px) saturate(1.6)
   brightness(0.92) contrast(1.04)`；浅色 `blur(22px) saturate(1.15) brightness(1.03)
   contrast(0.98)`；menu 同理）。B4 只算 blur 时 live composer **0.52**、menu **0.40/0.21**
-  （FAIL）。C1 解析并同序应用三个因子（百分比写法归一），live 重标定后 composer
-  **0.33/0.10**、menu **0.35/0.18**，model 0.43/0.05（未启用）；默认 off 档 324 组不变
+  （FAIL）。C1 解析并同序应用三个因子（百分比写法归一），live 完整 86 张 / 324 组重标定后
+  composer **0.33/0.10**、menu **0.35/0.17**，model 0.43/0.04（未启用）；默认 off 档 324 组不变
   （composer 0.17/0.07）。`url(#lens)` 只弯边缘、中心不动，忽略。
 - **输入框 0.56 的收口（B4）**：唯一超线样本 `dark-hf-trees-169` 深色占位（探针 5.51）从
   model 4.95 / `backdropRgb [60,52,40]` / `bgRgb [44,42,41]` 变为 model 5.34 /
@@ -540,10 +547,10 @@ live 轮同样 **applied:0**（32 个触发样本全部 unreachable）。
 4. **模型胶囊**：可采样的子标签「High」在探针里是 2.87–4.90（39/54 低于 4.8），而验收矩形是触发按钮（`[data-tl-model-label]` 是 `display:contents`、无盒子，探针退到按钮，≥6.28）。两者不是同一块：按子标签加深会改变验收要保护的按钮像素 → 仍不启用。B4 后子标签一致度区间 max 0.08。
 5. **气泡**：矩阵内恒 ≥10.62:1，没有决策区间样本；B4 的 55% 簇让全量 max 1.15→0.91，仍不启用。
 6. **玻璃深度 live 档已标定（C1）**：默认 off 档（blur 14/12px）之外，`soft/frosted/real + live`
-   的完整 filter 链（blur 18/22px + saturate/brightness/contrast）已由 `screenshots/v2.6.0-c1live`
-   （HF 48 张 / 216 组）标定：composer **0.33/0.10**、menu **0.35/0.18**、model 0.43/0.05
-   （未启用）、bubble 无 band；B4 构建只算 blur 时 composer 0.52、menu 0.40/0.21（FAIL）。
-   仍有两项限定：live 标定只覆盖 HF 48 张（不是 324 组全量）；`url(#lens)` 的 SVG 镜头滤镜
+   的完整 filter 链（blur 18/22px + saturate/brightness/contrast）已由
+   `screenshots/v2.6.0-c1livefull`（完整 86 张 / 324 组）标定：composer **0.33/0.10**、
+   menu **0.35/0.17**、model 0.43/0.04（未启用）、bubble 无 band；B4 构建只算 blur 时
+   composer 0.52、menu 0.40/0.21（FAIL）。仍有一项限定：`url(#lens)` 的 SVG 镜头滤镜
    只弯边缘、中心不动，模型忽略它（文字矩形在中心，不受影响）。
 
 ### 8.7 阶段 B 验收表（按用户口径填数）
@@ -563,9 +570,9 @@ live 轮同样 **applied:0**（32 个触发样本全部 unreachable）。
 - **B4 已收口输入框**：0.56 的根因不是深色雾 / 面板合成，而是输入框 `::before` 的
   backdrop-filter 邻域。composer 已过闸门（0.17/0.07），阶段 A 的雾与区域测量链**一行未动**。
 - **玻璃深度 live 档已标定（C1）**：`soft/frosted/real + live` 的完整 filter 链（blur
-  18/22px + saturate/brightness/contrast）在 `screenshots/v2.6.0-c1live`（HF 48 张）上过闸门：
-  composer 0.33/0.10、menu 0.35/0.18、model 0.43/0.05（未启用）。限定：live 只覆盖 HF 子集；
-  `url(#lens)` 只弯边缘、中心不动，忽略。默认 off 档仍是 324 组全量（0.17/0.07）。
+  18/22px + saturate/brightness/contrast）在 `screenshots/v2.6.0-c1livefull`（完整 86 张 /
+  324 组）上过闸门：composer 0.33/0.10、menu 0.35/0.17、model 0.43/0.04（未启用）。
+  限定：`url(#lens)` 只弯边缘、中心不动，忽略。默认 off 档仍是 324 组全量（0.17/0.07）。
 - 模型胶囊：把采样矩形改成触发按钮整块即可过闸门（当前样本是子标签，口径不一致）。
 - 气泡：只有出现真实低对比样本时才需要重新评估（当前全量 max 0.91、最低 10.62:1）。
 
@@ -666,20 +673,20 @@ B4 只把 `backdrop-filter` 的 **blur** 进了模型。live 档（`soft/frosted
    已模糊的中央采样格上，再取 55% 背景簇；`url(#lens)` 只弯边缘、中心不动，忽略；
 3. `componentBackdropFilter()` 在元素与 `::before` 之间取 blur 最大的一档，带颜色因子。
 
-重跑 `screenshots/v2.6.0-c1live`（HF 48 张 / 216 组）后的结果：
+重跑 `screenshots/v2.6.0-c1livefull`（完整 86 张 / 324 组；HF 48 张子集 `c1live` 同值）后的结果：
 
-| 项 | B4 live（只算 blur） | C1 live（完整链） |
+| 项 | B4 live（只算 blur，HF 子集） | C1 live（完整链，全量） |
 | --- | --- | --- |
 | composer 区间 max / 中位 | 0.52 / 0.12（FAIL） | **0.33 / 0.10（PASS）** |
-| menu 区间 max / 中位 | 0.40 / 0.21（FAIL） | **0.35 / 0.18（PASS）** |
-| model 区间 max / 中位 | 0.43 / 0.05 | 0.43 / 0.05（未启用） |
+| menu 区间 max / 中位 | 0.40 / 0.21（FAIL） | **0.35 / 0.17（PASS）** |
+| model 区间 max / 中位 | 0.43 / 0.05 | 0.43 / 0.04（未启用） |
 | bubble | 无 band | 无 band（未启用） |
-| live 轮求解写入 | 0 | **0**（32 个触发全部 unreachable） |
+| live 轮求解写入 | 0 | **0**（64 个触发全部 unreachable） |
 | 全量 max | 2.71 | **2.42** |
 
 默认 off 档的 324 组完全不变（composer 0.17/0.07、model 0.08/0.04、menu 0.16/0.14），
 开/关 C1 轮仍 0 应用、组件矩形内 38 px 光标噪声（`c1off`/`c1on`）。
 
-**限定**：live 标定只覆盖 HF 48 张（不是 324 组全量）；`url(#lens)` 的 SVG 位移忽略；
-live 档的 `brightness/contrast` 是 sRGB 线性公式近似（与 CSS filter 的 clamp 行为一致，
-残差在 0.33 内）。
+**限定**：`url(#lens)` 的 SVG 位移忽略；live 档的 `brightness/contrast` 是 sRGB 线性公式
+近似（与 CSS filter 的 clamp 行为一致，残差在 0.33 内）。live 全量与 HF 子集同值，
+不再有「只覆盖 HF」的缺口。
