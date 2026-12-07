@@ -126,6 +126,27 @@
 				// discoverability hint; the pick view is a pure visual grid.
 				const [toast, setToast] = React.useState(null);
 				const [pickError, setPickError] = React.useState("");
+				// v2.7.1: opt-in per-mode wallpapers. The panel mirrors the appearance
+				// controller so the switch below and the slot buttons never guess.
+				const [appearance, setAppearance] = React.useState(() => {
+					const api = globalThis.tianlightAppearance;
+					return api !== null && api !== undefined && typeof api.state === "function" ? api.state() : null;
+				});
+				React.useEffect(() => {
+					const api = globalThis.tianlightAppearance;
+					if (api === null || api === undefined || typeof api.subscribe !== "function") return undefined;
+					return api.subscribe((next) => setAppearance(next));
+				}, []);
+				const themeWallpapersOn = appearance !== null && appearance !== undefined && appearance.wallpapers !== null && appearance.wallpapers !== undefined && appearance.wallpapers.enabled === true;
+				const updateThemeWallpapers = (patch) => {
+					const api = globalThis.tianlightAppearance;
+					if (api === null || api === undefined || typeof api.apply !== "function") return;
+					try {
+						api.apply({ wallpapers: patch });
+					} catch (error) {
+						note("wallpaper:theme-wallpapers", error);
+					}
+				};
 				// v2.7.0: async work started from the panel (URL probe, frame sampling)
 				// must stop applying once the panel is closed; closing unmounts the tree,
 				// but an awaited promise keeps its old closure alive.
@@ -459,13 +480,13 @@
 						}
 					};
 				}, [listAttempt]);
-				const pick = (choice) => {
+				const pick = (choice, options) => {
 					// The URL and ShaderToy editors call this from an async handler: report the
 					// outcome instead of silently doing nothing (wallpaper module disabled) or
 					// letting a scene exception strand the editor in its "applied" state.
 					if (wallpaperController === null) return { ok: false, reason: null };
 					try {
-						wallpaperController.apply(choice);
+						wallpaperController.apply(choice, options);
 					} catch (error) {
 						note("wallpaper:pick", error);
 						return { ok: false, reason: String(error?.message ?? error) };
@@ -483,7 +504,7 @@
 				 * throwing controller reverts it and shows an inline error instead of
 				 * silently swallowing the click.
 				 */
-				const pickCard = (choice, name) => {
+				const pickCard = (choice, name, itemId) => {
 					setPickError("");
 					// A disabled wallpaper module leaves wallpaperController null: that is a
 					// real failure the user must see, not a silent dead click.
@@ -508,7 +529,7 @@
 					setActive(choice === null ? "" : choice.url);
 					setActiveChoice(choice);
 					try {
-						wallpaperController.apply(choice);
+						wallpaperController.apply(choice, { id: typeof itemId === "string" ? itemId : null });
 						if (choice !== null) rememberWallpaper(choice.url);
 						showToast(t("lib.pick.applied", { name }));
 					} catch (error) {
@@ -1172,12 +1193,12 @@
 				};
 				const applyFrame = (time) => {
 					if (activeChoice === null || activeChoice.kind !== "video") return;
-					pick({ kind: "video", url: activeChoice.url, still: time });
+					pick({ kind: "video", url: activeChoice.url, still: time }, { updateSlot: false });
 					setFrameStatus(t("lib.frame.pinned") + Number(time).toFixed(1) + "s");
 				};
 				const resumeVideo = () => {
 					if (activeChoice === null || activeChoice.kind !== "video") return;
-					pick({ kind: "video", url: activeChoice.url });
+					pick({ kind: "video", url: activeChoice.url }, { updateSlot: false });
 					setFrameStatus(t("lib.frame.resumed"));
 				};
 				// ---- library helpers: one read path, one write path ----
@@ -1266,9 +1287,11 @@
 					const api = globalThis.tianlightAppearance;
 					if (api === null || api === undefined || typeof api.apply !== "function") return;
 					try {
-						api.apply({ wallpapers: { [slot]: id } });
+						// v2.7.1: assigning a slot is an explicit opt-in, so turn the feature on
+						// in the same write instead of writing a slot that never applies.
+						api.apply({ wallpapers: { [slot]: id, enabled: true } });
 						setNote(
-							t("appearance.wallpaper.applySlot", {
+							t("appearance.wallpaper.applySlotEnabled", {
 								slot: slot === "dark" ? t("appearance.mode.dark") : t("appearance.mode.light"),
 							}),
 						);
@@ -1627,7 +1650,7 @@
 					if (isStalled || sceneBroken) {
 						// Reload the current source without changing the saved choice.
 						if (wallpaperController !== null) wallpaperController.reload();
-						else pick(activeChoice);
+						else pick(activeChoice, { updateSlot: false });
 						return;
 					}
 					// Persisted resume: the controller applies it to the scene, so a reload
@@ -1721,7 +1744,10 @@
 					t("lib.appearance.glassPrefix") +
 					Math.round(glassLevel * 100) +
 					"%" +
-					(activeLayerLabels.length === 0 ? "" : " · " + activeLayerLabels.join(" + "));
+					(activeLayerLabels.length === 0 ? "" : " · " + activeLayerLabels.join(" + ")) +
+					" · " +
+					t("appearance.wallpaper.toggle") +
+					(themeWallpapersOn ? t("appearance.wallpaper.on") : t("appearance.wallpaper.off"));
 				const performanceValue =
 					(powerMode === "auto" ? t("lib.perf.powerAuto") : powerMode === "on" ? t("lib.perf.powerOn") : t("lib.perf.powerOff")) +
 					" · " +
@@ -2449,7 +2475,7 @@
 											"data-tl-we-item": isEngineItem(item) ? "" : undefined,
 											"data-tl-we-type": isEngineItem(item) ? engineTypeOf(item) || "unknown" : undefined,
 											"data-active": active === item.url ? "" : undefined,
-											onClick: () => pickCard({ kind: item.kind, url: item.url }, displayNameOf(item)),
+											onClick: () => pickCard({ kind: item.kind, url: item.url }, displayNameOf(item), typeof item.id === "string" ? item.id : null),
 										},
 										React.createElement(
 											"div",
@@ -3196,6 +3222,30 @@
 								},
 							}),
 						),
+						// ---- v2.7.1 opt-in per-mode wallpapers ----
+						React.createElement(
+							"div",
+							{ className: "tl-wall-tabs", "data-tl-theme-wallpapers": "" },
+							React.createElement("span", { className: "tl-wall-label" }, t("appearance.wallpaper.toggle")),
+							[
+								[true, t("appearance.wallpaper.on")],
+								[false, t("appearance.wallpaper.off")],
+							].map(([value, label]) =>
+								React.createElement(
+									"button",
+									{
+										key: value ? "on" : "off",
+										type: "button",
+										className: "tl-font-option",
+										"data-active": themeWallpapersOn === value ? "" : undefined,
+										"aria-pressed": themeWallpapersOn === value,
+										onClick: () => updateThemeWallpapers({ enabled: value }),
+									},
+									label,
+								),
+							),
+						),
+						React.createElement("p", { className: "tl-wall-hint" }, t("appearance.wallpaper.toggleHint")),
 						// ---- two CSS overlay slots: no decoder, no timers ----
 						React.createElement(
 							"div",

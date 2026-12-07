@@ -381,8 +381,65 @@
 		 * entry id; it is resolved against the same catalog the wallpaper panel uses, and
 		 * a missing entry clears the slot with one notice instead of failing silently.
 		 */
+		/**
+		 * v2.7.1: per-mode wallpapers are opt-in. A stored model from any earlier build has
+		 * no `enabled` field, so it reads as false and a stale light/dark slot can no
+		 * longer override the wallpaper on a theme switch. Turning the feature on is an
+		 * explicit action in the wallpaper panel / role hub.
+		 */
+		function appearanceWallpapersEnabled(state) {
+			const model = state === undefined ? appearanceState : state;
+			return (
+				model !== null &&
+				typeof model === "object" &&
+				model.wallpapers !== null &&
+				typeof model.wallpapers === "object" &&
+				model.wallpapers.enabled === true
+			);
+		}
+
+		/**
+		 * Pure decision for a MANUAL wallpaper pick (v2.7.1).
+		 *
+		 * A per-mode slot is a promise about that mode. If the user picks a wallpaper by
+		 * hand, the slot for the CURRENT mode must follow that pick; otherwise the next
+		 * theme switch restores the old slot (the reported "switch theme, wallpaper goes
+		 * back"). Only an already configured slot is touched: a `null` slot means "follow
+		 * current" and stays null. A pick that is not a library entry (URL / Shader /
+		 * dropped file) clears the slot, because there is no stable id to re-apply.
+		 */
+		function appearanceManualWallpaperPatch(state, scheme, id) {
+			if (state === null || typeof state !== "object" || state.wallpapers === null || typeof state.wallpapers !== "object") return null;
+			const key = scheme === "dark" ? "dark" : "light";
+			const current = state.wallpapers[key];
+			if (typeof current !== "string" || current === "") return null;
+			const next = typeof id === "string" && id.trim() !== "" ? id.trim().slice(0, 512) : null;
+			if (next === current) return null;
+			return { [key]: next };
+		}
+
+		/** Apply a manual pick to the current mode's slot (id === null clears it). */
+		function appearanceManualWallpaper(choice, id) {
+			try {
+				if (appearanceState === null) return;
+				const scheme = tl5Scheme();
+				const patch = appearanceManualWallpaperPatch(appearanceState, scheme, id);
+				if (patch === null) return;
+				const next = normalizeAppearanceValue({
+					...appearanceState,
+					wallpapers: { ...appearanceState.wallpapers, ...patch },
+				});
+				appearanceState = next;
+				appearancePersist();
+				appearanceNotify();
+			} catch (error) {
+				note("appearance:manual-wallpaper", error);
+			}
+		}
+
 		function appearanceApplyModeWallpaper(scheme) {
 			try {
+				if (appearanceWallpapersEnabled() !== true) return;
 				if (appearanceState === null) return;
 				const slot = appearanceState.wallpapers[scheme === "dark" ? "dark" : "light"];
 				if (typeof slot !== "string" || slot === "") return;
@@ -411,7 +468,7 @@
 						if (controller === null || typeof controller.apply !== "function") return;
 						const currentChoice = readWallpaperChoice();
 						if (currentChoice !== null && currentChoice.url === choice.url) return;
-						controller.apply(choice);
+						controller.apply(choice, { source: "mode-wallpaper" });
 					})
 					.catch((error) => note("appearance:mode-wallpaper", error));
 			} catch (error) {
@@ -527,19 +584,32 @@
 				}
 				if (patch.wallpapers !== undefined) {
 					const wallpapers = tl5IsPlainObject(patch.wallpapers) ? patch.wallpapers : {};
-					next.wallpapers = { ...next.wallpapers, ...(typeof wallpapers.light === "string" || wallpapers.light === null ? { light: wallpapers.light } : {}), ...(typeof wallpapers.dark === "string" || wallpapers.dark === null ? { dark: wallpapers.dark } : {}) };
+					next.wallpapers = {
+						...next.wallpapers,
+						...(typeof wallpapers.enabled === "boolean" ? { enabled: wallpapers.enabled } : {}),
+						...(typeof wallpapers.light === "string" || wallpapers.light === null ? { light: wallpapers.light } : {}),
+						...(typeof wallpapers.dark === "string" || wallpapers.dark === null ? { dark: wallpapers.dark } : {}),
+					};
 				}
 			}
 			const normalized = normalizeAppearanceValue(next);
 			const modeChanged = normalized.mode !== appearanceState.mode;
 			const skyChanged = tl5Json(normalized.sky) !== tl5Json(appearanceState.sky);
+			const previousWallpapers = appearanceState.wallpapers;
+			const anyWallpapersChanged = tl5Json(normalized.wallpapers) !== tl5Json(previousWallpapers);
+			const enabledChanged = normalized.wallpapers.enabled !== previousWallpapers.enabled;
+			const currentSlotKey = tl5Scheme() === "dark" ? "dark" : "light";
+			const currentSlotChanged = normalized.wallpapers[currentSlotKey] !== previousWallpapers[currentSlotKey];
+			// Fixed/follow modes react only when the CURRENT mode's slot or the opt-in
+			// switch changed; editing the other mode's slot must not repaint this one.
+			const wallpapersChanged = enabledChanged || currentSlotChanged;
 			appearanceState = normalized;
 			const persistStart = globalThis.performance?.now?.() ?? Date.now();
 			appearancePersist();
 			persistMs = (globalThis.performance?.now?.() ?? Date.now()) - persistStart;
 			if (normalized.mode === "sky") {
 				const scheme = appearanceSchemeNow(Date.now(), appearanceSunTimes(), normalized.sky);
-				if (modeChanged || skyChanged) {
+				if (modeChanged || skyChanged || anyWallpapersChanged) {
 					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceApplyModeWallpaper(scheme);
 					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
@@ -552,7 +622,7 @@
 				appearanceScheduleSky();
 			} else if (normalized.mode === "light" || normalized.mode === "dark") {
 				appearanceClearSkyTimer();
-				if (modeChanged || normalized.mode !== tl5Scheme()) {
+				if (modeChanged || normalized.mode !== tl5Scheme() || wallpapersChanged) {
 					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceApplyModeWallpaper(normalized.mode);
 					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
@@ -563,6 +633,13 @@
 			} else {
 				// follow: Tianlight stops writing the preference (never calls setTheme here).
 				appearanceClearSkyTimer();
+				// v2.7.1: enabling the opt-in feature (or editing a slot) takes effect on the
+				// currently rendered scheme without waiting for the next theme switch.
+				if (wallpapersChanged && appearanceWallpapersEnabled()) {
+					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
+					appearanceApplyModeWallpaper(tl5Scheme());
+					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
+				}
 			}
 			const notifyStart = globalThis.performance?.now?.() ?? Date.now();
 			appearanceNotify();
@@ -893,6 +970,8 @@
 				scheme: () => tl5Scheme(),
 				toggle: () => appearanceToggleScheme(null),
 				service: () => appearanceHasThemeService(),
+				wallpapersEnabled: () => appearanceWallpapersEnabled(),
+				manualWallpaper: (choice, id) => appearanceManualWallpaper(choice, id),
 				openMenu: () => {
 					const button = document.querySelector("[data-tl-scheme-toggle]");
 					if (button !== null) {
@@ -958,6 +1037,10 @@
 					"appearance.sky.darkAt": "天黑时间",
 					"appearance.transition.label": "切换动效",
 					"appearance.wallpaper.none": "跟随当前壁纸",
+					"appearance.wallpaper.toggle": "主题壁纸",
+					"appearance.wallpaper.on": "开启",
+					"appearance.wallpaper.off": "关闭",
+					"appearance.wallpaper.toggleHint": "关闭时，切换浅色/深色不会更换壁纸；开启后才会应用「浅色壁纸/深色壁纸」槽位。",
 					"appearance.sky.next": "下次切换：{time} → {mode}",
 					"appearance.transition.reveal": "揭开",
 					"appearance.transition.fade": "柔和",
@@ -967,6 +1050,7 @@
 					"appearance.wallpaper.pick": "从壁纸库选择",
 					"appearance.wallpaper.clear": "清除",
 					"appearance.wallpaper.applySlot": "设为{slot}壁纸",
+					"appearance.wallpaper.applySlotEnabled": "已设为{slot}壁纸，并开启主题壁纸",
 					"appearance.altLDesc": "切换浅色/深色外观",
 					"appearance.toggle": "外观：{mode}（Alt+L 切换）",
 					"appearance.toggleSky": "随天光 · {time} 切换（Alt+L）",
@@ -994,6 +1078,10 @@
 					"appearance.sky.darkAt": "Dark at",
 					"appearance.transition.label": "Transition",
 					"appearance.wallpaper.none": "Follow the current wallpaper",
+					"appearance.wallpaper.toggle": "Theme wallpapers",
+					"appearance.wallpaper.on": "On",
+					"appearance.wallpaper.off": "Off",
+					"appearance.wallpaper.toggleHint": "Off means switching light/dark never changes the wallpaper. Turn it on to apply the Light wallpaper / Dark wallpaper slots.",
 					"appearance.sky.next": "Next switch: {time} → {mode}",
 					"appearance.transition.reveal": "Reveal",
 					"appearance.transition.fade": "Soft fade",
@@ -1003,6 +1091,7 @@
 					"appearance.wallpaper.pick": "Pick from library",
 					"appearance.wallpaper.clear": "Clear",
 					"appearance.wallpaper.applySlot": "Use as {slot} wallpaper",
+					"appearance.wallpaper.applySlotEnabled": "Set as {slot} wallpaper and enabled theme wallpapers",
 					"appearance.altLDesc": "Toggle light/dark appearance",
 					"appearance.toggle": "Appearance: {mode} (Alt+L to switch)",
 					"appearance.toggleSky": "Following daylight · switches at {time} (Alt+L)",

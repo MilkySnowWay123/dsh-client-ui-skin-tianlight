@@ -889,10 +889,13 @@
 
 		function weApplyChoice(choice, meta) {
 			if (choice === null || typeof choice !== "object") return false;
+			const id = meta !== null && typeof meta === "object" && typeof meta.id === "string" ? meta.id : "";
 			let applied = false;
 			try {
 				if (typeof wallpaperController !== "undefined" && wallpaperController !== null && typeof wallpaperController.apply === "function") {
-					wallpaperController.apply(choice);
+					// v2.7.1: pass the library id so a manual pick updates the opt-in
+					// per-mode slot instead of letting a stale slot win on theme switch.
+					wallpaperController.apply(choice, { id });
 					applied = true;
 				}
 			} catch (error) {
@@ -903,7 +906,6 @@
 				weToast(TL_T("we.error.fetch", { reason: "wallpaper controller unavailable" }));
 				return false;
 			}
-			const id = meta !== null && typeof meta === "object" && typeof meta.id === "string" ? meta.id : "";
 			if (id !== "") {
 				weStoreLast(id);
 				weSetState({ lastId: id });

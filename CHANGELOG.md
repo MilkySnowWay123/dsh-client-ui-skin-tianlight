@@ -2,6 +2,12 @@
 
 本文件由 `node tools/release.mjs --note "…"` 维护；条目按版本倒序，格式参考 Keep a Changelog。
 
+## [2.7.1] - 2026-12-07
+
+### 发布说明
+
+- 修复「切换浅色/深色时壁纸被旧的『分模式壁纸』槽位还原」：`tianlight.appearance.wallpapers` 增加 opt-in `enabled`（默认 false，旧数据按 false 读取），槽位只在显式开启后参与主题切换；手动选壁纸会同步/清除当前模式的槽位；壁纸面板高级与角色中枢新增「主题壁纸」开关。详见 `RELEASE-NOTES-v2.7.1.md`。
+
 ## [2.7.0] - 2026-12-06
 
 ### 发布说明

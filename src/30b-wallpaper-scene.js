@@ -1968,12 +1968,26 @@
 			wallpaperController = {
 				image: null,
 				shaderSwatch: null,
-				apply: (choice) => {
+				apply: (choice, options) => {
+					const meta = options !== null && typeof options === "object" ? options : {};
 					saveWallpaperChoice(choice);
 					applyWallpaper(choice);
 					// v2.3.0: the appearance module samples the new wallpaper's luminance (fog
 					// / night veil) after a pick — once, throttled, never per video frame.
 					if (typeof tl5WallpaperApplied === "function") tl5WallpaperApplied();
+					// v2.7.1: a manual pick keeps the opt-in per-mode slot for the CURRENT
+					// mode in sync, so a later theme switch cannot restore an older wallpaper.
+					// Rotation and the appearance module's own slot application are system
+					// writes and must never edit the slot they are reading.
+					if (meta.updateSlot !== false && meta.source !== "mode-wallpaper" && meta.source !== "rotation") {
+						try {
+							if (globalThis.tianlightAppearance !== undefined && typeof globalThis.tianlightAppearance.manualWallpaper === "function") {
+								globalThis.tianlightAppearance.manualWallpaper(choice, typeof meta.id === "string" ? meta.id : null);
+							}
+						} catch (error) {
+							note("wallpaper:mode-slot-sync", error);
+						}
+					}
 				},
 				/** Re-run the CURRENT source without touching the saved choice. */
 				reload: () => {
@@ -1984,7 +1998,7 @@
 				model: readRotation(),
 				list: listRotationCandidates,
 				apply: (choice) => {
-					if (wallpaperController !== null) wallpaperController.apply(choice);
+					if (wallpaperController !== null) wallpaperController.apply(choice, { source: "rotation" });
 				},
 				current: () => currentChoice,
 				isStill: () => videoStill !== null,

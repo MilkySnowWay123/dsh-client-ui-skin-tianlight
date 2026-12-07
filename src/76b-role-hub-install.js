@@ -3255,6 +3255,31 @@
 					appearanceModesRow.appendChild(button);
 				}
 				appearanceCard.appendChild(appearanceModesRow);
+				// v2.7.1: per-mode wallpapers are opt-in. Slots alone never change the
+				// wallpaper on a theme switch until this switch is on.
+				const appearanceWallpaperToggleRow = hubCreate("div", {
+					className: "tl-hub-row tl-hub-appearance-wallpaper-toggle",
+					"data-tl-hub-appearance-wallpaper-toggle": "",
+				});
+				appearanceWallpaperToggleRow.appendChild(hubCreate("span", { className: "tl-hub-hint" }, TL_T("appearance.wallpaper.toggle")));
+				const appearanceWallpaperToggle = hubCreate(
+					"button",
+					{ type: "button", className: "tl-hub-btn", "data-tl-hub-appearance-wallpaper-enabled": "", "aria-pressed": "false" },
+					TL_T("appearance.wallpaper.off"),
+				);
+				appearanceWallpaperToggle.addEventListener("click", () => {
+					const api = appearanceApi();
+					if (api === null) return;
+					const model = appearanceModel();
+					const enabled = model !== null && model.wallpapers !== null && typeof model.wallpapers === "object" ? model.wallpapers.enabled === true : false;
+					runAsync(async () => {
+						api.apply({ wallpapers: { enabled: !enabled } });
+						syncAppearanceCard();
+					});
+				});
+				appearanceWallpaperToggleRow.appendChild(appearanceWallpaperToggle);
+				appearanceCard.appendChild(appearanceWallpaperToggleRow);
+				appearanceCard.appendChild(hubCreate("p", { className: "tl-hub-note tl-hub-hint" }, TL_T("appearance.wallpaper.toggleHint")));
 				const appearanceSkyRow = hubCreate("div", { className: "tl-hub-row tl-hub-appearance-sky", "data-tl-hub-appearance-sky": "" });
 				appearanceSkyRow.appendChild(hubCreate("span", { className: "tl-hub-hint" }, TL_T("appearance.sky.source.label")));
 				const appearanceSkySource = hubCreate("select", { className: "tl-hub-select", "aria-label": TL_T("appearance.sky.source.label") });
@@ -3338,7 +3363,13 @@
 						const api = appearanceApi();
 						if (api === null) return;
 						runAsync(async () => {
-							api.apply({ wallpapers: { [slot]: select.value === "" ? null : select.value } });
+							// Selecting a slot is the explicit opt-in; clearing a slot leaves the
+							// switch state alone.
+							api.apply(
+								select.value === ""
+									? { wallpapers: { [slot]: null } }
+									: { wallpapers: { [slot]: select.value, enabled: true } },
+							);
 							syncAppearanceCard();
 						});
 					});
@@ -3376,6 +3407,9 @@
 					if (appearanceSkyDark.value !== sky.darkAt) appearanceSkyDark.value = sky.darkAt;
 					appearanceTransition.value = model !== null && typeof model.transition === "string" ? model.transition : "reveal";
 					const slots = model !== null && model.wallpapers !== null && typeof model.wallpapers === "object" ? model.wallpapers : {};
+					const wallpapersEnabled = slots.enabled === true;
+					appearanceWallpaperToggle.textContent = TL_T(wallpapersEnabled ? "appearance.wallpaper.on" : "appearance.wallpaper.off");
+					appearanceWallpaperToggle.setAttribute("aria-pressed", wallpapersEnabled ? "true" : "false");
 					for (const slot of ["light", "dark"]) {
 						const select = appearanceWallpaperSelects[slot];
 						const value = typeof slots[slot] === "string" ? slots[slot] : "";

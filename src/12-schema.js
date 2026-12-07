@@ -82,7 +82,7 @@
 		 * with no saved settings; existing user settings are never overwritten. The hub's
 		 * "restore default appearance" button reuses the same map.
 		 */
-		const TL5_DEFAULT_APPEARANCE_JSON = String.raw`{"tianlight.wallpaper":"{\"kind\":\"video\",\"url\":\"/skin-tianlight/bg-4k.mp4\"}","tianlight.zones":"{\"separate\":false,\"main\":{\"fit\":\"cover\",\"fx\":38,\"fy\":50,\"dim\":0,\"blur\":0,\"ratio\":\"auto\",\"zoom\":100,\"cx\":50,\"cy\":50},\"rail\":{\"fit\":\"cover\",\"fx\":50,\"fy\":50,\"dim\":16,\"blur\":0,\"url\":\"\",\"kind\":\"video\"}}","tianlight.layers":"{\"version\":2,\"slots\":[{\"kind\":\"preset\",\"preset\":\"vignette\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0.08,\"blend\":\"normal\"},{\"kind\":\"none\",\"preset\":\"none\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0,\"blend\":\"normal\"}]}","tianlight.glass":"0.98","tianlight.glassDepth":"off","tianlight.glassLive":"0","tianlight.appearance":"{\"v\":1,\"mode\":\"follow\",\"sky\":{\"source\":\"auto\",\"lightAt\":\"06:30\",\"darkAt\":\"18:30\"},\"transition\":\"reveal\",\"wallpapers\":{\"light\":null,\"dark\":null}}","tianlight.font.family":"{\"size\":14,\"ui\":\"system\",\"code\":\"system\",\"weight\":\"normal\",\"lead\":\"normal\",\"track\":\"normal\"}","tianlight.effects":"{\"enabled\":true,\"parallax\":false,\"parallaxStrength\":0.4,\"click\":false,\"clickStyle\":\"ripple\",\"ambience\":\"none\",\"ambienceDensity\":0.5,\"transition\":\"fade\",\"transitionMs\":600,\"budget\":\"auto\"}","tianlight.context":"{\"enabled\":true,\"timeOfDay\":false,\"manualPeriod\":\"auto\",\"focusLink\":false,\"focusDim\":40,\"focusBlur\":6,\"adaptive\":true,\"adaptiveLocked\":false}","tianlight.legibility":"{\"enabled\":false,\"threshold\":4.5,\"boost\":0.12}","tianlight.surfaces":"{\"v\":1,\"guard\":\"off\",\"sidebar\":{\"alpha\":null},\"workspace\":{\"alpha\":null}}","tianlight.playback":"{\"speed\":1,\"flip\":false,\"paused\":false,\"filter\":{\"on\":false,\"brightness\":100,\"contrast\":100,\"saturate\":100}}","tianlight.petMedia.v1":null}`;
+		const TL5_DEFAULT_APPEARANCE_JSON = String.raw`{"tianlight.wallpaper":"{\"kind\":\"video\",\"url\":\"/skin-tianlight/bg-4k.mp4\"}","tianlight.zones":"{\"separate\":false,\"main\":{\"fit\":\"cover\",\"fx\":38,\"fy\":50,\"dim\":0,\"blur\":0,\"ratio\":\"auto\",\"zoom\":100,\"cx\":50,\"cy\":50},\"rail\":{\"fit\":\"cover\",\"fx\":50,\"fy\":50,\"dim\":16,\"blur\":0,\"url\":\"\",\"kind\":\"video\"}}","tianlight.layers":"{\"version\":2,\"slots\":[{\"kind\":\"preset\",\"preset\":\"vignette\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0.08,\"blend\":\"normal\"},{\"kind\":\"none\",\"preset\":\"none\",\"url\":\"\",\"fit\":\"cover\",\"opacity\":0,\"blend\":\"normal\"}]}","tianlight.glass":"0.98","tianlight.glassDepth":"off","tianlight.glassLive":"0","tianlight.appearance":"{\"v\":1,\"mode\":\"follow\",\"sky\":{\"source\":\"auto\",\"lightAt\":\"06:30\",\"darkAt\":\"18:30\"},\"transition\":\"reveal\",\"wallpapers\":{\"enabled\":false,\"light\":null,\"dark\":null}}","tianlight.font.family":"{\"size\":14,\"ui\":\"system\",\"code\":\"system\",\"weight\":\"normal\",\"lead\":\"normal\",\"track\":\"normal\"}","tianlight.effects":"{\"enabled\":true,\"parallax\":false,\"parallaxStrength\":0.4,\"click\":false,\"clickStyle\":\"ripple\",\"ambience\":\"none\",\"ambienceDensity\":0.5,\"transition\":\"fade\",\"transitionMs\":600,\"budget\":\"auto\"}","tianlight.context":"{\"enabled\":true,\"timeOfDay\":false,\"manualPeriod\":\"auto\",\"focusLink\":false,\"focusDim\":40,\"focusBlur\":6,\"adaptive\":true,\"adaptiveLocked\":false}","tianlight.legibility":"{\"enabled\":false,\"threshold\":4.5,\"boost\":0.12}","tianlight.surfaces":"{\"v\":1,\"guard\":\"off\",\"sidebar\":{\"alpha\":null},\"workspace\":{\"alpha\":null}}","tianlight.playback":"{\"speed\":1,\"flip\":false,\"paused\":false,\"filter\":{\"on\":false,\"brightness\":100,\"contrast\":100,\"saturate\":100}}","tianlight.petMedia.v1":null}`;
 
 		/** Parsed author default appearance map (raw host-compatible setting values). */
 		function tl5DefaultAppearance() {
@@ -686,13 +686,17 @@
 					darkAt: TL5_APPEARANCE_CLOCK_DEFAULTS.darkAt,
 				},
 				transition: "reveal",
-				wallpapers: { light: null, dark: null },
+				// v2.7.1: per-mode wallpapers are opt-in. Existing installations that never
+				// touched the light/dark slots keep following the current wallpaper, and a
+				// theme switch can no longer silently restore a stale slot.
+				wallpapers: { enabled: false, light: null, dark: null },
 			};
 		}
 		/**
 		 * Normalize any stored/imported shape into the canonical model. Unknown fields are
 		 * dropped, invalid values fall back to their default, wallpaper slots keep only a
-		 * non-empty string id (the library entry, never a URL).
+		 * non-empty string id (the library entry, never a URL). `enabled` is opt-in: a
+		 * stored model from before v2.7.1 has no field and therefore reads as false.
 		 */
 		function normalizeAppearanceValue(raw) {
 			const defaults = tl5AppearanceDefaults();
@@ -706,7 +710,11 @@
 			next.sky.darkAt = tl5IsClockTime(sky.darkAt) ? sky.darkAt : defaults.sky.darkAt;
 			const wallpapers = tl5IsPlainObject(raw.wallpapers) ? raw.wallpapers : {};
 			const slot = (value) => (typeof value === "string" && value.trim() !== "" ? value.trim().slice(0, 512) : null);
-			next.wallpapers = { light: slot(wallpapers.light), dark: slot(wallpapers.dark) };
+			next.wallpapers = {
+				enabled: wallpapers.enabled === true,
+				light: slot(wallpapers.light),
+				dark: slot(wallpapers.dark),
+			};
 			return next;
 		}
 		/** Read the raw stored model; null when absent or unreadable. */

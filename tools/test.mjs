@@ -4948,12 +4948,14 @@ const loadAppearanceHelpers = () => {
     appearanceHelperSource('appearanceFogLift'),
     appearanceHelperSource('appearanceNightLift'),
     appearanceHelperSource('appearanceConflictDecision'),
+    appearanceHelperSource('appearanceManualWallpaperPatch'),
+    appearanceHelperSource('appearanceWallpapersEnabled'),
   ].join('\n')
   return new Function(
     'tl5IsPlainObject',
     'tl5Json',
     source +
-      '\nreturn { tl5AppearanceDefaults, normalizeAppearanceValue, appearanceSkyWindow, appearanceSchemeNow, appearanceNextBoundary, appearanceFogLift, appearanceNightLift, appearanceConflictDecision, tl5IsClockTime };',
+      '\nreturn { tl5AppearanceDefaults, normalizeAppearanceValue, appearanceSkyWindow, appearanceSchemeNow, appearanceNextBoundary, appearanceFogLift, appearanceNightLift, appearanceConflictDecision, appearanceManualWallpaperPatch, appearanceWallpapersEnabled, tl5IsClockTime };',
   )(
     (value) => value !== null && typeof value === 'object' && Array.isArray(value) === false,
     (value) => JSON.stringify(value),
@@ -4968,7 +4970,7 @@ test('appearance: the stored model repairs to canonical follow/light/dark/sky', 
     mode: 'follow',
     sky: { source: 'auto', lightAt: '06:30', darkAt: '18:30' },
     transition: 'reveal',
-    wallpapers: { light: null, dark: null },
+    wallpapers: { enabled: false, light: null, dark: null },
   })
   assert.deepEqual(model.normalizeAppearanceValue(null), defaults)
   assert.deepEqual(model.normalizeAppearanceValue('broken'), defaults)
@@ -4985,12 +4987,47 @@ test('appearance: the stored model repairs to canonical follow/light/dark/sky', 
   assert.equal(repaired.sky.lightAt, '06:30', 'malformed clock falls back')
   assert.equal(repaired.sky.darkAt, '18:05', 'valid clock survives')
   assert.equal(repaired.transition, 'reveal', 'unknown transition falls back')
-  assert.deepEqual(repaired.wallpapers, { light: 'night.png', dark: null })
+  assert.deepEqual(repaired.wallpapers, { enabled: false, light: 'night.png', dark: null })
+  assert.deepEqual(
+    model.normalizeAppearanceValue({ wallpapers: { enabled: true, light: 'a.png', dark: 'b.png' } }).wallpapers,
+    { enabled: true, light: 'a.png', dark: 'b.png' },
+    'an explicit opt-in and both slots survive',
+  )
   assert.equal(repaired.v, 1, 'the schema version is always 1')
   assert.equal(model.tl5IsClockTime('00:00'), true)
   assert.equal(model.tl5IsClockTime('23:59'), true)
   assert.equal(model.tl5IsClockTime('24:00'), false)
   assert.equal(model.tl5IsClockTime('7:05'), false)
+})
+
+test('v2.7.1: a manual pick updates only an already configured mode slot (and clears it for a non-library pick)', () => {
+  const model = loadAppearanceHelpers()
+  assert.equal(model.appearanceWallpapersEnabled({ wallpapers: { enabled: true } }), true)
+  assert.equal(model.appearanceWallpapersEnabled({ wallpapers: { enabled: false } }), false)
+  assert.equal(model.appearanceWallpapersEnabled({ wallpapers: {} }), false, 'an old model without the field is off')
+  assert.equal(model.appearanceWallpapersEnabled(null), false)
+  const state = { wallpapers: { enabled: true, light: null, dark: 'we:old' } }
+  assert.deepEqual(model.appearanceManualWallpaperPatch(state, 'dark', 'we:new'), { dark: 'we:new' }, 'a manual library pick replaces the current mode slot')
+  assert.equal(model.appearanceManualWallpaperPatch(state, 'dark', 'we:old'), null, 'the same id is a no-op')
+  assert.deepEqual(model.appearanceManualWallpaperPatch(state, 'dark', null), { dark: null }, 'null id clears the slot')
+  // Non-library picks (URL / shader / dropped file) have no stable id: clear.
+  const cleared = model.appearanceManualWallpaperPatch({ wallpapers: { light: null, dark: 'we:old' } }, 'dark', '')
+  assert.deepEqual(cleared, { dark: null })
+  assert.equal(model.appearanceManualWallpaperPatch(state, 'light', 'anything'), null, 'an unconfigured slot stays "follow current"')
+  assert.equal(model.appearanceManualWallpaperPatch(null, 'dark', 'x'), null)
+})
+
+test('v2.7.1: per-mode wallpapers are opt-in and a manual pick keeps the current slot in sync', () => {
+  // Disabled slots are data only: a theme switch must never apply them.
+  assert.match(CLIENT_SOURCE, /if \(appearanceWallpapersEnabled\(\) !== true\) return;/, 'the mode-wallpaper path is gated by the opt-in flag')
+  // The scene forwards every manual pick to the appearance controller; the controller
+  // only rewrites an already configured slot for the current mode.
+  assert.match(CLIENT_SOURCE, /globalThis\.tianlightAppearance\.manualWallpaper\(choice, typeof meta\.id === "string" \? meta\.id : null\)/, 'manual picks sync the mode slot')
+  assert.match(CLIENT_SOURCE, /source !== "mode-wallpaper" && meta\.source !== "rotation"/, 'system applies are excluded from the sync')
+  assert.match(CLIENT_SOURCE, /manualWallpaper: \(choice, id\) => appearanceManualWallpaper\(choice, id\)/, 'the controller exposes manualWallpaper')
+  // Both surfaces that can configure slots expose the opt-in switch.
+  assert.match(CLIENT_SOURCE, /"data-tl-theme-wallpapers": ""/, 'wallpaper panel exposes the theme-wallpaper switch')
+  assert.match(CLIENT_SOURCE, /"data-tl-hub-appearance-wallpaper-toggle": ""/, 'role hub exposes the theme-wallpaper switch')
 })
 
 test('appearance: 随天光 follows the sun, falls back to the clock and crosses midnight', () => {
@@ -5303,6 +5340,8 @@ test('default appearance keeps only appearance keys and points the wallpaper at 
     url: '/skin-tianlight/bg-4k.mp4',
   })
   assert.equal(DEFAULT_APPEARANCE_FILE.appearance['tianlight.petMedia.v1'], null, 'default look = built-in cat.png')
+  const defaultAppearance = JSON.parse(DEFAULT_APPEARANCE_FILE.appearance['tianlight.appearance'])
+  assert.deepEqual(defaultAppearance.wallpapers, { enabled: false, light: null, dark: null }, 'theme wallpapers are opt-in on a fresh install')
   assert.equal(DEFAULT_APPEARANCE_FILE.appearance['tianlight.glassLive'], '0', 'restoring the author look turns live off')
 })
 
