@@ -409,7 +409,14 @@
 		function appearanceModeWallpaperResolution(items, slot) {
 			if (typeof slot !== "string" || slot === "") return { kind: "empty" };
 			if (Array.isArray(items) === false) return { kind: "unavailable" };
-			const entry = items.find((item) => item !== null && item !== undefined && item.id === slot);
+			let entry = items.find((item) => item !== null && item !== undefined && item.id === slot);
+			// v2.7.3: the v2.7.1 WE-library pick wrote the RAW workshop id into the slot,
+			// while the wallpaper catalog addresses it as `we:<id>`. Accept the legacy shape
+			// here (read-only) instead of leaving an existing user slot permanently
+			// unresolvable; new picks still store the canonical id.
+			if (entry === undefined && /^\d+$/.test(slot)) {
+				entry = items.find((item) => item !== null && item !== undefined && item.id === "we:" + slot);
+			}
 			return entry === undefined ? { kind: "missing" } : { kind: "apply", entry };
 		}
 

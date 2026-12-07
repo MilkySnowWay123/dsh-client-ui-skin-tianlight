@@ -5069,6 +5069,13 @@ test('v2.7.2: a slot is resolved as unavailable / missing / apply, and only "app
   // No slot at all: nothing to resolve (the caller returns before ever fetching).
   assert.deepEqual(model.appearanceModeWallpaperResolution([{ id: 'we:1' }], null), { kind: 'empty' })
   assert.deepEqual(model.appearanceModeWallpaperResolution([{ id: 'we:1' }], ''), { kind: 'empty' })
+  // v2.7.3: a legacy WE-library slot stores the raw numeric id; the catalog id is
+  // `we:<id>`. It must resolve without rewriting the stored value.
+  const legacyWe = model.appearanceModeWallpaperResolution([{ id: 'we:3283673017', kind: 'image', url: '/x' }], '3283673017')
+  assert.equal(legacyWe.kind, 'apply', 'a raw numeric WE slot still resolves')
+  assert.equal(legacyWe.entry.id, 'we:3283673017')
+  assert.equal(model.appearanceModeWallpaperResolution([{ id: 'we:12' }], '0012').kind, 'missing', 'leading-zero ids are not guessed')
+  assert.equal(model.appearanceModeWallpaperResolution([{ id: 'we:12' }], '12x').kind, 'missing', 'non-numeric ids are not normalized')
 })
 
 test('v2.7.2: "already applied" is an exact/path match, never a substring match', () => {

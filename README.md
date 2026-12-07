@@ -2,7 +2,7 @@
 
 **一套皮肤，两个入口。** 天光是 DeepSeek Harness 的标准 bundle：同一份构建同时运行在 **DSH Desktop**（Windows / macOS / Linux 桌面壳）和 **DSH Web GUI**（浏览器访问 `dsh web`）。桌面端与 Web 端共用同一套前端，外观、设置、壁纸、桌宠、职责通道和可读性护栏完全一致；需要宿主本机能力的功能（例如本机 Wallpaper Engine 库）由当前 DSH 宿主提供，两端都会按宿主能力自动降级。
 
-> **当前版本：v2.7.2**「主题壁纸修复」 · [GitHub Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.2) · [npm](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) · [dsh-market](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+> **当前版本：v2.7.3**「WE 槽位兼容热修」 · [GitHub Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.3) · [npm](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) · [dsh-market](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 
 - **外观**：新海诚式天光配色、全屏循环视频/图片壁纸、半透明玻璃面、浅色/深色/随天光三种主题模式，以及 18.5 秒长片或紧凑版开机动画。
 - **壁纸**：壁纸库支持上传、轮播、URL、ShaderToy GLSL 与可选的 WebWallGL 场景；桌面端/本机宿主还能浏览 Wallpaper Engine 库（Steam 创意工坊与本地项目），提取场景预览并录制 12 秒片段。
@@ -15,10 +15,10 @@
 
 | 入口 | 安装方式 | 说明 |
 | --- | --- | --- |
-| **DSH Desktop**（推荐） | Settings → Plugins → Plugin Market 搜索 **天光 / TIANLIGHT**；或完全退出 DSH（含托盘）后运行 `npx dsh-client-ui-skin-tianlight@2.7.2` | 桌面端由应用管理 `desktop` profile；插件市场/本地目录安装后完全退出再打开，页面按 Ctrl+F5。**不要**在桌面端使用下面的 `dsh plugin --profile web ...`，它会装到 web profile 而不是 Desktop 使用的 profile。 |
-| **DSH Web** | `dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@2.7.2`（浏览器端通常是 `--profile web`） | Web GUI 与桌面端共用前端；宿主不支持的路由/本机能力会自动隐藏或降级，皮肤不会阻塞 DSH 启动。 |
-| **GitHub Release** | [v2.7.2 Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.2) | 4 个附件：两个同字节 `.tgz`、`SHA256SUMS.txt`、`build-manifest.json`；适合离线安装和校验。 |
-| **npm** | [`dsh-client-ui-skin-tianlight@2.7.2`](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) | 与 GitHub Release 同一份打包来源；`npx dsh-client-ui-skin-tianlight@2.7.2` 是桌面端一条命令安装器。 |
+| **DSH Desktop**（推荐） | Settings → Plugins → Plugin Market 搜索 **天光 / TIANLIGHT**；或完全退出 DSH（含托盘）后运行 `npx dsh-client-ui-skin-tianlight@2.7.3` | 桌面端由应用管理 `desktop` profile；插件市场/本地目录安装后完全退出再打开，页面按 Ctrl+F5。**不要**在桌面端使用下面的 `dsh plugin --profile web ...`，它会装到 web profile 而不是 Desktop 使用的 profile。 |
+| **DSH Web** | `dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@2.7.3`（浏览器端通常是 `--profile web`） | Web GUI 与桌面端共用前端；宿主不支持的路由/本机能力会自动隐藏或降级，皮肤不会阻塞 DSH 启动。 |
+| **GitHub Release** | [v2.7.3 Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.3) | 4 个附件：两个同字节 `.tgz`、`SHA256SUMS.txt`、`build-manifest.json`；适合离线安装和校验。 |
+| **npm** | [`dsh-client-ui-skin-tianlight@2.7.3`](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) | 与 GitHub Release 同一份打包来源；`npx dsh-client-ui-skin-tianlight@2.7.3` 是桌面端一条命令安装器。 |
 | **dsh-market** | 在 DSH 的插件市场搜索「天光」即可安装/更新 | 条目来自 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；`releases/latest` 指向最新正式版。 |
 
 > 桌面端第一次安装后建议**完全退出 DSH（包括托盘图标）再打开**，让宿主半和浏览器半同时换新；之后只是浏览器半升级时，按 Ctrl+F5 即可。Web 端安装后刷新页面；如果宿主不兼容，插件管理器会直接拒绝安装，而不是留下半截状态。
@@ -48,6 +48,10 @@
 - 问题与反馈：[GitHub Issues](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/issues)；安全问题请勿公开贴 token。
 
 ## 版本历史（从新到旧）
+
+## v2.7.3 · 热修：v2.7.1 写入的 WE 槽位 id 兼容
+
+v2.7.1 从「Wallpaper Engine 库」手动选壁纸时，会把分模式壁纸槽位写成裸数字 id（如 `3283673017`），而目录 id 是 `we:3283673017`。v2.7.2 已让**新选择**写规范 id，但旧数据里的裸数字槽位在切主题时会解析失败并显示「该壁纸已不在库中」。v2.7.3 让解析器**只读兼容**这种历史写法（不迁移、不重写、不删槽位），新选择继续写规范 id。`npm run check` 234 tests 全绿。详见 `RELEASE-NOTES-v2.7.3.md`。
 
 ## v2.7.2 · 主题壁纸修复：切浅色/深色不再还原旧壁纸
 

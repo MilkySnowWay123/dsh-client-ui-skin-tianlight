@@ -2,6 +2,12 @@
 
 本文件由 `node tools/release.mjs --note "…"` 维护；条目按版本倒序，格式参考 Keep a Changelog。
 
+## [2.7.3] - 2026-12-07
+
+### 发布说明
+
+- 热修：v2.7.1 从 Wallpaper Engine 库手选时会把分模式壁纸槽位写成裸数字 id，而目录 id 为 `we:<id>`；v2.7.3 让解析器只读兼容这种历史写法（不迁移、不重写、不删槽位），新选择仍写规范 id。`npm run check` 234 tests 全绿。详见 `RELEASE-NOTES-v2.7.3.md` 与 `docs/ACCEPTANCE-v2.7.3.md`。
+
 ## [2.7.2] - 2026-12-07
 
 ### 发布说明
