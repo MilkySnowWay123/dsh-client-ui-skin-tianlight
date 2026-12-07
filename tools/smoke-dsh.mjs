@@ -329,6 +329,7 @@ class Cdp {
     this.seq = 0
     this.pending = new Map()
     this.consoleErrors = []
+    this.consoleWarnings = []
     this.exceptions = []
     this.consoleCount = 0
     this.seedId = null
@@ -369,6 +370,16 @@ class Cdp {
         this.consoleErrors.push({
           kind: 'console',
           level: message.params.type,
+          text: (message.params.args ?? []).map((arg) => String(arg.value ?? arg.description ?? arg.type)).join(' '),
+          url: message.params.stackTrace?.callFrames?.[0]?.url ?? null,
+        })
+      } else if (message.params.type === 'warning') {
+        // note() goes through console.warn. Plugin warnings are collected so a swallowed
+        // internal error (for example a TypeError inside an evaluate pass) cannot pass as
+        // "no console error".
+        this.consoleWarnings.push({
+          kind: 'console',
+          level: 'warning',
           text: (message.params.args ?? []).map((arg) => String(arg.value ?? arg.description ?? arg.type)).join(' '),
           url: message.params.stackTrace?.callFrames?.[0]?.url ?? null,
         })
@@ -515,6 +526,12 @@ const pluginErrors = (cdp) =>
   [...cdp.consoleErrors, ...cdp.exceptions]
     .filter((entry) => SKIN_ERROR_PATTERN.test(String(entry.text) + ' ' + String(entry.url ?? '') + ' ' + String(entry.description ?? '')))
     .filter((entry) => isExpectedConflict(entry) === false)
+/**
+ * Plugin warnings. `note()` intentionally goes to console.warn so a caught internal
+ * error is visible without crashing the page; a regression test must see them too.
+ */
+const pluginWarnings = (cdp) =>
+  [...(cdp.consoleWarnings ?? [])].filter((entry) => String(entry.text).includes('[ui-skin-tianlight]'))
 const expectedConflicts = (cdp) =>
   [...cdp.consoleErrors, ...cdp.exceptions].filter((entry) => isExpectedConflict(entry) === true)
 
@@ -2809,6 +2826,583 @@ try {
     await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "dark" })')
     const darkFlip = await cdp.waitFor('document.body.hasAttribute("data-ds-dark-theme") === true', 1500)
     assert('appearance dark mode sets body[data-ds-dark-theme]', darkFlip.ok)
+    // ---- v2.7.2 per-mode wallpaper guard ------------------------------------------
+    // The reported bug: switching light<->dark repainted the stale 「深色/浅色壁纸」 slot
+    // over the user's current wallpaper. Two evidences are required and both run here:
+    //   A. with the opt-in OFF, a theme switch never touches tianlight.wallpaper;
+    //   B. after the user explicitly enables it, the same switch applies the slot.
+    // Then the OLD-PROFILE upgrade path is exercised for real: a pre-2.7.1 model (no
+    // `enabled` field) is written to the host mirror, the local copy is dropped, the page
+    // reloads, and the adopted model must read enabled=false with the slot preserved.
+    const wallCatalog = await cdp.eval(
+      `(async () => {
+        try {
+          const response = await fetch("/skin-tianlight/_wallpapers", { cache: "no-store" });
+          const payload = await response.json();
+          const items = Array.isArray(payload.items) ? payload.items : [];
+          const usable = items.filter((item) => item !== null && item !== undefined && (item.kind === "video" || item.kind === "image") && typeof item.id === "string" && typeof item.url === "string");
+          if (usable.length < 2) return { ok: false, reason: "catalog too small: " + usable.length };
+          const slotEntry = usable[usable.length - 1];
+          const otherEntry = usable.find((item) => item.url !== slotEntry.url) ?? usable[0];
+          return { ok: true, slot: slotEntry.id, slotUrl: slotEntry.url, slotKind: slotEntry.kind, other: JSON.stringify({ kind: otherEntry.kind, url: otherEntry.url }), otherId: otherEntry.id, otherUrl: otherEntry.url, otherKind: otherEntry.kind };
+        } catch (error) {
+          return { ok: false, reason: String(error) };
+        }
+      })()`,
+      20_000,
+    )
+    if (!assert('v2.7.2 wallpaper guard: catalog usable', wallCatalog?.ok === true, JSON.stringify(wallCatalog))) {
+      throw new Error('wallpaper guard could not resolve two catalog wallpapers')
+    }
+    const wallGuardOff = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        api.apply({ mode: "dark", wallpapers: { light: null, dark: ${JSON.stringify(wallCatalog.slot)} } });
+        await sleep(200);
+        if (document.body.hasAttribute("data-ds-dark-theme") === false) { api.apply({ mode: "dark" }); await sleep(400); }
+        localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+        await sleep(50);
+        api.apply({ mode: "light" });
+        await sleep(500);
+        api.apply({ mode: "dark" });
+        await sleep(800);
+        const model = api.state();
+        return { enabled: model.wallpapers.enabled, slot: model.wallpapers.dark, wallpaper: localStorage.getItem("tianlight.wallpaper") };
+      })()`,
+      25_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: opt-in reads OFF for an old model',
+      wallGuardOff?.enabled === false && wallGuardOff?.slot === wallCatalog.slot,
+      JSON.stringify(wallGuardOff),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: OFF light<->dark keeps the current wallpaper',
+      wallGuardOff?.wallpaper === wallCatalog.other,
+      JSON.stringify(wallGuardOff),
+    )
+    // Seed a pre-2.7.1 host mirror (NO `enabled` field) and drop the local copy, so the
+    // reload has to adopt and normalize real old data.
+    const wallSeed = await cdp.eval(
+      `(async () => {
+        const oldModel = { v: 1, mode: "dark", sky: { source: "auto", lightAt: "06:30", darkAt: "18:30" }, transition: "off", wallpapers: { light: null, dark: ${JSON.stringify(wallCatalog.slot)} } };
+        try {
+          const response = await fetch("/skin-tianlight/_settings", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ settings: { "tianlight.appearance": JSON.stringify(oldModel) } }) });
+          localStorage.removeItem("tianlight.appearance");
+          localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+          return { ok: response.ok, status: response.status };
+        } catch (error) {
+          return { ok: false, reason: String(error) };
+        }
+      })()`,
+      20_000,
+    )
+    if (!assert('v2.7.2 wallpaper guard: old-profile model seeded on the host', wallSeed?.ok === true, JSON.stringify(wallSeed))) {
+      throw new Error('could not seed the old-profile appearance model')
+    }
+    await cdp.eval('location.reload(); true')
+    const wallReloaded = await cdp.waitFor(
+      '(() => { const api = globalThis.tianlightAppearance; if (api === undefined || api === null || typeof api.state !== "function") return false; const model = api.state(); return model !== null && model.wallpapers !== null && model.wallpapers.dark !== null; })()',
+      30_000,
+    )
+    assert('v2.7.2 wallpaper guard: old-profile slot survives the upgrade', wallReloaded.ok)
+    const wallUpgradeDiag = await cdp.eval(
+      '(() => { const api = globalThis.tianlightAppearance; let ls = null; try { ls = localStorage.getItem("tianlight.appearance"); } catch (error) { ls = "unreadable"; } if (api === undefined || api === null || typeof api.state !== "function") return { apiMissing: true, skin: document.body.hasAttribute("data-dsh-tianlight"), ls }; return { apiMissing: false, state: api.state(), ls }; })()',
+    )
+    const wallGuardUpgraded = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        if (api === undefined || api === null || typeof api.state !== "function") return { apiMissing: true, diag: ${JSON.stringify(wallUpgradeDiag)} };
+        const model = api.state();
+        localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+        api.apply({ mode: "light" });
+        await sleep(500);
+        api.apply({ mode: "dark" });
+        await sleep(800);
+        return { apiMissing: false, enabled: model.wallpapers.enabled, slot: model.wallpapers.dark, wallpaper: localStorage.getItem("tianlight.wallpaper") };
+      })()`,
+      25_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: upgraded old data is OFF and keeps the slot',
+      wallGuardUpgraded?.apiMissing !== true && wallGuardUpgraded?.enabled === false && wallGuardUpgraded?.slot === wallCatalog.slot,
+      JSON.stringify(wallGuardUpgraded),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: OFF theme switch after upgrade keeps the wallpaper',
+      wallGuardUpgraded?.wallpaper === wallCatalog.other,
+      JSON.stringify(wallGuardUpgraded),
+    )
+    // B: explicit opt-in -> the SAME switch applies the slot.
+    const wallGuardOn = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        api.apply({ wallpapers: { enabled: true } });
+        await sleep(700);
+        localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+        await sleep(50);
+        api.apply({ mode: "light" });
+        await sleep(500);
+        api.apply({ mode: "dark" });
+        const expected = JSON.stringify({ kind: ${JSON.stringify(wallCatalog.slotKind)}, url: ${JSON.stringify(wallCatalog.slotUrl)} });
+        let wallpaper = localStorage.getItem("tianlight.wallpaper");
+        for (let attempt = 0; attempt < 30 && wallpaper !== expected; attempt += 1) { await sleep(100); wallpaper = localStorage.getItem("tianlight.wallpaper"); }
+        const enabled = api.state().wallpapers.enabled;
+        api.apply({ wallpapers: { enabled: false } });
+        return { wallpaper, expected };
+      })()`,
+      25_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: ON light<->dark applies the slot',
+      wallGuardOn?.wallpaper === wallGuardOn?.expected,
+      JSON.stringify(wallGuardOn),
+    )
+    // ---- v2.7.2 manual-pick data retention (real controller calls) ----------------
+    const wallManual = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const slot = ${JSON.stringify(wallCatalog.slot)};
+        const manualUrl = "/skin-tianlight/manual-url.mp4";
+        api.apply({ mode: "dark", wallpapers: { enabled: false, light: null, dark: slot } });
+        await sleep(200);
+        api.manualWallpaper({ kind: "url", url: manualUrl }, null);
+        await sleep(150);
+        const disabledSlot = api.state().wallpapers.dark;
+        api.apply({ wallpapers: { enabled: true } });
+        await sleep(300);
+        const enabledBefore = api.state().wallpapers.dark;
+        api.manualWallpaper({ kind: "url", url: manualUrl }, null);
+        await sleep(150);
+        const enabledAfter = api.state().wallpapers.dark;
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null } });
+        return { slot, disabledSlot, enabledBefore, enabledAfter };
+      })()`,
+      20_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: OFF manual URL pick keeps the stored slot',
+      wallManual?.disabledSlot === wallCatalog.slot,
+      JSON.stringify(wallManual),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: ON manual URL pick clears the current slot (documented)',
+      wallManual?.enabledBefore === wallCatalog.slot && wallManual?.enabledAfter === null,
+      JSON.stringify(wallManual),
+    )
+    // ---- v2.7.2 missing entry keeps the slot (no automatic deletion) --------------
+    const wallMissing = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const missing = "we:__missing_for_lab__";
+        api.apply({ mode: "dark", wallpapers: { enabled: true, light: null, dark: missing } });
+        await sleep(300);
+        localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+        api.apply({ mode: "light" });
+        await sleep(500);
+        api.apply({ mode: "dark" });
+        await sleep(1200);
+        const model = api.state();
+        const out = { slot: model.wallpapers.dark, enabled: model.wallpapers.enabled, wallpaper: localStorage.getItem("tianlight.wallpaper") };
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null } });
+        return out;
+      })()`,
+      25_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: a missing entry keeps the slot',
+      wallMissing?.slot === 'we:__missing_for_lab__' && wallMissing?.enabled === true,
+      JSON.stringify(wallMissing),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: a missing entry does not repaint the wallpaper',
+      wallMissing?.wallpaper === wallCatalog.other,
+      JSON.stringify(wallMissing),
+    )
+    // ---- v2.7.2 stale async slot answer cannot overwrite a newer manual pick ------
+    const wallRace = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const originalFetch = globalThis.fetch;
+        const slotA = ${JSON.stringify(wallCatalog.slot)};
+        const manualId = ${JSON.stringify(wallCatalog.otherId)};
+        const manualChoice = { kind: ${JSON.stringify(wallCatalog.otherKind)}, url: ${JSON.stringify(wallCatalog.otherUrl)} };
+        const manualJson = JSON.stringify(manualChoice);
+        globalThis.fetch = (input, init) => {
+          const url = typeof input === "string" ? input : input !== null && input !== undefined && typeof input.url === "string" ? input.url : "";
+          if (url.indexOf("/_wallpapers") >= 0) return new Promise((resolve) => setTimeout(() => resolve(originalFetch(input, init)), 700));
+          return originalFetch(input, init);
+        };
+        let out = null;
+        try {
+          api.apply({ mode: "dark", wallpapers: { enabled: true, light: null, dark: slotA } });
+          await sleep(300);
+          api.apply({ mode: "light" });
+          await sleep(60);
+          api.apply({ mode: "dark" });
+          await sleep(60);
+          localStorage.setItem("tianlight.wallpaper", manualJson);
+          api.manualWallpaper(manualChoice, manualId);
+          await sleep(1800);
+          const model = api.state();
+          out = { wallpaper: localStorage.getItem("tianlight.wallpaper"), manualJson, slotAfter: model.wallpapers.dark, manualId };
+        } finally {
+          globalThis.fetch = originalFetch;
+          api.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        }
+        return out;
+      })()`,
+      25_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: a stale slot answer cannot overwrite a newer manual pick',
+      wallRace?.wallpaper === wallRace?.manualJson,
+      JSON.stringify(wallRace),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: the manual pick also wins inside the slot',
+      wallRace?.slotAfter === wallRace?.manualId,
+      JSON.stringify(wallRace),
+    )
+    // ---- v2.7.2 rapid dark→light must not paint the dark slot in light mode ---------
+    // The light slot is null here, so the light apply returns early. The token is taken
+    // BEFORE that early return, which is what cancels the still-in-flight dark request.
+    const wallFlipRace = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const originalFetch = globalThis.fetch;
+        globalThis.fetch = (input, init) => {
+          const url = typeof input === "string" ? input : input !== null && input !== undefined && typeof input.url === "string" ? input.url : "";
+          if (url.indexOf("/_wallpapers") >= 0) return new Promise((resolve) => setTimeout(() => resolve(originalFetch(input, init)), 700));
+          return originalFetch(input, init);
+        };
+        let out = null;
+        try {
+          if (document.body.hasAttribute("data-ds-dark-theme") === false) {
+            api.apply({ mode: "dark" });
+            await sleep(400);
+          }
+          // Enabling the opt-in with a dark slot starts the (delayed) catalog request.
+          api.apply({ mode: "dark", wallpapers: { enabled: true, light: null, dark: ${JSON.stringify(wallCatalog.slot)} } });
+          localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+          await sleep(60);
+          // Flip away while the dark answer is still in flight; light has no slot.
+          api.apply({ mode: "light" });
+          await sleep(1800);
+          out = {
+            scheme: document.body.hasAttribute("data-ds-dark-theme") ? "dark" : "light",
+            wallpaper: localStorage.getItem("tianlight.wallpaper"),
+          };
+        } finally {
+          globalThis.fetch = originalFetch;
+          api.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        }
+        return out;
+      })()`,
+      30_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: rapid dark→light does not paint the dark slot in light mode',
+      wallFlipRace?.scheme === 'light' && wallFlipRace?.wallpaper === wallCatalog.other,
+      JSON.stringify(wallFlipRace),
+    )
+    // ---- v2.7.2 a second window's appearance change is adopted, not written back --
+    const wallAdopt = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const slot = ${JSON.stringify(wallCatalog.slot)};
+        const base = api.state();
+        const externalJson = JSON.stringify({ v: 1, mode: "dark", sky: base.sky, transition: "off", wallpapers: { enabled: true, light: null, dark: slot } });
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null } });
+        await sleep(100);
+        localStorage.setItem("tianlight.appearance", externalJson);
+        window.dispatchEvent(new StorageEvent("storage", { key: "tianlight.appearance", newValue: externalJson }));
+        await sleep(250);
+        const afterStorage = api.state();
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null } });
+        await sleep(100);
+        localStorage.setItem("tianlight.appearance", externalJson);
+        document.body.dispatchEvent(new CustomEvent("tianlight:settings", { bubbles: true, detail: { source: "lab", keys: ["tianlight.appearance"] } }));
+        await sleep(250);
+        const afterEvent = api.state();
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        return {
+          storageEnabled: afterStorage.wallpapers.enabled,
+          storageSlot: afterStorage.wallpapers.dark,
+          eventEnabled: afterEvent.wallpapers.enabled,
+          eventSlot: afterEvent.wallpapers.dark,
+        };
+      })()`,
+      20_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: a cross-tab storage change is adopted',
+      wallAdopt?.storageEnabled === true && wallAdopt?.storageSlot === wallCatalog.slot,
+      JSON.stringify(wallAdopt),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: a host-sync settings change is adopted',
+      wallAdopt?.eventEnabled === true && wallAdopt?.eventSlot === wallCatalog.slot,
+      JSON.stringify(wallAdopt),
+    )
+    // ---- v2.7.2 transient failure / offline: never delete the slot ----------------
+    const wallOffline = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const slot = ${JSON.stringify(wallCatalog.slot)};
+        const originalFetch = globalThis.fetch;
+        api.apply({ mode: "dark", wallpapers: { enabled: true, light: null, dark: slot } });
+        await sleep(300);
+        localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+        globalThis.fetch = (input, init) => {
+          const url = typeof input === "string" ? input : input !== null && input !== undefined && typeof input.url === "string" ? input.url : "";
+          if (url.indexOf("/_wallpapers") >= 0) return Promise.reject(new TypeError("lab-offline"));
+          return originalFetch(input, init);
+        };
+        let out = null;
+        try {
+          api.apply({ mode: "light" });
+          await sleep(450);
+          api.apply({ mode: "dark" });
+          await sleep(1000);
+          const model = api.state();
+          out = { slot: model.wallpapers.dark, enabled: model.wallpapers.enabled, wallpaper: localStorage.getItem("tianlight.wallpaper") };
+        } finally {
+          globalThis.fetch = originalFetch;
+          api.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        }
+        return out;
+      })()`,
+      25_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: offline light<->dark keeps the slot (no false deletion)',
+      wallOffline?.slot === wallCatalog.slot && wallOffline?.enabled === true,
+      JSON.stringify(wallOffline),
+    )
+    assert(
+      'v2.7.2 wallpaper guard: offline light<->dark keeps the wallpaper',
+      wallOffline?.wallpaper === wallCatalog.other,
+      JSON.stringify(wallOffline),
+    )
+    // ---- v2.7.2 sleep/wake + low-power 15fps tier still applies the slot ----------
+    const wallPower = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        const slot = ${JSON.stringify(wallCatalog.slot)};
+        const slotUrl = ${JSON.stringify(wallCatalog.slotUrl)};
+        const slotKind = ${JSON.stringify(wallCatalog.slotKind)};
+        const body = document.body;
+        api.apply({ mode: "dark", wallpapers: { enabled: true, light: null, dark: slot } });
+        await sleep(250);
+        // sleep/wake proxy: three hidden -> visible cycles. The module must re-arm its
+        // timers without duplicate work or errors.
+        let hidden = true;
+        Object.defineProperty(document, "hidden", { configurable: true, get: () => hidden });
+        for (let i = 0; i < 3; i += 1) {
+          hidden = true;
+          document.dispatchEvent(new Event("visibilitychange"));
+          await sleep(120);
+          hidden = false;
+          document.dispatchEvent(new Event("visibilitychange"));
+          await sleep(160);
+        }
+        try { delete document.hidden; } catch (error) { /* native getter restored below */ }
+        document.dispatchEvent(new Event("visibilitychange"));
+        await sleep(150);
+        // low-power + 15fps tier: the appearance path must still apply the slot.
+        const prevLow = body.getAttribute("data-tl-lowpower");
+        const prevTier = body.getAttribute("data-tl-render-tier");
+        body.setAttribute("data-tl-lowpower", "");
+        body.setAttribute("data-tl-render-tier", "15");
+        localStorage.setItem("tianlight.wallpaper", ${JSON.stringify(wallCatalog.other)});
+        api.apply({ mode: "light" });
+        await sleep(450);
+        api.apply({ mode: "dark" });
+        const expected = JSON.stringify({ kind: slotKind, url: slotUrl });
+        let wallpaper = localStorage.getItem("tianlight.wallpaper");
+        for (let attempt = 0; attempt < 30 && wallpaper !== expected; attempt += 1) { await sleep(100); wallpaper = localStorage.getItem("tianlight.wallpaper"); }
+        const model = api.state();
+        if (prevLow === null) body.removeAttribute("data-tl-lowpower"); else body.setAttribute("data-tl-lowpower", prevLow);
+        if (prevTier === null) body.removeAttribute("data-tl-render-tier"); else body.setAttribute("data-tl-render-tier", prevTier);
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        return { wallpaper, expected, slot: model.wallpapers.dark };
+      })()`,
+      40_000,
+    )
+    assert(
+      'v2.7.2 wallpaper guard: sleep/wake + low-power 15fps still applies the slot',
+      wallPower?.wallpaper === wallPower?.expected && wallPower?.slot === wallCatalog.slot,
+      JSON.stringify(wallPower),
+    )
+    // ---- v2.7.2 8K decode sanity (the media path the panel relies on) -------------
+    const decode8k = await cdp.eval(
+      `(async () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 7680;
+        canvas.height = 4320;
+        const ctx = canvas.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 7680, 4320);
+        grad.addColorStop(0, "#101828");
+        grad.addColorStop(1, "#eaf2ff");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 7680, 4320);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (blob === null) return { ok: false, reason: "toBlob failed" };
+        const url = URL.createObjectURL(blob);
+        const image = new Image();
+        const started = performance.now();
+        const loaded = await new Promise((resolve) => {
+          image.onload = () => resolve(true);
+          image.onerror = () => resolve(false);
+          image.src = url;
+        });
+        const decodeMs = Math.round(performance.now() - started);
+        const out = { ok: loaded && image.naturalWidth === 7680 && image.naturalHeight === 4320, width: image.naturalWidth, height: image.naturalHeight, bytes: blob.size, decodeMs };
+        image.src = "";
+        URL.revokeObjectURL(url);
+        canvas.width = 1;
+        canvas.height = 1;
+        return out;
+      })()`,
+      90_000,
+    )
+    assert('v2.7.2 wallpaper guard: 8K image decode works', decode8k?.ok === true, JSON.stringify(decode8k))
+    // ---- v2.7.2 REAL second window adopts the first window's appearance write -----
+    const wallSecondWindow = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const slot = ${JSON.stringify(wallCatalog.slot)};
+        const base = globalThis.tianlightAppearance.state();
+        const externalJson = JSON.stringify({ v: 1, mode: "dark", sky: base.sky, transition: "off", wallpapers: { enabled: true, light: null, dark: slot } });
+        let child = null;
+        try {
+          child = window.open("/", "tl_lab_second_window", "width=1000,height=720");
+        } catch (error) {
+          child = null;
+        }
+        if (child === null) return { ok: false, reason: "popup blocked" };
+        let childApi = null;
+        for (let attempt = 0; attempt < 140; attempt += 1) {
+          await sleep(150);
+          try {
+            if (child.tianlightAppearance !== undefined && child.tianlightAppearance !== null && typeof child.tianlightAppearance.state === "function") {
+              childApi = child.tianlightAppearance;
+              break;
+            }
+          } catch (error) {
+            break;
+          }
+        }
+        if (childApi === null) {
+          try { child.close(); } catch (error) { /* already closed */ }
+          return { ok: false, reason: "second window app did not initialize" };
+        }
+        // Wait until the child's boot-time sync is quiet, then write from THIS window.
+        await sleep(700);
+        const before = childApi.state();
+        localStorage.setItem("tianlight.appearance", externalJson);
+        let after = null;
+        for (let attempt = 0; attempt < 40; attempt += 1) {
+          await sleep(100);
+          const state = childApi.state();
+          if (state !== null && state.wallpapers !== null && state.wallpapers.enabled === true) {
+            after = state;
+            break;
+          }
+        }
+        const out = {
+          ok: after !== null,
+          beforeEnabled: before !== null && before.wallpapers !== null ? before.wallpapers.enabled : null,
+          enabled: after === null ? null : after.wallpapers.enabled,
+          slot: after === null ? null : after.wallpapers.dark,
+        };
+        try { child.close(); } catch (error) { /* already closed */ }
+        globalThis.tianlightAppearance.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        return out;
+      })()`,
+      120_000,
+    )
+    if (wallSecondWindow?.ok === true) {
+      assert(
+        'v2.7.2 wallpaper guard: a real second window adopts the appearance write',
+        wallSecondWindow?.enabled === true && wallSecondWindow?.slot === wallCatalog.slot,
+        JSON.stringify(wallSecondWindow),
+      )
+    } else {
+      console.log('  [NOTE] second-window test unavailable: ' + JSON.stringify(wallSecondWindow) + ' (in-page event injection already covered adoption)')
+    }
+    // ---- v2.7.2 soak proxy: 20 theme switches + forced-GC heap delta -----------------
+    // Hours of wall-clock idling are not practical in a lab; this is the standing proxy
+    // for "switching themes does not accumulate": it runs 20 real light<->dark cycles
+    // with the opt-in enabled and compares the used JS heap after a forced GC.
+    const heapBefore = await cdp
+      .eval('(() => { try { return performance.memory === undefined ? null : performance.memory.usedJSHeapSize; } catch (error) { return null; } })()')
+      .catch(() => null)
+    await cdp.send('HeapProfiler.enable', {}).catch(() => {})
+    await cdp.send('HeapProfiler.collectGarbage', {}).catch(() => {})
+    const soak = await cdp.eval(
+      `(async () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const api = globalThis.tianlightAppearance;
+        api.apply({ wallpapers: { enabled: true, light: null, dark: ${JSON.stringify(wallCatalog.slot)} } });
+        await sleep(300);
+        for (let cycle = 0; cycle < 20; cycle += 1) {
+          api.apply({ mode: "light" });
+          await sleep(120);
+          api.apply({ mode: "dark" });
+          await sleep(180);
+        }
+        api.apply({ wallpapers: { enabled: false, light: null, dark: null }, mode: "follow" });
+        await sleep(300);
+        return { cycles: 20, ok: true };
+      })()`,
+      90_000,
+    )
+    await cdp.send('HeapProfiler.collectGarbage', {}).catch(() => {})
+    const heapAfter = await cdp
+      .eval('(() => { try { return performance.memory === undefined ? null : performance.memory.usedJSHeapSize; } catch (error) { return null; } })()')
+      .catch(() => null)
+    const heapDeltaMb =
+      typeof heapBefore === 'number' && typeof heapAfter === 'number' ? Math.round((heapAfter - heapBefore) / (1024 * 1024) * 10) / 10 : null
+    console.log('  [SOAK] ' + JSON.stringify({ ...soak, heapDeltaMb }))
+    assert(
+      'v2.7.2 wallpaper guard: 20 theme-switch soak keeps heap bounded',
+      soak?.ok === true && (heapDeltaMb === null || heapDeltaMb < 16),
+      JSON.stringify({ soak, heapDeltaMb }),
+    )
+    // A swallowed TypeError inside the surfaces evaluator used to leave the whole
+    // readability pipeline dead while the page still looked fine. Prove the pipeline
+    // reported a sampled zone AFTER all the switching above, and that the plugin logged
+    // no warnings (note() goes to console.warn).
+    const surfacesAlive = await cdp
+      .waitFor(
+        '(() => { const s = globalThis.tianlightSurfaces; if (s === undefined || s === null || typeof s.snapshot !== "function") return false; const snap = s.snapshot(); const zones = snap === null || snap.status === null || snap.status === undefined ? null : snap.status.zones; if (zones === null || zones === undefined) return false; const sidebar = zones.sidebar ?? null; const workspace = zones.workspace ?? null; return (sidebar !== null && sidebar.available === true) || (workspace !== null && workspace.available === true); })()',
+        15_000,
+      )
+      .catch(() => ({ ok: false }))
+    assert('v2.7.2 wallpaper guard: readability surfaces still sample after switching', surfacesAlive.ok === true, JSON.stringify(surfacesAlive))
+    const wallGuardWarnings = pluginWarnings(cdp)
+    assert(
+      'v2.7.2 wallpaper guard: the plugin logged no warnings while switching',
+      wallGuardWarnings.length === 0,
+      wallGuardWarnings.length === 0 ? '' : wallGuardWarnings[0].text,
+    )
+    const wallGuardErrors = pluginErrors(cdp)
+    assert('v2.7.2 wallpaper guard: no plugin error during theme switches', wallGuardErrors.length === 0, wallGuardErrors.length === 0 ? '' : wallGuardErrors[0])
+    // the guard leaves the lab profile back in follow mode for the later assertions
+    await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "follow", wallpapers: { enabled: false } })')
+    await sleep(300)
     const callsBefore = await cdp.eval('__dshTianlightInstance.diag().appearance.setThemeCalls')
     await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "follow" })')
     await sleep(500)

@@ -761,7 +761,11 @@
 							if (verdict.ok === true) {
 								setActive(verdict.choice.url);
 								setActiveChoice(verdict.choice);
-								if (wallpaperController !== null) wallpaperController.apply(verdict.choice);
+								// v2.7.2: importing a recipe / opening a #tl= share link is a batch
+								// configuration apply, not a per-mode slot pick. A recipe wallpaper
+								// has no library id, so 2.7.1's manual-sync path would clear the
+								// current mode's slot without telling the user.
+								if (wallpaperController !== null) wallpaperController.apply(verdict.choice, { updateSlot: false });
 							}
 						}
 						// ---- v0.5.0 recipe sections ----

@@ -3439,6 +3439,18 @@
 					appearanceNote.textContent = service ? TL_T("appearance.hostNote") : TL_T("appearance.noThemeService");
 				};
 				syncAppearanceCard();
+				// v2.7.2: the appearance model can change outside this card (wallpaper panel,
+				// another window, settings import). Keep the open card truthful instead of
+				// showing a stale「主题壁纸」state until the next reopen.
+				let disposeAppearanceSub = null;
+				try {
+					const appearanceSubscriptionApi = appearanceApi();
+					if (appearanceSubscriptionApi !== null && typeof appearanceSubscriptionApi.subscribe === "function") {
+						disposeAppearanceSub = appearanceSubscriptionApi.subscribe(() => syncAppearanceCard());
+					}
+				} catch (error) {
+					setLastError("appearance-subscribe", error);
+				}
 				fillAppearanceWallpaperOptions();
 				body.appendChild(appearanceCard);
 
@@ -4067,6 +4079,14 @@
 			return () => {
 				if (disposed === true) return;
 				disposed = true;
+				if (typeof disposeAppearanceSub === "function") {
+					try {
+						disposeAppearanceSub();
+					} catch (error) {
+						note("role-hub:appearance-subscribe-dispose", error);
+					}
+					disposeAppearanceSub = null;
+				}
 				hubTry(() => close(), null, "dispose-close");
 				// plan A: release the injected remote scopes (no listener outlives the hub).
 				// ctx.inject() returns a cordis Fiber (PromiseLike), not a disposer function;

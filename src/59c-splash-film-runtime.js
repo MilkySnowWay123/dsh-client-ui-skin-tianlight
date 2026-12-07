@@ -1144,6 +1144,10 @@
 			  }
 
 			  function startSound(fromSec) {
+			    // v2.7.2: Esc can dispose the film while boot() is still awaiting fonts. A
+			    // late startSound used to create a fresh AudioContext (and an 18 s score)
+			    // after the overlay was already gone, with nobody left to close it.
+			    if (destroyed) return false
 			    const from = Math.max(0, Math.min(18.4, fromSec || 0))
 			    if (!audioCtx) {
 			      const AC = window.AudioContext || window.webkitAudioContext
@@ -1342,6 +1346,8 @@
 			      await fontWait(document.fonts.load('800 40px "Segoe UI"'))
 			      await fontWait(document.fonts.ready)
 			      bootTiming.fonts = performance.now() - t0
+			      // v2.7.2: Esc may have finished/disposed the film during the font awaits.
+			      if (destroyed || simple) return
 			      film.dataset.stage = 'mask'
 			      buildTitleMask()
 			      buildAtlas()
@@ -1388,6 +1394,10 @@
 			        startPlayback()
 			        return
 			      }
+			      // v2.7.2: one more teardown check right before the side effects (audio +
+			      // playback) — initGL/render are synchronous, but a pending skip can have run
+			      // during the awaits above.
+			      if (destroyed || simple) return
 			      if (soundEnabled) { try { if (startSound(0)) soundOn = true } catch (e) {} }
 			      startPlayback()
 			    } catch (e) {

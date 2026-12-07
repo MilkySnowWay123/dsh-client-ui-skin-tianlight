@@ -890,12 +890,17 @@
 		function weApplyChoice(choice, meta) {
 			if (choice === null || typeof choice !== "object") return false;
 			const id = meta !== null && typeof meta === "object" && typeof meta.id === "string" ? meta.id : "";
+			// v2.7.2: slots are resolved against the wallpaper catalog, which addresses WE
+			// entries as `we:<id>`; this library lists the raw id. Passing the raw id used to
+			// save a slot that could never resolve again (a permanent "wallpaper missing"
+			// notice for this source). Normalize to the catalog id here.
+			const slotId = id === "" ? "" : id.indexOf("we:") === 0 ? id : "we:" + id;
 			let applied = false;
 			try {
 				if (typeof wallpaperController !== "undefined" && wallpaperController !== null && typeof wallpaperController.apply === "function") {
 					// v2.7.1: pass the library id so a manual pick updates the opt-in
 					// per-mode slot instead of letting a stale slot win on theme switch.
-					wallpaperController.apply(choice, { id });
+					wallpaperController.apply(choice, { id: slotId });
 					applied = true;
 				}
 			} catch (error) {

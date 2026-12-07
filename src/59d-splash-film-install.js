@@ -85,6 +85,14 @@
 				}
 				sceneVisibility = found.style.visibility;
 				try {
+					// v2.7.2: the long film is the foreground work while it runs. Tell the
+					// wallpaper engine so a ShaderToy/web wallpaper cannot keep rendering (and
+					// stealing the GPU the film's 18.5 s animation needs) behind the hidden scene.
+					document.body.setAttribute("data-tl-splash-active", "");
+				} catch {
+					// a missing body is not a film failure
+				}
+				try {
 					found.style.visibility = "hidden";
 					sceneHidden = true;
 				} catch {
@@ -116,6 +124,11 @@
 				}, 250);
 			}
 			const restoreScene = () => {
+				try {
+					if (document.body !== null) document.body.removeAttribute("data-tl-splash-active");
+				} catch {
+					// ignore
+				}
 				if (sceneObserver !== null) {
 					try {
 						sceneObserver.disconnect();

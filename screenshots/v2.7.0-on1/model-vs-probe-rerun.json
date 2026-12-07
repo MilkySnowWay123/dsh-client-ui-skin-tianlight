@@ -1,0 +1,25 @@
+{
+  "generatedFrom": "screenshots/v2.7.0-on1",
+  "tolerance": 0.2,
+  "comparisons": [],
+  "summary": {
+    "shots": 86,
+    "comparisons": 0,
+    "passed": 0,
+    "failed": 0,
+    "invalid": 0,
+    "missing": 86,
+    "maxDeviation": 0,
+    "zones": {
+      "comparisons": 0,
+      "passed": 0,
+      "failed": 0,
+      "invalid": 0,
+      "maxDeviation": 0
+    },
+    "panel": {
+      "comparisons": 0,
+      "maxDeviation": 0
+    }
+  }
+}

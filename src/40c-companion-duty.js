@@ -101,6 +101,13 @@
 					// a bubble that can never be shown.
 					const bridge = companionDutyBridge.api;
 					if (bridge === null) return { ok: false, reason: "companion-off" };
+					// v2.7.2: the pause switch silences autonomous speech. Interrupts are not
+					// dropped: the life gate below defers them (and the life queue replays them
+					// after resume); a speak has no queue, so it is simply rejected.
+					if (action.type === "speak" && typeof companionDutyBridge.paused === "function" && companionDutyBridge.paused() === true) {
+						stats.rejected += 1;
+						return { ok: false, reason: "paused" };
+					}
 					// v1.1 life-rhythm gate: a blocked interrupt never reaches the DOM. It is
 					// handed back to the life engine (which owns the deferred queue) through
 					// the return value and the outbound `deferred` event.

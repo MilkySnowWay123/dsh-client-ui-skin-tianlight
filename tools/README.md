@@ -31,7 +31,8 @@
 
 | 文件 | 当时的用途 |
 |---|---|
-| `install.mjs` / `preflight.mjs` | 早期 Web profile 一次性接线脚本（硬编码了作者机器上的 web profile 与 home patch 路径，不要用于 Desktop；Desktop 单包安装见根目录 README） |
+| `install.mjs` | 早期 Web profile 一次性接线脚本（硬编码了作者机器上的 web profile 与 home patch 路径，**不要用于 Desktop**；Desktop 单包安装见根目录 README）。仅作历史保留，不属于 `npm run check`/发布流程 |
+| `preflight.mjs` | 发布前本机自检：默认 **只读**，从 `--profile`（默认 desktop）/`--dsh-home` 解析 profile，验证已安装包的四条导出；profile 不存在时 `SKIP` 退出 0。需要修改旧 managed block 时必须显式 `--align`（写前备份） |
 | `inspect-manager.cjs` | 排查皮肤管理器的协议 |
 | `probe-video.cjs` | 探测视频编码与可播放性 |
 | `CatKeyer.cs` | 把白底桌宠图抠成透明 PNG（System.Drawing 泛洪） |

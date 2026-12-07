@@ -2,23 +2,23 @@
 
 **一套皮肤，两个入口。** 天光是 DeepSeek Harness 的标准 bundle：同一份构建同时运行在 **DSH Desktop**（Windows / macOS / Linux 桌面壳）和 **DSH Web GUI**（浏览器访问 `dsh web`）。桌面端与 Web 端共用同一套前端，外观、设置、壁纸、桌宠、职责通道和可读性护栏完全一致；需要宿主本机能力的功能（例如本机 Wallpaper Engine 库）由当前 DSH 宿主提供，两端都会按宿主能力自动降级。
 
-> **当前版本：v2.7.0**「安静的默认」 · [GitHub Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.0) · [npm](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) · [dsh-market](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+> **当前版本：v2.7.2**「主题壁纸修复」 · [GitHub Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.2) · [npm](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) · [dsh-market](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 
 - **外观**：新海诚式天光配色、全屏循环视频/图片壁纸、半透明玻璃面、浅色/深色/随天光三种主题模式，以及 18.5 秒长片或紧凑版开机动画。
 - **壁纸**：壁纸库支持上传、轮播、URL、ShaderToy GLSL 与可选的 WebWallGL 场景；桌面端/本机宿主还能浏览 Wallpaper Engine 库（Steam 创意工坊与本地项目），提取场景预览并录制 12 秒片段。
 - **桌宠**：可拖拽的薄荷小猫，能记时间、记事、聊天；AI 对话走 DSH 里配置的模型，权限严格，带本地对话历史、动作包、可选自主学习与「收起桌宠」总开关。
 - **可读性**：护栏**默认关闭**（v2.7.0 的默认观感变更）：新安装不再自动给侧栏/对话区加深色底；需要时可在 壁纸 → 高级 → 可读性 手动开「自动 / 加强」，阈值仍 4.5（3–7 可调），显式设置原样保留、没有隐藏迁移。护栏开启时的数字仍由像素探针当裁判（v2.6.0 基线 A9 100/100、full 86 172/172）。
-- **壁纸面板**：默认「选壁纸」视图保留当前壁纸/画质信息，管理动作收进高级；长列表分页渲染、缩略图懒加载、请求可取消、上传键盘可达（v2.7.0）。
+- **壁纸面板**：默认「选壁纸」视图保留当前壁纸/画质信息，管理动作收进高级；长列表分页渲染、缩略图懒加载、请求可取消、上传键盘可达（v2.7.0）。**主题壁纸（分模式壁纸）自 v2.7.2 起是显式开关**：默认关闭时切浅色/深色不会更换壁纸，旧槽位数据保留；需要「浅色一张、深色一张」时在 壁纸 → 高级 → ④ 外观 或 角色中枢 → 外观 打开「主题壁纸」，并用卡片上的 ☀/☾ 指定。
 - **数据与隐私**：设置、壁纸、对话、心情与授权全部留在本机 profile 的 `tianlight/` 下；没有账号、遥测或第三方统计；只有天气联动会请求 Open-Meteo，且需要你显式开启。
 
 ## 安装：桌面端与 Web
 
 | 入口 | 安装方式 | 说明 |
 | --- | --- | --- |
-| **DSH Desktop**（推荐） | Settings → Plugins → Plugin Market 搜索 **天光 / TIANLIGHT**；或完全退出 DSH（含托盘）后运行 `npx dsh-client-ui-skin-tianlight@2.7.0` | 桌面端由应用管理 `desktop` profile；插件市场/本地目录安装后完全退出再打开，页面按 Ctrl+F5。**不要**在桌面端使用下面的 `dsh plugin --profile web ...`，它会装到 web profile 而不是 Desktop 使用的 profile。 |
-| **DSH Web** | `dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@2.7.0`（浏览器端通常是 `--profile web`） | Web GUI 与桌面端共用前端；宿主不支持的路由/本机能力会自动隐藏或降级，皮肤不会阻塞 DSH 启动。 |
-| **GitHub Release** | [v2.7.0 Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.0) | 4 个附件：两个同字节 `.tgz`、`SHA256SUMS.txt`、`build-manifest.json`；适合离线安装和校验。 |
-| **npm** | [`dsh-client-ui-skin-tianlight@2.7.0`](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) | 与 GitHub Release 同一份打包来源；`npx dsh-client-ui-skin-tianlight@2.7.0` 是桌面端一条命令安装器。 |
+| **DSH Desktop**（推荐） | Settings → Plugins → Plugin Market 搜索 **天光 / TIANLIGHT**；或完全退出 DSH（含托盘）后运行 `npx dsh-client-ui-skin-tianlight@2.7.2` | 桌面端由应用管理 `desktop` profile；插件市场/本地目录安装后完全退出再打开，页面按 Ctrl+F5。**不要**在桌面端使用下面的 `dsh plugin --profile web ...`，它会装到 web profile 而不是 Desktop 使用的 profile。 |
+| **DSH Web** | `dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@2.7.2`（浏览器端通常是 `--profile web`） | Web GUI 与桌面端共用前端；宿主不支持的路由/本机能力会自动隐藏或降级，皮肤不会阻塞 DSH 启动。 |
+| **GitHub Release** | [v2.7.2 Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.2) | 4 个附件：两个同字节 `.tgz`、`SHA256SUMS.txt`、`build-manifest.json`；适合离线安装和校验。 |
+| **npm** | [`dsh-client-ui-skin-tianlight@2.7.2`](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) | 与 GitHub Release 同一份打包来源；`npx dsh-client-ui-skin-tianlight@2.7.2` 是桌面端一条命令安装器。 |
 | **dsh-market** | 在 DSH 的插件市场搜索「天光」即可安装/更新 | 条目来自 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；`releases/latest` 指向最新正式版。 |
 
 > 桌面端第一次安装后建议**完全退出 DSH（包括托盘图标）再打开**，让宿主半和浏览器半同时换新；之后只是浏览器半升级时，按 Ctrl+F5 即可。Web 端安装后刷新页面；如果宿主不兼容，插件管理器会直接拒绝安装，而不是留下半截状态。
@@ -44,10 +44,19 @@
 
 ## 文档
 
-- [验收报告 v2.7.0](docs/ACCEPTANCE-v2.7.0.md) · [验收报告 v2.6.0](docs/ACCEPTANCE-v2.6.0.md) · [兼容性](docs/COMPATIBILITY.md) · [发布指南](PUBLISH.md) · [架构](ARCHITECTURE.md) · [第三方](docs/THIRD-PARTY.md)
+- [验收报告 v2.7.2](docs/ACCEPTANCE-v2.7.2.md) · [审计报告 v2.7.1](docs/AUDIT-v2.7.1.md) · [验收报告 v2.7.0](docs/ACCEPTANCE-v2.7.0.md) · [验收报告 v2.6.0](docs/ACCEPTANCE-v2.6.0.md) · [兼容性](docs/COMPATIBILITY.md) · [发布指南](PUBLISH.md) · [架构](ARCHITECTURE.md) · [第三方](docs/THIRD-PARTY.md)
 - 问题与反馈：[GitHub Issues](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/issues)；安全问题请勿公开贴 token。
 
 ## 版本历史（从新到旧）
+
+## v2.7.2 · 主题壁纸修复：切浅色/深色不再还原旧壁纸
+
+这一版修的是：切换浅色/深色时，壁纸被旧的「分模式壁纸」槽位还原成以前的图。同时把 v2.7.1 的热修合并进正式版，并修掉审计发现的 4 处边界。
+
+- **分模式壁纸改为显式开关**：`tianlight.appearance.wallpapers.enabled` 默认 `false`，旧数据没有该字段也按 `false` 读取；`light/dark` 槽位数据保留，但**只有显式开启「主题壁纸」**后才参与主题切换。入口：壁纸 → 高级 → ④ 外观；角色中枢 → 外观。
+- **手动选壁纸会同步当前模式的槽位**（仅功能开启时）：库内壁纸写稳定 id；URL / ShaderToy / 自动等没有库 id 的选择清空当前槽位，避免下次切主题还原旧图。轮播、视频定格、配方导入和主题槽位自身应用不会改写槽位。
+- **审计修复**：宿主/网络瞬时故障不再被误判成「壁纸已删除」而清空槽位；关闭功能时绝不写槽位（旧槽位不再被 URL 选择删除）；异步槽位应用加了令牌，晚到的旧结果不会覆盖你刚换的壁纸；配方/分享/转码自动应用不再清空当前模式槽位；WE 库选择的槽位 id 归一化；另一个窗口改了外观时本窗口采纳新值、中枢卡片实时跟随；低功耗早于取景模块启动时侧栏镜像不再永久停帧；可读性组件覆盖与预热定时器纳入托管；宿主对不可信场景包增加解码上限与符号链接越界拒绝。
+- **验证**：`npm run check` 全绿（**234 tests**）；隔离 lab **26 条**主题壁纸守卫断言 38 PASS / 0 FAIL（关闭/开启、旧 profile 升级、断网、缺条目、手动选择保留、两种异步竞态、真实第二窗口、睡眠唤醒+低功耗 15fps、8K 解码、20 轮切换 soak、可读性管线存活）；可读性 ON 矩阵 **A9 像素裁判 172/172 max 0.18 PASS**、`contrast-probe` 与 `component-calibrate` PASS；`panel-lab` 12 状态 0 失败；`compat-matrix` 与运行时 smoke 覆盖 DSH 0.2.0-rc.2 / 0.2.1-rc.5 / 0.2.2-rc.1 / 0.2.2-rc.5 / 0.2.3-alpha.3；`upgrade-check` / `hook-scan` 在 0.2.2-rc.5 全 PASS。详见 `RELEASE-NOTES-v2.7.2.md` 与 `docs/ACCEPTANCE-v2.7.2.md`。
 
 ## v2.7.0 · 安静的默认：可读性护栏默认关闭 + 壁纸面板优化
 

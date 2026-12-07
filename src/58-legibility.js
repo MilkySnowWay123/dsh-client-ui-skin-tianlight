@@ -1744,6 +1744,11 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			legibilityStatus.threshold = legibilityState.threshold;
 			let observer = null;
 			let timer = 0;
+			// v2.7.2: the 0 ms warm-up task is owned by this module too. It used to be a
+			// fire-and-forget timer, so a disposed/hot-reloaded instance still ran one full
+			// prewarm (canvas raster + whole-tree getComputedStyle) after teardown.
+			let warmTimer = 0;
+			let legibilityDisposed = false;
 			let lastRun = 0;
 			let boosted = false;
 			// 壁纸刚换源时视频还没解出帧：有限次重试（仍受 ≥1.5s 节流约束），
@@ -3482,16 +3487,20 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 						if (rect.bottom <= 0 || rect.top >= view.h) continue;
 						if (state.gradient === true) {
 							skipped = skipped || "gradient";
+							// v2.7.2: a stable disqualifier must not keep yesterday's inline fill.
+							restoreComponent(element);
 							continue;
 						}
 						const fillColor = state.fill;
 						if (fillColor === null || fillColor.a <= 0.01) {
 							skipped = skipped || "noFill";
+							restoreComponent(element);
 							continue;
 						}
 						const samples = state.texts ?? [];
 						if (samples.length === 0) {
 							skipped = skipped || "noText";
+							restoreComponent(element);
 							continue;
 						}
 						// 组件背后的区域衬底：对话面板是整块画面上的真实一层，菜单虽然是
@@ -3633,6 +3642,12 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 					}
 					if (worst === null) result[surface.key] = { available: false, reason: skipped || "none" };
 					else result[surface.key] = { available: true, applied: appliedCount, target, ...worst };
+				}
+				// v2.7.2: an inline background override must not outlive its element (a
+				// remounted portal used to stay in the Map forever). WeakMap componentCaches
+				// needs no sweep: it drops removed elements with the element itself.
+				for (const element of [...componentOverrides.keys()]) {
+					if (element.isConnected === false) restoreComponent(element);
 				}
 				componentMs = (typeof performance === "object" && performance !== null ? performance.now() : Date.now()) - started;
 				return { status: result, overlay };
@@ -3954,11 +3969,16 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				// A zone that is not mounted yet (React renders the conversation column after
 				// the first paint) must not wait for the next random mutation: retry a small,
 				// bounded number of times, exactly like the missing-wallpaper-frame path.
-				if (missing > 0 && selfCheck !== true && zoneMisses < 3 && observer !== null) {
+				// v2.7.2: only a run where EVERY zone was available clears the budget. A page
+				// that permanently lacks one zone (for example a product surface without the
+				// conversation column) used to reset `zoneMisses` on every run through the
+				// other, available zone, so the retry never converged and the whole sampling
+				// pipeline re-scheduled itself for the rest of the session.
+				if (missing === 0) zoneMisses = 0;
+				else if (selfCheck !== true && zoneMisses < 3 && observer !== null) {
 					zoneMisses += 1;
 					schedule(false);
 				}
-				if (sampled > 0) zoneMisses = 0;
 				return zones;
 			};
 
@@ -4166,6 +4186,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			 * 0ms 的预热任务（结果进缓存），真正的评估在 ≥40ms 之后跑，读缓存。
 			 */
 			const prewarm = () => {
+				if (legibilityDisposed === true) return;
 				const started = typeof performance === "object" && performance !== null ? performance.now() : Date.now();
 				try {
 					if (canvasCtx === null) return;
@@ -4232,13 +4253,20 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				}
 			};
 			const schedule = (immediate) => {
+				if (legibilityDisposed === true) return;
 				if (timer !== 0) return;
 				// The warm-up task is registered FIRST so it wins the timer race against the
-				// evaluation below (0 ms < 40 ms).
-				window.setTimeout(prewarm, 0);
+				// evaluation below (0 ms < 40 ms). v2.7.2: keep its id so dispose cancels it.
+				if (warmTimer !== 0) window.clearTimeout(warmTimer);
+				warmTimer = window.setTimeout(() => {
+					warmTimer = 0;
+					if (legibilityDisposed === true) return;
+					prewarm();
+				}, 0);
 				const wait = immediate === true ? 40 : Math.max(250, LEGIBILITY_MIN_INTERVAL - (Date.now() - lastRun));
 				timer = window.setTimeout(() => {
 					timer = 0;
+					if (legibilityDisposed === true) return;
 					// 评估窗口之前先补齐预热（壁纸光栅化 + 字色采样 + veil 网格）：这些是
 					// 采样 I/O，不属于决策窗口；每轮都补一次是为了让 DOM 变化后的缓存键一致。
 					prewarm();
@@ -4341,6 +4369,7 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 			schedule(true);
 
 			return () => {
+				legibilityDisposed = true;
 				legibilityRuntime = null;
 				surfacesRuntime = null;
 				try {
@@ -4360,6 +4389,10 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				if (timer !== 0) {
 					window.clearTimeout(timer);
 					timer = 0;
+				}
+				if (warmTimer !== 0) {
+					window.clearTimeout(warmTimer);
+					warmTimer = 0;
 				}
 				// v2.6.0 A6: the 4 s wallpaper poll must not outlive the module.
 				if (liftPoll !== 0) {

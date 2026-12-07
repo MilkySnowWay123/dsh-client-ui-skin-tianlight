@@ -2,7 +2,15 @@
 
 本文件由 `node tools/release.mjs --note "…"` 维护；条目按版本倒序，格式参考 Keep a Changelog。
 
-## [2.7.1] - 2026-12-07
+## [2.7.2] - 2026-12-07
+
+### 发布说明
+
+- 修复「切换浅色/深色时壁纸被旧的『分模式壁纸』槽位还原」：`tianlight.appearance.wallpapers` 增加 opt-in `enabled`（默认 false，旧数据按 false 读取），槽位只在显式开启后参与主题切换；手动选壁纸会同步/清除当前模式的槽位；壁纸面板高级与角色中枢新增「主题壁纸」开关（合并未发布的 v2.7.1 热修）。
+- 审计补强：瞬时目录失败不再被误判为壁纸已删除而清空槽位；功能关闭时手动选择绝不写槽位；异步槽位应用加单调令牌，晚到结果不覆盖新选择；配方/分享链接应用不再清空当前模式槽位；多窗口/多标签采纳外部 `tianlight.appearance` 变更而不是写回旧模型。
+- 详见 `RELEASE-NOTES-v2.7.2.md`；审计 `docs/AUDIT-v2.7.1.md`；验收 `docs/ACCEPTANCE-v2.7.2.md`；`npm run check` 234 tests 全绿；lab 运行时 26 条主题壁纸守卫断言（38 PASS / 0 FAIL）；可读性 ON 矩阵 A9 裁判 172/172、contrast/component PASS；`panel-lab` 12 状态 0 失败；`compat-matrix` 与运行时 smoke 覆盖 0.2.0-rc.2 / 0.2.1-rc.5 / 0.2.2-rc.1 / 0.2.2-rc.5 / 0.2.3-alpha.3；`upgrade-check` / `hook-scan` 在 0.2.2-rc.5 全 PASS。
+
+## [2.7.1] - 2026-12-07（未单独发布，已合并进 v2.7.2）
 
 ### 发布说明
 

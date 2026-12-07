@@ -399,7 +399,22 @@
 		}
 
 		/**
-		 * Pure decision for a MANUAL wallpaper pick (v2.7.1).
+		 * v2.7.2: classify one per-mode slot against a catalog answer.
+		 *
+		 * `items === null` means the catalog did not answer (host restart, 5xx, offline):
+		 * that is NOT evidence that the wallpaper was deleted, so the caller must keep
+		 * the slot. Only a real, readable catalog without the entry is "missing".
+		 * The 2.7.1 build treated both as "deleted" and cleared the slot.
+		 */
+		function appearanceModeWallpaperResolution(items, slot) {
+			if (typeof slot !== "string" || slot === "") return { kind: "empty" };
+			if (Array.isArray(items) === false) return { kind: "unavailable" };
+			const entry = items.find((item) => item !== null && item !== undefined && item.id === slot);
+			return entry === undefined ? { kind: "missing" } : { kind: "apply", entry };
+		}
+
+		/**
+		 * Pure decision for a MANUAL wallpaper pick (v2.7.1, tightened in v2.7.2).
 		 *
 		 * A per-mode slot is a promise about that mode. If the user picks a wallpaper by
 		 * hand, the slot for the CURRENT mode must follow that pick; otherwise the next
@@ -407,9 +422,14 @@
 		 * back"). Only an already configured slot is touched: a `null` slot means "follow
 		 * current" and stays null. A pick that is not a library entry (URL / Shader /
 		 * dropped file) clears the slot, because there is no stable id to re-apply.
+		 *
+		 * v2.7.2: a DISABLED feature never edits its slots. 2.7.1 cleared the slot for a
+		 * URL/Shader/Auto pick even while the feature was off, which deleted stored
+		 * choices that its own release notes promised to keep ("槽位数据保留").
 		 */
 		function appearanceManualWallpaperPatch(state, scheme, id) {
 			if (state === null || typeof state !== "object" || state.wallpapers === null || typeof state.wallpapers !== "object") return null;
+			if (state.wallpapers.enabled !== true) return null;
 			const key = scheme === "dark" ? "dark" : "light";
 			const current = state.wallpapers[key];
 			if (typeof current !== "string" || current === "") return null;
@@ -418,13 +438,28 @@
 			return { [key]: next };
 		}
 
+		/**
+		 * The mode whose slot a user edit belongs to. Fixed light/dark use the INTENT mode
+		 * (the host theme flip is asynchronous, so tl5Scheme() can still be the old one
+		 * while the switch is in flight); follow/sky use the rendered scheme.
+		 */
+		function appearanceCurrentSlotKey() {
+			const mode = appearanceState === null ? "follow" : appearanceState.mode;
+			if (mode === "light" || mode === "dark") return mode;
+			return tl5Scheme() === "dark" ? "dark" : "light";
+		}
+
 		/** Apply a manual pick to the current mode's slot (id === null clears it). */
 		function appearanceManualWallpaper(choice, id) {
 			try {
 				if (appearanceState === null) return;
-				const scheme = tl5Scheme();
+				const scheme = appearanceCurrentSlotKey();
 				const patch = appearanceManualWallpaperPatch(appearanceState, scheme, id);
 				if (patch === null) return;
+				// v2.7.2: this is a newer user intent than any slot application already in
+				// flight; invalidate it so a late catalog answer cannot repaint over it.
+				appearanceSlotToken += 1;
+				appearanceSlotNotice.clear();
 				const next = normalizeAppearanceValue({
 					...appearanceState,
 					wallpapers: { ...appearanceState.wallpapers, ...patch },
@@ -437,32 +472,72 @@
 			}
 		}
 
+		/**
+		 * v2.7.2: one monotonic token for slot applications. A catalog answer is applied
+		 * only while it is still the newest request: a pick or a second theme switch in
+		 * the meantime must win (2.7.1 could repaint the old slot over the new choice).
+		 */
+		let appearanceSlotToken = 0;
+		/** Slots already reported as unavailable this session (one notice, no spam). */
+		const appearanceSlotNotice = new Set();
+
+		/**
+		 * v2.7.2: true when the CURRENT wallpaper already IS the slot entry. Exact URL or
+		 * the `/`-suffixed library path only. 2.7.1 also accepted a substring match, so a
+		 * short slot id (for example `bg`) looked "already applied" against
+		 * `/skin-tianlight/bg-4k.mp4` and the theme switch silently skipped the slot.
+		 */
+		function appearanceChoiceMatchesSlot(current, slot) {
+			if (typeof slot !== "string" || slot === "") return false;
+			if (current === null || typeof current !== "object" || typeof current.url !== "string") return false;
+			return current.url === slot || current.url.endsWith("/" + slot);
+		}
+
 		function appearanceApplyModeWallpaper(scheme) {
 			try {
+				// Take the token BEFORE any early return: a newer request (or a no-op call
+				// for the new state) must invalidate an older in-flight catalog answer even
+				// when this call itself does nothing. Otherwise a quick dark→light flip while
+				// the dark request is in flight could paint the dark slot in light mode.
+				const token = ++appearanceSlotToken;
 				if (appearanceWallpapersEnabled() !== true) return;
 				if (appearanceState === null) return;
-				const slot = appearanceState.wallpapers[scheme === "dark" ? "dark" : "light"];
+				const key = scheme === "dark" ? "dark" : "light";
+				const slot = appearanceState.wallpapers[key];
 				if (typeof slot !== "string" || slot === "") return;
 				if (typeof wallpaperController === "undefined" || wallpaperController === null) return;
 				const current = readWallpaperChoice();
-				if (current !== null) {
+				if (appearanceChoiceMatchesSlot(current, slot)) {
 					// Already the right entry: reading the catalog for every switch is waste.
-					const name = String(slot);
-					if (current.url === name || current.url.endsWith("/" + name) || current.url.indexOf(name) >= 0) return;
+					appearanceSlotNotice.clear();
+					return;
 				}
 				if (typeof listWallpapers !== "function") return;
 				void listWallpapers()
 					.then((items) => {
-						const entry = Array.isArray(items) ? items.find((item) => item !== null && item !== undefined && item.id === slot) : null;
-						if (entry === null || entry === undefined) {
-							if (appearanceState !== null) {
-								appearanceState.wallpapers[scheme === "dark" ? "dark" : "light"] = null;
-								appearancePersist();
-								appearanceNotify();
+						// Stale answer: a newer pick / theme switch / opt-in change owns the
+						// scene now.
+						if (token !== appearanceSlotToken) return;
+						if (appearanceWallpapersEnabled() !== true) return;
+						if (appearanceState === null || appearanceState.wallpapers[key] !== slot) return;
+						const resolved = appearanceModeWallpaperResolution(items, slot);
+						if (resolved.kind === "unavailable") {
+							// The catalog did not answer. Keep the slot: a host restart is not a
+							// deleted wallpaper.
+							return;
+						}
+						if (resolved.kind !== "apply") {
+							// v2.7.2: never delete the stored choice because a catalog answer
+							// was incomplete or the entry is gone; report it once per session and
+							// let the user re-pick in the panel.
+							const noticeKey = key + ":" + slot;
+							if (appearanceSlotNotice.has(noticeKey) === false) {
+								appearanceSlotNotice.add(noticeKey);
 								appearanceTip(TL_T("appearance.wallpaperMissing"));
 							}
 							return;
 						}
+						const entry = resolved.entry;
 						const choice = { kind: entry.kind === "image" ? "image" : entry.kind === "video" ? "video" : entry.kind, url: entry.url };
 						const controller = typeof wallpaperController === "undefined" ? null : wallpaperController;
 						if (controller === null || typeof controller.apply !== "function") return;
@@ -596,20 +671,22 @@
 			const modeChanged = normalized.mode !== appearanceState.mode;
 			const skyChanged = tl5Json(normalized.sky) !== tl5Json(appearanceState.sky);
 			const previousWallpapers = appearanceState.wallpapers;
-			const anyWallpapersChanged = tl5Json(normalized.wallpapers) !== tl5Json(previousWallpapers);
 			const enabledChanged = normalized.wallpapers.enabled !== previousWallpapers.enabled;
-			const currentSlotKey = tl5Scheme() === "dark" ? "dark" : "light";
+			const currentSlotKey = appearanceCurrentSlotKey();
 			const currentSlotChanged = normalized.wallpapers[currentSlotKey] !== previousWallpapers[currentSlotKey];
 			// Fixed/follow modes react only when the CURRENT mode's slot or the opt-in
 			// switch changed; editing the other mode's slot must not repaint this one.
 			const wallpapersChanged = enabledChanged || currentSlotChanged;
 			appearanceState = normalized;
+			// v2.7.2: turning the opt-in off (or on) invalidates any catalog answer that
+			// was requested under the previous setting.
+			if (enabledChanged) appearanceSlotToken += 1;
 			const persistStart = globalThis.performance?.now?.() ?? Date.now();
 			appearancePersist();
 			persistMs = (globalThis.performance?.now?.() ?? Date.now()) - persistStart;
 			if (normalized.mode === "sky") {
 				const scheme = appearanceSchemeNow(Date.now(), appearanceSunTimes(), normalized.sky);
-				if (modeChanged || skyChanged || anyWallpapersChanged) {
+				if (modeChanged || skyChanged || wallpapersChanged) {
 					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceApplyModeWallpaper(scheme);
 					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
@@ -626,9 +703,14 @@
 					const wallpaperStart = globalThis.performance?.now?.() ?? Date.now();
 					appearanceApplyModeWallpaper(normalized.mode);
 					wallpaperMs += (globalThis.performance?.now?.() ?? Date.now()) - wallpaperStart;
-					const switchStart = globalThis.performance?.now?.() ?? Date.now();
-					appearanceSwitchScheme(normalized.mode, null);
-					switchMs += (globalThis.performance?.now?.() ?? Date.now()) - switchStart;
+					// v2.7.2: only a real mode/scheme change flips DSH's theme. Editing a slot
+					// or toggling the opt-in must repaint the wallpaper without a superfluous
+					// setTheme + full-screen reveal transition.
+					if (modeChanged || normalized.mode !== tl5Scheme()) {
+						const switchStart = globalThis.performance?.now?.() ?? Date.now();
+						appearanceSwitchScheme(normalized.mode, null);
+						switchMs += (globalThis.performance?.now?.() ?? Date.now()) - switchStart;
+					}
 				}
 			} else {
 				// follow: Tianlight stops writing the preference (never calls setTheme here).
@@ -946,6 +1028,54 @@
 			};
 			document.addEventListener("visibilitychange", onVisible);
 			add(() => document.removeEventListener("visibilitychange", onVisible));
+			// v2.7.2: another window/tab (or the host mirror) can change this model. The
+			// sync engine already reconciles localStorage and broadcasts the changed keys,
+			// but the appearance controller kept its boot-time copy, so the next apply()
+			// in this window wrote the stale model back — silently re-disabling 「主题壁纸」
+			// that another window had just enabled. Adopt the stored model in memory only:
+			// no setTheme, no wallpaper repaint.
+			const adoptExternalAppearance = () => {
+				try {
+					if (appearanceState === null) return;
+					const stored = readAppearanceSetting();
+					if (stored === null) return;
+					if (tl5Json(stored) === tl5Json(appearanceState)) return;
+					appearanceState = stored;
+					appearanceSlotToken += 1;
+					appearanceSlotNotice.clear();
+					appearanceNotify();
+					appearanceSyncToggle();
+					// The external edit may have moved the sky clock: re-arm the single timer so
+					// this window does not flip at the old boundary.
+					if (stored.mode === "sky") appearanceScheduleSky();
+					tl5Diag("appearance", { externalAdopt: true, mode: stored.mode });
+				} catch (error) {
+					note("appearance:external", error);
+				}
+			};
+			const onStorage = (event) => {
+				if (event !== null && event !== undefined && event.key !== null && event.key !== TL5_APPEARANCE_KEY) return;
+				adoptExternalAppearance();
+			};
+			const onExternalSettings = (event) => {
+				const keys = event !== null && event !== undefined && event.detail !== null && event.detail !== undefined && Array.isArray(event.detail.keys) ? event.detail.keys : null;
+				if (keys !== null && keys.indexOf(TL5_APPEARANCE_KEY) < 0) return;
+				adoptExternalAppearance();
+			};
+			try {
+				if (globalThis.window !== undefined && globalThis.window !== null) globalThis.window.addEventListener("storage", onStorage);
+			} catch (error) {
+				note("appearance:external-storage", error);
+			}
+			document.addEventListener("tianlight:settings", onExternalSettings);
+			add(() => {
+				try {
+					if (globalThis.window !== undefined && globalThis.window !== null) globalThis.window.removeEventListener("storage", onStorage);
+				} catch (error) {
+					note("appearance:external-storage-off", error);
+				}
+				document.removeEventListener("tianlight:settings", onExternalSettings);
+			});
 
 			add(installAppearanceToggle());
 			appearanceScheduleSample(true);
@@ -997,6 +1127,8 @@
 				appearanceSecondSampleTimer = 0;
 				appearanceSubscribers.clear();
 				appearanceState = null;
+				appearanceSlotToken += 1;
+				appearanceSlotNotice.clear();
 				appearanceSelfWrite = { target: "", at: 0 };
 				appearanceThemeReady = false;
 				try {
@@ -1062,7 +1194,7 @@
 					"appearance.followedHost": "已改为跟随 DSH 的外观设置",
 					"appearance.noThemeService": "当前 DSH 未提供主题服务，请在 DSH 设置 → 通用 → 外观中切换",
 					"appearance.darkWallpaperHint": "这张壁纸偏暗，浅色模式会加一层晨雾保证可读；可在「外观」里为浅色单独指定一张明亮壁纸",
-					"appearance.wallpaperMissing": "该壁纸已不在库中，已清除这个分模式壁纸",
+					"appearance.wallpaperMissing": "该壁纸已不在库中，本次跳过；可在「外观」里重新指定",
 					"appearance.hostNote": "当前外观由 DSH 的设置决定；天光只提供快捷切换。",
 				},
 				en: {
@@ -1103,7 +1235,7 @@
 					"appearance.followedHost": "Now following DSH's appearance setting",
 					"appearance.noThemeService": "This DSH build exposes no theme service; switch in DSH Settings → General → Appearance",
 					"appearance.darkWallpaperHint": "This wallpaper is dark, so light mode adds a morning fog for legibility — you can set a bright wallpaper for light mode in Appearance",
-					"appearance.wallpaperMissing": "That wallpaper is no longer in the library; this per-mode slot was cleared",
+					"appearance.wallpaperMissing": "That wallpaper is no longer in the library; skipped this time. Pick another one in Appearance.",
 					"appearance.hostNote": "The current appearance follows DSH's own setting; Tianlight only adds the quick switch.",
 				},
 			});

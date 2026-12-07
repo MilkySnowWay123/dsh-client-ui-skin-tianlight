@@ -1349,6 +1349,19 @@ await testAsync('S3b: SVG responses carry a sandbox CSP and nosniff', async () =
   })
 })
 
+test('v2.7.2: WE host bounds untrusted pkg textures and refuses symlinked project files', () => {
+  const weSource = readFileSync(new URL('../lib/we-wallpaper/host.mjs', import.meta.url), 'utf8')
+  assert.match(weSource, /const MAX_TEXTURE_BYTES = 256 \* 1024 \* 1024;/, 'decoded texture budget exists')
+  assert.match(weSource, /decompressedLen === 0 \|\| decompressedLen > MAX_TEXTURE_BYTES/, 'LZ4 output length is capped')
+  assert.match(weSource, /width \* height \* 4 > MAX_TEXTURE_BYTES/, 'RGBA expansion is capped before allocation')
+  assert.match(weSource, /imageWidth > 16384 \|\| imageHeight > 16384/, 'image dimensions are capped')
+  assert.match(weSource, /realPathInside\(base, candidate\) === false\) continue/, 'scene.pkg candidates stay inside the project')
+  assert.match(weSource, /realPathInside\(base, abs\) === false\) continue/, 'preview candidates stay inside the project')
+  assert.match(weSource, /realPathInside\(resolve\(entry\.dir\), abs\)/, 'media files stay inside the project')
+  const indexSource = readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8')
+  assert.match(indexSource, /bad request target/, 'a malformed request target answers 400 instead of throwing')
+})
+
 // v2.3.1: a recorded scene video is only a cache hit when its container is
 // readable. The recorder writes its index last, so a file truncated mid-finalize
 // used to pass the byte-count check and stick as "ready"; recording is capped at
@@ -3339,7 +3352,11 @@ test('R6 B: async wallpaper callbacks are generation-guarded', () => {
   assert.match(CLIENT_SOURCE, /let sourceGeneration = 0;/)
   assert.match(CLIENT_SOURCE, /sourceGeneration \+= 1;/)
   assert.ok((CLIENT_SOURCE.match(/if \(generation !== sourceGeneration\) return;/g) ?? []).length >= 2, 'image onload/onerror guards')
-  assert.ok((CLIENT_SOURCE.match(/failGeneration === sourceGeneration/g) ?? []).length >= 2, 'scene/web fallback thens')
+  assert.match(CLIENT_SOURCE, /const recoverFromWallpaperFailure = \(failed, generation\) => \{/, 'one guarded recovery helper')
+  assert.match(CLIENT_SOURCE, /if \(generation !== sourceGeneration \|\| fallback === null\) return;/, 'the automatic fallback is generation-guarded')
+  assert.match(CLIENT_SOURCE, /recoverFromWallpaperFailure\(failed, failGeneration\);/, 'scene/web failures use the guard')
+  assert.match(CLIENT_SOURCE, /recoverFromWallpaperFailure\(currentChoice, sourceGeneration\);/, 'video failures use the guard')
+  assert.match(CLIENT_SOURCE, /recoverFromWallpaperFailure\(choice, generation\);/, 'image failures use the guard')
   assert.ok((CLIENT_SOURCE.match(/fallbackGeneration === sourceGeneration/g) ?? []).length >= 2, 'shader fallback thens')
 })
 
@@ -4948,6 +4965,8 @@ const loadAppearanceHelpers = () => {
     appearanceHelperSource('appearanceFogLift'),
     appearanceHelperSource('appearanceNightLift'),
     appearanceHelperSource('appearanceConflictDecision'),
+    appearanceHelperSource('appearanceModeWallpaperResolution'),
+    appearanceHelperSource('appearanceChoiceMatchesSlot'),
     appearanceHelperSource('appearanceManualWallpaperPatch'),
     appearanceHelperSource('appearanceWallpapersEnabled'),
   ].join('\n')
@@ -4955,7 +4974,7 @@ const loadAppearanceHelpers = () => {
     'tl5IsPlainObject',
     'tl5Json',
     source +
-      '\nreturn { tl5AppearanceDefaults, normalizeAppearanceValue, appearanceSkyWindow, appearanceSchemeNow, appearanceNextBoundary, appearanceFogLift, appearanceNightLift, appearanceConflictDecision, appearanceManualWallpaperPatch, appearanceWallpapersEnabled, tl5IsClockTime };',
+      '\nreturn { tl5AppearanceDefaults, normalizeAppearanceValue, appearanceSkyWindow, appearanceSchemeNow, appearanceNextBoundary, appearanceFogLift, appearanceNightLift, appearanceConflictDecision, appearanceModeWallpaperResolution, appearanceChoiceMatchesSlot, appearanceManualWallpaperPatch, appearanceWallpapersEnabled, tl5IsClockTime };',
   )(
     (value) => value !== null && typeof value === 'object' && Array.isArray(value) === false,
     (value) => JSON.stringify(value),
@@ -5000,7 +5019,7 @@ test('appearance: the stored model repairs to canonical follow/light/dark/sky', 
   assert.equal(model.tl5IsClockTime('7:05'), false)
 })
 
-test('v2.7.1: a manual pick updates only an already configured mode slot (and clears it for a non-library pick)', () => {
+test('v2.7.1/2.7.2: a manual pick updates only an already configured mode slot while the feature is ON', () => {
   const model = loadAppearanceHelpers()
   assert.equal(model.appearanceWallpapersEnabled({ wallpapers: { enabled: true } }), true)
   assert.equal(model.appearanceWallpapersEnabled({ wallpapers: { enabled: false } }), false)
@@ -5011,10 +5030,128 @@ test('v2.7.1: a manual pick updates only an already configured mode slot (and cl
   assert.equal(model.appearanceManualWallpaperPatch(state, 'dark', 'we:old'), null, 'the same id is a no-op')
   assert.deepEqual(model.appearanceManualWallpaperPatch(state, 'dark', null), { dark: null }, 'null id clears the slot')
   // Non-library picks (URL / shader / dropped file) have no stable id: clear.
-  const cleared = model.appearanceManualWallpaperPatch({ wallpapers: { light: null, dark: 'we:old' } }, 'dark', '')
+  const cleared = model.appearanceManualWallpaperPatch({ wallpapers: { enabled: true, light: null, dark: 'we:old' } }, 'dark', '')
   assert.deepEqual(cleared, { dark: null })
   assert.equal(model.appearanceManualWallpaperPatch(state, 'light', 'anything'), null, 'an unconfigured slot stays "follow current"')
   assert.equal(model.appearanceManualWallpaperPatch(null, 'dark', 'x'), null)
+  // v2.7.2 data-retention rule: with the opt-in OFF the controller must not touch the
+  // slots at all. 2.7.1 deleted a stored slot on a URL/Shader/Auto pick even though the
+  // release notes promised the slot data is kept until the user enables the feature.
+  const disabled = { wallpapers: { enabled: false, light: null, dark: 'we:old' } }
+  assert.equal(model.appearanceManualWallpaperPatch(disabled, 'dark', 'we:new'), null, 'OFF: a library pick does not rewrite the slot')
+  assert.equal(model.appearanceManualWallpaperPatch(disabled, 'dark', null), null, 'OFF: a URL/Shader/Auto pick cannot delete the slot')
+  const legacy = { wallpapers: { light: null, dark: 'we:old' } }
+  assert.equal(model.appearanceManualWallpaperPatch(legacy, 'dark', null), null, 'a pre-2.7.1 model (no enabled field) is OFF too')
+})
+
+test('v2.7.2: a slot is resolved as unavailable / missing / apply, and only "apply" paints', () => {
+  const model = loadAppearanceHelpers()
+  // A transient catalog failure (host restart, 5xx, offline) resolves null. It must NOT
+  // be read as "the wallpaper was deleted": that deleted the user slot in 2.7.1.
+  assert.deepEqual(model.appearanceModeWallpaperResolution(null, 'we:1'), { kind: 'unavailable' })
+  assert.deepEqual(model.appearanceModeWallpaperResolution(undefined, 'we:1'), { kind: 'unavailable' })
+  assert.deepEqual(model.appearanceModeWallpaperResolution('broken', 'we:1'), { kind: 'unavailable' })
+  // A readable catalog without the entry is "missing": the caller keeps the slot and
+  // reports once instead of deleting it.
+  assert.deepEqual(model.appearanceModeWallpaperResolution([], 'we:1'), { kind: 'missing' })
+  assert.deepEqual(
+    model.appearanceModeWallpaperResolution([{ id: 'we:2', kind: 'video', url: '/x' }], 'we:1'),
+    { kind: 'missing' },
+  )
+  assert.deepEqual(model.appearanceModeWallpaperResolution([{ id: null }], 'we:1'), { kind: 'missing' })
+  // A hit returns the entry for the existing apply path.
+  const hit = model.appearanceModeWallpaperResolution(
+    [{ id: 'we:2', kind: 'video', url: '/x' }, { id: 'we:1', kind: 'image', url: '/y' }],
+    'we:1',
+  )
+  assert.equal(hit.kind, 'apply')
+  assert.equal(hit.entry.url, '/y')
+  // No slot at all: nothing to resolve (the caller returns before ever fetching).
+  assert.deepEqual(model.appearanceModeWallpaperResolution([{ id: 'we:1' }], null), { kind: 'empty' })
+  assert.deepEqual(model.appearanceModeWallpaperResolution([{ id: 'we:1' }], ''), { kind: 'empty' })
+})
+
+test('v2.7.2: "already applied" is an exact/path match, never a substring match', () => {
+  const model = loadAppearanceHelpers()
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: 'bg-4k.mp4' }, 'bg-4k.mp4'), true, 'exact id')
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: '/skin-tianlight/uploads/bg-4k.mp4' }, 'bg-4k.mp4'), true, 'library path')
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: '/skin-tianlight/bg-4k.mp4' }, 'bg-4k'), false, 'a substring is NOT the slot')
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: '/skin-tianlight/bg-4k.mp4' }, '4k.mp4'), false, 'a suffix-only fragment is NOT the slot')
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: '/skin-tianlight/other.mp4' }, 'bg-4k.mp4'), false)
+  assert.equal(model.appearanceChoiceMatchesSlot(null, 'bg-4k.mp4'), false)
+  assert.equal(model.appearanceChoiceMatchesSlot({}, 'bg-4k.mp4'), false)
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: '/x' }, null), false)
+  assert.equal(model.appearanceChoiceMatchesSlot({ url: '/x' }, ''), false)
+})
+
+test('v2.7.2: late-mounted rail registers with low power; legibility retry/timer are bounded and owned', () => {
+  // zones: a rail that mounts while low power is ALREADY active must register with the
+  // supervisor, otherwise leaving low power never resumes the mirror (P1).
+  assert.match(CLIENT_SOURCE, /lowPowerController\.sync\(\);[\s\S]{0,500}zones:lowpower-sync/, 'zones registers the late rail with the low-power supervisor')
+  // legibility: one permanently absent zone must not reset the retry budget forever.
+  assert.match(CLIENT_SOURCE, /if \(missing === 0\) zoneMisses = 0;/, 'only a fully-available run clears the zone retry budget')
+  assert.ok(CLIENT_SOURCE.includes('if (sampled > 0) zoneMisses = 0;') === false, 'the unbounded reset is gone')
+  // legibility: the 0 ms prewarm task is owned and cancelled on dispose.
+  assert.match(CLIENT_SOURCE, /let warmTimer = 0;/, 'the prewarm timer is tracked')
+  assert.match(CLIENT_SOURCE, /warmTimer = window\.setTimeout\(\(\) => \{\n\s*warmTimer = 0;/, 'the tracked timer clears its own id')
+  assert.match(CLIENT_SOURCE, /window\.clearTimeout\(warmTimer\);/, 'dispose cancels the prewarm timer')
+  assert.match(CLIENT_SOURCE, /if \(legibilityDisposed === true\) return;/, 'post-dispose scheduling/prewarm is a no-op')
+  // legibility: inline component overrides are restored for disconnected elements and
+  // for elements that enter a stable non-solvable state (gradient/noFill/noText).
+  assert.match(CLIENT_SOURCE, /if \(element\.isConnected === false\) restoreComponent\(element\);/, 'disconnected overrides are restored')
+  assert.ok(CLIENT_SOURCE.includes('componentCaches.keys()') === false, 'a WeakMap is never iterated')
+  assert.match(CLIENT_SOURCE, /skipped = skipped \|\| "gradient";\n\s*\/\/ v2\.7\.2[\s\S]{0,120}restoreComponent\(element\);/, 'gradient skip restores the override')
+  assert.match(CLIENT_SOURCE, /skipped = skipped \|\| "noFill";[\s\S]{0,80}restoreComponent\(element\);/, 'noFill skip restores the override')
+  assert.match(CLIENT_SOURCE, /skipped = skipped \|\| "noText";[\s\S]{0,80}restoreComponent\(element\);/, 'noText skip restores the override')
+})
+
+test('v2.7.2: slot application invalidates in-flight work before its early returns; WE ids and system applies are canonical', () => {
+  // The token must be taken at the top of the function, before the enabled/empty/current
+  // early returns; otherwise a dark→light flip cannot cancel the dark request.
+  assert.match(
+    CLIENT_SOURCE,
+    /function appearanceApplyModeWallpaper\(scheme\) \{\n\s*try \{\n[\s\S]{0,420}const token = \+\+appearanceSlotToken;\n\s*if \(appearanceWallpapersEnabled\(\) !== true\) return;/,
+    'the slot token is taken before every early return',
+  )
+  // Toggling the opt-in / editing a slot must not perform a redundant setTheme + reveal.
+  assert.match(CLIENT_SOURCE, /if \(modeChanged \|\| normalized\.mode !== tl5Scheme\(\)\) \{\n\s*const switchStart/, 'setTheme only runs for a real scheme change')
+  // sky branch follows the same "other mode's slot does not repaint" rule.
+  assert.match(CLIENT_SOURCE, /if \(modeChanged \|\| skyChanged \|\| wallpapersChanged\) \{/, 'sky mode uses the current-mode slot rule')
+  // The WE library lists raw ids; slots are resolved against catalog ids.
+  assert.match(CLIENT_SOURCE, /id\.indexOf\("we:"\) === 0 \? id : "we:" \+ id/, 'WE library slot ids are normalized to the catalog form')
+  // A finished transcode auto-apply is a system write, not a manual slot pick.
+  assert.match(CLIENT_SOURCE, /wallpaperController\.apply\(\{ kind: found\.kind, url: found\.url \}, \{ updateSlot: false/, 'transcode auto-apply never rewrites the slot')
+  // An adopted external sky model re-arms the single sky timer.
+  assert.match(CLIENT_SOURCE, /if \(stored\.mode === "sky"\) appearanceScheduleSky\(\);/, 'external sky edits re-arm the timer')
+  // The manual pick belongs to the intent mode in fixed light/dark (host flip is async).
+  assert.match(CLIENT_SOURCE, /function appearanceCurrentSlotKey\(\) \{/, 'slot key helper exists')
+  assert.match(CLIENT_SOURCE, /const scheme = appearanceCurrentSlotKey\(\);/, 'manual picks use the intent mode')
+})
+
+test('v2.7.2: failure recovery, pause kill-switch, splash teardown, still-resume and zone reapply', () => {
+  // A failed persisted wallpaper (deleted upload / stale URL / unsupported codec) must
+  // recover instead of leaving a blank background.
+  assert.match(CLIENT_SOURCE, /const recoverFromWallpaperFailure = \(failed, generation\) => \{/, 'wallpaper failure recovery helper exists')
+  assert.match(CLIENT_SOURCE, /recoverFromWallpaperFailure\(currentChoice, sourceGeneration\);/, 'video errors recover')
+  assert.match(CLIENT_SOURCE, /recoverFromWallpaperFailure\(choice, generation\);/, 'image errors recover')
+  // The pause switch is a kill switch for autonomous output.
+  assert.match(CLIENT_SOURCE, /companionDutyBridge\.paused = \(\) => petPaused === true;/, 'duty pause bridge exists')
+  assert.match(CLIENT_SOURCE, /action\.type === "speak" && typeof companionDutyBridge\.paused === "function"/, 'speaks are dropped while paused')
+  assert.match(CLIENT_SOURCE, /reason: "paused", dueAt \};/, 'life gate defers interrupts while paused')
+  assert.match(CLIENT_SOURCE, /if \(companionDutyBridge\.api === null\) return \{ replayed: 0, deferred: true, reason: "companion-off" \};/, 'deferred queue survives companion-off')
+  assert.match(CLIENT_SOURCE, /if \(petCompanionOff\(\) === true\) return petChatDenied\("companion-off"\);/, 'chat is denied while companion off')
+  // Splash teardown races: Esc during the font awaits must not create audio/GL afterwards.
+  assert.match(CLIENT_SOURCE, /if \(destroyed\) return false\s*\n\s*const from = Math\.max/, 'splash audio cannot start after dispose')
+  assert.match(CLIENT_SOURCE, /if \(destroyed \|\| simple\) return\s*\n\s*film\.dataset\.stage = 'mask'/, 'splash boot stops after dispose')
+  // A pinned still frame must be cleared by an explicit user resume.
+  assert.match(CLIENT_SOURCE, /owner === "user" && videoStill !== null/, 'user resume clears a pinned still')
+  // Re-enabling the wallpaper module must re-apply zone framing on the new scene node.
+  assert.match(CLIENT_SOURCE, /refresh: \(\) => applyZones\(zones\)/, 'zones expose refresh for remount')
+  assert.match(CLIENT_SOURCE, /zoneController\.refresh\(\)/, 'wallpaper remount re-applies zone framing')
+  // The splash film pauses a shader wallpaper instead of competing with it for the GPU.
+  assert.match(CLIENT_SOURCE, /document\.body\.setAttribute\("data-tl-splash-active", ""\)/, 'splash marks the scene as busy')
+  assert.match(CLIENT_SOURCE, /removeAttribute\("data-tl-splash-active"\)/, 'splash clears the busy marker on restore')
+  assert.match(CLIENT_SOURCE, /hasAttribute\("data-tl-splash-active"\)\) \{\s*\n\s*shaderRaf = globalThis\.requestAnimationFrame\(step\)/, 'shader painting pauses during the film')
 })
 
 test('v2.7.1: per-mode wallpapers are opt-in and a manual pick keeps the current slot in sync', () => {
@@ -5028,6 +5165,25 @@ test('v2.7.1: per-mode wallpapers are opt-in and a manual pick keeps the current
   // Both surfaces that can configure slots expose the opt-in switch.
   assert.match(CLIENT_SOURCE, /"data-tl-theme-wallpapers": ""/, 'wallpaper panel exposes the theme-wallpaper switch')
   assert.match(CLIENT_SOURCE, /"data-tl-hub-appearance-wallpaper-toggle": ""/, 'role hub exposes the theme-wallpaper switch')
+})
+
+test('v2.7.2: slot application is token-guarded, never deletes data, and adopts external edits', () => {
+  // The async catalog answer must be discarded when a newer pick/switch owns the scene.
+  assert.match(CLIENT_SOURCE, /const token = \+\+appearanceSlotToken;/, 'every slot application takes a monotonic token')
+  assert.match(CLIENT_SOURCE, /if \(token !== appearanceSlotToken\) return;/, 'a stale catalog answer is dropped')
+  assert.match(CLIENT_SOURCE, /appearanceSlotToken \+= 1;\n\s*appearanceSlotNotice\.clear\(\);/, 'a manual pick invalidates in-flight slot work')
+  // A missing entry keeps the slot: the old path wrote `wallpapers[key] = null`.
+  assert.ok(
+    CLIENT_SOURCE.includes('appearanceState.wallpapers[scheme === "dark" ? "dark" : "light"] = null;') === false,
+    'no code path deletes a per-mode slot automatically',
+  )
+  // The recipe / #tl= share-link apply is a batch config apply, not a manual slot pick.
+  assert.match(CLIENT_SOURCE, /wallpaperController\.apply\(verdict\.choice, \{ updateSlot: false \}\)/, 'recipe import never rewrites the mode slot')
+  // Another window's write is adopted instead of being overwritten by a stale model.
+  assert.match(CLIENT_SOURCE, /const adoptExternalAppearance = \(\) => \{/, 'appearance adopts external settings changes')
+  assert.match(CLIENT_SOURCE, /globalThis\.window\.addEventListener\("storage", onStorage\)/, 'cross-tab storage changes are observed')
+  assert.match(CLIENT_SOURCE, /document\.addEventListener\("tianlight:settings", onExternalSettings\)/, 'host-sync broadcasts are observed')
+  assert.match(CLIENT_SOURCE, /appearanceState = stored;/, 'the in-memory model is replaced by the stored one')
 })
 
 test('appearance: 随天光 follows the sun, falls back to the clock and crosses midnight', () => {

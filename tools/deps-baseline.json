@@ -4,11 +4,11 @@
   "note": "Reviewed cross-fragment top-level references. Regenerate deliberately with `node tools/deps.mjs`; `npm run check` fails on any reference missing here.",
   "totals": {
     "fragments": 44,
-    "declarations": 1409,
-    "declarationSites": 1409,
-    "references": 759,
-    "referenceOccurrences": 3830,
-    "edges": 191,
+    "declarations": 1438,
+    "declarationSites": 1438,
+    "references": 762,
+    "referenceOccurrences": 3900,
+    "edges": 193,
     "unused": 7
   },
   "references": [
@@ -802,7 +802,7 @@
       "from": "30b-wallpaper-scene.js",
       "name": "saveWallpaperChoice",
       "declaredIn": "30-wallpaper.js",
-      "count": 1
+      "count": 3
     },
     {
       "from": "30b-wallpaper-scene.js",
@@ -857,6 +857,12 @@
       "name": "webWallpaperSrc",
       "declaredIn": "30-wallpaper.js",
       "count": 2
+    },
+    {
+      "from": "30b-wallpaper-scene.js",
+      "name": "zoneController",
+      "declaredIn": "60-zones.js",
+      "count": 4
     },
     {
       "from": "31-engine-extra.js",
@@ -1384,7 +1390,7 @@
       "from": "40c-companion-duty.js",
       "name": "companionDutyBridge",
       "declaredIn": "40-companion.js",
-      "count": 13
+      "count": 15
     },
     {
       "from": "40c-companion-duty.js",
@@ -1426,7 +1432,7 @@
       "from": "42-life.js",
       "name": "companionDutyBridge",
       "declaredIn": "40-companion.js",
-      "count": 10
+      "count": 11
     },
     {
       "from": "42-life.js",
@@ -1444,7 +1450,7 @@
       "from": "42-life.js",
       "name": "petBrainInternal",
       "declaredIn": "44d-pet-mind.js",
-      "count": 6
+      "count": 9
     },
     {
       "from": "42-life.js",
@@ -1492,7 +1498,7 @@
       "from": "44b-pet-state.js",
       "name": "companionDutyBridge",
       "declaredIn": "40-companion.js",
-      "count": 1
+      "count": 2
     },
     {
       "from": "44b-pet-state.js",
@@ -1876,7 +1882,7 @@
       "from": "44c-pet-llm.js",
       "name": "petCompanionOff",
       "declaredIn": "44b-pet-state.js",
-      "count": 1
+      "count": 2
     },
     {
       "from": "44c-pet-llm.js",
@@ -2698,13 +2704,13 @@
       "from": "56-appearance.js",
       "name": "normalizeAppearanceValue",
       "declaredIn": "12-schema.js",
-      "count": 2
+      "count": 3
     },
     {
       "from": "56-appearance.js",
       "name": "readAppearanceSetting",
       "declaredIn": "12-schema.js",
-      "count": 1
+      "count": 2
     },
     {
       "from": "56-appearance.js",
@@ -2752,7 +2758,7 @@
       "from": "56-appearance.js",
       "name": "TL5_APPEARANCE_KEY",
       "declaredIn": "12-schema.js",
-      "count": 1
+      "count": 3
     },
     {
       "from": "56-appearance.js",
@@ -2782,7 +2788,7 @@
       "from": "56-appearance.js",
       "name": "tl5Diag",
       "declaredIn": "11-platform.js",
-      "count": 8
+      "count": 9
     },
     {
       "from": "56-appearance.js",
@@ -2800,7 +2806,7 @@
       "from": "56-appearance.js",
       "name": "tl5Json",
       "declaredIn": "12-schema.js",
-      "count": 4
+      "count": 6
     },
     {
       "from": "56-appearance.js",
@@ -2836,7 +2842,7 @@
       "from": "56-appearance.js",
       "name": "tl5Scheme",
       "declaredIn": "11-platform.js",
-      "count": 8
+      "count": 11
     },
     {
       "from": "56-appearance.js",
@@ -2896,13 +2902,13 @@
       "from": "58-legibility.js",
       "name": "note",
       "declaredIn": "10-constants.js",
-      "count": 13
+      "count": 15
     },
     {
       "from": "58-legibility.js",
       "name": "React",
       "declaredIn": "10-constants.js",
-      "count": 36
+      "count": 37
     },
     {
       "from": "58-legibility.js",
@@ -2962,7 +2968,7 @@
       "from": "58-legibility.js",
       "name": "SURFACES_ZONES",
       "declaredIn": "10-constants.js",
-      "count": 7
+      "count": 13
     },
     {
       "from": "58-legibility.js",
@@ -2992,7 +2998,7 @@
       "from": "58-legibility.js",
       "name": "tl5Scheme",
       "declaredIn": "11-platform.js",
-      "count": 1
+      "count": 3
     },
     {
       "from": "58-legibility.js",
@@ -3016,7 +3022,7 @@
       "from": "58-legibility.js",
       "name": "tl5SurfacesTarget",
       "declaredIn": "10-constants.js",
-      "count": 4
+      "count": 5
     },
     {
       "from": "58-legibility.js",
@@ -3028,7 +3034,7 @@
       "from": "58-legibility.js",
       "name": "wallpaperController",
       "declaredIn": "30-wallpaper.js",
-      "count": 3
+      "count": 5
     },
     {
       "from": "59-splash.js",
@@ -3105,6 +3111,18 @@
     {
       "from": "59d-splash-film-install.js",
       "name": "TL_BUILD_VERSION",
+      "declaredIn": "10-constants.js",
+      "count": 1
+    },
+    {
+      "from": "60-zones.js",
+      "name": "lowPowerController",
+      "declaredIn": "55-lowpower.js",
+      "count": 4
+    },
+    {
+      "from": "60-zones.js",
+      "name": "note",
       "declaredIn": "10-constants.js",
       "count": 1
     },
@@ -3292,7 +3310,7 @@
       "from": "70b-wallpaper-sidebar-panel.js",
       "name": "note",
       "declaredIn": "10-constants.js",
-      "count": 3
+      "count": 4
     },
     {
       "from": "70b-wallpaper-sidebar-panel.js",
@@ -3334,7 +3352,7 @@
       "from": "70b-wallpaper-sidebar-panel.js",
       "name": "React",
       "declaredIn": "10-constants.js",
-      "count": 362
+      "count": 380
     },
     {
       "from": "70b-wallpaper-sidebar-panel.js",
@@ -3964,7 +3982,7 @@
       "from": "76b-role-hub-install.js",
       "name": "hubCreate",
       "declaredIn": "76-role-hub.js",
-      "count": 258
+      "count": 262
     },
     {
       "from": "76b-role-hub-install.js",
@@ -4114,7 +4132,7 @@
       "from": "76b-role-hub-install.js",
       "name": "TL_T",
       "declaredIn": "13-i18n.js",
-      "count": 454
+      "count": 458
     },
     {
       "from": "76b-role-hub-install.js",

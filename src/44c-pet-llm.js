@@ -251,6 +251,7 @@
 				const now = Date.now();
 				petEnsureDay(now);
 				if (petInstalled !== true) return petChatDenied("disabled");
+				if (petCompanionOff() === true) return petChatDenied("companion-off");
 				if (petPaused === true) return petChatDenied("paused");
 				if (petGranted("chat") !== true) return petChatDenied("permission");
 				if (typeof input !== "string") return petChatDenied("invalid-input");

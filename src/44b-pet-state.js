@@ -433,6 +433,12 @@
 			}
 		}
 		/**
+		 * v2.7.2: the duty channel asks this before producing an ACTIVE bubble. The pause
+		 * switch is the kill switch for autonomous output: the life gate defers interrupts
+		 * (see lifeGate) and the duty channel drops speaks while paused.
+		 */
+		companionDutyBridge.paused = () => petPaused === true;
+		/**
 		 * v2.0.0: last cached `_engines.capabilities.petLlm` answer. `reason` is the host's
 		 * own availability reason ("unknown" before the first probe); provider/model are
 		 * the host's CURRENT DSH default selection (informational only — the model always

@@ -200,6 +200,12 @@
 			};
 			zoneController = {
 				read: () => ({ ...zones, separate }),
+				/**
+				 * v2.7.2: inline CSS framing lives on the CURRENT scene element. When the
+				 * wallpaper module is toggled off/on it creates a new element; re-apply the
+				 * saved model there without re-saving settings.
+				 */
+				refresh: () => applyZones(zones),
 				apply: (model) => {
 					zones = model;
 					separate = model.separate === true;
@@ -321,6 +327,19 @@
 				raf = 0;
 			};
 			if (separate) ensureRailLoop();
+			// v2.7.2 (P1): low power can ALREADY be active when this module mounts
+			// (prefers-reduced-motion / save-data / low battery). The low-power supervisor
+			// only resumes playback targets it marked, and this rail did not exist when the
+			// supervisor entered, so it was never marked: leaving low power left the rail
+			// mirror frozen until an unrelated visibility change. Register the late target
+			// exactly like the wallpaper scene does (src/30b-wallpaper-scene.js).
+			if (typeof lowPowerController !== "undefined" && lowPowerController !== null && typeof lowPowerController.sync === "function") {
+				try {
+					lowPowerController.sync();
+				} catch (error) {
+					note("zones:lowpower-sync", error);
+				}
+			}
 
 			return () => {
 				zoneController = null;

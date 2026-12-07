@@ -1278,8 +1278,9 @@ report(
 )
 report(
   source.includes('let sourceGeneration = 0;') &&
-    (source.match(/if \(generation !== sourceGeneration\) return;/g) ?? []).length >= 2 &&
-    (source.match(/failGeneration === sourceGeneration/g) ?? []).length >= 2 &&
+    source.includes('const recoverFromWallpaperFailure = (failed, generation) => {') &&
+    (source.match(/generation !== sourceGeneration/g) ?? []).length >= 4 &&
+    (source.match(/recoverFromWallpaperFailure\(/g) ?? []).length >= 3 &&
     (source.match(/fallbackGeneration === sourceGeneration/g) ?? []).length >= 2
     ? 'PASS'
     : 'FAIL',

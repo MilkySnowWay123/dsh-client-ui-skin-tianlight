@@ -81,6 +81,17 @@
 
 			document.body.insertBefore(scene, document.body.firstChild);
 			applyPlayback(scene, readPlayback());
+			// v2.7.2: zone framing (inline CSS vars + data attributes) lives on the scene
+			// element this module just created. When the wallpaper module is re-enabled, the
+			// zones module is already mounted and nothing else re-applies its saved framing,
+			// so the main wallpaper silently fell back to the CSS defaults.
+			if (typeof zoneController !== "undefined" && zoneController !== null && typeof zoneController.refresh === "function") {
+				try {
+					zoneController.refresh();
+				} catch (error) {
+					note("wallpaper:zones-refresh", error);
+				}
+			}
 
 			const disposers = [];
 
@@ -278,6 +289,13 @@
 					shaderRaf = 0;
 					if (shaderActive === false || document.hidden) return;
 					if (document.body !== null && document.body.hasAttribute("data-tl-lowpower")) return;
+					// v2.7.2: the long splash film owns the GPU while it plays. Keep the rAF
+					// chain alive but skip painting, so the film's own animation is not fighting
+					// a full-screen shader (it resumes automatically once the attribute clears).
+					if (document.body !== null && document.body.hasAttribute("data-tl-splash-active")) {
+						shaderRaf = globalThis.requestAnimationFrame(step);
+						return;
+					}
 					if (now - shaderLast >= 1000 / effectiveShaderCap()) {
 						shaderLast = now;
 						try {
@@ -380,20 +398,29 @@
 				const failGeneration = sourceGeneration;
 				stopSceneFrame();
 				report("error", "error", reason);
+				recoverFromWallpaperFailure(failed, failGeneration);
+			};
+			/**
+			 * v2.7.2: recover from a failed wallpaper source. Prefer the last source that
+			 * actually produced a frame; otherwise let the automatic chain pick a playable
+			 * one. A deleted upload / stale URL / unsupported codec restored from settings
+			 * used to report "error" and leave the background blank forever.
+			 */
+			const recoverFromWallpaperFailure = (failed, generation) => {
 				if (
 					lastGoodChoice !== null &&
-					(currentChoice === null || lastGoodChoice.url !== currentChoice.url || lastGoodChoice.kind !== currentChoice.kind)
+					(failed === null || lastGoodChoice.url !== failed.url || lastGoodChoice.kind !== failed.kind)
 				) {
 					const restore = lastGoodChoice;
 					lastGoodChoice = null;
 					applyWallpaper(restore);
 					return;
 				}
-				// No known-good source: let the automatic chain pick a playable wallpaper
-				// instead of leaving the scene gradient behind a failure message.
 				void resolveAutoWallpaper().then((fallback) => {
-					// R6 B: a slow automatic fallback must not replace a newer selection.
-					if (failGeneration === sourceGeneration && fallback !== null && (failed === null || fallback.url !== failed.url)) applyWallpaper(fallback);
+					// A slow automatic fallback must not replace a newer selection.
+					if (generation !== sourceGeneration || fallback === null) return;
+					if (failed !== null && fallback.url === failed.url && fallback.kind === failed.kind) return;
+					applyWallpaper(fallback);
 				});
 			};
 			const onSceneMessage = (event) => {
@@ -1249,6 +1276,20 @@
 						report("playing", "playing");
 						return;
 					}
+					// v2.7.2: a pinned still frame is a playback-level pause. A user "resume"
+					// must clear it, otherwise attemptPlay() is blocked by wantsPlayback() and
+					// the playback control claims "playing" while the frame stays frozen.
+					if (owner === "user" && videoStill !== null) {
+						videoStill = null;
+						videoStillToken += 1;
+						try {
+							if (typeof saveWallpaperChoice === "function" && currentChoice !== null) {
+								saveWallpaperChoice({ kind: "video", url: currentChoice.url });
+							}
+						} catch (error) {
+							note("wallpaper:still-resume", error);
+						}
+					}
 					if (video.hidden || currentChoice === null || currentChoice.kind !== "video") return;
 					attemptPlay("user");
 				},
@@ -1516,14 +1557,9 @@
 					start();
 					return;
 				}
-				if (
-					lastGoodChoice !== null &&
-					(currentChoice === null || lastGoodChoice.url !== currentChoice.url || lastGoodChoice.kind !== currentChoice.kind)
-				) {
-					const restore = lastGoodChoice;
-					lastGoodChoice = null;
-					applyWallpaper(restore);
-				}
+				// v2.7.2: a non-candidate source (upload/WE/URL) has no "next candidate", so
+				// without this a failed persisted source left the background blank.
+				recoverFromWallpaperFailure(currentChoice, sourceGeneration);
 			};
 			const onVisibility = () => {
 				if (document.hidden) {
@@ -1878,16 +1914,9 @@
 					probe.onerror = () => {
 						if (generation !== sourceGeneration) return;
 						report("error", "error", "image-decode");
-						// AVIF/SVG/WebP support varies; fall back to the last good wallpaper
-						// instead of leaving a blank still layer.
-						if (
-							lastGoodChoice !== null &&
-							(currentChoice === null || lastGoodChoice.url !== currentChoice.url || lastGoodChoice.kind !== currentChoice.kind)
-						) {
-							const restore = lastGoodChoice;
-							lastGoodChoice = null;
-							applyWallpaper(restore);
-						}
+						// AVIF/SVG/WebP support varies; fall back to the last good wallpaper or
+						// the automatic chain instead of leaving a blank still layer forever.
+						recoverFromWallpaperFailure(choice, generation);
 					};
 					probe.src = choice.url;
 					// Kept for the palette sampler: a still wallpaper is not a <video>.

@@ -1040,7 +1040,9 @@ body[data-dsh-tianlight][data-tl-lowpower] .tl5-audio-dot[data-tl-audio-driven] 
 						return;
 					}
 					if (wallpaperController !== null && typeof wallpaperController.apply === "function") {
-						wallpaperController.apply({ kind: found.kind, url: found.url });
+						// v2.7.2: a finished transcode is a SYSTEM apply, not a manual per-mode
+						// slot pick; without this it cleared the current mode's slot.
+						wallpaperController.apply({ kind: found.kind, url: found.url }, { updateSlot: false, id: typeof found.id === "string" ? found.id : null });
 					}
 					setTranscodeNote(t("engine.transcodeFound", { name: found.url.slice(found.url.lastIndexOf("/") + 1) }));
 					refreshTranscode();

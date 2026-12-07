@@ -34,3 +34,9 @@ assets/*
 Thumbs.db
 .vscode/
 .idea/
+
+# v2.7.2 lab matrices: keep the machine-readable evidence, not the 55 MB of PNGs
+screenshots/v2.7.2-on/*.png
+screenshots/v2.7.2-on/surfaces-dom.json
+screenshots/v2.7.2-on6/*.png
+screenshots/v2.7.2-on6/surfaces-dom.json

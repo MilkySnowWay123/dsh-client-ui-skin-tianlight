@@ -505,6 +505,20 @@ const LIFE_PAUSE_REPLAY_MS = 60 * 1000;
 				if (typeof moduleController !== "undefined" && moduleController !== null && moduleController.isEnabled("companion") !== true) {
 					return { allow: false, reason: "companion-off" };
 				}
+				// v2.7.2: the pause switch (kill switch) gates autonomous output exactly like
+				// sleep does: an interrupt is queued and replayed after resume, a speak is
+				// dropped. Budget is not consumed while paused.
+				let paused = false;
+				try {
+					paused = typeof petBrainInternal !== "undefined" && petBrainInternal !== null && petBrainInternal.isPaused() === true;
+				} catch (error) {
+					paused = false;
+				}
+				if (paused) {
+					const dueAt = now + LIFE_PAUSE_REPLAY_MS;
+					if (lifeIsInterrupt(action)) lifeQueueDeferred(state, action, now, dueAt);
+					return { allow: false, reason: "paused", dueAt };
+				}
 				const interrupt = lifeIsInterrupt(action);
 				const critical = lifeIsCritical(action);
 				if (state.muteUntil > now) {
@@ -564,6 +578,10 @@ const LIFE_PAUSE_REPLAY_MS = 60 * 1000;
 					lifeSaveState();
 					return { replayed: 0, deferred: true };
 				}
+				// v2.7.2: while the companion module is off there is no presentation surface,
+				// and the duty channel answers companion-off to a replay. Keep the queue so
+				// re-opening the pet replays it instead of silently dropping due reminders.
+				if (companionDutyBridge.api === null) return { replayed: 0, deferred: true, reason: "companion-off" };
 				const due = [];
 				const keep = [];
 				for (const item of deferred) {

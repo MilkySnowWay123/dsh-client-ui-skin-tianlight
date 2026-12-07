@@ -48,7 +48,11 @@ blocks.forEach((block, index) => {
       const head = buffer.trim().replace(/:is\([^)]*\)/g, ':is(*)').replace(/:where\([^)]*\)/g, ':where(*)')
       const scoped = (one) =>
         one.startsWith('body[data-dsh-tianlight]') ||
-        (one.startsWith('html[data-windows-titlebar]') && one.includes('body[data-dsh-tianlight]'))
+        (one.startsWith('html[data-windows-titlebar]') && one.includes('body[data-dsh-tianlight]')) ||
+        // View-transition pseudos belong to the document root and CANNOT be scoped
+        // under body[data-dsh-tianlight]; check-css.mjs owns their placement rule
+        // (they may only live in the appearance fragment). Keep both tools aligned.
+        one.startsWith('::view-transition-')
       if (!head.startsWith('@') && stack.every((s) => s.startsWith('@media'))) {
         for (const selector of head.split(',')) {
           const one = selector.trim()
