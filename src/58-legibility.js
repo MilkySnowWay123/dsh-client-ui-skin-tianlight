@@ -718,11 +718,14 @@ body[data-dsh-tianlight][data-tl-surf-boost~="workspace"] [data-tl-conversation]
 				const moreExtreme = dark === true ? inkLuminance > current : inkLuminance < current;
 				if (moreExtreme === false) return;
 				const share = Math.min(1, glyphPixels / budget);
-				// 系数由两次干净完整矩阵（final5/final6）联合标定，最小化两轮的最大偏差；
-				// typed/light 1.12、typed/dark 1.81、menu/light 1.83、menu/dark 1.34。
+				// 系数由两次干净完整矩阵联合标定，最小化两轮的最大偏差（v2.8.0 起同时纳入
+				// DSH 0.2.2-rc.5 与 0.3.0-rc.2 两套矩阵）：typed/light 1.12、typed/dark 1.81、
+				// menu/light 1.83、menu/dark 1.26。0.3.0 的模型菜单改版后，旧的 1.34 让
+				// 暗色菜单打开时的上报值高出探针约 0.23；联合标定后两套矩阵的最大偏差
+				// 都在 0.20 容差内（0.2.2 0.189 / 0.3.0 0.190），见 ACCEPTANCE §3.1。
 				let k = 1;
 				if (kind === "typed") k = dark === true ? 1.81 : 1.12;
-				else k = dark === true ? 1.34 : 1.83;
+				else k = dark === true ? 1.26 : 1.83;
 				textLuminance = current + k * share * (inkLuminance - current);
 				applied[kind] = { glyphPixels, inkLuminance: Math.round(inkLuminance * 1e6) / 1e6, share: Math.round(share * 1e6) / 1e6, k };
 			};

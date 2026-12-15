@@ -26,22 +26,22 @@
 //                 `semver.satisfies(runtime, range, { includePrerelease: true })`.
 //   - Declaring BOTH keeps the gate working on every supported line.
 //
-// 0.3 story (decided 2026-11-16): **0.3 support is DROPPED for now.** DSH 0.3.0 is not
-// published (npm `latest` = 0.2.2-rc.1, `next` = 0.2.2-rc.3) and nothing has been
-// verified against a real 0.3 build, so the upper bound stays at `<0.3.0-0`: a 0.3.x
-// install is blocked by DSH's compatibility gate instead of loading a skin that may be
-// half-missing. The research is kept, not thrown away — re-opening this range is a
-// one-line change plus the release-day checklist:
-//   - docs/COMPAT-0.3.0.md: the surface-by-surface diff table (6 groups / 50 touchpoints)
-//     and the 13-step release-day checklist; its §6.1 records why the host route
-//     `handler` -> Fetch `resource` migration cannot be a one-field change;
-//   - tools/guide-diff.mjs: lists the installed DSH's own upgrade-guide items newer than
-//     the newest tested version that touch a skin surface (wired into the canary);
-//   - tools/hook-scan.mjs / tools/upgrade-check.mjs: run against npm `next`/`alpha`
-//     daily, so the day a 0.3.0 lands the canary says which hook broke.
-// Re-open only after a real 0.3.x build passes hook-scan + upgrade-check + smoke, and add
-// that exact version to skin.json.dshCompatibilityTested in the same change.
-export const DSH_COMPAT_RANGE = '>=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0'
+// 0.3 story (updated 2026-12-15): **0.3 is supported again after real-build verification.**
+// The 2026-11-16 "0.3 dropped" decision was only a gate while 0.3.0 was unreleased; the
+// release-day checklist in docs/COMPAT-0.3.0.md was run against published builds:
+//   - 0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2: compat-matrix COMPATIBLE, hook-scan +
+//     upgrade-check PASS, lab smoke PASS (26 wallpaper-guard assertions), and the
+//     0.3.0-rc.2 full ON matrix passed contrast / component / A9 referee;
+//   - the loader (`window.__ModuleLoader__.load`), the Client manifest (`dsh.client`),
+//     slots (`conversation.input.right`, `settings.section`, `sidebar.footer.action`),
+//     host webserver legacy `handler` routes and the session Remote (`list/create/
+//     prompt/follow/selectModel`) all still hold. The model catalog moved from
+//     `remote.session.modelCatalog` to `remote.models.catalog`; the rheostat resolves
+//     both. React is provided by the `immediately` row `@deepseek-ai/dsh-client-ui-react`.
+// The upper bound is now `<0.4.0-0`: a 0.4.x build is blocked until verified the same way.
+// Keep docs/COMPAT-0.3.0.md and tools/guide-diff.mjs / hook-scan / upgrade-check current.
+export const DSH_COMPAT_RANGE =
+  '>=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0'
 
 /** Versions that MUST satisfy DSH_COMPAT_RANGE (acceptance samples). */
 export const DSH_COMPAT_MUST_MATCH = [
@@ -57,18 +57,23 @@ export const DSH_COMPAT_MUST_MATCH = [
   // v2.3.0: measured against the installed Desktop 0.2.2-rc.5 (compat-matrix,
   // hook-scan --self-check, upgrade-check and smoke all pass).
   '0.2.2-rc.5',
+  // v2.8.0: measured against published 0.3.x builds (compat-matrix, upgrade-check,
+  // hook-scan, lab smoke; 0.3.0-rc.2 additionally full ON matrix + A9 referee).
+  // 0.2.3-alpha.* stays harness-only (includePrerelease): no 0.2.3 tuple comparator
+  // exists, exactly as before this release.
+  '0.3.0-alpha.1',
+  '0.3.0-rc.1',
+  '0.3.0-rc.2',
+  '0.3.0',
+  '0.3.7',
 ]
 
-/** Versions that MUST NOT satisfy it: older lines and every 0.3.x / 0.4.x (stable or pre). */
+/** Versions that MUST NOT satisfy it: older lines and every 0.4.x+ (stable or pre). */
 export const DSH_COMPAT_MUST_NOT_MATCH = [
   '0.1.9',
   '0.2.0-alpha.3',
-  '0.3.0-0',
-  '0.3.0-alpha.1',
-  '0.3.0-rc.1',
-  '0.3.0',
-  '0.3.7',
   '0.4.0-0',
+  '0.4.0-rc.1',
   '0.4.0',
   '1.0.0',
 ]

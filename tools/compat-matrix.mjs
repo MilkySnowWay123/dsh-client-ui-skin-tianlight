@@ -95,7 +95,10 @@ function analyse(root) {
     moduleLoader: hasLiteral('__ModuleLoader__'),
     bootPayload: hasLiteral('__DSH_BOOT__'),
     reactSeed: hasLiteral('"react-dom/client"') || hasLiteral("'react-dom/client'"),
-    modelCatalog: hasLiteral('modelCatalog'),
+    // 0.2.x exposes the catalog on remote.session.modelCatalog; 0.3.0 moved it to
+    // remote.models.catalog (the `models/catalog` Remote). Either satisfies the
+    // model-catalog contract the rheostat bridges.
+    modelCatalog: hasLiteral('modelCatalog') || hasLiteral('models/catalog') || hasLiteral('remote.models'),
     selectModel: hasLiteral('selectModel'),
     apiRemotes: hasPackage('dsh-api-remotes'),
     sessionController: hasPackage('dsh-api-session-controller'),

@@ -1096,6 +1096,10 @@ async function captureMatrix(cdp, dir) {
    * the same path for the high-frequency wallpapers; `shotName` is the only per-combination
    * input, so the v2.3.0 shots keep byte-identical names and logic.
    */
+  // v2.8.0: the StubModel session must prove the reasoning rheostat resolved a real
+  // model catalog. 0.2.x serves it from remote.session.modelCatalog; 0.3.0 from
+  // remote.models.catalog — this one assertion covers whichever path the build uses.
+  let rheostatChecked = false
   const openSessionRow = () =>
     cdp.eval(
       '(() => {' +
@@ -1123,6 +1127,18 @@ async function captureMatrix(cdp, dir) {
         const transcript = await cdp.waitFor('document.querySelectorAll("[data-tl-bubble]").length > 0', 12_000)
         if (transcript.ok !== true) console.log('  [NOTE] session opened but no [data-tl-bubble] was stamped')
         await sleep(900)
+        if (rheostatChecked === false) {
+          rheostatChecked = true
+          const rheostat = await cdp.waitFor(
+            '(() => { const node = document.querySelector("[data-tl-rheo]"); return node !== null && node.hasAttribute("data-tl-rheo-empty") === false; })()',
+            10_000,
+          )
+          assert(
+            'reasoning rheostat reads the model catalog (0.2.x session / 0.3.x models remote)',
+            rheostat.ok === true,
+            JSON.stringify({ ok: rheostat.ok, elapsedMs: rheostat.elapsedMs, last: rheostat.last }),
+          )
+        }
         // v2.6.0 严格验收：会话刚打开时产品还会自己往下滚（新回复追加/自动滚动）。
         // 如果矩形在滚动前记录、截图在滚动后拍，段落矩形会落在壁纸上，探针就会量出
         // 「壁纸自身对比度」（1.2:1 那种伪影）。先把滚动钉到底部并等它稳定，再记录矩形。
@@ -2772,6 +2788,98 @@ try {
   const rootVisible = await cdp.eval('(() => { const el = document.querySelector("#root"); if (el === null) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })()')
   if (!assert('#root rendered', rootVisible === true)) throw new Error('#root is not rendered')
 
+  // v2.8.0: DSH 0.3.0 added webserver authorization that rejects opaque-origin frames
+  // (Sec-Fetch-Site: cross-site / Origin: null) before plugin handlers run. A sandboxed
+  // wallpaper frame must still fetch its engine script + project assets (read-only).
+  // This probe reproduces exactly that request channel; write routes stay authenticated.
+  const sandboxProbe = await cdp.eval(
+    `(async () => {
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('sandbox', 'allow-scripts');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:fixed;left:-10000px;top:0;width:8px;height:8px;opacity:0;pointer-events:none';
+      // Pick a real WE web project from the authenticated catalogue when this machine
+      // has one, so the probe also proves a real entry AND one of its relative assets
+      // load through the opaque-origin channel (not only the engine script).
+      let webTestUrl = null;
+      try {
+        const response = await fetch('/api/we-wallpaper/list', { cache: 'no-store' });
+        if (response.ok) {
+          const data = await response.json();
+          const items = Array.isArray(data) ? data : (data.items ?? data.wallpapers ?? []);
+          // The WE list rows carry id + type; the web entry URL is built the same way
+          // the library does (we:<id> stripped, id escaped).
+          const web = items.find((item) => item && item.type === 'web' && typeof item.id === 'string' && item.id !== '');
+          if (web) webTestUrl = '/api/we-wallpaper/web/' + encodeURIComponent(String(web.id).replace(/^we:/, '')) + '/index.html';
+        }
+      } catch (e) {}
+      const html = '<!doctype html><html><body><scr' + 'ipt>(async () => {' +
+        'const out = {};' +
+        'const webUrl = ' + JSON.stringify(webTestUrl) + ';' +
+        'out.webSkipped = webUrl === null;' +
+        'try { out.engine = (await fetch("/skin-tianlight/_engine/webwallgl.js", { cache: "no-store" })).status } catch (e) { out.engine = "err:" + e.message }' +
+        'try { out.scene = (await fetch("/skin-tianlight/_scene-project/0/__sandbox_probe__", { cache: "no-store" })).status } catch (e) { out.scene = "err:" + e.message }' +
+        'try { out.we = (await fetch("/api/we-wallpaper/web/__sandbox_probe__/index.html", { cache: "no-store" })).status } catch (e) { out.we = "err:" + e.message }' +
+        'if (webUrl !== null) {' +
+          'try {' +
+            'const response = await fetch(webUrl, { cache: "no-store" });' +
+            'out.webStatus = response.status;' +
+            'const text = await response.text();' +
+            'out.webBytes = text.length;' +
+            'const dot = text.indexOf(".js");' +
+            'if (dot > 0) {' +
+              'const start = Math.max(text.lastIndexOf(String.fromCharCode(34), dot), text.lastIndexOf(String.fromCharCode(39), dot));' +
+              'let raw = text.slice(start + 1, dot + 3);' +
+              'if (raw.startsWith("./")) raw = raw.slice(2);' +
+              'if (raw.length > 3 && raw.indexOf("<") < 0 && raw.indexOf(">") < 0) {' +
+                'const base = webUrl.slice(0, webUrl.lastIndexOf("/") + 1);' +
+                'const asset = raw.startsWith("/") ? raw : base + raw;' +
+                'const r2 = await fetch(asset, { cache: "no-store" });' +
+                'out.webAssetStatus = r2.status;' +
+                'out.webAssetBytes = (await r2.text()).length;' +
+              '}' +
+            '}' +
+          '} catch (e) { out.webError = "err:" + e.message }' +
+        '}' +
+        'out.script = await new Promise((resolve) => { const s = document.createElement("script"); s.src = "/skin-tianlight/_engine/webwallgl.js"; s.onload = () => resolve(true); s.onerror = () => resolve(false); document.head.appendChild(s); setTimeout(() => resolve(false), 5000); });' +
+        'parent.postMessage({ __tlSandboxProbe: true, out }, "*");' +
+        '})();</scr' + 'ipt></body></html>';
+      iframe.srcdoc = html;
+      return await new Promise((resolve) => {
+        const done = (value) => { window.removeEventListener('message', onMessage); clearTimeout(timer); try { iframe.remove(); } catch (e) {} resolve(value); };
+        const onMessage = (event) => { if (event.source === iframe.contentWindow && event.data && event.data.__tlSandboxProbe === true) done(event.data.out); };
+        const timer = setTimeout(() => done({ timeout: true }), 15000);
+        window.addEventListener('message', onMessage);
+        document.body.appendChild(iframe);
+      });
+    })()`,
+    25_000,
+  )
+  const sandboxBaseOk =
+    sandboxProbe !== null &&
+    typeof sandboxProbe === 'object' &&
+    sandboxProbe.engine === 200 &&
+    sandboxProbe.script === true &&
+    typeof sandboxProbe.scene === 'number' &&
+    sandboxProbe.scene !== 401 &&
+    sandboxProbe.scene !== 403 &&
+    typeof sandboxProbe.we === 'number' &&
+    sandboxProbe.we !== 401 &&
+    sandboxProbe.we !== 403
+  const sandboxWebOk =
+    sandboxBaseOk &&
+    (sandboxProbe.webSkipped === true ||
+      (sandboxProbe.webStatus === 200 &&
+        sandboxProbe.webBytes > 0 &&
+        sandboxProbe.webAssetStatus === 200 &&
+        sandboxProbe.webAssetBytes > 0 &&
+        sandboxProbe.webError === undefined))
+  assert(
+    'sandboxed wallpaper frame reads engine + project assets (DSH 0.3.0 auth bridge)',
+    sandboxWebOk,
+    JSON.stringify(sandboxProbe),
+  )
+
   // 5. splash off -> composer within budget
   await cdp.seed('off')
   const reloadStarted = Date.now()
@@ -3400,6 +3508,12 @@ try {
     )
     const wallGuardErrors = pluginErrors(cdp)
     assert('v2.7.2 wallpaper guard: no plugin error during theme switches', wallGuardErrors.length === 0, wallGuardErrors.length === 0 ? '' : wallGuardErrors[0])
+    // v2.8.0: a FAIL in this block used to print and still exit 0 with `smoke: PASS`.
+    // Assertions are gates: stop the run here so a failed guard can never be reported green.
+    const guardFailures = results.filter((entry) => entry.ok === false)
+    if (guardFailures.length > 0) {
+      throw new Error(guardFailures.length + ' wallpaper-guard assertion(s) failed: ' + guardFailures.map((entry) => entry.name).join('; '))
+    }
     // the guard leaves the lab profile back in follow mode for the later assertions
     await cdp.eval('globalThis.tianlightAppearance.apply({ mode: "follow", wallpapers: { enabled: false } })')
     await sleep(300)
@@ -3516,6 +3630,12 @@ try {
   if (shotPath !== null) {
     await cdp.screenshot(shotPath)
     console.log('smoke: screenshot ' + shotPath)
+  }
+  // v2.8.0: every assertion in the run (including ones added by the matrix phase) gates
+  // the verdict; before this, only explicit throws did.
+  const failedAssertions = results.filter((entry) => entry.ok === false)
+  if (failedAssertions.length > 0) {
+    throw new Error(failedAssertions.length + ' assertion(s) failed: ' + failedAssertions.map((entry) => entry.name).join('; '))
   }
 } catch (error) {
   exitCode = 1

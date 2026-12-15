@@ -63,7 +63,8 @@ DSH 的客户端插件加载约定是"一个插件只有一个 ESM 文件"（见
 
 | 模块 | 职责 |
 | --- | --- |
-| `lib/index.js` | 入口：两道同源围栏（`isSameOriginRequest`、`isSandboxedRead`）、`HOST_API`/`BUILD`、持久化数据初始化、**唯一的派发表**、`bindRoutes`、`apply` |
+| `lib/index.js` | 入口：两道同源围栏（`isSameOriginRequest`、`isSandboxedRead`）、DSH 0.3.0 授权桥接（`sandboxAuthPolicy` + 前置 `webserver/authorize` 监听，见 `lib/sandbox-auth.js`）、`HOST_API`/`BUILD`、持久化数据初始化、**唯一的派发表**、`bindRoutes`、`apply` |
+| `lib/sandbox-auth.js` | v2.8.0：DSH 0.3.0+ webserver 授权适配——仅对不透明沙箱帧的只读 scene/web 资源（`_engine/webwallgl.js`、`_scene-frame`、`_scene-project/`、`_web-project/`、`/api/we-wallpaper/web/`）返回 `anonymous` 并前置放行；写路由与其余路径仍走 DSH 原生鉴权 |
 | `lib/media-types.js` | 扩展名/媒体类型、`safeJoin`、`SAFE_NAME`、`ROUTE`、文件大小 |
 | `lib/http-media.js` | `sendJson`/`sendText`/`servePath`/`serveTextFile`/`parseRange`（Range 与 SVG CSP 沙箱都在这里） |
 | `lib/host-paths.js` | 持久化数据目录 `<profile.dir>/tianlight`、legacy 数据一次性复制 |
@@ -172,7 +173,7 @@ DSH 的客户端插件加载约定是"一个插件只有一个 ESM 文件"（见
 ## 6. 兼容策略与每日巡检
 
 - 三处声明必须一致（`package.json` 的 `engines.dsh` + 官方包 peer、`skin.json.dshCompatibilityRange`），由 `tools/test.mjs` / `tools/audit.mjs` / `tools/verify.mjs` 守住；DSH 只读 `engines.dsh`/peer，不读 `dshCompatibilityRange`。
-- 支持范围：DSH 0.2.0 / 0.2.1 / 0.2.2（含 rc/alpha）**已实测**，最新实测到 **0.2.2-rc.5**（v2.3.0，见 `docs/COMPATIBILITY.md` §10.4b；rc.3→rc.5 客户端 UI 包与 Desktop 壳无 DOM 变化）；**0.3.x 暂不支持**（2026-11-16 放弃预适配：上限回到 `<0.3.0-0`，门禁重新拦下，DSH 会跳过整层而不是加载一个没验证过的皮肤）。0.3 的差异表、§6.1 路由迁移约束与 13 步发版日清单保留在 [docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)，等真实 0.3 build 验过再放开。
+- 支持范围：DSH **0.2.0 / 0.2.1 / 0.2.2 / 0.3.0**（含 rc/alpha）**已实测**：最新实测到 **0.3.0-rc.2**（v2.8.0，主验收）与 0.2.2-rc.5（回归）；0.3.0-alpha.1/rc.1、0.2.0-rc.2、0.2.1-rc.5、0.2.2-rc.1、0.2.3-alpha.3 均有运行时记录。**0.4.x 暂不支持**（未验证前上限 `<0.4.0-0`，门禁拦下）。0.3 的差异/处置/清单见 [docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)，验收见 [docs/ACCEPTANCE-v2.8.0.md](docs/ACCEPTANCE-v2.8.0.md)，审计见 [docs/AUDIT-v2.8.0.md](docs/AUDIT-v2.8.0.md)。
 - 发布侧：tag 必须**一个一个推**；单次 push 超过 3 个 tag 时 GitHub 不产生 push 事件，`release.yml` 不会启动。推完用 `node tools/verify-tag-run.mjs <tag>` 确认 run 存在（`tools/release.mjs` 的收尾提示与 `PUBLISH.md` 都写了这条）；补发走 `workflow_dispatch` 的 `tag` 输入，不动 tag。
 - 每日巡检：`.github/workflows/dsh-canary.yml`（npm `next`、`alpha`、最新已测版本对照；三个工具 + 范围判断；越界开 issue）；策略细节见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) §10。
 - 升级前本地复验：`node tools/compat-matrix.mjs --dsh …`、`node tools/hook-scan.mjs --self-check`、`node tools/upgrade-check.mjs`、`node tools/smoke-dsh.mjs --dsh …`。

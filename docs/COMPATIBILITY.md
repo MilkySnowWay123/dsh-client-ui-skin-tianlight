@@ -1,9 +1,10 @@
-# 兼容性矩阵 · DSH 0.2.0 / 0.2.1 / 0.2.2
+# 兼容性矩阵 · DSH 0.2.0 / 0.2.1 / 0.2.2 / 0.3.0
 
-> 适用范围：`dsh-client-ui-skin-tianlight` **v2.0.2**（2026-11-12；v2.0.1 及更早的包名为 `@dsh-external/dsh-client-ui-skin-tianlight`，仅用于链接安装，不能发布到 npm）
-> 目标：同一次构建同时支持 DSH **0.2.0、0.2.1、0.2.2** 三条运行时线（Web `dsh web` 与 Desktop 壳），
+> 适用范围：`dsh-client-ui-skin-tianlight` **v2.8.0**（2026-12-15；v2.0.1 及更早的包名为 `@dsh-external/dsh-client-ui-skin-tianlight`，仅用于链接安装，不能发布到 npm）
+> 目标：同一次构建同时支持 DSH **0.2.0、0.2.1、0.2.2、0.3.0**（Web `dsh web` 与 Desktop 壳），
 > 且不需要为版本维护多份产物。所有选择器都不写 DSH 构建哈希。
-> v0.5.0 判定见 [RELEASE-0.5.0.md](RELEASE-0.5.0.md)（4 运行时 323/323 PASS + 旧宿主降级 17/17 PASS）；
+> **v2.8.0（2026-12-15）重新开放 0.3 支持**：按真实 `0.3.0-alpha.1 / rc.1 / rc.2` 验证后放开范围；0.3 的差异、处置与证据见 [COMPAT-0.3.0.md](COMPAT-0.3.0.md)，验收见 [ACCEPTANCE-v2.8.0.md](ACCEPTANCE-v2.8.0.md)，审计见 [AUDIT-v2.8.0.md](AUDIT-v2.8.0.md)。0.4.x 仍未验证、继续拦下。
+> 历史：v0.5.0 判定见 [RELEASE-0.5.0.md](RELEASE-0.5.0.md)（4 运行时 323/323 PASS + 旧宿主降级 17/17 PASS）；
 > v0.5.1 见 [RELEASE-0.5.1.md](RELEASE-0.5.1.md)（387/387 PASS）；v0.5.2 是自检修复版
 > （数据安全 / i18n / 面板体验），见 [RELEASE-0.5.2.md](RELEASE-0.5.2.md)；v0.5.3 是大修版
 > （快捷壁纸 / 点击链路 / 语言解耦 / 情境安全默认，无新功能），见 [RELEASE-0.5.3.md](RELEASE-0.5.3.md)；
@@ -14,19 +15,19 @@
 
 | 项 | 值 |
 |---|---|
-| 支持范围 | `>=0.2.0-rc.1 <0.2.1-0 \|\| >=0.2.1-0 <0.2.2-0 \|\| >=0.2.2-0 <0.3.0-0`（同一串写进三处，见 §1b；0.2.x 的正式/rc/alpha 均放行，**0.3.x 起被拦下**） |
-| 0.3 决定 | **放弃预适配（2026-11-16）**：0.3 段已收回，0.3.x 重新被门禁拦下——没在真实 0.3 build 上验证过的范围不放开。差异表、检查清单、`guide-diff` 预警**保留**在 `docs/COMPAT-0.3.0.md`，等 0.3.0 真发布按清单验过再放开（见 §10.1） |
-| 管理器展示值 | `dshCompatibility: "0.2.2rc5"`（skin-manager 只接受 `/^\d+\.\d+\.\d+rc\d+$/` 单串；它会安全忽略 `dshCompatibilityRange`） |
-| 实测版本 | 0.2.0-rc.2 · 0.2.1-rc.3（历史 Desktop）· 0.2.1-rc.5（npm 运行时）· 0.2.2-rc.1（npm + Desktop）· 0.2.2-rc.2 / 0.2.2-rc.3 / **0.2.2-rc.5**（Desktop，作者机） |
-| 不承诺 | 0.3.x 及以后（0.3 资料已备，但范围未开放） |
+| 支持范围 | `>=0.2.0-rc.1 <0.2.1-0 \|\| >=0.2.1-0 <0.2.2-0 \|\| >=0.2.2-0 <0.3.0-0 \|\| >=0.3.0-0 <0.4.0-0`（同一串写进三处，见 §1b；0.2.x 与 0.3.x 的正式/rc/alpha 均放行，**0.4.x 起被拦下**） |
+| 0.3 状态 | **v2.8.0 已按真实 0.3.0-rc.2 验证并开放**（2026-12-15）：0.3.0-alpha.1 / rc.1 / rc.2 全部 compat-matrix COMPATIBLE、upgrade-check + hook-scan PASS；**本机 Desktop 已升级到 0.3.0-rc.2**，安装包 asar 上 base smoke 39/0（含真实 WE web 沙箱资源断言）、完整 ON 矩阵 + A9 裁判 172/172（max 0.194968）+ contrast/component/panel-lab（14 状态 0 失败）；npm rc.2 矩阵 max 0.195056；0.2.2-rc.5 同矩阵回归（max 0.192741）。从 2.7.3 升级时会被旧 `engines` 跳过，2.8.0 修复；并新增 DSH 0.3.0 webserver 授权桥（只放行沙箱只读资源）。差异、处置与限制见 [COMPAT-0.3.0.md](COMPAT-0.3.0.md)。旧的「0.3 暂不支持」决定仅保留为历史记录 |
+| 管理器展示值 | `dshCompatibility: "0.3.0rc2"`（skin-manager 只接受 `/^\d+\.\d+\.\d+rc\d+$/` 单串；它会安全忽略 `dshCompatibilityRange`） |
+| 实测版本 | 0.2.0-rc.2 · 0.2.1-rc.3（历史 Desktop）· 0.2.1-rc.5（npm 运行时）· 0.2.2-rc.1（npm + Desktop）· 0.2.2-rc.2 / 0.2.2-rc.3 / **0.2.2-rc.5**（Desktop，作者机；v2.8.0 回归）· 0.2.3-alpha.3 · **0.3.0-alpha.1 / 0.3.0-rc.1 / 0.3.0-rc.2**（npm，v2.8.0）· **0.3.0-rc.2 Desktop asar**（v2.8.0 升级后复验） |
+| 不承诺 | 0.4.x 及以后（未验证前由门禁拦下）；0.3.0 正式版待发布后按同清单复验 |
 
 `skin.json` 同时提供只读信息字段（skin-manager 会安全忽略未知字段）：
 
 ```json
-"dshCompatibility": "0.2.2rc5",
-"dshCompatibilityRange": ">=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0",
-"dshCompatibilityTested": ["0.2.0-rc.2", "0.2.1-rc.3", "0.2.1-rc.5", "0.2.2-rc.1", "0.2.2-rc.2", "0.2.2-rc.3", "0.2.2-rc.5"],
-"version": "2.0.1"
+"dshCompatibility": "0.3.0rc2",
+"dshCompatibilityRange": ">=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-0 <0.2.2-0 || >=0.2.2-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0",
+"dshCompatibilityTested": ["0.2.0-rc.2", "0.2.1-rc.3", "0.2.1-rc.5", "0.2.2-alpha.3", "0.2.2-rc.1", "0.2.2-rc.2", "0.2.2-rc.3", "0.2.2-rc.5", "0.2.3-alpha.3", "0.3.0-alpha.1", "0.3.0-rc.1", "0.3.0-rc.2"],
+"version": "2.8.0"
 ```
 
 `version` 由 `tools/release.mjs` 在发布时写入/更新（skin-manager 忽略未知字段）。
@@ -459,7 +460,9 @@ node "D:\DeepSeek Harness(2)\diag\skinlab\run.mjs" --scenarios default,panel,clo
 
 ## 10. 0.3 策略与每日巡检（v2.1.6）
 
-### 10.1 0.3 段先收回：资料保留，门禁重新锁死（2026-11-16 决定）
+### 10.1 0.3 段先收回：资料保留，门禁重新锁死（2026-11-16 决定；**v2.8.0 已按 §10.5 流程解除**）
+
+> **历史记录**：v2.8.0（2026-12-15）在真实 `0.3.0-alpha.1 / rc.1 / rc.2` 上完成 §10.5 全流程（compat-matrix / hook-scan / upgrade-check / smoke / 完整 ON 矩阵 + A9 裁判 + panel-lab），已把第四段 `>=0.3.0-0 <0.4.0-0` 加回并把实测版本登记进 `dshCompatibilityTested`。当前状态见 §1 与 [COMPAT-0.3.0.md](COMPAT-0.3.0.md)。以下为当时的决定记录。
 
 0.3 的预适配做了又撤回，原因写清楚，免得下一个人再放开一次：
 
@@ -558,7 +561,9 @@ node tools/smoke-dsh.mjs --dsh <rc.5 @deepseek-ai>        -> 见发版说明（�
                                                             compat/hook/upgrade 三项 + Desktop 手动验收为准）
 ```
 
-### 10.5 发现 0.3 预发布版之后（0.3 是拦下的，所以这是"放开"的流程）
+### 10.5 发现 0.3 预发布版之后（0.3 是拦下的，所以这是"放开"的流程）——**v2.8.0 已完成**
+
+> v2.8.0 对 0.3.0-rc.2 执行了本流程并全绿：`compat-matrix` 8 构建 COMPATIBLE、`upgrade-check`/`hook-scan` PASS、完整 ON 矩阵 39/0、A9 裁判 172/172 max 0.195、contrast/component/panel-lab PASS；同时按流程更新范围、`dshCompatibilityTested` 与本文件。结果见 [ACCEPTANCE-v2.8.0.md](ACCEPTANCE-v2.8.0.md) 与 [AUDIT-v2.8.0.md](AUDIT-v2.8.0.md)。
 
 1. 先看 canary 的 issue/run：0.3.x 出现在 `next`/`alpha` 时，范围判断会失败并开 issue——那是提醒，不是故障。
    同时看 `smoke` job 的 `guide-diff` 步骤：它列出「未读且命中皮肤表面」的升级指南。

@@ -77,3 +77,34 @@
 5. **连续跑多个 lab 会留下僵尸 Edge**：一次 alpha.3 复跑连续两次「long film never started」，
    实际是 18 个残留 `msedge` 进程把 boot 拖到 10 s 预算之外；清掉后同一命令 3.8 s 通过。
    跑矩阵前先 `Get-Process msedge | Stop-Process`，否则会把机器负载误读成产品回归。
+
+## v2.8.0（2026-12-15）：DSH 0.3.0 适配实测
+
+口径：0.3.x 用 npm 解包（`compat-030a1` / `compat-030rc1` / `compat-030rc2`），Node **24.22.3**，`dsh web` + Edge headless CDP lab；0.2.2-rc.5 用旧 Desktop asar；其余 0.2.x 用 npm 解包。**用户随后把本机 DSH Desktop 升级到 0.3.0-rc.2**（Electron 44.11.5 / Node 24.22.3）：又用真实安装包 asar 做了静态/运行时复验（见下表）。真实桌面窗口外观未截图。
+
+| DSH 版本 | 实测日期 | Node | compat-matrix | upgrade/hook | smoke / 矩阵 | 结论 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.2.0-rc.2 | 2026-12-15 | 24.22.3 | COMPATIBLE | — | 38 PASS / 0 FAIL | 回归通过 |
+| 0.2.1-rc.5 | 2026-12-15 | 24.22.3 | COMPATIBLE | — | 38 PASS / 0 FAIL | 回归通过 |
+| 0.2.2-rc.1 | 2026-12-15 | 24.22.3 | COMPATIBLE | — | 38 PASS / 0 FAIL | 回归通过 |
+| 0.2.2-rc.5（Desktop asar 矩阵 + npm 运行时 smoke） | 2026-12-15 | 24.21.0（Electron）/ 24.22.3（npm） | COMPATIBLE | upgrade + hook 全 PASS（asar） | ON 矩阵（Desktop asar）86 抓图 / 39 断言 0 失败；A9 172/172 max **0.192741**；contrast/component PASS；panel-lab 14 状态 0 失败；base smoke（npm，含沙箱断言）**39/0**（真实 WE web 入口/资源 200） | 回归通过；旧 asar 已被 DSH 更新覆盖，沙箱断言改在 npm 0.2.2-rc.5 复跑 |
+| 0.2.3-alpha.3 | 2026-12-15 | 24.22.3 | COMPATIBLE | — | 第 1 次 36 PASS / 2 FAIL（槽位未及时重绘，lab 时序 flake）；重跑 **38/0** | 重跑通过；smoke 已加断言门禁 |
+| 0.3.0-alpha.1 | 2026-12-15 | 24.22.3 | COMPATIBLE | upgrade + hook 全 PASS | 38 PASS / 0 FAIL | 通过 |
+| 0.3.0-rc.1 | 2026-12-15 | 24.22.3 | COMPATIBLE | upgrade + hook 全 PASS | 38 PASS / 0 FAIL | 通过 |
+| 0.3.0-rc.2（npm） | 2026-12-15 | 24.22.3 | COMPATIBLE | upgrade + hook 全 PASS | ON 矩阵 86 抓图 / 39 断言 0 失败（含推理滑杆走 `remote.models.catalog`）；A9 172/172 max **0.195056**；contrast/component PASS；panel-lab 14 状态 0 失败 | **主验收通过** |
+| **0.3.0-rc.2（本机 Desktop asar，升级后）** | 2026-12-15 | 24.22.3（Electron 44.11.5） | COMPATIBLE | upgrade + hook + guide-diff（0 unseen）全 PASS | base smoke **39/0**（含真实 WE web 工程沙箱入口/JS 资源 200）；ON 矩阵 86 抓图 / 39 断言 0 失败；A9 172/172 max **0.194968**；contrast/component PASS；panel-lab 14 状态 0 失败 | **升级真机通过**；新增 webserver 授权桥 |
+
+### v2.8.0 差异与处置（相对 0.2.2-rc.5）
+
+| 维度 | 0.2.2-rc.5 | 0.3.0-rc.2 | 处置 |
+| --- | --- | --- | --- |
+| 模型目录 Remote | `remote.session.modelCatalog()` | `remote.models.catalog()`（`session.selectModel` 不变） | 滑杆双路径解析；运行时断言两版均通过 |
+| React 来源 | 壳内静态种子表 | `dsh-client-ui-react`（`immediately: true`）`provides` | 插件只用 `require("react")` / `createRoot`；`upgrade-check` 接受提供方 |
+| 宿主路由 | `handler` 分支 | `handler` 分支仍保留；新增 webserver 授权层（`auth` + `webserver/authorize`） | 不改路由分派；新增 `lib/sandbox-auth.js` 只读沙箱授权桥（写路由仍鉴权） |
+| 沙箱 iframe 资源 | 自围栏放行只读前缀 | DSH 在 handler 前 403 跨站/`Origin: null` | `auth: sandboxAuthPolicy` + prepend `webserver/authorize` + CORS 头；真实 WE web 入口/资源 200（0.2.2/0.3.0 均验） |
+| 桌面/窗口 chrome | 已实测（Desktop） | 安装包 asar 已完整复验；真实窗口外观未截图 | **限制**：未重启截真实窗口；窗口属性静态确认 |
+| 新模型菜单 | 末行「启用智能体团队协作 + 开关」 | 末行「智能体团队协作 关闭 >」 | `menu/dark` 覆盖层系数 1.34 → 1.26（两版矩阵联合标定） |
+| `--dsw-*` token | 52 个里 4 个不存在（no-op） | 同样 4 个不存在 | 既有 no-op，无动作 |
+| A9 裁判 | 172/172 max 0.192741（v2.8.0 旧系数 0.177） | 重标前 170/172 max 0.235 → 重标后 npm **172/172 max 0.195056**、Desktop asar **0.194968** | 0.2.2 重跑 max 0.192741；余量 0.005，记入限制 |
+| 指南预警 | — | `guide-diff` baseline 0.3.0-rc.2 = 0 unseen；`--since 0.2.2-rc.5` 22 候选已处置 | 见 `COMPAT-0.3.0.md` §3 与 `AUDIT-v2.8.0.md` §3 |
+| 升级后本地 profile | 2.7.3（旧 `engines`） | DSH 0.3.0 以 `incompatible-version` 跳过 2.7.3 | 安装本地 2.8.0（59 文件、数据保留）；bundle 已重新启用，运行中页面已加载天光插槽（`cordis_inspect`）；host 新代码经真实沙箱请求验证；npm 发布后应用 registry 版覆盖 |

@@ -76,12 +76,24 @@ const check = (name, fatal, fn) => {
 const shell = frontendBundle()
 
 check('client module loader (__ModuleLoader__)', true, () => shell.includes('__ModuleLoader__'))
-check('static module seed: react-dom/client', true, () => shell.includes('"react-dom/client"'))
-check('static module seed: react', true, () => {
+// 0.3.0 moved React out of the shell's frozen table into the `immediately` row
+// @deepseek-ai/dsh-client-ui-react, which provides react / react-dom / react-dom/client
+// to every browser plugin. Either a shell seed or that provider package satisfies the
+// module-table requirement (the skin only calls require("react") / require("react-dom/client")).
+const reactProvider = () => {
+  const path = join(ROOT, 'dsh-client-ui-react', 'lib', 'client.js')
+  if (!existsSync(path)) return false
+  const text = readFileSync(path, 'utf8')
+  return text.includes('react-dom/client') && (text.includes('"react"') || text.includes("'react'"))
+}
+check('shared module table: react-dom/client (shell seed or ui-react row)', true, () =>
+  shell.includes('"react-dom/client"') || reactProvider(),
+)
+check('shared module table: react (shell seed or ui-react row)', true, () => {
   // Minified seed tables use bare keys (`react:Ef`), pretty builds quote them.
   const bare = /[{,]\s*react\s*:/.test(shell)
   const quoted = shell.includes('"react":')
-  return bare || quoted
+  return bare || quoted || reactProvider()
 })
 check('boot payload (window.__DSH_BOOT__)', true, () => shell.includes('__DSH_BOOT__'))
 
@@ -127,7 +139,15 @@ for (const hook of ADVISORY_HOOKS) {
   })
 }
 
-check('remote contract: modelCatalog', true, () => readBundle('dsh-api-remotes').includes('modelCatalog'))
+// 0.2.x exposes the catalog on remote.session.modelCatalog; 0.3.0 moved it to the
+// models Remote (remote.models.catalog / `models/catalog`). Either satisfies the
+// contract the rheostat bridges (the skin resolves both at runtime).
+check('remote contract: model catalog (session.modelCatalog or models.catalog)', true, () => {
+  const remotes = readBundle('dsh-api-remotes')
+  if (remotes.includes('modelCatalog')) return true
+  if (remotes.includes('models/catalog') || remotes.includes('remote.models')) return true
+  return 'neither session.modelCatalog nor models.catalog found in dsh-api-remotes'
+})
 check('remote contract: selectModel', true, () => readBundle('dsh-api-remotes').includes('selectModel'))
 check('injected package dsh-api-remotes', true, () => existsSync(join(ROOT, 'dsh-api-remotes', 'package.json')))
 check('injected package dsh-api-session-controller', true, () =>

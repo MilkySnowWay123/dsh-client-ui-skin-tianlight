@@ -45,6 +45,7 @@ import {
   satisfies,
 } from './compat.mjs'
 import { __test as weatherTest, handleWeatherProxy } from '../lib/weather-proxy.js'
+import { isSandboxReadRequest, sandboxAuthPolicy } from '../lib/sandbox-auth.js'
 import { FrameCache, handleFrameCache, handleFrameCacheStatus, sniffImageType, validCacheKey } from '../lib/media-cache.js'
 import {
   buildTranscodeArgs,
@@ -5161,6 +5162,88 @@ test('v2.7.2: failure recovery, pause kill-switch, splash teardown, still-resume
   assert.match(CLIENT_SOURCE, /hasAttribute\("data-tl-splash-active"\)\) \{\s*\n\s*shaderRaf = globalThis\.requestAnimationFrame\(step\)/, 'shader painting pauses during the film')
 })
 
+test('v2.8.0: the DSH 0.3.0 auth bridge admits only opaque read-only sandbox wallpaper resources', () => {
+  const req = (method, url, headers = {}) => ({ method, url: new URL('http://127.0.0.1:45678' + url), headers })
+  const opaque = (method, url) => req(method, url, { origin: 'null', 'sec-fetch-site': 'cross-site' })
+  const subresource = (method, url) => req(method, url, { 'sec-fetch-site': 'cross-site' })
+  const allowed = [
+    opaque('GET', '/skin-tianlight/_engine/webwallgl.js'),
+    subresource('GET', '/skin-tianlight/_engine/webwallgl.js'),
+    opaque('GET', '/skin-tianlight/_scene-frame?project=x'),
+    subresource('HEAD', '/skin-tianlight/_scene-project/0/Name/scene.pkg'),
+    opaque('GET', '/skin-tianlight/_web-project/0/Name/index.html'),
+    subresource('GET', '/skin-tianlight/_web-project/0/Name/app.js'),
+    opaque('GET', '/api/we-wallpaper/web/123/index.html'),
+    subresource('GET', '/api/we-wallpaper/web/123/asset.png'),
+  ]
+  for (const request of allowed) {
+    assert.equal(isSandboxReadRequest(request), true, 'allowed: ' + request.method + ' ' + request.url.pathname)
+    assert.equal(sandboxAuthPolicy(request), 'anonymous', 'policy: ' + request.url.pathname)
+  }
+  // A Node-style raw request (`url` is a string) takes the same decision.
+  assert.equal(
+    isSandboxReadRequest({ method: 'GET', url: '/skin-tianlight/_engine/webwallgl.js', headers: { 'sec-fetch-site': 'cross-site' } }),
+    true,
+    'raw Node request URL string is supported',
+  )
+  const denied = [
+    // Same-origin requests keep the normal DSH auth path (cookie/token).
+    req('GET', '/skin-tianlight/_engine/webwallgl.js'),
+    req('GET', '/api/we-wallpaper/web/123/index.html'),
+    // Writes are never in the sandbox channel, even with opaque headers.
+    opaque('POST', '/skin-tianlight/_web-project/0/Name/index.html'),
+    opaque('PUT', '/skin-tianlight/_scene-project/0/Name/scene.pkg'),
+    // Read routes outside the old 0.2.x sandbox allowlist stay authenticated.
+    opaque('GET', '/skin-tianlight/_engines'),
+    opaque('GET', '/skin-tianlight/_settings'),
+    opaque('GET', '/skin-tianlight/_wallpapers'),
+    opaque('GET', '/skin-tianlight/_upload?name=x'),
+    opaque('GET', '/api/we-wallpaper/list'),
+    opaque('GET', '/api/we-wallpaper/preview/123'),
+    opaque('GET', '/api/we-wallpaper/media/123'),
+    opaque('GET', '/api/we-wallpaper/web/../list'),
+    // A normal third-party page's CORS fetch carries its real Origin; 0.2.x relied on
+    // PNA for it and 0.3.0 must not turn it into an unauthenticated channel.
+    req('GET', '/skin-tianlight/_scene-project/0/Name/scene.pkg', { origin: 'https://evil.example', 'sec-fetch-site': 'cross-site' }),
+    req('GET', '/skin-tianlight/_engine/webwallgl.js', { origin: 'http://evil.example', 'sec-fetch-site': 'cross-site' }),
+    // Path normalisation: traversal cannot tunnel from an allowed prefix to a read route.
+    opaque('GET', '/skin-tianlight/_web-project/../_settings'),
+    opaque('GET', '/skin-tianlight/_web-project/%2e%2e/_settings'),
+  ]
+  for (const request of denied) {
+    assert.equal(isSandboxReadRequest(request), false, 'denied: ' + request.method + ' ' + request.url.pathname)
+    assert.equal(sandboxAuthPolicy(request), 'required', 'policy required: ' + request.url.pathname)
+  }
+  // The route registration passes the policy and a prepended authorize listener; both
+  // are no-ops on 0.2.x where the event never fires and `auth` is ignored.
+  const indexSource = readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8')
+  assert.ok((indexSource.match(/auth: sandboxAuthPolicy/g) ?? []).length >= 2, 'both prefix registrations carry the auth policy')
+  assert.match(indexSource, /ctx\.on\(\s*'webserver\/authorize'/, 'authorize listener is registered')
+  assert.match(indexSource, /\{ prepend: true \}/, 'the listener is prepended before DSH auth')
+  assert.match(indexSource, /isSandboxReadRequest\(request\) \? \{ kind: 'allow' \} : undefined/, 'the listener only admits sandbox reads')
+})
+
+test('v2.8.0: the reasoning rheostat resolves both model-catalog Remotes (0.2.x session, 0.3.0 models)', () => {
+  assert.match(CLIENT_SOURCE, /const resolveRemoteModels = \(\) => \{/, 'dedicated remote.models resolver exists')
+  assert.match(CLIENT_SOURCE, /ctx\.inject\(\["remote\.models"\]/, 'rheostat waits for the models Remote service')
+  assert.match(CLIENT_SOURCE, /typeof session\?\.modelCatalog === "function"/, 'legacy remote.session.modelCatalog path is kept')
+  assert.match(CLIENT_SOURCE, /typeof models\?\.catalog === "function"/, '0.3.0 remote.models.catalog path exists')
+  assert.match(CLIENT_SOURCE, /models\.catalog\(\)/, 'the models catalog is called through the new Remote')
+  assert.ok(!CLIENT_SOURCE.includes('remote.session.modelCatalog 尚未挂载'), 'the fault text no longer names only the removed 0.2.x API')
+  // 0.3.0 serves the catalog from the models Remote; the session Remote only keeps selectModel.
+  assert.match(CLIENT_SOURCE, /session\.selectModel\(\{/, 'model selection still goes through session.selectModel')
+})
+
+test('v2.8.0: smoke assertions gate the verdict instead of printing FAIL and exiting 0', () => {
+  const smoke = readFileSync(new URL('./smoke-dsh.mjs', import.meta.url), 'utf8')
+  assert.ok(smoke.includes('wallpaper-guard assertion(s) failed'), 'guard-block failures throw')
+  assert.ok(smoke.includes("' assertion(s) failed: '"), 'end-of-run assertion failures throw')
+  assert.ok(
+    smoke.indexOf('wallpaper-guard assertion(s) failed') < smoke.lastIndexOf("console.log('smoke: PASS')"),
+    'the gate runs before the PASS verdict',
+  )
+})
+
 test('v2.7.1: per-mode wallpapers are opt-in and a manual pick keeps the current slot in sync', () => {
   // Disabled slots are data only: a theme switch must never apply them.
   assert.match(CLIENT_SOURCE, /if \(appearanceWallpapersEnabled\(\) !== true\) return;/, 'the mode-wallpaper path is gated by the opt-in flag')
@@ -5399,33 +5482,35 @@ test('v2.0.0 client half wires the built-in dsh adapter, labels and provider pic
 const SKIN_MANIFEST = JSON.parse(readFileSync(new URL('../skin.json', import.meta.url), 'utf8'))
 const PACKAGE_MANIFEST = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 
-test('DSH compatibility range matches 0.2.0/0.2.1/0.2.2 stable and prerelease builds', () => {
+test('DSH compatibility range matches 0.2.0/0.2.1/0.2.2/0.3.0 stable and prerelease builds', () => {
   for (const version of DSH_COMPAT_MUST_MATCH) {
     assert.equal(satisfies(version, DSH_COMPAT_RANGE), true, version + ' must match (plain semver)')
     assert.equal(satisfies(version, DSH_COMPAT_RANGE, { includePrerelease: true }), true, version + ' must match (harness includePrerelease)')
   }
-  for (const version of ['0.2.0-rc.2', '0.2.1-alpha.1', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2', '0.2.2-rc.5']) {
+  for (const version of ['0.2.0-rc.2', '0.2.1-alpha.1', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2', '0.2.2-rc.5', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2']) {
     assert.equal(satisfies(version, DSH_COMPAT_RANGE), true, version + ' must match')
   }
-  // v2.3.2: every measured build is listed, and the manager-facing single string keeps
-  // the newest measured RELEASE-CANDIDATE line. `dshCompatibility` is validated by the
-  // manager catalog as `X.Y.ZrcN`, so an alpha cannot live there; the alpha evidence is
-  // `dshCompatibilityTested` + docs/COMPAT-EVIDENCE.md, and the catalog gate
-  // (`dshCompatibilityRange`) is unchanged.
+  // v2.8.0: every measured build is listed, and the manager-facing single string keeps the
+  // newest measured RELEASE-CANDIDATE line. `dshCompatibility` is validated by the manager
+  // catalog as `X.Y.ZrcN`, so an alpha cannot live there; the alpha evidence is
+  // `dshCompatibilityTested` + docs/COMPAT-EVIDENCE.md.
   assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.2.2-rc.5'), 'skin.json lists the measured rc.5')
   assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.2.3-alpha.3'), 'skin.json lists the measured 0.2.3-alpha.3')
-  assert.equal(SKIN_MANIFEST.dshCompatibility, '0.2.2rc5', 'the manager-facing single string keeps the newest rc line')
+  assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.3.0-alpha.1'), 'skin.json lists the measured 0.3.0-alpha.1')
+  assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.3.0-rc.1'), 'skin.json lists the measured 0.3.0-rc.1')
+  assert.ok(SKIN_MANIFEST.dshCompatibilityTested.includes('0.3.0-rc.2'), 'skin.json lists the measured 0.3.0-rc.2')
+  assert.equal(SKIN_MANIFEST.dshCompatibility, '0.3.0rc2', 'the manager-facing single string keeps the newest rc line')
   assert.equal(SKIN_MANIFEST.dshCompatibilityRange, DSH_COMPAT_RANGE, 'the measured build did not widen the gate')
 })
 
-test('DSH compatibility range blocks 0.3.x and later (0.3 support dropped, materials kept)', () => {
-  // Decision 2026-11-16: 0.3 support is dropped until a real 0.3 build passes. The
-  // install gate must keep blocking it — an unverified 0.3 skin is worse than none.
+test('DSH compatibility range blocks 0.4.x and later (0.4 not yet verified)', () => {
+  // v2.8.0: 0.3.x is verified and admitted; the next unverified line stays blocked by the
+  // harness gate until a real 0.4 build passes the same checklist.
   for (const version of DSH_COMPAT_MUST_NOT_MATCH) {
     assert.equal(satisfies(version, DSH_COMPAT_RANGE), false, version + ' must not match (plain semver)')
     assert.equal(satisfies(version, DSH_COMPAT_RANGE, { includePrerelease: true }), false, version + ' must not match (includePrerelease)')
   }
-  for (const version of ['0.3.0-0', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0', '0.4.0']) {
+  for (const version of ['0.4.0-0', '0.4.0-alpha.1', '0.4.0-rc.1', '0.4.0', '0.4.1']) {
     assert.equal(satisfies(version, DSH_COMPAT_RANGE), false, version + ' must not match')
   }
 })
@@ -6333,6 +6418,22 @@ test('v2.6.0 A9.4: overlay text moves only the reported cluster, in the probe di
   })
   assert.equal(inert.textLuminance, 0.13)
   assert.deepEqual(inert.applied, {})
+  // v2.8.0: the menu/dark coefficient was jointly recalibrated on the 0.2.2-rc.5 and
+  // 0.3.0-rc.2 clean matrices (DSH 0.3.0's model menu changed the brightest cluster).
+  const menuDark = surfacesProbe.surfacesOverlayTextLuminance({
+    textLuminance: 0.554,
+    dark: true,
+    rectArea: 900000,
+    menu: { glyphPixels: 1632, inkLuminance: 0.888 },
+  })
+  assert.equal(menuDark.applied.menu.k, 1.26, 'dark menu overlay uses the jointly recalibrated coefficient')
+  const menuLight = surfacesProbe.surfacesOverlayTextLuminance({
+    textLuminance: 0.165,
+    dark: false,
+    rectArea: 900000,
+    menu: { glyphPixels: 1632, inkLuminance: 0.014 },
+  })
+  assert.equal(menuLight.applied.menu.k, 1.83, 'light menu overlay coefficient is unchanged')
 })
 
 test('v2.6.0 A9.3: the stats expose the same-side 2% wallpaper cluster used by the model', () => {

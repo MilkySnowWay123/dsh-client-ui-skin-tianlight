@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - name: resolve next / alpha / tested
         id: matrix
         # The resolver prints one `name=value` line per output; GITHUB_OUTPUT takes them as-is.
@@ -118,7 +118,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - name: install DSH packages
         id: install
         env:
@@ -267,7 +267,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - name: install CJK fonts (the long film rasterizes 天光 glyphs)
         # A bare ubuntu runner has no CJK font, so the film's glyph mask renders empty
         # and the film logs "glyph mask empty" before falling back to the compact splash.
@@ -291,7 +291,7 @@ jobs:
       - name: upgrade guide diff (advisory)
         # Early warning for the 0.3 surface table: list every upgrade guide newer than
         # the newest version in skin.json.dshCompatibilityTested whose summary names a
-        # surface this skin actually touches (docs/COMPAT-0.3.0-SURFACES.md). Advisory:
+        # surface this skin actually touches (docs/COMPAT-0.3.0.md). Advisory:
         # a guide can describe a change the skin deliberately does not use, so this must
         # never fail the canary — but it should be read on the day a new DSH ships.
         continue-on-error: true

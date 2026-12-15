@@ -2,6 +2,18 @@
 
 本文件由 `node tools/release.mjs --note "…"` 维护；条目按版本倒序，格式参考 Keep a Changelog。
 
+## [2.8.0] - 2026-12-15
+
+### 发布说明
+
+- **适配 DSH 0.3.0**：模型目录 `remote.session.modelCatalog` → `remote.models.catalog`（推理滑杆双路径）；React 19 由 `@deepseek-ai/dsh-client-ui-react` 提供（插件仅用 `require("react")` / `createRoot`）；宿主路由、`llm`/`agentDefaultModel`/`profileContext` 服务与 `session/*` Remote 核对兼容。
+- **0.3.0 webserver 授权桥**：升级真机后发现 0.3.0 对不透明沙箱帧的跨站只读请求在插件 handler 前 403；新增 `lib/sandbox-auth.js`，仅以 prepend `webserver/authorize` 监听器放行 0.2.x 既有白名单（`_engine/webwallgl.js` / `_scene-frame` / `_scene-project/` / `_web-project/` / `/api/we-wallpaper/web/`，仅 GET/HEAD、仅不透明/无 Origin），并补 CORS 头；写路由与其它路径仍走 DSH 鉴权，0.2.x 行为不变。
+- **兼容范围**：`engines.dsh` / 官方 peer / `skin.json.dshCompatibilityRange` 统一加 `>=0.3.0-0 <0.4.0-0`；`dshCompatibility="0.3.0rc2"`；`dshCompatibilityTested` 增加 0.3.0-alpha.1 / rc.1 / rc.2；0.4.x 继续拦下。原 2.7.3 的 `engines` 不含 0.3，升级后的本机 DSH 会跳过它，2.8.0 已修复。
+- **A9 双版联合标定**：0.3.0 新模型菜单改变暗色 2% 文字簇；`menu/dark` 上报系数 1.34 → 1.26（0.2.2-rc.5 + 0.3.0-rc.2 两套干净矩阵联合标定）。重标后 0.3.0 172/172 max 0.195056（Desktop asar 0.194968）、0.2.2 172/172 max 0.192741。只改上报值，不改决策/像素。
+- **验证工具**：`smoke-dsh` 断言失败现在真正失败退出（此前 `[FAIL]` 仍可能 `smoke: PASS`）；新增真实 WE web 工程沙箱断言；`upgrade-check` 接受 `ui-react` 的 React 提供方；`compat-matrix`/`upgrade-check` 模型目录契约接受 0.2.x/0.3.0 两种 Remote；`dsh-canary.yml` Node 22 → 24；`guide-diff` 文档路径修正。
+- **验证**：`npm run check` 237 tests；compat-matrix 8 构建全 COMPATIBLE；本机 Desktop 0.3.0-rc.2 asar 与 0.2.2-rc.5 完整 ON 矩阵 / A9 裁判 / contrast / component / panel-lab（14 状态）全 PASS；base smoke 39/0（含真实 WE web 入口+JS 资源沙箱断言）；0.3.0-alpha.1/rc.1、0.2.0-rc.2、0.2.1-rc.5、0.2.2-rc.1、0.2.3-alpha.3（一次 flake 后重跑）基础 smoke 38/0；`guide-diff` 0 unseen。
+- **限制**：真实桌面窗口外观未截图；0.3.0 正式版未发布；桌宠 Agent/WE 场景交互在 0.3.0 仅静态核对 + 页面 smoke（WE web 入口+资源已实跑）；alpha.3 一次守卫超时 flake 重跑通过；A9 余量 0.005；沙箱只读边界见审计。详见 `RELEASE-NOTES-v2.8.0.md`、`docs/ACCEPTANCE-v2.8.0.md`、`docs/AUDIT-v2.8.0.md`、`docs/COMPAT-0.3.0.md`。
+
 ## [2.7.3] - 2026-12-07
 
 ### 发布说明

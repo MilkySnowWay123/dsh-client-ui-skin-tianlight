@@ -40,3 +40,15 @@ screenshots/v2.7.2-on/*.png
 screenshots/v2.7.2-on/surfaces-dom.json
 screenshots/v2.7.2-on6/*.png
 screenshots/v2.7.2-on6/surfaces-dom.json
+
+# v2.8.0 lab matrices: keep machine-readable evidence, not PNGs / 11 MB surfaces-dom
+# (on = before the menu/dark recalibration, A9 170/172; on3 = after, 172/172)
+screenshots/v2.8.0-on/*.png
+screenshots/v2.8.0-on/surfaces-dom.json
+screenshots/v2.8.0-on3/*.png
+screenshots/v2.8.0-on3/surfaces-dom.json
+screenshots/v2.8.0-on-0225/*.png
+screenshots/v2.8.0-on-0225/surfaces-dom.json
+screenshots/v2.8.0-on-030asar/*.png
+screenshots/v2.8.0-on-030asar/surfaces-dom.json
+screenshots/v2.8.0-panellab-*/*.png

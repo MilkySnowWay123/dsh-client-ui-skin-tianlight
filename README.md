@@ -2,7 +2,7 @@
 
 **一套皮肤，两个入口。** 天光是 DeepSeek Harness 的标准 bundle：同一份构建同时运行在 **DSH Desktop**（Windows / macOS / Linux 桌面壳）和 **DSH Web GUI**（浏览器访问 `dsh web`）。桌面端与 Web 端共用同一套前端，外观、设置、壁纸、桌宠、职责通道和可读性护栏完全一致；需要宿主本机能力的功能（例如本机 Wallpaper Engine 库）由当前 DSH 宿主提供，两端都会按宿主能力自动降级。
 
-> **当前版本：v2.7.3**「WE 槽位兼容热修」 · [GitHub Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.3) · [npm](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) · [dsh-market](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+> **当前版本：v2.8.0**「适配 DSH 0.3.0」 · [GitHub Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.8.0) · [npm](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) · [dsh-market](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 
 - **外观**：新海诚式天光配色、全屏循环视频/图片壁纸、半透明玻璃面、浅色/深色/随天光三种主题模式，以及 18.5 秒长片或紧凑版开机动画。
 - **壁纸**：壁纸库支持上传、轮播、URL、ShaderToy GLSL 与可选的 WebWallGL 场景；桌面端/本机宿主还能浏览 Wallpaper Engine 库（Steam 创意工坊与本地项目），提取场景预览并录制 12 秒片段。
@@ -15,10 +15,10 @@
 
 | 入口 | 安装方式 | 说明 |
 | --- | --- | --- |
-| **DSH Desktop**（推荐） | Settings → Plugins → Plugin Market 搜索 **天光 / TIANLIGHT**；或完全退出 DSH（含托盘）后运行 `npx dsh-client-ui-skin-tianlight@2.7.3` | 桌面端由应用管理 `desktop` profile；插件市场/本地目录安装后完全退出再打开，页面按 Ctrl+F5。**不要**在桌面端使用下面的 `dsh plugin --profile web ...`，它会装到 web profile 而不是 Desktop 使用的 profile。 |
-| **DSH Web** | `dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@2.7.3`（浏览器端通常是 `--profile web`） | Web GUI 与桌面端共用前端；宿主不支持的路由/本机能力会自动隐藏或降级，皮肤不会阻塞 DSH 启动。 |
-| **GitHub Release** | [v2.7.3 Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.7.3) | 4 个附件：两个同字节 `.tgz`、`SHA256SUMS.txt`、`build-manifest.json`；适合离线安装和校验。 |
-| **npm** | [`dsh-client-ui-skin-tianlight@2.7.3`](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) | 与 GitHub Release 同一份打包来源；`npx dsh-client-ui-skin-tianlight@2.7.3` 是桌面端一条命令安装器。 |
+| **DSH Desktop**（推荐） | Settings → Plugins → Plugin Market 搜索 **天光 / TIANLIGHT**；或完全退出 DSH（含托盘）后运行 `npx dsh-client-ui-skin-tianlight@2.8.0` | 桌面端由应用管理 `desktop` profile；插件市场/本地目录安装后完全退出再打开，页面按 Ctrl+F5。**不要**在桌面端使用下面的 `dsh plugin --profile web ...`，它会装到 web profile 而不是 Desktop 使用的 profile。 |
+| **DSH Web** | `dsh plugin --profile <profile> add dsh-client-ui-skin-tianlight@2.8.0`（浏览器端通常是 `--profile web`） | Web GUI 与桌面端共用前端；宿主不支持的路由/本机能力会自动隐藏或降级，皮肤不会阻塞 DSH 启动。 |
+| **GitHub Release** | [v2.8.0 Release](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/releases/tag/v2.8.0) | 4 个附件：两个同字节 `.tgz`、`SHA256SUMS.txt`、`build-manifest.json`；适合离线安装和校验。 |
+| **npm** | [`dsh-client-ui-skin-tianlight@2.8.0`](https://www.npmjs.com/package/dsh-client-ui-skin-tianlight) | 与 GitHub Release 同一份打包来源；`npx dsh-client-ui-skin-tianlight@2.8.0` 是桌面端一条命令安装器。 |
 | **dsh-market** | 在 DSH 的插件市场搜索「天光」即可安装/更新 | 条目来自 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；`releases/latest` 指向最新正式版。 |
 
 > 桌面端第一次安装后建议**完全退出 DSH（包括托盘图标）再打开**，让宿主半和浏览器半同时换新；之后只是浏览器半升级时，按 Ctrl+F5 即可。Web 端安装后刷新页面；如果宿主不兼容，插件管理器会直接拒绝安装，而不是留下半截状态。
@@ -27,10 +27,22 @@
 
 | 宿主 | 状态 |
 | --- | --- |
-| DSH **0.2.2-rc.5**（Desktop，作者机隔离实例） | v2.6.0 的最终验收宿主：A9 / full 86 / 8 ms / contrast / component / 主题切换全部按最终口径跑完 |
-| DSH **0.2.3-alpha.3**（Desktop） | 交叉复核：6/6 轮真实对话、342 组组件对表、contrast-probe PASS、主题切换 0 条长任务 |
-| DSH **0.2.0 / 0.2.1 / 0.2.2**（Desktop 与 Web） | 同一次构建兼容三条运行时线；Web 运行时矩阵历史验证同一前端（见 `docs/COMPATIBILITY.md`） |
-| DSH **0.3.x** | 暂不支持：没有真实 0.3 构建可测时不放开范围，插件管理器会按兼容门禁跳过 |
+| DSH **0.3.0-rc.2**（本机 Desktop asar + npm 包，Node 24.22.3） | **v2.8.0 主验收宿主**：Desktop asar 上完整 ON 矩阵 86 抓图 / 39 断言 0 失败、A9 裁判 172/172（max 0.194968）、contrast/component/panel-lab（14 状态）全 PASS；base smoke 39/0（含真实 WE web 沙箱资源断言）；npm 上 max 0.195056 |
+| DSH **0.3.0-rc.1 / 0.3.0-alpha.1**（npm） | 基础 smoke 38/0、compat-matrix COMPATIBLE、upgrade-check + hook-scan PASS |
+| DSH **0.2.2-rc.5**（升级前 Desktop asar 矩阵 + npm 运行时 smoke） | 回归宿主：86 抓图矩阵 39/0、A9 裁判 172/172（max 0.192741）、contrast/component/panel-lab 全 PASS；升级后旧 asar 已被覆盖，沙箱断言的 base smoke 39/0 改在 npm 运行时复跑；upgrade-check + hook-scan PASS |
+| DSH **0.2.0 / 0.2.1 / 0.2.2 / 0.2.3-alpha.3**（npm / Desktop） | 同一构建兼容：0.2.0-rc.2、0.2.1-rc.5、0.2.2-rc.1、0.2.3-alpha.3 基础 smoke 38/0（alpha.3 一次 flake 后重跑通过）；compat-matrix 全 COMPATIBLE |
+| DSH **0.4.x** | 暂不支持：未验证前由兼容门禁拦下（`<0.4.0-0`）；0.3.0 正式版发布后按同清单复验 |
+
+> 详细差异与证据：[docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md) · [docs/ACCEPTANCE-v2.8.0.md](docs/ACCEPTANCE-v2.8.0.md) · [docs/AUDIT-v2.8.0.md](docs/AUDIT-v2.8.0.md)。
+> 注：本机 DSH Desktop 已升级到 **0.3.0-rc.2**；profile 里原 2.7.3 被门禁跳过，已先装本地构建的 2.8.0（发布前）。运行中页面已确认加载天光插槽（font/rheostat/壁纸设置）；若样式未刷新再按 Ctrl+F5 或完全重启。真实桌面窗口外观未截图（当前会话同进程，未重启）。
+
+## v2.8.0 验证摘要
+
+- **DSH 0.3.0 适配**：模型目录 `remote.session.modelCatalog` → `remote.models.catalog`（滑杆双路径）；React 19 由 `ui-react` 提供；宿主路由/服务/Remote 接口核对兼容；**新增 0.3.0 webserver 授权桥**（只放行沙箱只读场景/网页资源，写路由仍鉴权）。
+- **A9 双版联合标定**：0.3.0 新模型菜单导致 `menu/dark` 上报系数需重标（1.34 → 1.26）；重标后 0.3.0-rc.2 **172/172 max 0.195056**（Desktop asar 0.194968）、0.2.2-rc.5 **172/172 max 0.192741**（容差 0.20，余量较小）。
+- **验证工具加固**：`smoke-dsh` 断言失败现在真正失败退出（此前 `[FAIL]` 仍可能 `smoke: PASS`）；新增真实 WE web 工程沙箱断言；`upgrade-check` 接受 `ui-react` 提供方；canary Node 22 → 24。
+- **跨版本**：compat-matrix 对 8 个真实构建（0.2.0-rc.2 ～ 0.3.0-rc.2）全部 COMPATIBLE；`npm run check` **237 tests** 全绿。
+- **限制**：真实桌面窗口外观未截图；0.3.0 正式版未发布；桌宠 Agent / WE 场景交互在 0.3.0 仅静态核对 + 页面 smoke（WE web 入口+资源已实跑）；alpha.3 一次守卫 flake（重跑通过，已加门禁）。详见 [docs/ACCEPTANCE-v2.8.0.md](docs/ACCEPTANCE-v2.8.0.md)。
 
 ## v2.6.0 验证摘要
 
@@ -44,10 +56,21 @@
 
 ## 文档
 
-- [验收报告 v2.7.2](docs/ACCEPTANCE-v2.7.2.md) · [审计报告 v2.7.1](docs/AUDIT-v2.7.1.md) · [验收报告 v2.7.0](docs/ACCEPTANCE-v2.7.0.md) · [验收报告 v2.6.0](docs/ACCEPTANCE-v2.6.0.md) · [兼容性](docs/COMPATIBILITY.md) · [发布指南](PUBLISH.md) · [架构](ARCHITECTURE.md) · [第三方](docs/THIRD-PARTY.md)
+- [验收报告 v2.8.0](docs/ACCEPTANCE-v2.8.0.md) · [审计 v2.8.0](docs/AUDIT-v2.8.0.md) · [DSH 0.3.0 适配记录](docs/COMPAT-0.3.0.md) · [验收报告 v2.7.2](docs/ACCEPTANCE-v2.7.2.md) · [审计报告 v2.7.1](docs/AUDIT-v2.7.1.md) · [验收报告 v2.7.0](docs/ACCEPTANCE-v2.7.0.md) · [验收报告 v2.6.0](docs/ACCEPTANCE-v2.6.0.md) · [兼容性](docs/COMPATIBILITY.md) · [发布指南](PUBLISH.md) · [架构](ARCHITECTURE.md) · [第三方](docs/THIRD-PARTY.md)
 - 问题与反馈：[GitHub Issues](https://github.com/MilkySnowWay123/dsh-client-ui-skin-tianlight/issues)；安全问题请勿公开贴 token。
 
 ## 版本历史（从新到旧）
+
+## v2.8.0 · 适配 DSH 0.3.0（保留 0.2.x 全版本）
+
+同一份构建现在支持 **DSH 0.2.0 ～ 0.3.0**（实测 0.3.0-alpha.1 / rc.1 / rc.2；0.2.0-rc.2 ～ 0.2.3-alpha.3 回归通过），0.4.x 仍由门禁拦下。
+
+- **模型目录搬家**：0.3.0 把目录从 `remote.session.modelCatalog` 移到 `remote.models.catalog`（`session.selectModel` 不变）；推理滑杆改走 `remote.models.catalog` 并保留 0.2.x 旧路径，0.3.0-rc.2 与 0.2.2-rc.5 均有运行时断言。
+- **React 19 / `ui-react`**：0.3.0 由 `@deepseek-ai/dsh-client-ui-react` 提供共享 React；插件未使用 React 19 移除的 API；`upgrade-check` 接受该提供方。
+- **模型菜单改版的 A9 双版联合标定**：`menu/dark` 上报系数 1.34 → 1.26（0.2.2-rc.5 + 0.3.0-rc.2 两套干净矩阵联合标定）；裁判 0.3.0 **172/172 max 0.195056**（Desktop asar 0.194968）、0.2.2 **172/172 max 0.192741**。
+- **沙箱壁纸授权桥（升级真机后发现）**：0.3.0 webserver 授权层会 403 不透明沙箱帧的跨站只读请求；新增 `lib/sandbox-auth.js` + prepend `webserver/authorize` 监听器，只恢复 0.2.x 既有只读白名单（`_engine/webwallgl.js` / `_scene-frame` / `_scene-project/` / `_web-project/` / `/api/we-wallpaper/web/`），写路由仍走 DSH 鉴权；0.2.x 行为不变。
+- **验证工具加固**：`smoke-dsh` 断言失败现在真正失败退出（曾出现 `[FAIL]` 仍 `smoke: PASS`）；新增真实 WE web 工程沙箱断言；canary Node 22 → 24（0.3.0 要求 Node ≥24.22.3）；`compat-matrix`/`upgrade-check` 契约适配。
+- **验证**：`npm run check` 237 tests；compat-matrix 8 个构建全 COMPATIBLE；本机 Desktop 0.3.0-rc.2 asar 与 0.2.2-rc.5 完整 ON 矩阵、A9 裁判、contrast/component、panel-lab（14 状态）全 PASS；base smoke 39/0（含 WE web 沙箱断言）；其余 6 个版本基础 smoke 38/0；`guide-diff` 0 unseen。限制：真实桌面窗口外观未截图；0.3.0 正式版未发布；桌宠 Agent/WE 场景交互在 0.3.0 仅静态核对 + 页面 smoke（WE web 入口+资源已实跑）；alpha.3 一次 flake 重跑通过。详见 [RELEASE-NOTES-v2.8.0.md](RELEASE-NOTES-v2.8.0.md)、[docs/ACCEPTANCE-v2.8.0.md](docs/ACCEPTANCE-v2.8.0.md)、[docs/AUDIT-v2.8.0.md](docs/AUDIT-v2.8.0.md)、[docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)。
 
 ## v2.7.3 · 热修：v2.7.1 写入的 WE 槽位 id 兼容
 
@@ -176,7 +199,7 @@ v2.2.9 在 npm 发布处理期间被 registry 固定为一个较早的构建，�
 ## v2.2.4 · 玻璃默认关闭 · 0.3 门禁收回 · 底座拆分 · 发版流程修复
 
 - **玻璃默认**：`tianlight.glassDepth` 缺键默认从 `soft` 改成 `off`，与发版默认一致（以前新装不显示玻璃、清键却变柔和）；提示文案改为「默认关闭，可开启」，低电量/15fps 自动暂停不变。
-- **0.3 决定**：DSH 0.3.0 尚未发布、没有真实构建可测，**撤回预适配**，范围回到 `<0.3.0-0`（0.3.x 由门禁跳过整层）；差异表、检查清单与 `guide-diff` 预警保留在 [docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)。
+- **0.3 决定**：DSH 0.3.0 尚未发布、没有真实构建可测，**撤回预适配**，范围回到 `<0.3.0-0`（0.3.x 由门禁跳过整层）；差异表、检查清单与 `guide-diff` 预警保留在 [docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)。（**v2.8.0 已按真实 0.3.0-rc.2 验证并重新开放**，见版本历史与 COMPAT-0.3.0。）
 - **底座拆分**：`lib/client.js` 由 **28 个片段拆到 43 个**（`12-schema` / `20-stylesheet` / `30-wallpaper` / `40-companion` / `44-pet-brain` / `59b-splash-film` / `70-sidebar` / `76-role-hub`），拆分逐字节等价；新增 `tools/split-fragment.mjs`。
 - **稳定性**：`window.__ModuleLoader__` 契约缺失时改为一行具名告警（不再抛未捕获错误）；宿主半新增路由启动自检。
 - **发版流程**：查实「单次 push 超过 3 个 tag，GitHub 不产生 push 事件」，`release.yml` 增加按 tag 的 `workflow_dispatch` 补发；新增 `tools/verify-tag-run.mjs`，推 tag 后必须看到 run。
@@ -902,8 +925,8 @@ assets/
 
 | 项 | 说明 |
 |---|---|
-| 支持范围 | **DSH 0.2.0 / 0.2.1 / 0.2.2**（含 rc/alpha：`>=0.2.0-rc.1 <0.2.1-0 \|\| >=0.2.1-0 <0.2.2-0 \|\| >=0.2.2-0 <0.3.0-0`），一份构建通用；**0.3.x 暂不支持**（已放弃预适配：0.3.0 尚未发布，没在真实 0.3 上验证过的范围不放开，装 0.3 会被 DSH 门禁拦下）。0.3 的差异表/检查清单/预警工具保留在 [docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)，等 0.3.0 真发布再按清单验证后放开。矩阵与源码证据见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) |
-| 测试版本 | 真实运行时实测：`0.2.0-rc.2`、`0.2.1-rc.5`（npm）、`0.2.2-rc.1`（npm + 本机 Desktop 实机）、`0.2.2-rc.3` 与 **`0.2.2-rc.5`（本机 Desktop 实机，v2.3.0）**；`0.2.1-rc.3` Desktop 为 v0.3.0 基线 |
+| 支持范围 | **DSH 0.2.0 / 0.2.1 / 0.2.2 / 0.3.0**（含 rc/alpha：`>=0.2.0-rc.1 <0.2.1-0 \|\| >=0.2.1-0 <0.2.2-0 \|\| >=0.2.2-0 <0.3.0-0 \|\| >=0.3.0-0 <0.4.0-0`），一份构建通用；**0.4.x 暂不支持**（未验证前由门禁拦下）。0.3.0 的实测差异与检查清单见 [docs/COMPAT-0.3.0.md](docs/COMPAT-0.3.0.md)，矩阵与源码证据见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) |
+| 测试版本 | 真实运行时实测：`0.2.0-rc.2`、`0.2.1-rc.5`（npm）、`0.2.2-rc.1`（npm + 本机 Desktop 实机）、**`0.2.2-rc.5`（本机 Desktop 实机，v2.8.0 回归）**、`0.2.3-alpha.3`、**`0.3.0-alpha.1` / `0.3.0-rc.1` / `0.3.0-rc.2`（npm，v2.8.0 主验收）**；`0.3.0` 正式版发布后按同清单复验 |
 | v0.5.0 验证状态 | 已整合 git `72d72fe`：724,684 字符 / 21 片段，静态链全 PASS（test 61/61）；运行时矩阵 **4/4 运行时 PASS，323/323 断言，0 console error**（web 80/80 ×3 + Desktop 83/83），旧宿主 × 新客户端降级 **17/17 PASS**；详见 [docs/RELEASE-0.5.0.md](docs/RELEASE-0.5.0.md) §4、残余风险 §9 |
 | v0.5.1 验证状态 | 已整合 git `7282d94`：768,962 字符 / 21 片段，静态链全 PASS（test 61/61）；运行时矩阵 **4/4 运行时 PASS，387/387 断言**（web 96/96 ×3 + Desktop 99/99；0 failed / 0 skipped / 0 console error），C4 默认关闭态零外部请求（0 open-meteo），旧宿主降级 17/17 PASS；详见 [docs/RELEASE-0.5.1.md](docs/RELEASE-0.5.1.md) §8 |
 | v0.5.2 验证状态 | 已整合 git `fe32f7f`：798,816 字符 / 829,659 字节 / 21 片段，静态链含 i18n-audit 全 PASS（test 61/61；zh=787 / en=787，missing/only/en-CJK 0）；运行时矩阵 **4/4 运行时 PASS，387/387 断言**（web 96/96 ×3 + Desktop 99/99；0 failed / 0 skipped / 0 console error）；自检 A 7/7（语言）、B 81/81（布局 zh+en×4 视口）、C 10/10（设置持久化 + 子集宿主不丢本地）、Desktop 10/10、旧宿主降级 17/17；详见 [docs/RELEASE-0.5.2.md](docs/RELEASE-0.5.2.md) §5.2 |
@@ -912,12 +935,12 @@ assets/
 | WE 集成（v0.6.0） | 宿主半新增第二路由前缀 `/api/we-wallpaper/*`（list/preview/media Range/pkg/web/scene-video 503/diagnostics/state），`_wallpapers`/`_engines` 只做 **additive**；旧宿主上 WE 路由 404 → 页面提示重启/更新，其它功能正常；场景动态缓存 **Windows-only** |
 | 行为变更（v0.5.3） | 皮肤语言显式选择**不再切换 DSH 界面语言**（DSH 语言归 DSH 设置；要跟随请选「跟随 DSH」）；C1/C2/C3/C4 默认 OFF（已持久化选择保留）；新增本地键 `tianlight.cache.known`（不参与宿主同步） |
 | 设置数据安全 | v0.5.2 起：宿主有的键权威、显式 null 仍删除、本地独有键保留并回推；导入前备份 `tianlight.backup.host` 是**本地键**（`tianlight.backup.` 前缀不参与宿主同步，256KB 上限）；⑦ 有「恢复宿主导入前备份」 |
-| 最低要求 | DSH `>=0.2.0-rc.1 <0.3.0`（声明在 `package.json` → `engines.dsh` + 官方包 `peerDependencies`；`dsh.client` 机制自 0.1.5 起存在，但本构建只承诺 0.2.x）；自动桥接的正式验证范围见上 |
+| 最低要求 | DSH `>=0.2.0-rc.1 <0.4.0-0`（声明在 `package.json` → `engines.dsh` + 官方包 `peerDependencies`；`dsh.client` 机制自 0.1.5 起存在）；0.3.0 需 Node ≥24.22.3（DSH 自身要求）；自动桥接的正式验证范围见上 |
 | v0.5.0 / v0.5.1 / v0.5.2 / v0.5.3 / v0.6.0 依赖的稳定钩子 | `[data-chat-running]`（专注联动）与 locale 服务（双语）在三条线均存在；选择器桥未改，CSS 仍零哈希依赖；v0.5.1 没有新增 DSH 钩子/宿主路由（C4 只用标准 `fetch`）；v0.5.2/v0.5.3 是修复版；**v0.6.0 新增第二 webServer 前缀 `/api/we-wallpaper` + `slots` 的 `settings.section`/`sidebar.footer.action`（均为 additive，缺失时降级）** |
 | 旧宿主降级 | v0.5.0 宿主路由在旧宿主上 404 → 对应入口隐藏/退化为本地模式，既有壁纸/面板/特效功能不受影响；v0.5.1 / v0.5.2 / v0.5.3 无新路由，只有 build 标记变化；**v0.6.0 的 WE 路由在旧宿主 404 → 壁纸库页面提示「宿主半需重启/更新」，其余功能正常（该组合未真机复验，见兼容性文档）** |
 | 联网 / 隐私 | 默认**零网络请求**；唯一可选联网是 C4 天气：显式启用且已定位后只请求 Open-Meteo 公共接口（**免 API key、无账号、无遥测**，只发送城市名或坐标），失败静默保留上次观测；**v1.6.1 主界面天气胶囊只读本地 `summary()`，不新增网络请求**；其余功能完全离线 |
 | 服务缺失 | `theme` / `layout` / `slots` / `remote` / `locale` 全部按可选处理；缺失时对应功能降级 |
-| 换版本 | 0.2.x 内不需要改任何字段；跨 0.3 大版本更新 `skin.json` 的 `dshCompatibilityRange` 并可先跑 `npm run compat` |
+| 换版本 | 0.2.x / 0.3.x 内不需要改任何字段；跨 0.4 大版本更新 `skin.json` 的 `dshCompatibilityRange` 并可先跑 `npm run compat`；0.3.0 与 0.2.x 的差异（模型目录 Remote、React 19/`ui-react`）已由 v2.8.0 处理 |
 | 运行时诊断 | DevTools：`__dshTianlightInstance.features`（钩子层）、`.modules()`（模块开关状态）、`.settings()`（宿主同步状态）、`.metrics()`（渲染预算）、`.diag()`（分区诊断）、`.i18n()`（语言） |
 | 场景/网页壁纸 | 场景需要浏览器 WebGL2；网页壁纸在 opaque-origin 沙箱运行；失败自动降级，不影响视频/图片 |
 | 上传/转码 | 单文件 ≤512MB（可调）；HEVC/GIF 可在有 ffmpeg 时转 H.264/MP4 |

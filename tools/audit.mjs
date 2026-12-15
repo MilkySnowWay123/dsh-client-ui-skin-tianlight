@@ -553,13 +553,15 @@ report(
 )
 report(
   Array.isArray(skinManifest.dshCompatibilityTested) &&
-    ['0.2.0-rc.2', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.5'].every((version) => skinManifest.dshCompatibilityTested.includes(version)) &&
+    ['0.2.0-rc.2', '0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.5', '0.2.3-alpha.3', '0.3.0-rc.2'].every((version) =>
+      skinManifest.dshCompatibilityTested.includes(version),
+    ) &&
     skinManifest.dshCompatibilityRange === DSH_COMPAT_RANGE &&
     packageManifest.engines?.dsh === DSH_COMPAT_RANGE &&
     OFFICIAL_PEER_PACKAGES.every((name) => packageManifest.peerDependencies?.[name] === DSH_COMPAT_RANGE)
     ? 'PASS'
     : 'FAIL',
-  'v1.6.3 declares DSH 0.2.0 / 0.2.1 / 0.2.2 compatibility (checked in the multi-version matrix)',
+  'v1.6.3+v2.8.0 declares DSH 0.2.0 / 0.2.1 / 0.2.2 / 0.3.0 compatibility (checked in the multi-version matrix)',
 )
 report(
   DSH_COMPAT_MUST_MATCH.every((version) => satisfies(version, DSH_COMPAT_RANGE)) &&
@@ -567,15 +569,14 @@ report(
     // regression evidence for the bug this guarded: the old broad range silently
     // excluded every 0.2.1-* / 0.2.2-* prerelease build under default semver.
     satisfies('0.2.1-rc.5', LEGACY_BROAD_RANGE) === false &&
-    // Decision 2026-11-16: 0.3 support was dropped, so the gate must block it again.
-    // The research stays in docs/COMPAT-0.3.0.md and the canary; re-opening the range
-    // requires a real 0.3 build passing the checklist first.
-    satisfies('0.3.0-rc.1', DSH_COMPAT_RANGE) === false &&
-    satisfies('0.3.0', DSH_COMPAT_RANGE) === false &&
+    // v2.8.0 (2026-12-15): 0.3.0 was verified against real published builds; the gate
+    // now admits 0.3.x and still blocks 0.4.x until it is verified the same way.
+    satisfies('0.3.0-rc.2', DSH_COMPAT_RANGE) === true &&
+    satisfies('0.3.0', DSH_COMPAT_RANGE) === true &&
     satisfies('0.4.0-0', DSH_COMPAT_RANGE) === false
     ? 'PASS'
     : 'FAIL',
-  'v2.2.4 DSH range: 0.2.x (incl. rc/alpha) supported; 0.3.x+ blocked (0.3 dropped, materials kept)',
+  'v2.8.0 DSH range: 0.2.x + 0.3.x (incl. rc/alpha) supported; 0.4.x+ blocked',
 )
 
 // ---- v2.0.1: author default appearance (preset file <-> embedded client constant) ----

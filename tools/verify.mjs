@@ -528,7 +528,7 @@ check('skin.json passes the manager catalog rules', () => {
   }
   if (skin.dshCompatibilityTested !== undefined) {
     assert.ok(Array.isArray(skin.dshCompatibilityTested), 'tested list must be an array')
-    for (const line of ['0.2.0', '0.2.1', '0.2.2']) {
+    for (const line of ['0.2.0', '0.2.1', '0.2.2', '0.3.0']) {
       assert.ok(
         skin.dshCompatibilityTested.some((entry) => String(entry).startsWith(line)),
         `tested list must mention the ${line} line`,

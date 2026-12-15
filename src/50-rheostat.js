@@ -20,7 +20,7 @@
 				"rheo.level.high": "高",
 				"rheo.level.max": "最高",
 				"rheo.level.none": "关闭",
-				"rheo.error.notMounted": "remote.session.modelCatalog 尚未挂载",
+				"rheo.error.notMounted": "模型目录尚未挂载",
 			},
 			en: {
 				"rheo.label": "Reasoning level",
@@ -41,7 +41,7 @@
 				"rheo.level.high": "High",
 				"rheo.level.max": "Max",
 				"rheo.level.none": "Off",
-				"rheo.error.notMounted": "remote.session.modelCatalog is not mounted yet",
+				"rheo.error.notMounted": "model catalog is not mounted yet",
 			},
 		});
 
@@ -95,6 +95,16 @@
 					sessionScope = null;
 				};
 			});
+			// DSH 0.3.0 moved the model catalog off the Session Remote: `remote.session.
+			// modelCatalog()` no longer exists, the catalog is `remote.models.catalog()`.
+			// Keep both behind one resolver so one build serves 0.2.x and 0.3.x.
+			let modelsScope = null;
+			const disposeModels = ctx.inject(["remote.models"], (scoped) => {
+				modelsScope = scoped;
+				return () => {
+					modelsScope = null;
+				};
+			});
 			/** The session remote namespace: the object carrying modelCatalog/selectModel. */
 			const resolveRemoteSession = () => {
 				if (sessionScope !== null) {
@@ -118,6 +128,35 @@
 						const value = ctx.get(key);
 						if (value?.modelCatalog !== undefined) return value;
 						if (value?.session?.modelCatalog !== undefined) return value.session;
+					} catch {
+						// guarded access; keep probing
+					}
+				}
+				return undefined;
+			};
+			/** The models remote namespace (DSH 0.3.0+): the object carrying catalog(). */
+			const resolveRemoteModels = () => {
+				if (modelsScope !== null) {
+					try {
+						const direct = modelsScope.get("remote.models");
+						if (direct !== undefined) return direct;
+					} catch {
+						// fall through to the next path
+					}
+				}
+				if (remoteScope !== null) {
+					try {
+						const viaScope = remoteScope.remote;
+						if (viaScope?.models !== undefined) return viaScope.models;
+					} catch {
+						// fall through
+					}
+				}
+				for (const key of ["remote.models", "remote"]) {
+					try {
+						const value = ctx.get(key);
+						if (typeof value?.catalog === "function") return value;
+						if (typeof value?.models?.catalog === "function") return value.models;
 					} catch {
 						// guarded access; keep probing
 					}
@@ -265,12 +304,21 @@
 						if (!alive) return;
 						try {
 							const session = resolveRemoteSession();
-							// `remote.session` is mounted asynchronously by the api-remotes plugin:
-							// running once was a race that always lost, and the failure looked final.
-							if (session === undefined || typeof session.modelCatalog !== "function") {
+							const models = resolveRemoteModels();
+							// `remote.session` / `remote.models` are mounted asynchronously by the
+							// api-remotes plugin: running once was a race that always lost, and the
+							// failure looked final. DSH 0.2.x exposes the catalog on session; 0.3.0
+							// exposes it on the models Remote (same {ok,value:{default,groups}} shape).
+							const loadCatalog =
+								typeof session?.modelCatalog === "function"
+									? () => session.modelCatalog()
+									: typeof models?.catalog === "function"
+										? () => models.catalog()
+										: null;
+							if (loadCatalog === null) {
 								throw new Error(TL_T("rheo.error.notMounted"));
 							}
-							const response = await session.modelCatalog();
+							const response = await loadCatalog();
 							if (!alive) return;
 							if (response?.ok !== true) {
 								setFault("rejected");
@@ -517,6 +565,7 @@
 				if (typeof disposeSlots === "function") disposeSlots();
 				if (typeof disposeRemote === "function") disposeRemote();
 				if (typeof disposeSession === "function") disposeSession();
+				if (typeof disposeModels === "function") disposeModels();
 			};
 		}
 		//#endregion
